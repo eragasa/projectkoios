@@ -19,16 +19,17 @@
 \setlist{nosep}
 \setlength{\emergencystretch}{3em}
 \hypersetup{
-  pdftitle={Project Koios: An audit-first, LLM-assisted workflow for verifiable computational physics},
+  pdftitle={Audit-first evidence governance for LLM-assisted computational-physics software: documented experience from Project Koios},
   pdfauthor={Eugene Joseph M. Ragasa (provisional metadata; pending human confirmation)},
-  pdfsubject={Draft technical methodology and documented experience report},
-  pdfkeywords={computational physics, formal methods, numerical verification, provenance, large language models}
+  pdfsubject={Draft documented-experience technical report},
+  pdfkeywords={computational physics, evidence governance, formal methods, numerical verification, provenance, large language models}
 }
 
 \newcommand{\projectkoios}{Project Koios}
 \newcommand{\nonclaim}[1]{\textit{Boundary: #1}}
 
-\title{Project Koios: An audit-first, LLM-assisted workflow for verifiable computational physics}
+\title{Audit-first evidence governance for LLM-assisted
+computational-physics software: documented experience from Project Koios}
 \author{Eugene Joseph M. Ragasa\thanks{Provisional author line. Affiliation,
 correspondence address, contributor roles, and final authorship metadata are
 pending explicit human confirmation.}}
@@ -46,22 +47,24 @@ or publication acceptance.}}
 \end{center}
 
 \begin{abstract}
-Large-language-model assistance can accelerate the production of plausible
-code, proofs, numerical analyses, and prose, but plausibility is not scientific
-authority. We describe an audit-first workflow used across the evolving
-\projectkoios{} repository family. The workflow freezes a bounded claim,
-assigns an evidence class, resolves repository and human ownership, binds the
-claim to immutable public artifacts, applies a checker appropriate to the
-claim, and records both the supported conclusion and its nonclaims. Five cases
-illustrate the method: a Lean formalization and exact analytic certificate;
-provisional optimization/numerics source that defines prospective numerical
-checks; computational-physics components and provenance in PhysKit; retained
-finite numerical experiments in \texttt{ksdft2effmass}; and candidate Pi/LLM
-coordination-harness records. The cases preserve failures, corrections,
-deprecations, and authority boundaries rather than presenting only terminal
-success. The evidence establishes selected formal, exact, source-level, and
-bounded numerical facts at identified revisions. It does not establish material
-validation, universal LLM compliance, productivity benefit, peer review, or
+Large-language-model output can make code, proofs, numerical analyses, and prose
+look authoritative before the relevant evidence or accountable decision exists.
+This documented-experience report asks how one evolving project recorded
+evidence classes and owner and human authority boundaries across five
+purposively selected repository cases, and what the retained public record
+supported or left unresolved. We retrospectively examined 37 frozen claim
+records at identified public revisions. Coding recorded evidence class,
+lifecycle state, artifact and check channel, owner-record status, and explicit
+nonclaims. The ledger contains 22 experience observations, six software-
+conformance claims, one Lean-theorem claim, one exact checked-certificate claim,
+two numerical-verification claims, and five planned claims; 20 are completed,
+seven provisional, five planned, and five not claimed. The cases span Lean and
+an exact analytic certificate, prospective optimization/numerics tests, PhysKit
+consistency and provenance records, retained finite numerical experiments, and
+candidate coordination-harness records. They show how this project made
+selected evidence and negative records inspectable. They do not evaluate method
+effectiveness or generality, establish independent replay, validate a material,
+or support claims of productivity, universal LLM compliance, peer review, or
 publication acceptance.
 \end{abstract}
 
@@ -85,22 +88,31 @@ mothership commit
 \citep{projectkoios_report_2026,projectkoios_ledger_2026}. This manuscript is an
 adaptation of that reviewed source, not a replacement for the ledger.
 
-The contribution is methodological and descriptive. We present:
+The retrospective question is: how were evidence classes and owner and human
+authority boundaries documented across five purposively selected
+\projectkoios{} cases, and what did the retained public record support or leave
+unresolved? The unit of analysis is the frozen claim record, not a model turn,
+commit count, or repository as a whole. This is a descriptive reconstruction,
+not a prospective trial of the workflow.
+
+The report contributes:
 
 \begin{enumerate}
-  \item a claim-admission workflow in which evidence class is selected before a
-  result is narrated as support;
-  \item a taxonomy separating formal proof, exact certificates, numerical
-  verification, scientific validation, documented experience, and human
-  decisions;
-  \item five bounded cases with immutable owner-repository references; and
-  \item a treatment of failures and corrections as evidence with explicit
-  limits.
+  \item a documented claim-admission workflow in which evidence class is
+  selected before a result is narrated as support;
+  \item a retrospective coding of 37 frozen claim records using a taxonomy that
+  separates formal proof, exact certificates, numerical verification,
+  scientific validation, documented experience, and human decisions;
+  \item five purposive cases with immutable owner-repository references and a
+  cross-case account of evidence asymmetry, failures, and unresolved work; and
+  \item explicit boundaries between what the record makes inspectable and what
+  it does not evaluate.
 \end{enumerate}
 
 The article makes no claim that the complete platform is implemented, that the
-cases form a representative sample, or that LLM assistance improved time, cost,
-quality, or productivity.
+cases form a representative sample, that the workflow caused the documented
+outcomes or works outside this project, or that LLM assistance improved time,
+cost, quality, or productivity.
 
 \section{Related work and positioning}
 \label{sec:related-work}
@@ -204,12 +216,58 @@ than claiming permanent currency.
 
 Taken separately, prior work addresses computational reproducibility,
 verification and validation, artifact review, provenance and software identity,
-formal-proof infrastructure, and AI risk. The bounded contribution reported
-here is their documented integration into a workflow that assigns evidence
-classes and explicit authority and nonclaim boundaries across five repository
-cases. We do not claim to have invented those components, established novelty
-priority, demonstrated workflow superiority or effectiveness, improved
-productivity, or achieved scientific validation.
+formal-proof infrastructure, and AI risk. This report operationalizes those
+ideas narrowly: reproducibility motivates revision-pinned records; V\&V and
+artifact review motivate nonpromotion between evidence classes; provenance and
+software citation motivate commit, path, locator, and digest fields; formal-
+proof infrastructure motivates version-bound proof reporting; and AI-risk work
+motivates independent check channels and accountable human decisions. The
+bounded contribution is a documented integration across five repository cases,
+not an evaluation of those practices. We do not claim to have invented the
+components, established novelty priority, demonstrated workflow superiority or
+effectiveness, improved productivity, or achieved scientific validation.
+
+\section{Retrospective documented-experience method}
+\label{sec:retrospective-method}
+
+\paragraph{Source and observation boundary.}
+The source of record is the reviewed narrative and machine-readable ledger at
+\projectkoios{} commit
+\texttt{45da16e6428c3c431359da4f80f46de7ebf71081}. The case-study evidence cutoff
+was 21 October 2026. The ledger freezes 37 claim records and 33 evidence records
+that resolve to 37 artifact identities. Later bibliography and rendering work
+does not change those case claims. Local reruns, dirty worktrees, private state,
+and later owner-repository changes were excluded from the frozen evidence.
+
+\paragraph{Case selection and unit of analysis.}
+The five cases were selected purposively from one repository family to expose
+different evidence and authority boundaries: formal proof and an exact source
+certificate; prospective numerical-test definitions; computational-physics
+consistency and provenance records; a retained finite numerical experiment; and
+candidate coordination mechanics with an operational failure. They are not a
+random or exhaustive sample. The unit of analysis is an individual ledger
+claim. Five repository cases provide the main groups, while mothership records
+provide cross-cutting architecture and authority context.
+
+\paragraph{Coding and admission.}
+For each claim, the ledger records claim kind, evidence class, lifecycle state,
+public artifact identities, checker or comparator where applicable,
+environment, nonclaims, rights status, owner-record status, technical-review
+status, and human-decision state. An affirmative case claim was admitted only
+when it resolved to a public immutable owner artifact with a bounded summary and
+explicit exclusions. The ledger distinguishes source inspection from retained
+owner results through its method and environment fields. This manuscript
+reports no independent replay. Planned work and nonclaims remained visible
+rather than being counted as completed evidence.
+
+\paragraph{Interpretation.}
+Counts and cross-case patterns below describe this frozen record. No prospective
+control, random sampling, independent double coding, or comparative workflow
+condition was used. All claim classifications received bounded self-review, and
+owner status means that a public owner record exists; it does not mean that an
+independent owner confirmation was collected for this report. Consequently, the
+analysis can show how evidence was documented, but it cannot estimate method
+effectiveness, error reduction, recurrence, generality, or causal impact.
 
 \section{Audit-first method}
 \label{sec:method}
@@ -251,8 +309,9 @@ proposal, not the acceptance event.
 \paragraph{Apply the proper check.}
 A formal proposition is checked by the pinned kernel; an exact certificate
 requires exact data, a checker, and a proved bridge; a numerical claim requires
-a declared comparator, tolerance, finite domain, and environment; scientific
-validation requires scientific reference evidence and review. Human-governed
+a producer-independent reconstruction or comparator, explicit tolerance,
+finite domain, and environment; scientific validation requires scientific
+reference evidence and review. Human-governed
 choices remain human decisions.
 
 \paragraph{Report the boundary.}
@@ -288,9 +347,9 @@ correctness, numerical convergence, or physical applicability \\
 Exact checked certificate & Exact data accepted by a checker connected by proof
 to a target proposition & Correctness of unbound external files or
 floating-point calculations \\
-Numerical verification & Declared finite computation, comparator, tolerance,
-and environment & Exact equality, continuum behavior, uncertainty
-quantification, or material validation \\
+Numerical verification & Producer-independent reconstruction or comparator,
+explicit tolerance, finite domain, and environment & Exact equality, continuum
+behavior, uncertainty quantification, or material validation \\
 Scientific validation & Reference observation or artifact, applicability
 domain, uncertainty treatment, protocol, and scientific review & Universal
 validity or publication acceptance \\
@@ -328,6 +387,15 @@ interpretation, reporting, and responsibility to the author
 \citep{ksdft2effmass_2026}. The cited Formal proof dossier similarly labels a
 bounded result AI-assisted and kernel-checked \citep{projectkoios_formal_2026}.
 
+The documented workflow permits bounded search, decomposition, drafting, code
+or proof proposals, test construction, classification, and editorial review.
+KSD and Formal disclose assistance only for their bounded work; the five cases
+lack a uniform exposure log. Humans selected claims and accepted or rejected
+proposals, assigned scientific meaning, and retained responsibility. Complete
+model, provider, version, session, prompt, sampling, and editing records are
+unavailable across the cases. The report therefore does not reconstruct a
+repeatable LLM intervention or estimate an exposure or error rate.
+
 The checker, retained artifact, and accountable person---not the model's
 rhetorical confidence---carry authority. In particular, an LLM cannot merely by
 generating text:
@@ -348,8 +416,13 @@ and explicit check boundaries. No controlled comparison supports a productivity
 or quality-benefit claim, and no evidence establishes universal compliance by
 an LLM with prompts, policy, or scientific norms.
 
-\section{Case studies}
+\section{Documented case records}
 \label{sec:cases}
+
+These are purposively selected documentary cases, not comparable experiments.
+``Completed'' means that the bounded ledger claim has a public supporting
+record; it does not imply independent replay, owner confirmation for this
+report, release, or scientific validation.
 
 \subsection{Formal: Lean theorem evidence and an exact analytic certificate}
 
@@ -472,6 +545,68 @@ closed but cannot recover a terminated process; reassignment remains an
 authorized human action. The incident supports a bounded experience observation,
 not autonomous rollback, recurrence, or end-to-end availability.
 
+\section{Descriptive cross-case results}
+\label{sec:cross-case-results}
+
+The frozen ledger contains 37 claims: 22 \texttt{EXPERIENCE\_OBSERVATION}, six
+\texttt{SOFTWARE\_CONFORMANCE}, one \texttt{LEAN\_THEOREM}, one
+\texttt{EXACT\_CHECKED\_CERTIFICATE}, two
+\texttt{NUMERICAL\_VERIFICATION}, and five \texttt{PLANNED}. Its lifecycle
+profile is 20 completed, seven provisional, five planned, and five not claimed.
+All 37 owner-evidence fields record \texttt{PUBLIC\_OWNER\_RECORD\_ONLY}; all
+37 technical-review fields record \texttt{BOUNDED\_SELF\_REVIEW\_COMPLETE}.
+These counts characterize the ledger's composition, not correctness rates or
+independent confirmation.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Descriptive case matrix at the frozen evidence cutoff.}
+\label{tab:case-matrix}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.115\linewidth}
+                >{\raggedright\arraybackslash}p{0.16\linewidth}
+                >{\raggedright\arraybackslash}p{0.13\linewidth}
+                >{\raggedright\arraybackslash}p{0.21\linewidth}
+                >{\raggedright\arraybackslash}p{0.22\linewidth}}
+\toprule
+Case & Artifact/check channel & Retained execution or replay & Supported
+conclusion & Principal nonclaim \\
+\midrule
+Formal & Pinned Lean declarations and exact rational checker/bridge & Public
+proof dossier; not rerun for this report & Encoded theorem evidence and one
+exact analytic source-certificate chain & No runtime parser binding, source
+fidelity, material claim, or independent expert review \\
+Optimization & Public provisional source and declared numerical tests & No
+retained command or CI result admitted & Prospective finite numerical-check
+definitions and one correction record & No executed numerical verification,
+adopted release, or scientific disposition \\
+PhysKit & Same-evaluator Morse consistency source, provenance, and rejected-
+prototype review & Source inspection only & Defined consistency procedure and
+bounded failure/correction experience & Not producer-independent verification
+or material validation \\
+KSD & Retained results, independent verifier scripts, protocol, and manifest &
+Owner execution retained; not independently replayed here & Bounded binary64
+verification of a finite illustrative construction & No semiconductor, DFT,
+Wannier, impurity, or material-validation conclusion \\
+Harness & Candidate contracts, mocked tests, and incident record & No live
+service replay or durable orchestration record & Candidate mechanics and one
+bounded operational failure & No availability, authorization/security service,
+model compliance, or autonomous recovery \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three descriptive patterns recur. First, every case separates an artifact or
+check channel from at least one scientific, execution, release, or publication
+authority. Second, the public record retains negative material in different
+forms: a counterexample, a corrected diagnostic, a rejected prototype, a
+deprecation, and an operational incident. Third, evidence depth is asymmetric:
+Formal and KSD provide the strongest theorem/certificate or retained numerical
+records, whereas Optimization, PhysKit, and the harness rely more heavily on
+source and documentary inspection. Recurrence in this purposive set does not
+show that the workflow caused the records, prevents errors, or transfers to
+other projects.
+
 \section{Failures and corrections as evidence}
 \label{sec:failures}
 
@@ -500,18 +635,41 @@ bytes is not the same as an exercised rollback.
 \section{Threats to validity}
 \label{sec:threats}
 
-\paragraph{Selection and survivorship.}
-The cases were selected from one repository family and were not randomly
-sampled. Repository-visible failures may omit private, informal, abandoned, or
-undocumented work. No failure rate or general effectiveness estimate follows.
+\paragraph{Retrospective reconstruction.}
+The workflow and ledger organize artifacts that were not all produced under one
+predeclared prospective protocol. Some boundaries may have been articulated or
+made explicit after the underlying work. The report therefore cannot infer that
+the workflow caused a correction, prevented an error, or changed an outcome.
 
-\paragraph{Independence.}
-Many artifacts were authored, reviewed, or selected by the same project owner.
-A separately expressed comparator can reduce some correlated errors, but common
+\paragraph{Selection and public-survivorship bias.}
+The cases were selected purposively from one repository family and were not
+randomly sampled. Repository-visible failures may omit private, informal,
+abandoned, overwritten, or undocumented work. The selection favors records that
+can be cited publicly. No failure rate or general effectiveness estimate
+follows.
+
+\paragraph{Designer, reviewer, and coding dependence.}
+The project owner helped design the taxonomy, authored or selected many
+artifacts, and performed the bounded claim review. No independent double coding
+or adjudication study was performed. Explicit fields and immutable locators make
+the coding inspectable but do not remove interpretive judgment or confirmation
+bias.
+
+\paragraph{Evidence asymmetry and independence.}
+The cases differ materially in evidence depth. A retained numerical result is
+not comparable to a source-level test definition or candidate contract. A
+separately expressed comparator can reduce some correlated errors, but common
 libraries, assumptions, and authorship remain. Kernel checking is not
 independent scientific peer review. The PhysKit Morse consistency procedure
 uses values from the same production evaluator and is explicitly not called
 producer-independent verification.
+
+\paragraph{Owner confirmation and replay.}
+The ledger's owner field records public owner artifacts, not a fresh owner
+confirmation for this report. Formal was not rerun, Optimization and PhysKit
+admit no retained execution result, KSD was not independently replayed here,
+and the harness was not exercised against a live service. Source availability
+must not be read as successful third-party reproduction.
 
 \paragraph{Evidence freshness and branch semantics.}
 Commits are immutable, but statements about current project state can become
@@ -519,24 +677,28 @@ stale. Branch reachability does not establish release or adoption. The
 Optimization case is explicitly provisional, and the KSD commit being reachable
 from public main does not establish publication or release status.
 
-\paragraph{Tool and model reproducibility.}
+\paragraph{Tool and model records.}
 Model behavior can depend on provider, version, prompt, context, tools, and
-sampling. The method does not promise byte-reproducible model reasoning. It
-instead freezes accepted public artifacts. Tool availability and dependency
-resolution can still affect a later rerun.
+sampling. A uniform session-level exposure record is unavailable across the
+five cases. The report does not promise byte-reproducible model reasoning and
+does not infer behavior from hidden reasoning or private transcripts. Tool
+availability and dependency resolution can also affect a later rerun.
 
-\paragraph{Scientific reach.}
-The cases concern formal statements, source-level test definitions, finite
-illustrative calculations, and selected engineering records. They do not
-validate semiconductor materials, DFT approximations, experimental observables,
-or multiscale predictive use.
+\paragraph{External applicability and scientific reach.}
+All cases come from one evolving, same-owner repository family. The frozen
+record includes no admitted independent-project application, so transferability
+remains unknown. The cases
+concern formal statements, source-level test definitions, finite illustrative
+calculations, and selected engineering records. They do not validate
+semiconductor materials, DFT approximations, experimental observables, or
+multiscale predictive use.
 
 \paragraph{Productivity.}
 No predeclared baseline task set, blinded comparison, complete time/cost record,
 or controlled study exists. Commit counts, passing tests, token counts, and
 anecdotal speed cannot support a productivity conclusion.
 
-\section{Reproducibility and evidence availability}
+\section{Evidence availability and bounded reproducibility}
 \label{sec:reproducibility}
 
 The reviewed narrative and ledger are publicly addressable at exact Project
@@ -544,19 +706,60 @@ Koios commit \texttt{45da16e6428c3c431359da4f80f46de7ebf71081}
 \citep{projectkoios_report_2026,projectkoios_ledger_2026}. The ledger separates
 37 claim identities from 33 evidence records and 37 artifact identities. Each
 artifact record includes an owner repository, public remote, commit,
-repository-relative path, and exact line locators. The manuscript cites the
-owner checkpoints rather than copying their source.
+repository-relative path, and exact line locators. Table~\ref{tab:reproduction}
+distinguishes what a reader can obtain and inspect from what this report reran.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Reader actions and replay status in the admitted record.}
+\label{tab:reproduction}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.115\linewidth}
+                >{\raggedright\arraybackslash}p{0.25\linewidth}
+                >{\raggedright\arraybackslash}p{0.25\linewidth}
+                >{\raggedright\arraybackslash}p{0.25\linewidth}}
+\toprule
+Case & Obtain and inspect & Run or verify path in the public record & Status in
+this report \\
+\midrule
+Formal & Pinned Lean/Mathlib files, theorem manifest, proof dossier, exact data,
+checker, and bridges & Owner checkpoint contains build and audit machinery; no
+runtime data/parser certificate exists & Source and dossier inspected; Lean was
+not rerun and no replay result is admitted \\
+Optimization & Provisional source, numerical-test definitions, correction
+commit, and package metadata & Source defines pytest/NumPy comparisons and
+bounds & Source inspection only; no retained command, CI artifact, or executed
+verification admitted \\
+PhysKit & Public source, Morse consistency test, provenance records, and failed-
+prototype review & Source defines package tests and the finite-difference
+consistency procedure & Source inspection only; no retained execution or
+producer-independent result admitted \\
+KSD & Inputs, retained outputs, scripts, protocol, environment facts, and
+SHA-256 manifest & Owner record supplies reproduction and independent-verifier
+scripts for the finite experiment & Retained owner execution exists; this
+report did not perform an independent replay or recheck the manifest \\
+Harness & Candidate source, sanitized fixtures, mocked tests, limitations, and
+incident record & Owner record supplies candidate test paths and a read-only
+continuity diagnostic & No live Pi/Herdr replay, recurrence study, or durable
+service result admitted \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A third party can retrieve the cited public checkpoints while their remotes
+remain available and can inspect the exact paths in the ledger. That
+obtainability is not an archival guarantee, a successful build, or an
+independent reproduction. Any future replay result must record the exact command,
+environment, output, deviations, and immutable retained artifact rather than be
+silently added to this retrospective cutoff.
 
 The canonical manuscript source is \texttt{Ragasa2026\_pk\_a.tex}. TikZ figures
 are retained as reviewable vector source. The local build writes auxiliary files
 under \texttt{.build/}; the rendered PDF retained beside the source is a Draft
 artifact, not a release. Build-tool identity and the PDF digest are recorded in
-the publication README.
-
-Reproducing a bounded claim requires consulting the corresponding ledger record,
-not merely rebuilding this PDF. The PDF is a readable projection of the method;
-it is not the evidence database and does not promote planned or source-only
-items into completed results.
+the publication README. Rebuilding this PDF reproduces the readable projection,
+not the owner calculations or proofs. A bounded claim must be traced through its
+ledger record; planned and source-only items remain unpromoted.
 
 \section{Rights, authorship, and ethics}
 \label{sec:rights}
@@ -583,18 +786,23 @@ must be rechecked before any submission.
 
 \section{Conclusion}
 
-The \projectkoios{} experience supports a narrow methodological conclusion:
-selected public artifacts demonstrate a practice of separating LLM assistance
-from formal checking, exact certificate checking, source-level numerical test
-definitions, retained numerical verification, scientific interpretation, and
-human-governed decisions. The repositories also preserve selected failures,
-corrections, and deprecated paths.
+This retrospective documented-experience report asked how evidence classes and
+owner and human authority boundaries were recorded across five purposively
+selected \projectkoios{} cases. The frozen public record shows one project
+using claim, evidence, artifact, lifecycle, and nonclaim fields to distinguish
+LLM assistance from formal checking, exact certificate checking, source-level
+numerical-test definitions, retained numerical verification, scientific
+interpretation, and governed decisions. It also preserves selected failures,
+corrections, deprecations, and unresolved work.
 
-The evidence does not establish material validation, universal LLM compliance,
-productivity benefit, peer review, release, or publication acceptance. The
-value of the workflow lies in making these boundaries inspectable: each admitted
-claim is narrower than the set of plausible statements an LLM could draft, and
-each unresolved authority remains explicit.
+The strongest conclusion is documentary: the resulting boundaries and evidence
+asymmetries are inspectable at immutable locators. The record does not show that
+the workflow caused the outcomes, reduces errors, improves productivity,
+generalizes beyond this repository family, or has been independently replayed.
+It establishes neither material validation nor universal LLM compliance, peer
+review, release, or publication acceptance. The artifact is therefore a
+single-project experience report and technical methodology proposal, not an
+evaluated method or computational-physics result.
 
 \begingroup
 \raggedright

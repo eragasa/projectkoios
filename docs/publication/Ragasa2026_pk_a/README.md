@@ -3,10 +3,10 @@
 ## Purpose and status
 
 This directory contains the bounded LaTeX source for the Draft preprint
-**“Project Koios: An audit-first, LLM-assisted workflow for verifiable
-computational physics.”** It adapts the reviewed technical methodology and
-experience report into an article-shaped source; it is not a second evidence
-ledger or a publication-status system.
+**“Audit-first evidence governance for LLM-assisted computational-physics
+software: documented experience from Project Koios.”** It adapts the reviewed
+technical methodology and experience report into an article-shaped source; it
+is not a second evidence ledger or a publication-status system.
 
 The canonical reviewed source basis is Project Koios commit
 `45da16e6428c3c431359da4f80f46de7ebf71081`:
@@ -17,7 +17,9 @@ The canonical reviewed source basis is Project Koios commit
 - `docs/reports/project-koios-audit-first-methodology-plan.md` — evidence and
   release plan.
 
-The manuscript remains a Draft preprint source. It is not peer reviewed,
+The manuscript remains a Draft preprint source. Its current editorial scope is
+a documented single-project experience and technical report, not an evaluated
+methodology or computational-physics research result. It is not peer reviewed,
 submitted, accepted, released, or assigned a DOI. The provisional author name
 is Eugene Joseph M. Ragasa; affiliation, correspondence, contributor roles, and
 final authorship metadata require explicit human confirmation before submission
@@ -63,20 +65,20 @@ beside the source. Retention does not authorize release or publication.
 - Bibliography processor: BibTeX `0.99d` (TeX Live 2025)
 - Deterministic build epoch: `SOURCE_DATE_EPOCH=1792674722`, `TZ=UTC`,
   `FORCE_SOURCE_DATE=1`
-- PDF pages: 12 (Ghostscript `10.04.0` page-count inspection)
-- PDF size: 372,406 bytes
+- PDF pages: 15 (Ghostscript `10.04.0` page-count inspection)
+- PDF size: 377,799 bytes
 - PDF SHA-256:
-  `e8ea37979706a72caed7c34ce475c9e3e655d60c50a68dc5773a8ba19f2fa8e1`
+  `324c50e8fe5680da8874f2f0efd44cae1a7eaa92a68be25d88065aa138ec4747`
 - Clean-build comparison: two consecutive clean builds produced the same PDF
   SHA-256 and byte count.
 
-The preserved first-pass package is commit
-`6db177ce8af369039fbaccd25f9dcde53033e2e7`. This related-work revision
-supersedes the publication files from that checkpoint. Its publication-input
-SHA-256 identities are:
+The preserved related-work Draft checkpoint is commit
+`5a86595588b35e596ff65a53dd38f1db439a845e`. This documented-experience
+revision is based on and supersedes the publication files from that checkpoint.
+Its publication-input SHA-256 identities are:
 
 ```text
-8e3264d7d61778267bf448529623e5bfbe30081b2de146af5626cc9ffc793462  Ragasa2026_pk_a.tex
+92af4841e36957e1db02128db1ae9b9691c3335e2af19802ea14f6a83ca20e39  Ragasa2026_pk_a.tex
 bd83b273d0681f09afdfe7f825f9811edf5e33f838dc6b05d71d170be0bc511d  references.bib
 ac4fb7b2279f3aaf54bd1fab64c5bd7502a270bb580b1d32c3264750c66d78d6  Makefile
 b284382198a77bfcbcc107f4920fc799e419ea78a5b93c3a775eba7868706a6f  figures/audit-first-workflow.tex
