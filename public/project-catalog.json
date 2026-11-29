@@ -9,7 +9,7 @@
       "summary": "Project Koios is a local-first knowledge, modeling, and agentic workflow platform under active development. It connects notes, references, software, computational workflows, and generated artifacts through explicit schemas, provenance records, and reproducible transformations. Its public publishing surface is separated from its local, single-operator control center.",
       "status": "active-development",
       "review": {
-        "record_version": "1.0.1",
+        "record_version": "0.0.1",
         "reviewed_on": "2026-11-29",
         "review_url": "https://github.com/eragasa/projectkoios/pull/15"
       },

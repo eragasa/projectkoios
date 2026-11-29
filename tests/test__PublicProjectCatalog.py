@@ -70,7 +70,7 @@ def test__projectkoios_public_record__separates_capabilities_and_limits() -> (
     assert project["status"] == "active-development"
     review = cast(dict[str, object], project["review"])
     assert review == {
-        "record_version": "1.0.1",
+        "record_version": "0.0.1",
         "reviewed_on": "2026-11-29",
         "review_url": "https://github.com/eragasa/projectkoios/pull/15",
     }
