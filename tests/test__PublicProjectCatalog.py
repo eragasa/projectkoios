@@ -71,7 +71,7 @@ def test__projectkoios_public_record__separates_capabilities_and_limits() -> (
     review = cast(dict[str, object], project["review"])
     assert review == {
         "record_version": "1.0.1",
-        "reviewed_on": "2026-11-25",
+        "reviewed_on": "2026-11-29",
         "review_url": "https://github.com/eragasa/projectkoios/pull/15",
     }
     assert len(cast(list[object], project["source_revisions"])) == 3
