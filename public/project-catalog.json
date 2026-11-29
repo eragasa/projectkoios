@@ -59,7 +59,7 @@
         "Local-first operation",
         "Explicit provenance",
         "Human-controlled decisions",
-        "Repository-owned authority",
+        "Source repository owners define source units and contracts",
         "Bounded public claims"
       ],
       "capabilities": [
@@ -72,11 +72,6 @@
           "name": "Single-operator control center",
           "status": "available",
           "summary": "Provides a local/private interface for search, citation review, literature review, and read-only GitHubTask inspection."
-        },
-        {
-          "name": "Protected API and web verification",
-          "status": "available",
-          "summary": "The API and web repositories use required, ordered GitHubTask CI sequences before protected-branch changes are accepted."
         },
         {
           "name": "Broader workflow operations",

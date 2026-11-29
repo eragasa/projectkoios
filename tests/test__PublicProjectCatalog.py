@@ -73,11 +73,19 @@ def test__projectkoios_public_record__separates_capabilities_and_limits() -> (
     assert review["reviewed_on"] == "2026-09-22"
     assert len(cast(list[object], project["source_revisions"])) == 3
     assert len(cast(list[object], project["evidence"])) == 3
+    principles = cast(list[str], project["principles"])
+    assert (
+        "Source repository owners define source units and contracts"
+        in principles
+    )
     capabilities = cast(list[dict[str, object]], project["capabilities"])
     assert {capability["status"] for capability in capabilities} == {
         "available",
         "in-development",
     }
+    capability_text = json.dumps(capabilities, ensure_ascii=False)
+    assert "Protected API and web verification" not in capability_text
+    assert "GitHubTask CI" not in capability_text
     limitations = cast(list[str], project["limitations"])
     assert any("scientific validation" in item for item in limitations)
     assert any("remote-user authentication" in item for item in limitations)
