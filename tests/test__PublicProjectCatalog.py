@@ -69,10 +69,18 @@ def test__projectkoios_public_record__separates_capabilities_and_limits() -> (
     }
     assert project["status"] == "active-development"
     review = cast(dict[str, object], project["review"])
-    assert review["record_version"] == "1.0.0"
-    assert review["reviewed_on"] == "2026-09-22"
+    assert review == {
+        "record_version": "1.0.1",
+        "reviewed_on": "2026-11-25",
+        "review_url": "https://github.com/eragasa/projectkoios/pull/15",
+    }
     assert len(cast(list[object], project["source_revisions"])) == 3
-    assert len(cast(list[object], project["evidence"])) == 3
+    evidence = cast(list[dict[str, object]], project["evidence"])
+    assert len(evidence) == 3
+    assert evidence[0] == {
+        "label": "Public overview review",
+        "url": "https://github.com/eragasa/projectkoios/pull/15",
+    }
     principles = cast(list[str], project["principles"])
     assert (
         "Source repository owners define source units and contracts"
