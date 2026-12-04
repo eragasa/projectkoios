@@ -852,7 +852,8 @@ Pydantic models are used at external boundaries. Dataclasses are used for intern
 | `projectkoios.api.models` | Pydantic models | HTTP request and response schemas, validation, serialization, and OpenAPI documentation. |
 | `projectkoios.agents.*` | Dataclasses | Agent workspace records, workspace actions, session state, and handoff artifacts. |
 | `projectkoios.search.models` | Dataclasses | Internal search queries, hits, ranking inputs, and retrieval results. |
-| `projectkoios.repositories.models` | Dataclasses | Repository files and source metadata. |
+| `projectkoios.repository.base` | Frozen dataclasses | Generic logical repository and composed local-worktree identities. |
+| `projectkoios.repositories.models` | Dataclasses | Repository files plus compatibility exports for generic repository identities. |
 | `projectkoios.chunking.models` | Dataclasses | Text/code chunks and chunk offsets. |
 | `projectkoios.rag.models` | Dataclasses | Retrieved context, prompt inputs, and prompt outputs. |
 | `projectkoios.llm.models` | Dataclasses or Pydantic models | Internal LLM requests/responses; Pydantic only when validating provider JSON boundaries. |

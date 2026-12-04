@@ -44,30 +44,39 @@ The repository layer is the input boundary for code understanding.
 
 |Concept|Meaning|
 |---|---|
-|`Repository`|A local project root with project-level metadata.|
+|`Repository`|Path-free logical repository identity and optional remote location.|
+|`RepositoryWorktree`|One local root composed with a `Repository` identity.|
 |`RepositoryFile`|A file loaded from a repository, with path, relative path, text, and language.|
 |`RepositoryLoader`|A service that discovers and loads supported files from a repository root.|
 |`RepositoryInspector`|A later service that detects project type, source roots, package names, remotes, branch, and commit metadata.|
 
-## Repository
+## Repository and RepositoryWorktree
 
-A `Repository` represents the project root and project identity.
+A `Repository` represents logical project identity independently of a local
+checkout. A `RepositoryWorktree` composes that identity with one local root.
 
-Initial model:
+Canonical models:
 
 ```python
 from dataclasses import dataclass
 from pathlib import Path
 
+from projectkoios.base import DataObjectModel
 
-@dataclass(frozen=True)
-class Repository:
-    root: Path
+
+@dataclass(frozen=True, slots=True)
+class Repository(DataObjectModel):
     name: str
     remote_url: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class RepositoryWorktree(DataObjectModel):
+    repository: Repository
+    root: Path
 ```
 
-The repository object should stay small at first.
+The identity objects stay small and perform no filesystem or Git inspection.
 
 It should not become a large inheritance hierarchy such as:
 
@@ -98,10 +107,13 @@ Project Koios uses composition instead of deep inheritance.
 A Python GitHub repository is represented as a repository with metadata, not as a subclass.
 
 ```python
-Repository(
-    root=Path("/Users/eugene/repos/projectkoios"),
+repository = Repository(
     name="projectkoios",
     remote_url="https://github.com/projectkoios/projectkoios",
+)
+RepositoryWorktree(
+    repository=repository,
+    root=Path("/Users/eugene/repos/projectkoios"),
 )
 ```
 
@@ -224,15 +236,17 @@ These files should not be loaded into the RAG context.
 
 The loader discovers supported files and returns `RepositoryFile` objects.
 
-Initial package layout:
+Canonical identity package layout:
 
 ```text
-src/python/projectkoios/repositories/
+src/python/projectkoios/repository/
 ├── __init__.py
-├── models.py
-├── filters.py
-└── loader.py
+└── base.py
 ```
+
+The provisional plural `projectkoios.repositories` package retains loaders,
+files, layouts, and compatibility imports while those responsibilities are
+migrated to their durable owners.
 
 Initial loader:
 
@@ -326,19 +340,9 @@ class PythonGithubRepository(GithubRepository):
 
 This encodes independent traits as subclasses.
 
-Prefer this:
-
-```python
-from dataclasses import dataclass
-from pathlib import Path
-
-
-@dataclass(frozen=True)
-class Repository:
-    root: Path
-    name: str
-    remote_url: str | None = None
-```
+Prefer a path-free `Repository` composed into a `RepositoryWorktree`, as in
+the canonical models above. Hosting-provider and Git specializations may extend
+the corresponding generic value without combining unrelated axes.
 
 Then add behavior through services:
 
