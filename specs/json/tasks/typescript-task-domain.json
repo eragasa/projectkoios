@@ -2,10 +2,10 @@
   "$schema": "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json",
   "schema_version": 1,
   "document_id": "projectkoios.tasks.typescript-task-domain",
-  "document_version": "0.3.0",
+  "document_version": "0.4.0",
   "status": "Accepted",
   "title": "Establish the TypeScript task domain",
-  "purpose": "Implement and verify bounded TypeScript source mirrors of the current Project Koios serialization foundation and task semantic model, and expose canonical repository identities through one narrow exact-commit-consumable subpath.",
+  "purpose": "Implement and verify bounded TypeScript source mirrors of the current Project Koios serialization foundation and task semantic model, and expose canonical repository identities and their immutable worktree-to-Tasks association through narrow exact-commit-consumable subpaths.",
   "source_materials": [
     {
       "source_id": "task-document-schema",
@@ -60,7 +60,7 @@
       "source_id": "specialized-task-plan",
       "role": "requirements_source",
       "repository_path": "specs/json/tasks/development/task-specialization/index.json",
-      "sha256": "33271214a10754461578cf38add55ac321f374250342ba6ff13e74909429f7b7",
+      "sha256": "580585baa603acebe526bf69b79c30d8dc0feae808ddb3f8d39ffb0bb231d201",
       "byte_count": 77997
     },
     {
@@ -153,13 +153,34 @@
       "repository_path": "tests/projectkoios/repository/base/test__RepositoryWorktree.py",
       "sha256": "f159076dd95afce92d5a5ffce0ff94d2b01a023028827af97f28d84492f6459f",
       "byte_count": 3852
+    },
+    {
+      "source_id": "repository-worktree-snapshot-semantics",
+      "role": "requirements_source",
+      "repository_path": "src/python/projectkoios/repository/worktree.py",
+      "sha256": "cb68f03f57f1b8bdd99479a8468ea334282b71dd825b14a0b7239bef2dd5a9fa",
+      "byte_count": 1327
+    },
+    {
+      "source_id": "repository-worktree-snapshot-architecture",
+      "role": "requirements_source",
+      "repository_path": "specs/json/architecture/projectkoios/repository/worktree/index.json",
+      "sha256": "51b980768a4e8565de3dec0dcc8464d05eb2c07416fae0c74255816452a71a89",
+      "byte_count": 2308
+    },
+    {
+      "source_id": "repository-worktree-snapshot-tests",
+      "role": "requirements_source",
+      "repository_path": "tests/projectkoios/repository/worktree/test__RepositoryWorktreeSnapshot.py",
+      "sha256": "6585ca710949e27aafdbc741666a15012d8fd22feb69d75f7994a0e4d4353510",
+      "byte_count": 3956
     }
   ],
   "tasks": [
     {
       "task_id": "establish-typescript-task-domain",
       "title": "Establish the TypeScript task domain",
-      "objective": "Provide one private commit-consumable TypeScript package that mirrors the canonical Python serialization and task boundaries and exposes the canonical repository identity records through one explicit subpath.",
+      "objective": "Provide one private commit-consumable TypeScript package that mirrors canonical Python serialization and task boundaries and exposes canonical repository identities plus their explicit worktree-to-Tasks association through narrow subpaths.",
       "inputs": [
         "Current authoritative Tasks JSON contract.",
         "Canonical Python task records and graph semantics.",
@@ -170,7 +191,8 @@
         "Verified private @projectkoios/tasks package source, declarations, and package inspection evidence.",
         "Shared language-neutral task conformance fixtures exercised by Python and TypeScript.",
         "Current authoritative architecture JSON and generated Markdown for the TypeScript task slice.",
-        "Canonical TypeScript Repository and RepositoryWorktree identities through @projectkoios/tasks/repository/base."
+        "Canonical TypeScript Repository and RepositoryWorktree identities through @projectkoios/tasks/repository/base.",
+        "Canonical Python and TypeScript RepositoryWorktreeSnapshot values and the @projectkoios/tasks/repository/worktree export."
       ],
       "changes": [
         "Source-mirror the authoritative Python serialization modules under src/typescript/projectkoios/serialization without an index module.",
@@ -179,7 +201,8 @@
         "Enforce Python-equivalent intrinsic, graph, schema, containment, and source-evidence semantics.",
         "Add bounded private npm package tooling and explicit docs and validator exports.",
         "Add shared fixtures, mapped tests, architecture, and full package validation.",
-        "Expose only the canonical repository/base TypeScript module through one explicit package subpath."
+        "Expose only the canonical repository/base TypeScript module through one explicit package subpath.",
+        "Add the source-mirrored RepositoryWorktreeSnapshot aggregate without adding task state to path-free Repository identity."
       ],
       "acceptance": [
         "The TypeScript serialization module tree mirrors contracts.py, enums.py, lists.py, mapping_json.py, records.py, and typed_values.py directly.",
@@ -188,7 +211,8 @@
         "The canonical byte_count maximum is 9007199254740991 in schema, Python, and TypeScript.",
         "The package is consumable by exact Git commit and npm pack inspection passes without registry publication.",
         "No task record, graph relation, package, or validator grants execution, scheduling, merge, release, or publication authority.",
-        "The exact @projectkoios/tasks/repository/base export resolves committed JavaScript and declarations without exposing serialization internals."
+        "The exact @projectkoios/tasks/repository/base export resolves committed JavaScript and declarations without exposing serialization internals.",
+        "RepositoryWorktreeSnapshot composes one exact RepositoryWorktree with an immutable source-ordered unique-task inventory and performs no discovery or mutation."
       ],
       "non_goals": [
         "Serialization behavior beyond the authoritative Python serialization modules, or a generic document, data-object, or workflow framework.",
@@ -282,6 +306,18 @@
         {
           "source_id": "repository-worktree-tests",
           "source_label": "Canonical RepositoryWorktree evidence"
+        },
+        {
+          "source_id": "repository-worktree-snapshot-semantics",
+          "source_label": "Canonical Python RepositoryWorktreeSnapshot aggregate"
+        },
+        {
+          "source_id": "repository-worktree-snapshot-architecture",
+          "source_label": "Canonical RepositoryWorktreeSnapshot architecture"
+        },
+        {
+          "source_id": "repository-worktree-snapshot-tests",
+          "source_label": "Canonical Python RepositoryWorktreeSnapshot evidence"
         }
       ]
     },
@@ -572,13 +608,81 @@
       ]
     },
     {
+      "task_id": "snapshot-repository-worktree-tasks",
+      "title": "Snapshot repository worktree Tasks documents",
+      "objective": "Implement one immutable source-mirrored RepositoryWorktreeSnapshot value in Python and TypeScript and expose the TypeScript value through one exact package subpath.",
+      "inputs": [
+        "Canonical Repository and RepositoryWorktree identities.",
+        "Canonical TasksDocumentIndex semantics.",
+        "RepositoryWorktreeSnapshot architecture and mapped evidence."
+      ],
+      "outputs": [
+        "Python and TypeScript RepositoryWorktreeSnapshot implementations with mapped tests.",
+        "Public @projectkoios/tasks/repository/worktree package subpath with committed JavaScript and declarations."
+      ],
+      "changes": [
+        "Add projectkoios.repository.worktree in Python and TypeScript with identical module and class names.",
+        "Compose worktree and source-ordered tasks without changing Repository or RepositoryWorktree.",
+        "Enforce exact represented types, immutable records, and unique document IDs while allowing an empty inventory.",
+        "Export Python RepositoryWorktreeSnapshot from projectkoios.repository and TypeScript RepositoryWorktreeSnapshot from ./repository/worktree."
+      ],
+      "acceptance": [
+        "Python uses fields worktree: RepositoryWorktree and tasks: tuple[TasksDocumentIndex, ...].",
+        "TypeScript uses readonly worktree: RepositoryWorktree and tasks: readonly TasksDocumentIndex[].",
+        "Both implementations preserve source order, allow emptiness, reject duplicate document IDs, and are frozen at runtime.",
+        "The exact @projectkoios/tasks/repository/worktree Git-consumer import succeeds without lifecycle scripts."
+      ],
+      "non_goals": [
+        "Add filesystem discovery, Git commands, rendering, transport DTOs, workflow, mutation, or Bootstrap view semantics.",
+        "Add a mutable or implicit Repository.tasks field.",
+        "Expose serialization internals or rename the package."
+      ],
+      "value": "repository-worktree-snapshot",
+      "estimated_size": "small",
+      "source_bindings": [
+        {
+          "source_id": "repository-worktree-snapshot-semantics",
+          "source_label": "Canonical Python RepositoryWorktreeSnapshot aggregate"
+        },
+        {
+          "source_id": "repository-worktree-snapshot-architecture",
+          "source_label": "Canonical RepositoryWorktreeSnapshot architecture"
+        },
+        {
+          "source_id": "repository-worktree-snapshot-tests",
+          "source_label": "Canonical Python RepositoryWorktreeSnapshot evidence"
+        },
+        {
+          "source_id": "repository-semantics",
+          "source_label": "Canonical Python repository identity records"
+        },
+        {
+          "source_id": "repository-architecture",
+          "source_label": "Canonical repository identity architecture"
+        },
+        {
+          "source_id": "task-semantics",
+          "source_label": "Canonical Python task records and graph semantics"
+        },
+        {
+          "source_id": "typescript-code-policy",
+          "source_label": "TypeScript object, module, package, and validation rules"
+        },
+        {
+          "source_id": "typescript-testing-policy",
+          "source_label": "TypeScript fixtures, conformance, and test evidence rules"
+        }
+      ]
+    },
+    {
       "task_id": "package-typescript-task-domain",
       "title": "Package the TypeScript task domain",
       "objective": "Expose the verified task semantics through a private exact-commit-consumable package with current architecture and deterministic package inspection.",
       "inputs": [
         "TypeScript task-domain semantic classes and strict validator.",
         "Cross-language task conformance fixtures and mapped verification evidence.",
-        "Public @projectkoios/tasks/repository/base package subpath with committed JavaScript and declarations."
+        "Public @projectkoios/tasks/repository/base package subpath with committed JavaScript and declarations.",
+        "Public @projectkoios/tasks/repository/worktree package subpath with committed JavaScript and declarations."
       ],
       "outputs": [
         "Verified private @projectkoios/tasks package source, declarations, and package inspection evidence.",
@@ -589,13 +693,15 @@
         "Export browser-safe task semantics separately from the Node-only validator.",
         "Restrict installed package contents to built declarations, JavaScript, schema, and shared fixtures.",
         "Document the source, class, validation, fixture, and package boundaries in authoritative Architecture JSON.",
-        "Expose the narrow repository/base identity subpath without exporting serialization internals."
+        "Expose the narrow repository/base identity subpath without exporting serialization internals.",
+        "Expose the narrow repository/worktree aggregate subpath without discovery or mutation behavior."
       ],
       "acceptance": [
         "Clean install, lint, typecheck, test, build, and npm pack dry-run pass.",
         "The package can be installed from an exact Project Koios Git commit without publishing to a registry.",
         "The package exports no Bootstrap, React, TypeBox, workflow, or rendering implementation.",
-        "Package inspection and exact-Git-consumer evidence include @projectkoios/tasks/repository/base."
+        "Package inspection and exact-Git-consumer evidence include @projectkoios/tasks/repository/base.",
+        "Package inspection and exact-Git-consumer evidence include @projectkoios/tasks/repository/worktree."
       ],
       "non_goals": [
         "Npm publication, semantic release, tag creation, deployment, or Bootstrap integration.",
@@ -651,6 +757,18 @@
         {
           "source_id": "repository-worktree-tests",
           "source_label": "Canonical RepositoryWorktree evidence"
+        },
+        {
+          "source_id": "repository-worktree-snapshot-semantics",
+          "source_label": "Canonical Python RepositoryWorktreeSnapshot aggregate"
+        },
+        {
+          "source_id": "repository-worktree-snapshot-architecture",
+          "source_label": "Canonical RepositoryWorktreeSnapshot architecture"
+        },
+        {
+          "source_id": "repository-worktree-snapshot-tests",
+          "source_label": "Canonical Python RepositoryWorktreeSnapshot evidence"
         }
       ]
     }
@@ -675,6 +793,11 @@
       "parent_task_id": "establish-typescript-task-domain",
       "child_task_id": "export-repository-identities",
       "contribution": "Makes the canonical repository identity mirror consumable without broadening repository semantics."
+    },
+    {
+      "parent_task_id": "establish-typescript-task-domain",
+      "child_task_id": "snapshot-repository-worktree-tasks",
+      "contribution": "Associates one exact worktree with already reconstructed Tasks documents without changing repository identity."
     },
     {
       "parent_task_id": "establish-typescript-task-domain",
@@ -703,6 +826,13 @@
       "dependent_task_id": "package-typescript-task-domain",
       "dependent_input": "Public @projectkoios/tasks/repository/base package subpath with committed JavaScript and declarations.",
       "rationale": "Final package inspection covers every intentional public subpath."
+    },
+    {
+      "prerequisite_task_id": "snapshot-repository-worktree-tasks",
+      "prerequisite_output": "Public @projectkoios/tasks/repository/worktree package subpath with committed JavaScript and declarations.",
+      "dependent_task_id": "package-typescript-task-domain",
+      "dependent_input": "Public @projectkoios/tasks/repository/worktree package subpath with committed JavaScript and declarations.",
+      "rationale": "Final package inspection covers the explicit repository/worktree aggregate export."
     },
     {
       "prerequisite_task_id": "verify-cross-language-task-conformance",

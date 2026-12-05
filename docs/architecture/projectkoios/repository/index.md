@@ -9,11 +9,11 @@
 - Architecture ID: `projectkoios.architecture.repository`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `5a7f7bb75d6936640a43073239f51c9932690a139818692aa0f5ce52d002c1f8`
+- Source SHA-256: `238cc05bd04af70dba42087ccb8cd92b6dfd16fcc274aa044affb62100ee0778`
 
 ## Current responsibility
 
-The subpackage owns canonical generic repository identity records. It separates one logical repository from any number of local worktrees without adding Git, hosting-provider, branch, task, mutation-policy, or filesystem-discovery state.
+The subpackage owns canonical generic repository identity records and the explicit immutable snapshot associating one repository worktree with already reconstructed Tasks documents. It separates one logical repository from any number of local worktrees without adding Git, hosting-provider, branch, mutation-policy, or filesystem-discovery state.
 
 The Python package exports `Repository` and `RepositoryWorktree` from `projectkoios.repository.base`. The TypeScript source mirror is publicly consumable from the exact private-package subpath `@projectkoios/tasks/repository/base`; no serialization internals or broader repository framework are exported. The provisional plural Python package `projectkoios.repositories.models` re-exports the same class objects for existing consumers while retaining its separate `RepositoryFile` record.
 
@@ -37,6 +37,7 @@ flowchart TD
 ## Navigation
 
 - [Generic repository identities](base/index.md)
+- [Repository worktree snapshot](worktree/index.md)
 - [Parent package](../index.md)
 
 ## Source mapping
@@ -44,6 +45,8 @@ flowchart TD
 - `src/python/projectkoios/repository/__init__.py`
 - `src/python/projectkoios/repository/base.py`
 - `src/typescript/projectkoios/repository/base.ts`
+- `src/python/projectkoios/repository/worktree.py`
+- `src/typescript/projectkoios/repository/worktree.ts`
 - `src/python/projectkoios/repositories/models.py` compatibility re-exports
 
 ## Evidence mapping
@@ -51,5 +54,7 @@ flowchart TD
 - `tests/projectkoios/repository/base/test__Repository.py`
 - `tests/projectkoios/repository/base/test__RepositoryWorktree.py`
 - `tests/typescript/projectkoios/repository/base.test.ts`
+- `tests/projectkoios/repository/worktree/test__RepositoryWorktreeSnapshot.py`
+- `tests/typescript/projectkoios/repository/worktree.test.ts`
 - `projectkoios-bootstrap/python/src/projectkoios/bootstrap/integrations/git/repository/base.py`
 - `projectkoios-bootstrap/python/src/projectkoios/bootstrap/integrations/git/worktree/base.py`

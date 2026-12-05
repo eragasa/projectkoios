@@ -19,7 +19,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The private @projectkoios/tasks TypeScript package source-mirrors the bounded task record and validator modules. Its ./docs export is browser-safe, its ./docs/validator export is Node-only, and its narrow ./repository/base export exposes only the canonical browser-safe Repository and RepositoryWorktree identities. No export includes serialization internals, rendering, workflow, Bootstrap transport, Git behavior, release, or publication behavior. Deterministically generated JavaScript and declarations are committed as non-authoritative derived files so exact Git-commit consumers do not execute dependency lifecycle scripts."
+          "text": "The private @projectkoios/tasks TypeScript package source-mirrors the bounded task record and validator modules. Its ./docs export is browser-safe, its ./docs/validator export is Node-only, and its narrow ./repository/base export exposes only the canonical browser-safe Repository and RepositoryWorktree identities, and ./repository/worktree exposes the immutable RepositoryWorktreeSnapshot association. No export includes serialization internals, rendering, workflow, Bootstrap transport, Git behavior, release, or publication behavior. Deterministically generated JavaScript and declarations are committed as non-authoritative derived files so exact Git-commit consumers do not execute dependency lifecycle scripts."
         }
       ],
       "sections": []
@@ -70,9 +70,13 @@
             "`vitest.config.ts`",
             "`dist/typescript/projectkoios/tasks/docs/`",
             "`src/typescript/projectkoios/repository/base.ts`",
+            "`src/typescript/projectkoios/repository/worktree.ts`",
             "`tests/typescript/projectkoios/repository/base.test.ts`",
+            "`tests/typescript/projectkoios/repository/worktree.test.ts`",
             "`dist/typescript/projectkoios/repository/base.js`",
-            "`dist/typescript/projectkoios/repository/base.d.ts`"
+            "`dist/typescript/projectkoios/repository/base.d.ts`",
+            "`dist/typescript/projectkoios/repository/worktree.js`",
+            "`dist/typescript/projectkoios/repository/worktree.d.ts`"
           ]
         }
       ],
