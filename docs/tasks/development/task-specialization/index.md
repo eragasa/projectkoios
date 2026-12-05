@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.development-task-specialization`
 - Document version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `4f0c6ebc08f71adc6295d66e695cee54514d6b16d6468033f17d5efa29d715c0`
+- Source SHA-256: `eee70973ad99dfb7d3e00ef7813175e5351c6cde4bf3be94a96758a891c8457c`
 
 ## Purpose
 
@@ -59,12 +59,16 @@ Provide reviewed generic and specialized task semantics in which DevelopmentTask
 - Require iterative review and reconciliation followed by human acceptance of an exact revision in every phase.
 - Define and implement Task, DevelopmentTask, ArchitectureTask, and ImplementationTask with explicit ownership.
 - Define hierarchical task-document collections, cross-document references, and review-gate requirements.
+- Establish authoritative JSON contracts and canonical standalone Python packages before any TypeScript package is planned or implemented.
 - Keep task declarations non-executable and separate from workflow runtime state and external-action authority.
 
 #### Acceptance
 
 - Planning, architecture, implementation, testing, and overall review each bind findings and human acceptance to exact revisions.
 - Task remains domain-neutral while DevelopmentTask, ArchitectureTask, and ImplementationTask add only true is-a semantics.
+- Authoritative JSON schemas remain language-independent while Python is the first canonical semantic implementation.
+- The Python packages run and remain testable without Node, TypeScript, Pi, or another programming harness.
+- A TypeScript package is deferred to a separate downstream task after final human acceptance of the Python implementation and must conform through authoritative schemas and shared fixtures.
 - The Tasks family remains declarative and grants no scheduling, execution, review, merge, release, or publication authority.
 - Architecture, implementation, tests, authoritative JSON, and generated Markdown remain one reviewed vertical slice.
 - No unresolved must-fix finding remains when final human acceptance is recorded externally.
@@ -73,6 +77,7 @@ Provide reviewed generic and specialized task semantics in which DevelopmentTask
 
 - Implement a workflow engine or runtime review loop in Tasks code.
 - Require every Task specialization to use software-development phases.
+- Implement the deferred TypeScript package or a Pi-specific semantic core in this task.
 - Publish speculative class architecture before exact-revision human acceptance.
 - Create ADRs, numbered prototype generations, compatibility facades, or mutable progress records.
 
@@ -102,6 +107,7 @@ Produce, iteratively review, reconcile, and obtain exact-revision human acceptan
 #### Acceptance
 
 - The accepted plan distinguishes generic and specialized ownership, unresolved decisions, implementation boundaries, and verification evidence.
+- The accepted plan sequences authoritative JSON contracts and canonical Python packages before a separately tasked TypeScript package.
 - Technical outcome, finding disposition, operator input, and human decision remain separate.
 - Acceptance evidence identifies the exact plan revision.
 
@@ -271,17 +277,21 @@ Define the accepted class, package, schema, document-collection, cross-document 
 - Define ArchitectureTask and ImplementationTask as DevelopmentTask specializations under their owning namespaces.
 - Define generic review requirements separately from development-phase review and human-acceptance gates.
 - Define hierarchical task-document collections and qualified cross-document references.
+- Define authoritative language-independent JSON contracts, canonical standalone Python packages, and a deferred downstream TypeScript conformance boundary.
 
 #### Acceptance
 
 - Every inheritance edge is a candidate true is-a relationship and review requirements use composition for has-a semantics.
 - Generic Tasks code does not hardcode planning, architecture, implementation, or testing phases.
 - Tasks code declares review and acceptance requirements but does not execute iteration or grant authority.
+- Python owns the first canonical semantic implementation and exposes interfaces usable without Node, TypeScript, Pi, or another harness.
+- The future TypeScript package is a separately reviewed consumer of authoritative schemas and shared conformance fixtures and cannot add independent authority semantics.
 - The candidate identifies exact source, test, authoritative JSON, and generated-document paths.
 
 #### Non-goals
 
 - Create implementation files before architecture acceptance.
+- Implement the deferred TypeScript package in the Python vertical slice.
 - Place workflow runtime state in Tasks code.
 - Use filesystem nesting as implicit dependency or authority.
 
@@ -454,11 +464,13 @@ Extract domain-neutral Task, reference, graph, collection, and generic review-re
 - Generic classes contain no planning, architecture, implementation, testing, or GitHub-specific assumptions.
 - Collection validation resolves qualified references and rejects duplicate identities and local or cross-document cycles.
 - Rendering remains deterministic and never derives execution state or authority.
+- The canonical Python package and standalone interface run and remain testable without Node, TypeScript, Pi, or another harness.
 - All touched tests follow class ownership, repository-root fixture, typing, and documentation policy.
 
 #### Non-goals
 
 - Implement DevelopmentTask specializations in the generic package.
+- Implement the separately planned TypeScript package or a harness-specific semantic implementation.
 - Execute review loops or external actions.
 - Retain obsolete parallel implementations or compatibility aliases without a durability requirement.
 

@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.version-management`
 - Document version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `bb12a6fb4971f96acec3db67f97e9e0e284156c09f725d0d4536a06e7699de4a`
+- Source SHA-256: `e563df1ba880397f05218f3763abce2270c3055d0cc4c43605e8536accc546c2`
 
 ## Purpose
 
@@ -33,7 +33,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | `document-family-configuration` | specs/json/document-families/configuration.json | `a1d5e266dacd267ff26cb641635c32cf2c6f30f9399bd6fd54d317b5e2454055` | 796 |
 | `policy-family-root` | specs/json/policy/policy.json | `40ef3e7c27ed9f908b0479a4e40c8d078e024b592af9bbaa1eb9579b3096c386` | 2060 |
 | `continuity-and-authorization-policy` | specs/json/policy/tasks/continuity-and-handoff.json | `20dd5223b59ca2fdde8a86ae2c9a87bef023069a6d5b568d386fde5bb90fb8a8` | 17104 |
-| `development-task-specialization-plan` | specs/json/tasks/development/task-specialization/index.json | `4f0c6ebc08f71adc6295d66e695cee54514d6b16d6468033f17d5efa29d715c0` | 76337 |
+| `development-task-specialization-plan` | specs/json/tasks/development/task-specialization/index.json | `eee70973ad99dfb7d3e00ef7813175e5351c6cde4bf3be94a96758a891c8457c` | 77997 |
 
 ## Tasks
 
@@ -294,7 +294,7 @@ Provide a repository-owned command with explicit inspect, check, plan, and apply
 
 #### Changes
 
-- Implement the forge-independent operation contracts against owner-local configuration.
+- Implement the forge-independent operation contracts as a canonical standalone Python package and command against owner-local configuration.
 - Integrate only the bounded open-source adapters accepted by the reviewed adoption boundary.
 - Implement inspect and check as non-mutating operations.
 - Implement plan as an exact non-mutating transition proposal.
@@ -307,11 +307,12 @@ Provide a repository-owned command with explicit inspect, check, plan, and apply
 - Plan records exact paths, expected source hashes, old values, new values, and correlated updates without modifying files.
 - Apply rejects dirty, stale, ambiguous, unsupported, or partially specified plans and changes only the reviewed repository-relative files.
 - No operation commits, pushes, tags, opens pull requests, publishes packages, creates releases, or infers human approval.
-- The core command runs without GitHub credentials, network access, or a hosting-forge dependency.
+- The canonical Python package and command run and remain testable without GitHub credentials, network access, Node, TypeScript, Pi, or another programming harness.
 
 #### Non-goals
 
 - A release orchestrator, deployment service, changelog generator, or dependency updater.
+- Implement a TypeScript package or Pi-specific core before the Python implementation is reviewed and accepted.
 - Automatic selection of major, minor, patch, compatibility, lifecycle, or migration decisions.
 - Cross-repository writes from a single repository checkout without a separately accepted boundary.
 
@@ -513,7 +514,7 @@ Provide mapped tests and documentation proving deterministic policy, configurati
 
 ### `integrate-github-app-authorization` — Integrate GitHub App authorization as the final boundary
 
-After the forge-independent core is verified, integrate a restricted GitHub App identity and repository protections so Pi may propose reviewed changes without acquiring human merge, tag, publication, or release authority.
+After the forge-independent Python core is verified, integrate a restricted GitHub App identity and repository protections so approved automation clients, including an optional Pi adapter, may propose reviewed changes without acquiring human merge, tag, publication, or release authority.
 
 - Value: `human-authorization`
 - Estimated size: `large`
@@ -533,25 +534,28 @@ After the forge-independent core is verified, integrate a restricted GitHub App 
 #### Changes
 
 - Create or select a dedicated GitHub App identity installed only on explicitly authorized repositories.
-- Provide a minimal open-source credential broker that retains the App private key outside Pi and mints short-lived repository-scoped installation tokens.
-- Limit Pi to branch commits and pull-request proposal behavior without administration, workflow, package, deployment, tag, release, or ruleset-bypass permission.
+- Provide a minimal open-source credential broker that retains the App private key outside every programming harness and mints short-lived repository-scoped installation tokens.
+- Expose the broker and authorization boundary through a harness-independent interface consumable by an optional Pi or future TypeScript adapter.
+- Limit the automation identity to branch commits and pull-request proposal behavior without administration, workflow, package, deployment, tag, release, or ruleset-bypass permission.
 - Configure CODEOWNERS and repository rulesets for human review, stale-approval dismissal, latest-push separation, protected branches, and protected release tags.
 - Keep GitHub-specific requests and results outside the four core version-management operation contracts.
 
 #### Acceptance
 
-- The core version-management tool remains fully usable and testable without GitHub credentials or network access.
-- Pi never receives the GitHub App private key or a human personal access token.
+- The core version-management tool remains fully usable and testable without GitHub credentials, network access, Node, TypeScript, Pi, or another programming harness.
+- The credential broker remains usable independently of Pi and does not require a TypeScript runtime.
+- No programming harness receives the GitHub App private key or a human personal access token.
 - Installation tokens are short-lived, repository-scoped, least-privilege, and unavailable for ruleset bypass or release-tag creation.
-- A Pi-authored version change cannot reach a protected branch without separately attributable human review under repository rules.
+- An automation-authored version change cannot reach a protected branch without separately attributable human review under repository rules.
 - Changes after approval invalidate or require renewed human review.
 - Release tags, package publication, GitHub releases, and lifecycle promotion remain separately authorized human actions.
 
 #### Non-goals
 
 - Make the GitHub App a prerequisite for policy, configuration, contracts, core implementation, or local verification.
+- Make Pi, Node, TypeScript, or another programming harness a required runtime dependency of the core or credential broker.
 - Embed GitHub-specific types in the inspect, check, plan, or apply records.
-- Give Pi a human GitHub identity, administration permission, bypass authority, release credentials, or long-lived unrestricted token.
+- Give any programming harness a human GitHub identity, administration permission, bypass authority, release credentials, or long-lived unrestricted token.
 - Implement other forge integrations before a separately reviewed need exists.
 
 ## Decomposition
