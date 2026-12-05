@@ -9,13 +9,13 @@
 - Architecture ID: `projectkoios.architecture.repository`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `5c27b6eb77df8771c4eb978641e3699c880dc53f6ce4771d628b0b35fe6c67b6`
+- Source SHA-256: `5a7f7bb75d6936640a43073239f51c9932690a139818692aa0f5ce52d002c1f8`
 
 ## Current responsibility
 
 The subpackage owns canonical generic repository identity records. It separates one logical repository from any number of local worktrees without adding Git, hosting-provider, branch, task, mutation-policy, or filesystem-discovery state.
 
-The package exports `Repository` and `RepositoryWorktree` from `projectkoios.repository.base`. The provisional plural package `projectkoios.repositories.models` re-exports the same class objects for existing consumers while retaining its separate `RepositoryFile` record.
+The Python package exports `Repository` and `RepositoryWorktree` from `projectkoios.repository.base`. The TypeScript source mirror is publicly consumable from the exact private-package subpath `@projectkoios/tasks/repository/base`; no serialization internals or broader repository framework are exported. The provisional plural Python package `projectkoios.repositories.models` re-exports the same class objects for existing consumers while retaining its separate `RepositoryFile` record.
 
 ## Cross-repository ownership
 

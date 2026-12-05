@@ -2,10 +2,10 @@
   "$schema": "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json",
   "schema_version": 1,
   "document_id": "projectkoios.tasks.typescript-task-domain",
-  "document_version": "0.2.0",
+  "document_version": "0.3.0",
   "status": "Accepted",
   "title": "Establish the TypeScript task domain",
-  "purpose": "Implement and verify bounded TypeScript source mirrors of the current Project Koios serialization foundation and task semantic model so owner repositories consume the authoritative Python boundaries without reconstructing them independently.",
+  "purpose": "Implement and verify bounded TypeScript source mirrors of the current Project Koios serialization foundation and task semantic model, and expose canonical repository identities through one narrow exact-commit-consumable subpath.",
   "source_materials": [
     {
       "source_id": "task-document-schema",
@@ -60,7 +60,7 @@
       "source_id": "specialized-task-plan",
       "role": "requirements_source",
       "repository_path": "specs/json/tasks/development/task-specialization/index.json",
-      "sha256": "b10928db39c650b0714b4679dee140e64b497e42ba80806210db2a0ddff9827f",
+      "sha256": "33271214a10754461578cf38add55ac321f374250342ba6ff13e74909429f7b7",
       "byte_count": 77997
     },
     {
@@ -125,13 +125,41 @@
       "repository_path": "tests/projectkoios/serialization/test__TypedJsonValueCodec.py",
       "sha256": "512610cc79e49933c9e57b9a0202a9037f6340a76f355825fc260ba425c1e765",
       "byte_count": 1937
+    },
+    {
+      "source_id": "repository-semantics",
+      "role": "requirements_source",
+      "repository_path": "src/python/projectkoios/repository/base.py",
+      "sha256": "fedf2caced509cd727bc085ba473ac9ace462aa4fb7ed65603f8529ac641bee6",
+      "byte_count": 644
+    },
+    {
+      "source_id": "repository-architecture",
+      "role": "requirements_source",
+      "repository_path": "specs/json/architecture/projectkoios/repository/base/index.json",
+      "sha256": "dda1f4bf9686229b60b700fc27c0e290b81ee58b32e7fcfb521af5de7ed12671",
+      "byte_count": 2261
+    },
+    {
+      "source_id": "repository-tests",
+      "role": "requirements_source",
+      "repository_path": "tests/projectkoios/repository/base/test__Repository.py",
+      "sha256": "63eed9cf4e504e70f27028835fe414935ee993366394b61bf7dbb349473ef7ce",
+      "byte_count": 2637
+    },
+    {
+      "source_id": "repository-worktree-tests",
+      "role": "requirements_source",
+      "repository_path": "tests/projectkoios/repository/base/test__RepositoryWorktree.py",
+      "sha256": "f159076dd95afce92d5a5ffce0ff94d2b01a023028827af97f28d84492f6459f",
+      "byte_count": 3852
     }
   ],
   "tasks": [
     {
       "task_id": "establish-typescript-task-domain",
       "title": "Establish the TypeScript task domain",
-      "objective": "Provide one private commit-consumable TypeScript package that mirrors the canonical Python task records, graph invariants, mapping boundaries, and source-evidence validation.",
+      "objective": "Provide one private commit-consumable TypeScript package that mirrors the canonical Python serialization and task boundaries and exposes the canonical repository identity records through one explicit subpath.",
       "inputs": [
         "Current authoritative Tasks JSON contract.",
         "Canonical Python task records and graph semantics.",
@@ -141,7 +169,8 @@
       "outputs": [
         "Verified private @projectkoios/tasks package source, declarations, and package inspection evidence.",
         "Shared language-neutral task conformance fixtures exercised by Python and TypeScript.",
-        "Current authoritative architecture JSON and generated Markdown for the TypeScript task slice."
+        "Current authoritative architecture JSON and generated Markdown for the TypeScript task slice.",
+        "Canonical TypeScript Repository and RepositoryWorktree identities through @projectkoios/tasks/repository/base."
       ],
       "changes": [
         "Source-mirror the authoritative Python serialization modules under src/typescript/projectkoios/serialization without an index module.",
@@ -149,7 +178,8 @@
         "Add exact snake_case fromMapping and toMapping boundaries without a general TypeScript framework.",
         "Enforce Python-equivalent intrinsic, graph, schema, containment, and source-evidence semantics.",
         "Add bounded private npm package tooling and explicit docs and validator exports.",
-        "Add shared fixtures, mapped tests, architecture, and full package validation."
+        "Add shared fixtures, mapped tests, architecture, and full package validation.",
+        "Expose only the canonical repository/base TypeScript module through one explicit package subpath."
       ],
       "acceptance": [
         "The TypeScript serialization module tree mirrors contracts.py, enums.py, lists.py, mapping_json.py, records.py, and typed_values.py directly.",
@@ -157,7 +187,8 @@
         "The TypeScript model rejects the same identifier, binding, decomposition, dependency, and source-evidence failures as Python.",
         "The canonical byte_count maximum is 9007199254740991 in schema, Python, and TypeScript.",
         "The package is consumable by exact Git commit and npm pack inspection passes without registry publication.",
-        "No task record, graph relation, package, or validator grants execution, scheduling, merge, release, or publication authority."
+        "No task record, graph relation, package, or validator grants execution, scheduling, merge, release, or publication authority.",
+        "The exact @projectkoios/tasks/repository/base export resolves committed JavaScript and declarations without exposing serialization internals."
       ],
       "non_goals": [
         "Serialization behavior beyond the authoritative Python serialization modules, or a generic document, data-object, or workflow framework.",
@@ -235,6 +266,22 @@
         {
           "source_id": "serialization-codec-tests",
           "source_label": "Canonical Python typed-codec evidence"
+        },
+        {
+          "source_id": "repository-semantics",
+          "source_label": "Canonical Python repository identity records"
+        },
+        {
+          "source_id": "repository-architecture",
+          "source_label": "Canonical repository identity architecture"
+        },
+        {
+          "source_id": "repository-tests",
+          "source_label": "Canonical Repository evidence"
+        },
+        {
+          "source_id": "repository-worktree-tests",
+          "source_label": "Canonical RepositoryWorktree evidence"
         }
       ]
     },
@@ -460,12 +507,78 @@
       ]
     },
     {
+      "task_id": "export-repository-identities",
+      "title": "Export the TypeScript repository identities",
+      "objective": "Make the canonical TypeScript Repository and RepositoryWorktree source mirror consumable from one explicit private-package subpath.",
+      "inputs": [
+        "Canonical Python repository identity records.",
+        "Canonical TypeScript repository/base source mirror.",
+        "Current package and repository architecture."
+      ],
+      "outputs": [
+        "Public @projectkoios/tasks/repository/base package subpath with committed JavaScript and declarations."
+      ],
+      "changes": [
+        "Add exactly one ./repository/base package export for the existing source-mirrored module.",
+        "Map the export to committed dist/typescript/projectkoios/repository/base declarations and JavaScript.",
+        "Add package metadata, architecture, direct export, and exact-Git-consumer evidence."
+      ],
+      "acceptance": [
+        "The export spelling is exactly @projectkoios/tasks/repository/base.",
+        "Repository and RepositoryWorktree are the only public classes from the subpath.",
+        "A clean exact-commit consumer imports both classes without dependency lifecycle scripts.",
+        "Serialization internals remain unexported and repository semantics remain unchanged."
+      ],
+      "non_goals": [
+        "Rename the @projectkoios/tasks package or create another package.",
+        "Export serialization internals, Git behavior, provider behavior, discovery, or mutation operations.",
+        "Add a generic framework, compatibility facade, registry publication, or release machinery."
+      ],
+      "value": "owner-consumption",
+      "estimated_size": "small",
+      "source_bindings": [
+        {
+          "source_id": "repository-semantics",
+          "source_label": "Canonical Python repository identity records"
+        },
+        {
+          "source_id": "repository-architecture",
+          "source_label": "Canonical repository identity architecture"
+        },
+        {
+          "source_id": "repository-tests",
+          "source_label": "Canonical Repository evidence"
+        },
+        {
+          "source_id": "repository-worktree-tests",
+          "source_label": "Canonical RepositoryWorktree evidence"
+        },
+        {
+          "source_id": "typescript-code-policy",
+          "source_label": "TypeScript object, module, package, and validation rules"
+        },
+        {
+          "source_id": "typescript-testing-policy",
+          "source_label": "TypeScript fixtures, conformance, and test evidence rules"
+        },
+        {
+          "source_id": "product-architecture",
+          "source_label": "Mothership and owner-repository boundary"
+        },
+        {
+          "source_id": "continuity-and-authorization-policy",
+          "source_label": "Task continuity and explicit external-action authority"
+        }
+      ]
+    },
+    {
       "task_id": "package-typescript-task-domain",
       "title": "Package the TypeScript task domain",
       "objective": "Expose the verified task semantics through a private exact-commit-consumable package with current architecture and deterministic package inspection.",
       "inputs": [
         "TypeScript task-domain semantic classes and strict validator.",
-        "Cross-language task conformance fixtures and mapped verification evidence."
+        "Cross-language task conformance fixtures and mapped verification evidence.",
+        "Public @projectkoios/tasks/repository/base package subpath with committed JavaScript and declarations."
       ],
       "outputs": [
         "Verified private @projectkoios/tasks package source, declarations, and package inspection evidence.",
@@ -475,12 +588,14 @@
         "Add the minimal ESM build, lint, typecheck, test, and package metadata required by the owner repository.",
         "Export browser-safe task semantics separately from the Node-only validator.",
         "Restrict installed package contents to built declarations, JavaScript, schema, and shared fixtures.",
-        "Document the source, class, validation, fixture, and package boundaries in authoritative Architecture JSON."
+        "Document the source, class, validation, fixture, and package boundaries in authoritative Architecture JSON.",
+        "Expose the narrow repository/base identity subpath without exporting serialization internals."
       ],
       "acceptance": [
         "Clean install, lint, typecheck, test, build, and npm pack dry-run pass.",
         "The package can be installed from an exact Project Koios Git commit without publishing to a registry.",
-        "The package exports no Bootstrap, React, TypeBox, workflow, or rendering implementation."
+        "The package exports no Bootstrap, React, TypeBox, workflow, or rendering implementation.",
+        "Package inspection and exact-Git-consumer evidence include @projectkoios/tasks/repository/base."
       ],
       "non_goals": [
         "Npm publication, semantic release, tag creation, deployment, or Bootstrap integration.",
@@ -520,6 +635,22 @@
         {
           "source_id": "specialized-task-plan",
           "source_label": "Current downstream TypeScript conformance boundary and non-goals"
+        },
+        {
+          "source_id": "repository-semantics",
+          "source_label": "Canonical Python repository identity records"
+        },
+        {
+          "source_id": "repository-architecture",
+          "source_label": "Canonical repository identity architecture"
+        },
+        {
+          "source_id": "repository-tests",
+          "source_label": "Canonical Repository evidence"
+        },
+        {
+          "source_id": "repository-worktree-tests",
+          "source_label": "Canonical RepositoryWorktree evidence"
         }
       ]
     }
@@ -542,6 +673,11 @@
     },
     {
       "parent_task_id": "establish-typescript-task-domain",
+      "child_task_id": "export-repository-identities",
+      "contribution": "Makes the canonical repository identity mirror consumable without broadening repository semantics."
+    },
+    {
+      "parent_task_id": "establish-typescript-task-domain",
       "child_task_id": "package-typescript-task-domain",
       "contribution": "Makes the verified owner boundary consumable without a registry release."
     }
@@ -560,6 +696,13 @@
       "dependent_task_id": "verify-cross-language-task-conformance",
       "dependent_input": "TypeScript task-domain semantic classes and strict validator.",
       "rationale": "Cross-language conformance tests exercise the implemented TypeScript boundary."
+    },
+    {
+      "prerequisite_task_id": "export-repository-identities",
+      "prerequisite_output": "Public @projectkoios/tasks/repository/base package subpath with committed JavaScript and declarations.",
+      "dependent_task_id": "package-typescript-task-domain",
+      "dependent_input": "Public @projectkoios/tasks/repository/base package subpath with committed JavaScript and declarations.",
+      "rationale": "Final package inspection covers every intentional public subpath."
     },
     {
       "prerequisite_task_id": "verify-cross-language-task-conformance",

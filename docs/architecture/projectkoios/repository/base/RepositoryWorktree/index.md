@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.repository.base.repository-worktree`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `808ef816d29b5ccbe771e124b4e5635c109c1510ed51ad36ac03aa946fa613a7`
+- Source SHA-256: `8af2e861078291430e104c6bdc266bffd0a533371630a90770c9b22803f21425`
 
 ## Current contract
 
@@ -24,8 +24,9 @@ The class composes `Repository`; it does not inherit from it. This preserves the
 
 ## Compatibility boundary
 
-- `projectkoios.repository.RepositoryWorktree` is the canonical package export.
-- `projectkoios.repositories.models.RepositoryWorktree` is the same class object for compatibility.
+- `projectkoios.repository.RepositoryWorktree` is the canonical Python package export.
+- `@projectkoios/tasks/repository/base` exports the canonical TypeScript `RepositoryWorktree` class.
+- `projectkoios.repositories.models.RepositoryWorktree` is the same Python class object for compatibility.
 - Bootstrap's `GitRepositoryWorktree` specializes this generic contract and separately owns Git behavior.
 
 ## Evidence

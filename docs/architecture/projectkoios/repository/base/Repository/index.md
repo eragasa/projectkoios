@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.repository.base.repository`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `1cc06de871606d1fe9c2d6a53a7d2563c0d195efb448f40da5aa71b9298d19ab`
+- Source SHA-256: `bd9d73a3cb6f35c12e82f9b6ebeb1fbf9546df7fbab74cf68f2e8025110ac89e`
 
 ## Current contract
 
@@ -24,8 +24,9 @@ The model contains no filesystem root. It does not validate a remote, choose a h
 
 ## Compatibility boundary
 
-- `projectkoios.repository.Repository` is the canonical package export.
-- `projectkoios.repositories.models.Repository` is the same class object for compatibility.
+- `projectkoios.repository.Repository` is the canonical Python package export.
+- `@projectkoios/tasks/repository/base` exports the canonical TypeScript `Repository` class.
+- `projectkoios.repositories.models.Repository` is the same Python class object for compatibility.
 - Bootstrap's `GitRepository` specializes this generic contract.
 
 ## Evidence

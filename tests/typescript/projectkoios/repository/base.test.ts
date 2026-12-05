@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 import {
   Repository,
@@ -17,6 +18,30 @@ describe("Repository", () => {
     );
     expect("root" in repository).toBe(false);
     expect(Object.isFrozen(repository)).toBe(true);
+  });
+});
+
+describe("repository package export", () => {
+  it("declares the exact repository/base public subpath", async () => {
+    const packageJson: unknown = JSON.parse(
+      await readFile("package.json", "utf8"),
+    );
+    if (
+      typeof packageJson !== "object"
+      || packageJson === null
+      || !("exports" in packageJson)
+    ) {
+      throw new Error("package exports must be present");
+    }
+    const exports: unknown = packageJson.exports;
+    if (typeof exports !== "object" || exports === null) {
+      throw new Error("package exports must be a mapping");
+    }
+
+    expect(Reflect.get(exports, "./repository/base")).toEqual({
+      types: "./dist/typescript/projectkoios/repository/base.d.ts",
+      import: "./dist/typescript/projectkoios/repository/base.js",
+    });
   });
 });
 

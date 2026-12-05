@@ -9,13 +9,13 @@
 - Architecture ID: `projectkoios.architecture.repository.base`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `fc2de23396c6304681ee3e92faeee1544038fb5a30870fd24adc30ab8447ebb8`
+- Source SHA-256: `dda1f4bf9686229b60b700fc27c0e290b81ee58b32e7fcfb521af5de7ed12671`
 
 ## Current responsibility
 
 The module defines immutable generic repository and worktree identities. Python uses frozen, slotted `DataObjectModel` records, and TypeScript source-mirrors the same classes as runtime-frozen records. Both retain supplied identity values without filesystem access, Git commands, URL parsing, path normalization, or policy inference.
 
-A repository is path-free logical identity. A worktree composes that identity with one local root instead of inheriting from `Repository`, so multiple worktree values may refer to the same repository identity. The module name remains exactly `repository/base`; Python `Path` state maps to an exact supplied TypeScript string.
+A repository is path-free logical identity. A worktree composes that identity with one local root instead of inheriting from `Repository`, so multiple worktree values may refer to the same repository identity. The module name remains exactly `repository/base`; Python `Path` state maps to an exact supplied TypeScript string. The TypeScript module is the implementation behind the explicit `@projectkoios/tasks/repository/base` package export.
 
 ## Public symbols
 

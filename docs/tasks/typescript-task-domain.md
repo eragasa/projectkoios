@@ -7,13 +7,13 @@
 > Render this file with `python3.14 -m tools.render_documents --family Tasks --source specs/json/tasks/typescript-task-domain.json --write`; do not edit it independently.
 
 - Task document ID: `projectkoios.tasks.typescript-task-domain`
-- Document version: `0.2.0`
+- Document version: `0.3.0`
 - Status: **Accepted**
-- Source SHA-256: `a02e52dc638723ec45c6bfe78af8d6bbb3219c4252772901a77b3eee5497e02e`
+- Source SHA-256: `acc64ecd8c298201c6cbc983ce92caccefefd04c7cc8d4028d78676ce7f1be75`
 
 ## Purpose
 
-Implement and verify bounded TypeScript source mirrors of the current Project Koios serialization foundation and task semantic model so owner repositories consume the authoritative Python boundaries without reconstructing them independently.
+Implement and verify bounded TypeScript source mirrors of the current Project Koios serialization foundation and task semantic model, and expose canonical repository identities through one narrow exact-commit-consumable subpath.
 
 ## Identity and graph semantics
 
@@ -32,7 +32,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | `typescript-testing-policy` | specs/json/policy/typescript/testing.json | `30e9a336f53888157e201ac3336b2eefb2689136d68fb41001e36cfa123b0070` | 18534 |
 | `product-architecture` | specs/json/architecture/_system/product/index.json | `fef9f88f65d34e86d9c0d30597370e90563910c3af24d6213a846b47b8e11b2b` | 3808 |
 | `continuity-and-authorization-policy` | specs/json/policy/tasks/continuity-and-handoff.json | `20dd5223b59ca2fdde8a86ae2c9a87bef023069a6d5b568d386fde5bb90fb8a8` | 17104 |
-| `specialized-task-plan` | specs/json/tasks/development/task-specialization/index.json | `b10928db39c650b0714b4679dee140e64b497e42ba80806210db2a0ddff9827f` | 77997 |
+| `specialized-task-plan` | specs/json/tasks/development/task-specialization/index.json | `33271214a10754461578cf38add55ac321f374250342ba6ff13e74909429f7b7` | 77997 |
 | `serialization-contracts` | src/python/projectkoios/serialization/contracts.py | `f2e287950a2fdd94c1a54af16363ee0b43bcfa96777e3203ddf1be49eec4885b` | 1894 |
 | `serialization-enums` | src/python/projectkoios/serialization/enums.py | `e4b48f313449f69c26927c8504efc7d7883c855c99da0e6c975e2b970710188f` | 1486 |
 | `serialization-lists` | src/python/projectkoios/serialization/lists.py | `b4863069ef4a5bd1f60bf1e6026575374c9d264e8c931cdec8fa2429a2859b23` | 991 |
@@ -42,16 +42,20 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | `serialization-list-tests` | tests/projectkoios/serialization/test__DataList.py | `cf0b2e6d72442fa069565b40ccc8d153e275d37566bfa083489bd0e28d946fb5` | 762 |
 | `serialization-enum-tests` | tests/projectkoios/serialization/test__StrWireEnum.py | `953d32f592328ca66e2b22d1d2cf205e617b85bfd5b11eecf84468ce9ce7daf7` | 2575 |
 | `serialization-codec-tests` | tests/projectkoios/serialization/test__TypedJsonValueCodec.py | `512610cc79e49933c9e57b9a0202a9037f6340a76f355825fc260ba425c1e765` | 1937 |
+| `repository-semantics` | src/python/projectkoios/repository/base.py | `fedf2caced509cd727bc085ba473ac9ace462aa4fb7ed65603f8529ac641bee6` | 644 |
+| `repository-architecture` | specs/json/architecture/projectkoios/repository/base/index.json | `dda1f4bf9686229b60b700fc27c0e290b81ee58b32e7fcfb521af5de7ed12671` | 2261 |
+| `repository-tests` | tests/projectkoios/repository/base/test__Repository.py | `63eed9cf4e504e70f27028835fe414935ee993366394b61bf7dbb349473ef7ce` | 2637 |
+| `repository-worktree-tests` | tests/projectkoios/repository/base/test__RepositoryWorktree.py | `f159076dd95afce92d5a5ffce0ff94d2b01a023028827af97f28d84492f6459f` | 3852 |
 
 ## Tasks
 
 ### `establish-typescript-task-domain` — Establish the TypeScript task domain
 
-Provide one private commit-consumable TypeScript package that mirrors the canonical Python task records, graph invariants, mapping boundaries, and source-evidence validation.
+Provide one private commit-consumable TypeScript package that mirrors the canonical Python serialization and task boundaries and exposes the canonical repository identity records through one explicit subpath.
 
 - Value: `cross-language-integrity`
 - Estimated size: `large`
-- Requirements bindings: `task-document-schema` (Current authoritative Tasks JSON contract), `task-semantics` (Canonical Python task records and graph semantics), `task-validator` (Canonical Python schema and source-evidence validation), `typescript-code-policy` (TypeScript object, module, package, and validation rules), `typescript-testing-policy` (TypeScript fixtures, conformance, and test evidence rules), `product-architecture` (Mothership and owner-repository boundary), `continuity-and-authorization-policy` (Task continuity and explicit external-action authority), `specialized-task-plan` (Current downstream TypeScript conformance boundary and non-goals), `serialization-contracts` (Canonical Python JSON serializer contracts), `serialization-enums` (Canonical Python string-wire enum behavior), `serialization-lists` (Canonical Python immutable list behavior), `serialization-mapping-json` (Canonical Python mapping JSON boundaries), `serialization-records` (Canonical Python typed-record pipeline), `serialization-typed-values` (Canonical Python typed-value codec), `serialization-list-tests` (Canonical Python immutable-list evidence), `serialization-enum-tests` (Canonical Python enum and record evidence), `serialization-codec-tests` (Canonical Python typed-codec evidence)
+- Requirements bindings: `task-document-schema` (Current authoritative Tasks JSON contract), `task-semantics` (Canonical Python task records and graph semantics), `task-validator` (Canonical Python schema and source-evidence validation), `typescript-code-policy` (TypeScript object, module, package, and validation rules), `typescript-testing-policy` (TypeScript fixtures, conformance, and test evidence rules), `product-architecture` (Mothership and owner-repository boundary), `continuity-and-authorization-policy` (Task continuity and explicit external-action authority), `specialized-task-plan` (Current downstream TypeScript conformance boundary and non-goals), `serialization-contracts` (Canonical Python JSON serializer contracts), `serialization-enums` (Canonical Python string-wire enum behavior), `serialization-lists` (Canonical Python immutable list behavior), `serialization-mapping-json` (Canonical Python mapping JSON boundaries), `serialization-records` (Canonical Python typed-record pipeline), `serialization-typed-values` (Canonical Python typed-value codec), `serialization-list-tests` (Canonical Python immutable-list evidence), `serialization-enum-tests` (Canonical Python enum and record evidence), `serialization-codec-tests` (Canonical Python typed-codec evidence), `repository-semantics` (Canonical Python repository identity records), `repository-architecture` (Canonical repository identity architecture), `repository-tests` (Canonical Repository evidence), `repository-worktree-tests` (Canonical RepositoryWorktree evidence)
 
 #### Inputs
 
@@ -65,6 +69,7 @@ Provide one private commit-consumable TypeScript package that mirrors the canoni
 - Verified private @projectkoios/tasks package source, declarations, and package inspection evidence.
 - Shared language-neutral task conformance fixtures exercised by Python and TypeScript.
 - Current authoritative architecture JSON and generated Markdown for the TypeScript task slice.
+- Canonical TypeScript Repository and RepositoryWorktree identities through @projectkoios/tasks/repository/base.
 
 #### Changes
 
@@ -74,6 +79,7 @@ Provide one private commit-consumable TypeScript package that mirrors the canoni
 - Enforce Python-equivalent intrinsic, graph, schema, containment, and source-evidence semantics.
 - Add bounded private npm package tooling and explicit docs and validator exports.
 - Add shared fixtures, mapped tests, architecture, and full package validation.
+- Expose only the canonical repository/base TypeScript module through one explicit package subpath.
 
 #### Acceptance
 
@@ -83,6 +89,7 @@ Provide one private commit-consumable TypeScript package that mirrors the canoni
 - The canonical byte_count maximum is 9007199254740991 in schema, Python, and TypeScript.
 - The package is consumable by exact Git commit and npm pack inspection passes without registry publication.
 - No task record, graph relation, package, or validator grants execution, scheduling, merge, release, or publication authority.
+- The exact @projectkoios/tasks/repository/base export resolves committed JavaScript and declarations without exposing serialization internals.
 
 #### Non-goals
 
@@ -200,18 +207,56 @@ Exercise Python and TypeScript against the same maintained task mappings and sou
 - Scientific, release, or publication acceptance evidence.
 - A generated compatibility matrix or persistent conformance service.
 
+### `export-repository-identities` — Export the TypeScript repository identities
+
+Make the canonical TypeScript Repository and RepositoryWorktree source mirror consumable from one explicit private-package subpath.
+
+- Value: `owner-consumption`
+- Estimated size: `small`
+- Requirements bindings: `repository-semantics` (Canonical Python repository identity records), `repository-architecture` (Canonical repository identity architecture), `repository-tests` (Canonical Repository evidence), `repository-worktree-tests` (Canonical RepositoryWorktree evidence), `typescript-code-policy` (TypeScript object, module, package, and validation rules), `typescript-testing-policy` (TypeScript fixtures, conformance, and test evidence rules), `product-architecture` (Mothership and owner-repository boundary), `continuity-and-authorization-policy` (Task continuity and explicit external-action authority)
+
+#### Inputs
+
+- Canonical Python repository identity records.
+- Canonical TypeScript repository/base source mirror.
+- Current package and repository architecture.
+
+#### Outputs
+
+- Public @projectkoios/tasks/repository/base package subpath with committed JavaScript and declarations.
+
+#### Changes
+
+- Add exactly one ./repository/base package export for the existing source-mirrored module.
+- Map the export to committed dist/typescript/projectkoios/repository/base declarations and JavaScript.
+- Add package metadata, architecture, direct export, and exact-Git-consumer evidence.
+
+#### Acceptance
+
+- The export spelling is exactly @projectkoios/tasks/repository/base.
+- Repository and RepositoryWorktree are the only public classes from the subpath.
+- A clean exact-commit consumer imports both classes without dependency lifecycle scripts.
+- Serialization internals remain unexported and repository semantics remain unchanged.
+
+#### Non-goals
+
+- Rename the @projectkoios/tasks package or create another package.
+- Export serialization internals, Git behavior, provider behavior, discovery, or mutation operations.
+- Add a generic framework, compatibility facade, registry publication, or release machinery.
+
 ### `package-typescript-task-domain` — Package the TypeScript task domain
 
 Expose the verified task semantics through a private exact-commit-consumable package with current architecture and deterministic package inspection.
 
 - Value: `owner-consumption`
 - Estimated size: `medium`
-- Requirements bindings: `task-document-schema` (Current authoritative Tasks JSON contract), `task-semantics` (Canonical Python task records and graph semantics), `task-validator` (Canonical Python schema and source-evidence validation), `typescript-code-policy` (TypeScript object, module, package, and validation rules), `typescript-testing-policy` (TypeScript fixtures, conformance, and test evidence rules), `product-architecture` (Mothership and owner-repository boundary), `continuity-and-authorization-policy` (Task continuity and explicit external-action authority), `specialized-task-plan` (Current downstream TypeScript conformance boundary and non-goals)
+- Requirements bindings: `task-document-schema` (Current authoritative Tasks JSON contract), `task-semantics` (Canonical Python task records and graph semantics), `task-validator` (Canonical Python schema and source-evidence validation), `typescript-code-policy` (TypeScript object, module, package, and validation rules), `typescript-testing-policy` (TypeScript fixtures, conformance, and test evidence rules), `product-architecture` (Mothership and owner-repository boundary), `continuity-and-authorization-policy` (Task continuity and explicit external-action authority), `specialized-task-plan` (Current downstream TypeScript conformance boundary and non-goals), `repository-semantics` (Canonical Python repository identity records), `repository-architecture` (Canonical repository identity architecture), `repository-tests` (Canonical Repository evidence), `repository-worktree-tests` (Canonical RepositoryWorktree evidence)
 
 #### Inputs
 
 - TypeScript task-domain semantic classes and strict validator.
 - Cross-language task conformance fixtures and mapped verification evidence.
+- Public @projectkoios/tasks/repository/base package subpath with committed JavaScript and declarations.
 
 #### Outputs
 
@@ -224,12 +269,14 @@ Expose the verified task semantics through a private exact-commit-consumable pac
 - Export browser-safe task semantics separately from the Node-only validator.
 - Restrict installed package contents to built declarations, JavaScript, schema, and shared fixtures.
 - Document the source, class, validation, fixture, and package boundaries in authoritative Architecture JSON.
+- Expose the narrow repository/base identity subpath without exporting serialization internals.
 
 #### Acceptance
 
 - Clean install, lint, typecheck, test, build, and npm pack dry-run pass.
 - The package can be installed from an exact Project Koios Git commit without publishing to a registry.
 - The package exports no Bootstrap, React, TypeBox, workflow, or rendering implementation.
+- Package inspection and exact-Git-consumer evidence include @projectkoios/tasks/repository/base.
 
 #### Non-goals
 
@@ -243,6 +290,7 @@ Expose the verified task semantics through a private exact-commit-consumable pac
 | `establish-typescript-task-domain` | `mirror-serialization-foundation` | Provides the authoritative serialization foundation reused by the task document mirror. |
 | `establish-typescript-task-domain` | `mirror-task-semantic-model` | Implements the bounded owner semantic and validation boundary. |
 | `establish-typescript-task-domain` | `verify-cross-language-task-conformance` | Provides shared fixture evidence that the language implementations conform. |
+| `establish-typescript-task-domain` | `export-repository-identities` | Makes the canonical repository identity mirror consumable without broadening repository semantics. |
 | `establish-typescript-task-domain` | `package-typescript-task-domain` | Makes the verified owner boundary consumable without a registry release. |
 
 ## Dependencies
@@ -251,4 +299,5 @@ Expose the verified task semantics through a private exact-commit-consumable pac
 | --- | --- | --- | --- | --- |
 | `mirror-serialization-foundation` | TypeScript serialization source mirror and mapped tests. | `mirror-task-semantic-model` | TypeScript serialization source mirror and mapped tests. | The TypeScript task document reuses the source-mirrored typed-record and canonical-JSON boundaries. |
 | `mirror-task-semantic-model` | TypeScript task-domain semantic classes and strict validator. | `verify-cross-language-task-conformance` | TypeScript task-domain semantic classes and strict validator. | Cross-language conformance tests exercise the implemented TypeScript boundary. |
+| `export-repository-identities` | Public @projectkoios/tasks/repository/base package subpath with committed JavaScript and declarations. | `package-typescript-task-domain` | Public @projectkoios/tasks/repository/base package subpath with committed JavaScript and declarations. | Final package inspection covers every intentional public subpath. |
 | `verify-cross-language-task-conformance` | Cross-language task conformance fixtures and mapped verification evidence. | `package-typescript-task-domain` | Cross-language task conformance fixtures and mapped verification evidence. | The consumable package is inspected only after its shared conformance evidence passes. |

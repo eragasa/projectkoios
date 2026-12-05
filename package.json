@@ -26,6 +26,10 @@
       "types": "./dist/typescript/projectkoios/tasks/docs/validator.d.ts",
       "import": "./dist/typescript/projectkoios/tasks/docs/validator.js"
     },
+    "./repository/base": {
+      "types": "./dist/typescript/projectkoios/repository/base.d.ts",
+      "import": "./dist/typescript/projectkoios/repository/base.js"
+    },
     "./fixtures/*": "./fixtures/tasks/*",
     "./schema": "./specs/json/tasks/schema/v0/schema.json"
   },
