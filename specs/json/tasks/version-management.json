@@ -1,0 +1,1056 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json",
+  "schema_version": 1,
+  "document_id": "projectkoios.tasks.version-management",
+  "document_version": "0.1.0",
+  "status": "Draft",
+  "title": "Establish version governance and management tooling",
+  "purpose": "Define authoritative versioning policy across Project Koios version surfaces and provide a deterministic tool for validating and applying separately authorized version changes without granting release authority.",
+  "source_materials": [
+    {
+      "source_id": "package-metadata",
+      "role": "requirements_source",
+      "repository_path": "pyproject.toml",
+      "sha256": "e48133155c256f656792bab8261f495dcd6137b7496e73b0e469571525be4f5d",
+      "byte_count": 1211
+    },
+    {
+      "source_id": "public-project-record",
+      "role": "requirements_source",
+      "repository_path": "public/project-catalog.json",
+      "sha256": "9f865563f3c95f5c878215c26a01ca127dac9b58678a46004f03f04983465338",
+      "byte_count": 4864
+    },
+    {
+      "source_id": "contract-governance",
+      "role": "requirements_source",
+      "repository_path": "docs/policies/contracts.md",
+      "sha256": "4addd98ef5ede614129ef1f38807a80db24a6f49d07a8e2b216566ab8d05716f",
+      "byte_count": 10626
+    },
+    {
+      "source_id": "prototype-persistence-policy",
+      "role": "requirements_source",
+      "repository_path": "specs/json/policy/python/code.json",
+      "sha256": "1bc5ea7ea1196240b7734d37d1e99261d349ecf073592b6dbcc23cffc1158780",
+      "byte_count": 99087
+    },
+    {
+      "source_id": "schema-catalog",
+      "role": "requirements_source",
+      "repository_path": "schemas/catalog.json",
+      "sha256": "1eaa292d0046b4b6b5a21fe92370609d79d723242b9d8a445b3f2402501d8d73",
+      "byte_count": 2171
+    },
+    {
+      "source_id": "document-family-configuration",
+      "role": "requirements_source",
+      "repository_path": "specs/json/document-families/configuration.json",
+      "sha256": "a1d5e266dacd267ff26cb641635c32cf2c6f30f9399bd6fd54d317b5e2454055",
+      "byte_count": 796
+    },
+    {
+      "source_id": "policy-family-root",
+      "role": "requirements_source",
+      "repository_path": "specs/json/policy/policy.json",
+      "sha256": "40ef3e7c27ed9f908b0479a4e40c8d078e024b592af9bbaa1eb9579b3096c386",
+      "byte_count": 2060
+    },
+    {
+      "source_id": "continuity-and-authorization-policy",
+      "role": "requirements_source",
+      "repository_path": "specs/json/policy/tasks/continuity-and-handoff.json",
+      "sha256": "20dd5223b59ca2fdde8a86ae2c9a87bef023069a6d5b568d386fde5bb90fb8a8",
+      "byte_count": 17104
+    },
+    {
+      "source_id": "development-task-specialization-plan",
+      "role": "requirements_source",
+      "repository_path": "specs/json/tasks/development/task-specialization/index.json",
+      "sha256": "4f0c6ebc08f71adc6295d66e695cee54514d6b16d6468033f17d5efa29d715c0",
+      "byte_count": 76337
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "establish-version-governance-and-tooling",
+      "title": "Establish version governance and management tooling",
+      "objective": "Provide one reviewed policy and one deterministic management boundary for Project Koios version identities, compatibility decisions, controlled updates, and verification.",
+      "inputs": [
+        "Current package, public-record, contract, schema, and document version evidence.",
+        "Current JSON-first Policy family configuration and root collection.",
+        "Current prototype-persistence and durability-boundary rules.",
+        "Accepted generic and specialized task semantics when that separately planned capability becomes available."
+      ],
+      "outputs": [
+        "Reviewed version-governance policy, management tool, and mapped verification evidence."
+      ],
+      "changes": [
+        "Inventory distinct version surfaces and their semantic owners.",
+        "Define authoritative versioning, compatibility, migration, and approval policy.",
+        "Implement deterministic validation and separately authorized version-update tooling.",
+        "Bind policy and tool behavior to mapped tests and repository commands."
+      ],
+      "acceptance": [
+        "Every managed version surface has an explicit identity, owner, durability boundary, bump rule, compatibility meaning, and approval authority.",
+        "The policy distinguishes package, contract, schema, semantic-document, public-record, artifact, and release versions rather than silently treating them as one counter.",
+        "The tool validates current state and produces a deterministic dry-run plan before applying any authorized update.",
+        "The tool cannot commit, push, tag, publish, release, or choose a compatibility classification on behalf of a human authority.",
+        "Authoritative Policy JSON, generated Markdown, implementation, and mapped verification remain current together."
+      ],
+      "non_goals": [
+        "Immediately renumber existing versions or declare a stable release.",
+        "Create one global version that erases independently owned compatibility boundaries.",
+        "Grant release, publication, migration, scheduling, or execution authority.",
+        "Replace Git history, owner-repository review, or human compatibility decisions.",
+        "Define generic Task, DevelopmentTask, ArchitectureTask, ImplementationTask, task-collection, or review-gate semantics."
+      ],
+      "value": "version-integrity",
+      "estimated_size": "large",
+      "source_bindings": [
+        {
+          "source_id": "package-metadata",
+          "source_label": "Current package version metadata"
+        },
+        {
+          "source_id": "public-project-record",
+          "source_label": "Current public record version evidence"
+        },
+        {
+          "source_id": "contract-governance",
+          "source_label": "Current cross-repository contract version guidance"
+        },
+        {
+          "source_id": "prototype-persistence-policy",
+          "source_label": "Durability-boundary and migration requirements"
+        },
+        {
+          "source_id": "schema-catalog",
+          "source_label": "Current schema identity and version inventory"
+        },
+        {
+          "source_id": "document-family-configuration",
+          "source_label": "Configured authoritative Policy family"
+        },
+        {
+          "source_id": "policy-family-root",
+          "source_label": "Current recursive Policy collection authority"
+        },
+        {
+          "source_id": "continuity-and-authorization-policy",
+          "source_label": "Explicit authorization and external-action boundaries"
+        },
+        {
+          "source_id": "development-task-specialization-plan",
+          "source_label": "Separately owned generic and specialized task-system capability plan"
+        }
+      ]
+    },
+    {
+      "task_id": "inventory-version-surfaces",
+      "title": "Inventory version surfaces and authority boundaries",
+      "objective": "Identify every maintained version identity, what it versions, who owns it, which consumers observe it, and whether an external or irreplaceable durability boundary exists.",
+      "inputs": [
+        "Current package, public-record, contract, schema, and document version evidence."
+      ],
+      "outputs": [
+        "Reviewed inventory of version identities, authorities, consumers, durability boundaries, and current update mechanisms."
+      ],
+      "changes": [
+        "Enumerate package, contract, schema, document, public-record, artifact-format, repository-release, and cross-repository compatibility versions.",
+        "Distinguish semantic versions from schema discriminators, document revisions, Git commits, tags, and lifecycle status.",
+        "Record duplicate, ambiguous, stale, manually synchronized, or currently unmanaged version fields.",
+        "Identify version surfaces owned outside this repository without copying their authority locally."
+      ],
+      "acceptance": [
+        "Each inventory entry identifies the versioned subject, owner, authoritative source, consumers, durability state, and current update mechanism.",
+        "The inventory identifies where no policy or automation currently exists.",
+        "The inventory does not infer ownership or compatibility from matching numeric strings alone."
+      ],
+      "non_goals": [
+        "Change a version while inventorying it.",
+        "Treat package versions, contract versions, schema versions, and record versions as interchangeable.",
+        "Inventory private operational state or unpublished credentials."
+      ],
+      "value": "version-visibility",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "package-metadata",
+          "source_label": "Package version surface"
+        },
+        {
+          "source_id": "public-project-record",
+          "source_label": "Public record version surface"
+        },
+        {
+          "source_id": "contract-governance",
+          "source_label": "Contract version surface"
+        },
+        {
+          "source_id": "schema-catalog",
+          "source_label": "Schema version surfaces"
+        },
+        {
+          "source_id": "prototype-persistence-policy",
+          "source_label": "Durability classification rules"
+        }
+      ]
+    },
+    {
+      "task_id": "define-versioning-policy",
+      "title": "Define authoritative versioning policy",
+      "objective": "Define how each accepted version category is initialized, changed, reviewed, made compatible, migrated, deprecated, and related to immutable Git evidence.",
+      "inputs": [
+        "Reviewed inventory of version identities, authorities, consumers, durability boundaries, and current update mechanisms.",
+        "Current JSON-first Policy family configuration and root collection."
+      ],
+      "outputs": [
+        "Authoritative JSON-first versioning policy and generated Markdown."
+      ],
+      "changes": [
+        "Define version categories and prohibit accidental coupling between independent identities.",
+        "Define initial-version, increment, compatibility, migration, deprecation, supersession, and retirement rules for each category.",
+        "Define how pre-durability canonical replacement differs from post-durability versioned migration.",
+        "Define human decision and review authority for stable releases and breaking compatibility changes.",
+        "Register the policy beneath the recursive authoritative Policy collection."
+      ],
+      "acceptance": [
+        "The policy states when semantic versioning applies and when another identity or revision mechanism applies instead.",
+        "The policy defines whether and how package, contract, schema, document, public-record, artifact, and release versions relate.",
+        "The policy requires explicit compatibility and migration evidence after an external, released, or irreplaceable durability boundary.",
+        "The policy distinguishes lifecycle status, implementation status, publication status, and version identity.",
+        "Generated Markdown is byte-current with authoritative Policy JSON."
+      ],
+      "non_goals": [
+        "Declare every current format stable.",
+        "Encode mutable execution status or release schedules in policy.",
+        "Override version authority owned by another repository."
+      ],
+      "value": "version-consistency",
+      "estimated_size": "large",
+      "source_bindings": [
+        {
+          "source_id": "contract-governance",
+          "source_label": "Existing contract lifecycle and pre-release rules"
+        },
+        {
+          "source_id": "prototype-persistence-policy",
+          "source_label": "Existing canonical replacement and durability rules"
+        },
+        {
+          "source_id": "document-family-configuration",
+          "source_label": "Authoritative Policy source and output roots"
+        },
+        {
+          "source_id": "policy-family-root",
+          "source_label": "Recursive Policy collection registration"
+        }
+      ]
+    },
+    {
+      "task_id": "evaluate-open-source-version-tools",
+      "title": "Evaluate open-source version-management tools",
+      "objective": "Compare maintained open-source tools against Project Koios policy, version-surface, determinism, safety, licensing, and human-authorization requirements before selecting bounded adapters.",
+      "inputs": [
+        "Reviewed inventory of version identities, authorities, consumers, durability boundaries, and current update mechanisms.",
+        "Authoritative JSON-first versioning policy and generated Markdown.",
+        "Current open-source tool documentation, licenses, maintenance evidence, and security boundaries."
+      ],
+      "outputs": [
+        "Reviewed open-source version-tool evaluation and adoption boundary."
+      ],
+      "changes": [
+        "Evaluate uv version, Bump My Version, Hatch versioning, setuptools-scm, release-please, Changesets, and policy-validation tools where relevant.",
+        "Compare exact-target support, dry-run behavior, dirty-state handling, multi-file updates, structural editing, correlated evidence, and deterministic output.",
+        "Identify tools that infer increments from commits or perform commits, tags, pushes, publications, or releases by default.",
+        "Record license, maintenance, dependency, extension, and supply-chain implications.",
+        "Define which tools may be bounded adapters, which provide useful patterns only, and which are rejected."
+      ],
+      "acceptance": [
+        "Every adopted component uses an OSI-approved open-source license and has a recorded upstream identity and version constraint.",
+        "The evaluation distinguishes package-only tools from heterogeneous version-surface management.",
+        "No adopted tool may infer a version transition or perform an external action without an explicit Project Koios boundary.",
+        "The adoption boundary identifies unsupported requirements that remain owned by Project Koios tooling.",
+        "Automated commit-message-driven version selection is rejected for the initial implementation."
+      ],
+      "non_goals": [
+        "Adopt a tool solely because it has broad release automation.",
+        "Treat proprietary hosting features as the core version-management engine.",
+        "Install, configure, or execute a selected tool before the evaluation is reviewed."
+      ],
+      "value": "open-source-reuse",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "package-metadata",
+          "source_label": "Current Python packaging and tool environment"
+        },
+        {
+          "source_id": "contract-governance",
+          "source_label": "Required version and lifecycle semantics"
+        },
+        {
+          "source_id": "prototype-persistence-policy",
+          "source_label": "Durability and migration requirements tools must preserve"
+        },
+        {
+          "source_id": "continuity-and-authorization-policy",
+          "source_label": "Explicit authorization and external-action constraints"
+        }
+      ]
+    },
+    {
+      "task_id": "define-owner-local-version-configuration",
+      "title": "Define owner-local version configuration",
+      "objective": "Define a repository-local declarative inventory for managed version surfaces without creating a central cross-repository version database or a fourth semantic document family.",
+      "inputs": [
+        "Reviewed inventory of version identities, authorities, consumers, durability boundaries, and current update mechanisms.",
+        "Authoritative JSON-first versioning policy and generated Markdown.",
+        "Reviewed open-source version-tool evaluation and adoption boundary."
+      ],
+      "outputs": [
+        "Owner-local version-surface configuration contract and representative configuration."
+      ],
+      "changes": [
+        "Define stable surface identifiers, semantic owners, version categories, schemes, source selectors, durability states, and correlations.",
+        "Define repository-relative path and exact-field selection without private or machine-bound paths.",
+        "Define how adopted open-source adapters are selected per surface without transferring semantic authority to them.",
+        "Define configuration validation and discovery within one repository checkout.",
+        "Keep cross-repository discovery as links or bootstrap routing rather than writable central state."
+      ],
+      "acceptance": [
+        "Each configured surface identifies exactly one owner, authoritative field, category, scheme, and durability classification.",
+        "Configuration distinguishes directly managed values from derived evidence, external owner surfaces, and unmanaged observations.",
+        "Selectors resolve structurally or through exact bounded patterns and reject ambiguous matches.",
+        "Configuration remains owner-local and repository-relative.",
+        "The configuration is not registered as a fourth Architecture, Policy, Tasks, or parallel document family."
+      ],
+      "non_goals": [
+        "A central mutable inventory of every Project Koios repository.",
+        "Cross-repository writes or ownership transfer.",
+        "Store credentials, private paths, approvals, mutable progress, or release schedules."
+      ],
+      "value": "owner-local-control",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "package-metadata",
+          "source_label": "Representative direct version source"
+        },
+        {
+          "source_id": "public-project-record",
+          "source_label": "Representative durable record version source"
+        },
+        {
+          "source_id": "schema-catalog",
+          "source_label": "Representative derived hash and byte correlations"
+        },
+        {
+          "source_id": "document-family-configuration",
+          "source_label": "Existing three-family configuration boundary"
+        }
+      ]
+    },
+    {
+      "task_id": "define-forge-independent-operation-contracts",
+      "title": "Define forge-independent operation contracts",
+      "objective": "Define immutable inspect, check, plan, and apply request and result boundaries that remain local, deterministic, and independent of GitHub or another hosting forge.",
+      "inputs": [
+        "Authoritative JSON-first versioning policy and generated Markdown.",
+        "Reviewed open-source version-tool evaluation and adoption boundary.",
+        "Owner-local version-surface configuration contract and representative configuration."
+      ],
+      "outputs": [
+        "Forge-independent inspect, check, plan, and apply contract set."
+      ],
+      "changes": [
+        "Define exact request, result, diagnostic, inspection-report, conformance-report, change-plan, and application-report records.",
+        "Define deterministic serialization, source-hash binding, stale-state rejection, and all-or-nothing local application semantics.",
+        "Define adapter boundaries for selected open-source tools without exposing their release actions.",
+        "Define an optional future authorization integration boundary outside the four core operations.",
+        "Exclude forge, pull-request, token, release, and publication concepts from the core records."
+      ],
+      "acceptance": [
+        "Inspect, check, and plan contracts are non-mutating by construction.",
+        "Apply consumes one exact plan and cannot select or revise target transitions.",
+        "Every record is repository-relative, deterministic, and free of GitHub-specific types or URLs.",
+        "External adapters cannot add commit, push, tag, publication, release, or approval behavior to the core operations.",
+        "A future authorization provider can consume verified results without becoming a version-policy authority."
+      ],
+      "non_goals": [
+        "Implement a GitHub App, credential broker, ruleset, or pull-request workflow.",
+        "Define a release orchestration API.",
+        "Make one hosting forge a required runtime dependency."
+      ],
+      "value": "forge-independence",
+      "estimated_size": "large",
+      "source_bindings": [
+        {
+          "source_id": "prototype-persistence-policy",
+          "source_label": "Deterministic identity and durability rules"
+        },
+        {
+          "source_id": "document-family-configuration",
+          "source_label": "Repository-relative configuration conventions"
+        },
+        {
+          "source_id": "continuity-and-authorization-policy",
+          "source_label": "Separation of planning, execution, and authorization"
+        }
+      ]
+    },
+    {
+      "task_id": "implement-version-management-tool",
+      "title": "Implement deterministic version-management tooling",
+      "objective": "Provide a repository-owned command with explicit inspect, check, plan, and apply operations for configured version surfaces under accepted policy.",
+      "inputs": [
+        "Authoritative JSON-first versioning policy and generated Markdown.",
+        "Reviewed open-source version-tool evaluation and adoption boundary.",
+        "Owner-local version-surface configuration contract and representative configuration.",
+        "Forge-independent inspect, check, plan, and apply contract set."
+      ],
+      "outputs": [
+        "Deterministic version-management command, owner-local configuration support, bounded open-source adapters, and documented operator interface."
+      ],
+      "changes": [
+        "Implement the forge-independent operation contracts against owner-local configuration.",
+        "Integrate only the bounded open-source adapters accepted by the reviewed adoption boundary.",
+        "Implement inspect and check as non-mutating operations.",
+        "Implement plan as an exact non-mutating transition proposal.",
+        "Implement apply as bounded local mutation of one unchanged reviewed plan."
+      ],
+      "acceptance": [
+        "Inspect deterministically reports configured version surfaces without modifying files.",
+        "Check deterministically reports policy and consistency violations without modifying files.",
+        "Plan records exact paths, expected source hashes, old values, new values, and correlated updates without modifying files.",
+        "Apply rejects dirty, stale, ambiguous, unsupported, or partially specified plans and changes only the reviewed repository-relative files.",
+        "No operation commits, pushes, tags, opens pull requests, publishes packages, creates releases, or infers human approval.",
+        "The core command runs without GitHub credentials, network access, or a hosting-forge dependency."
+      ],
+      "non_goals": [
+        "A release orchestrator, deployment service, changelog generator, or dependency updater.",
+        "Automatic selection of major, minor, patch, compatibility, lifecycle, or migration decisions.",
+        "Cross-repository writes from a single repository checkout without a separately accepted boundary."
+      ],
+      "value": "version-repeatability",
+      "estimated_size": "large",
+      "source_bindings": [
+        {
+          "source_id": "package-metadata",
+          "source_label": "Representative managed package metadata"
+        },
+        {
+          "source_id": "public-project-record",
+          "source_label": "Representative managed public record"
+        },
+        {
+          "source_id": "schema-catalog",
+          "source_label": "Representative correlated schema records"
+        },
+        {
+          "source_id": "prototype-persistence-policy",
+          "source_label": "Required explicit handling after durability boundaries"
+        }
+      ]
+    },
+    {
+      "task_id": "inspect-version-surfaces",
+      "title": "Inspect configured version surfaces",
+      "objective": "Discover configured version identities and report their exact current values, owners, source bytes, durability classifications, and correlations without modifying repository files.",
+      "inputs": [
+        "Authoritative JSON-first versioning policy and generated Markdown.",
+        "Owner-local version-surface configuration contract and representative configuration.",
+        "Forge-independent inspect, check, plan, and apply contract set."
+      ],
+      "outputs": [
+        "Deterministic version-surface inspection report."
+      ],
+      "changes": [
+        "Read explicit repository-relative version configuration.",
+        "Resolve each configured field against exact source bytes.",
+        "Report semantic owner, version category, current value, durability state, and correlated fields.",
+        "Return stable machine-readable and human-readable output without rewriting files."
+      ],
+      "acceptance": [
+        "Identical repository bytes and arguments produce identical inspection output.",
+        "Unknown, duplicated, unresolved, or unowned configured surfaces fail explicitly.",
+        "Inspection reports Git evidence separately from semantic version values.",
+        "Inspection performs no file, Git, network, or external-service mutation."
+      ],
+      "non_goals": [
+        "Judge which version transition should occur.",
+        "Validate a proposed transition or construct an update plan.",
+        "Discover unconfigured version-like strings by heuristic scanning."
+      ],
+      "value": "version-inspection",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "package-metadata",
+          "source_label": "Representative package field inspection"
+        },
+        {
+          "source_id": "public-project-record",
+          "source_label": "Representative public record inspection"
+        },
+        {
+          "source_id": "schema-catalog",
+          "source_label": "Representative schema and correlated evidence inspection"
+        },
+        {
+          "source_id": "prototype-persistence-policy",
+          "source_label": "Durability classification constraints"
+        }
+      ]
+    },
+    {
+      "task_id": "check-version-conformance",
+      "title": "Check version-policy conformance",
+      "objective": "Validate the inspected repository state against accepted version categories, ownership, durability, compatibility, and correlation rules without modifying repository files.",
+      "inputs": [
+        "Deterministic version-surface inspection report.",
+        "Authoritative JSON-first versioning policy and generated Markdown.",
+        "Forge-independent inspect, check, plan, and apply contract set."
+      ],
+      "outputs": [
+        "Version-policy conformance report for configured version surfaces."
+      ],
+      "changes": [
+        "Validate version syntax and category-specific rules.",
+        "Validate owners, durability classifications, and correlated fields.",
+        "Identify stale, ambiguous, inconsistent, unsupported, or unmanaged relationships.",
+        "Return deterministic diagnostics suitable for local checks."
+      ],
+      "acceptance": [
+        "Conforming state produces a deterministic success report.",
+        "Every failure identifies the exact configured surface, violated rule, and source path.",
+        "Equal numeric values do not establish shared compatibility or lifecycle.",
+        "Check performs no file, Git, network, or external-service mutation."
+      ],
+      "non_goals": [
+        "Select a target version or compatibility classification.",
+        "Repair failed conformance automatically.",
+        "Treat lifecycle, publication, or implementation status as version identity."
+      ],
+      "value": "version-conformance",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "contract-governance",
+          "source_label": "Existing version and lifecycle distinctions"
+        },
+        {
+          "source_id": "prototype-persistence-policy",
+          "source_label": "Durability and migration validation rules"
+        },
+        {
+          "source_id": "schema-catalog",
+          "source_label": "Representative correlated version evidence"
+        }
+      ]
+    },
+    {
+      "task_id": "plan-version-change",
+      "title": "Plan an exact version change",
+      "objective": "Convert explicit human-selected target transitions into a deterministic non-mutating plan containing every required direct and correlated repository update.",
+      "inputs": [
+        "Deterministic version-surface inspection report.",
+        "Version-policy conformance report for configured version surfaces.",
+        "Authoritative JSON-first versioning policy and generated Markdown.",
+        "Forge-independent inspect, check, plan, and apply contract set.",
+        "Explicit human-selected version transitions."
+      ],
+      "outputs": [
+        "Exact version-change plan with expected source hashes, old values, new values, correlated updates, and prohibited external actions."
+      ],
+      "changes": [
+        "Validate explicit targets against accepted category-specific transition rules.",
+        "Enumerate exact repository-relative fields and deterministic derived evidence that must change together.",
+        "Record expected source hashes and old values for stale-state detection.",
+        "Render stable human-readable and machine-readable plans without applying them."
+      ],
+      "acceptance": [
+        "The plan contains no inferred major, minor, patch, compatibility, lifecycle, or migration decision.",
+        "Every planned mutation names one exact source path, old value, new value, and reason.",
+        "Incomplete correlated updates and unsupported transitions fail before a plan is emitted.",
+        "Planning performs no file, Git, network, or external-service mutation."
+      ],
+      "non_goals": [
+        "Apply the planned mutation.",
+        "Choose target versions for the operator.",
+        "Create commits, tags, releases, publications, pull requests, or migration approval."
+      ],
+      "value": "version-planning",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "contract-governance",
+          "source_label": "Transition and compatibility constraints"
+        },
+        {
+          "source_id": "prototype-persistence-policy",
+          "source_label": "Durability-sensitive transition planning"
+        },
+        {
+          "source_id": "package-metadata",
+          "source_label": "Representative direct version field"
+        },
+        {
+          "source_id": "schema-catalog",
+          "source_label": "Representative correlated hash and byte evidence"
+        }
+      ]
+    },
+    {
+      "task_id": "apply-version-change",
+      "title": "Apply one reviewed version-change plan",
+      "objective": "Apply exactly one unchanged reviewed plan as bounded local repository mutations after revalidating source hashes, old values, policy, and worktree safety conditions.",
+      "inputs": [
+        "Exact version-change plan with expected source hashes, old values, new values, correlated updates, and prohibited external actions.",
+        "Authoritative JSON-first versioning policy and generated Markdown.",
+        "Forge-independent inspect, check, plan, and apply contract set.",
+        "Repository state matching the planned hashes and expected values."
+      ],
+      "outputs": [
+        "Bounded local version changes and deterministic application report."
+      ],
+      "changes": [
+        "Revalidate the complete plan and current repository state before mutation.",
+        "Apply only the exact repository-relative changes enumerated by the plan.",
+        "Reject partial application and preserve recoverable all-or-nothing local behavior.",
+        "Report applied paths and post-apply values without performing external actions."
+      ],
+      "acceptance": [
+        "Apply rejects dirty, stale, missing, ambiguous, unsupported, or modified plans before changing files.",
+        "Successful application changes every planned local field and no unplanned field.",
+        "Failure does not leave a partially applied version set.",
+        "Apply does not commit, tag, push, publish, release, open pull requests, or claim approval."
+      ],
+      "non_goals": [
+        "Select or revise the operator's target transitions.",
+        "Run release, deployment, publication, or cross-repository orchestration.",
+        "Treat local file mutation as compatibility, migration, review, or release acceptance."
+      ],
+      "value": "version-application",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "prototype-persistence-policy",
+          "source_label": "Durability and migration safety boundary"
+        },
+        {
+          "source_id": "package-metadata",
+          "source_label": "Representative direct local mutation"
+        },
+        {
+          "source_id": "public-project-record",
+          "source_label": "Representative durable public record mutation"
+        },
+        {
+          "source_id": "schema-catalog",
+          "source_label": "Representative correlated evidence mutation"
+        }
+      ]
+    },
+    {
+      "task_id": "verify-version-governance",
+      "title": "Verify version policy and core tool boundaries",
+      "objective": "Provide mapped tests and documentation proving deterministic policy, configuration, operation contracts, bounded local updates, and the absence of forge or release authority.",
+      "inputs": [
+        "Authoritative JSON-first versioning policy and generated Markdown.",
+        "Owner-local version-surface configuration contract and representative configuration.",
+        "Forge-independent inspect, check, plan, and apply contract set.",
+        "Deterministic version-management command, owner-local configuration support, bounded open-source adapters, and documented operator interface."
+      ],
+      "outputs": [
+        "Mapped validation and test evidence for version-policy and tool conformance."
+      ],
+      "changes": [
+        "Add policy rendering and collection tests.",
+        "Add configuration and operation-contract validation tests.",
+        "Add tool tests for inspection, conformance, planning, exact updates, stale-state rejection, and prohibited operations.",
+        "Add fixtures covering independent and correlated version surfaces before and after durability boundaries.",
+        "Document the operator boundary and recovery behavior for rejected or interrupted local updates."
+      ],
+      "acceptance": [
+        "Tests distinguish validation, planning, local file mutation, compatibility decisions, authorization, and external release actions.",
+        "Negative cases cover invalid versions, unsupported transitions, dirty state, stale expected values, missing correlated updates, unowned surfaces, and prohibited adapter behavior.",
+        "Tests prove that inspect, check, and plan do not modify repository files.",
+        "Tests prove that the core command requires no forge credentials or network access.",
+        "Repository checks verify authoritative Policy JSON, generated Markdown, configuration, contracts, adapters, and core tool behavior together."
+      ],
+      "non_goals": [
+        "Use a passing test as publication, compatibility, migration, authorization, or release approval.",
+        "Exercise real package publication, Git pushes, tags, releases, pull requests, or remote repositories.",
+        "Replace owner-repository integration evidence where a future cross-repository boundary is accepted."
+      ],
+      "value": "version-assurance",
+      "estimated_size": "large",
+      "source_bindings": [
+        {
+          "source_id": "document-family-configuration",
+          "source_label": "Policy rendering and validation commands"
+        },
+        {
+          "source_id": "policy-family-root",
+          "source_label": "Policy collection completeness"
+        },
+        {
+          "source_id": "prototype-persistence-policy",
+          "source_label": "Required durability and migration failure cases"
+        },
+        {
+          "source_id": "continuity-and-authorization-policy",
+          "source_label": "Separation of verification from authorization"
+        }
+      ]
+    },
+    {
+      "task_id": "integrate-github-app-authorization",
+      "title": "Integrate GitHub App authorization as the final boundary",
+      "objective": "After the forge-independent core is verified, integrate a restricted GitHub App identity and repository protections so Pi may propose reviewed changes without acquiring human merge, tag, publication, or release authority.",
+      "inputs": [
+        "Mapped validation and test evidence for version-policy and tool conformance.",
+        "Deterministic version-management command, owner-local configuration support, bounded open-source adapters, and documented operator interface.",
+        "Forge-independent inspect, check, plan, and apply contract set.",
+        "Separately reviewed GitHub identity, repository-permission, ruleset, and credential-broker requirements."
+      ],
+      "outputs": [
+        "Reviewed GitHub App authorization integration and repository enforcement evidence."
+      ],
+      "changes": [
+        "Create or select a dedicated GitHub App identity installed only on explicitly authorized repositories.",
+        "Provide a minimal open-source credential broker that retains the App private key outside Pi and mints short-lived repository-scoped installation tokens.",
+        "Limit Pi to branch commits and pull-request proposal behavior without administration, workflow, package, deployment, tag, release, or ruleset-bypass permission.",
+        "Configure CODEOWNERS and repository rulesets for human review, stale-approval dismissal, latest-push separation, protected branches, and protected release tags.",
+        "Keep GitHub-specific requests and results outside the four core version-management operation contracts."
+      ],
+      "acceptance": [
+        "The core version-management tool remains fully usable and testable without GitHub credentials or network access.",
+        "Pi never receives the GitHub App private key or a human personal access token.",
+        "Installation tokens are short-lived, repository-scoped, least-privilege, and unavailable for ruleset bypass or release-tag creation.",
+        "A Pi-authored version change cannot reach a protected branch without separately attributable human review under repository rules.",
+        "Changes after approval invalidate or require renewed human review.",
+        "Release tags, package publication, GitHub releases, and lifecycle promotion remain separately authorized human actions."
+      ],
+      "non_goals": [
+        "Make the GitHub App a prerequisite for policy, configuration, contracts, core implementation, or local verification.",
+        "Embed GitHub-specific types in the inspect, check, plan, or apply records.",
+        "Give Pi a human GitHub identity, administration permission, bypass authority, release credentials, or long-lived unrestricted token.",
+        "Implement other forge integrations before a separately reviewed need exists."
+      ],
+      "value": "human-authorization",
+      "estimated_size": "large",
+      "source_bindings": [
+        {
+          "source_id": "continuity-and-authorization-policy",
+          "source_label": "Explicit authorization required for commits, pushes, releases, and publication"
+        },
+        {
+          "source_id": "prototype-persistence-policy",
+          "source_label": "Durability and migration authority boundaries"
+        },
+        {
+          "source_id": "policy-family-root",
+          "source_label": "Project governance authority"
+        }
+      ]
+    }
+  ],
+  "decomposition_edges": [
+    {
+      "parent_task_id": "establish-version-governance-and-tooling",
+      "child_task_id": "inventory-version-surfaces",
+      "contribution": "Establishes the version identities, owners, consumers, and durability evidence that policy and tooling must address."
+    },
+    {
+      "parent_task_id": "establish-version-governance-and-tooling",
+      "child_task_id": "define-versioning-policy",
+      "contribution": "Defines the authoritative rules for version meaning, transitions, compatibility, migration, and approval."
+    },
+    {
+      "parent_task_id": "establish-version-governance-and-tooling",
+      "child_task_id": "evaluate-open-source-version-tools",
+      "contribution": "Establishes which open-source components may be used through bounded adapters and which authority-expanding tools are rejected."
+    },
+    {
+      "parent_task_id": "establish-version-governance-and-tooling",
+      "child_task_id": "define-owner-local-version-configuration",
+      "contribution": "Defines how each owner repository declares its own managed version surfaces and correlated evidence."
+    },
+    {
+      "parent_task_id": "establish-version-governance-and-tooling",
+      "child_task_id": "define-forge-independent-operation-contracts",
+      "contribution": "Defines non-mutating inspect, check, and plan contracts and bounded local apply semantics independently of any forge."
+    },
+    {
+      "parent_task_id": "establish-version-governance-and-tooling",
+      "child_task_id": "implement-version-management-tool",
+      "contribution": "Implements deterministic inspection, conformance checking, planning, and bounded local updates under the policy."
+    },
+    {
+      "parent_task_id": "implement-version-management-tool",
+      "child_task_id": "inspect-version-surfaces",
+      "contribution": "Provides deterministic non-mutating discovery and reporting for configured version surfaces."
+    },
+    {
+      "parent_task_id": "implement-version-management-tool",
+      "child_task_id": "check-version-conformance",
+      "contribution": "Validates inspected version state against accepted policy without repairing or mutating it."
+    },
+    {
+      "parent_task_id": "implement-version-management-tool",
+      "child_task_id": "plan-version-change",
+      "contribution": "Builds an exact non-mutating plan from explicit human-selected transitions."
+    },
+    {
+      "parent_task_id": "implement-version-management-tool",
+      "child_task_id": "apply-version-change",
+      "contribution": "Applies one unchanged reviewed plan as bounded local repository mutations only."
+    },
+    {
+      "parent_task_id": "establish-version-governance-and-tooling",
+      "child_task_id": "verify-version-governance",
+      "contribution": "Provides mapped evidence for policy rendering, tool behavior, negative cases, and authority boundaries."
+    },
+    {
+      "parent_task_id": "establish-version-governance-and-tooling",
+      "child_task_id": "integrate-github-app-authorization",
+      "contribution": "Adds the separately reviewed final forge-specific authorization and repository-enforcement integration after the core is verified."
+    }
+  ],
+  "dependency_edges": [
+    {
+      "prerequisite_task_id": "inventory-version-surfaces",
+      "prerequisite_output": "Reviewed inventory of version identities, authorities, consumers, durability boundaries, and current update mechanisms.",
+      "dependent_task_id": "define-versioning-policy",
+      "dependent_input": "Reviewed inventory of version identities, authorities, consumers, durability boundaries, and current update mechanisms.",
+      "rationale": "Policy categories and transition rules require a reviewed inventory of distinct maintained version identities."
+    },
+    {
+      "prerequisite_task_id": "inventory-version-surfaces",
+      "prerequisite_output": "Reviewed inventory of version identities, authorities, consumers, durability boundaries, and current update mechanisms.",
+      "dependent_task_id": "evaluate-open-source-version-tools",
+      "dependent_input": "Reviewed inventory of version identities, authorities, consumers, durability boundaries, and current update mechanisms.",
+      "rationale": "Tool evaluation must address the actual reviewed version surfaces and ownership boundaries."
+    },
+    {
+      "prerequisite_task_id": "define-versioning-policy",
+      "prerequisite_output": "Authoritative JSON-first versioning policy and generated Markdown.",
+      "dependent_task_id": "implement-version-management-tool",
+      "dependent_input": "Authoritative JSON-first versioning policy and generated Markdown.",
+      "rationale": "Tool transition validation and correlated updates must implement accepted policy rather than invent version semantics."
+    },
+    {
+      "prerequisite_task_id": "inventory-version-surfaces",
+      "prerequisite_output": "Reviewed inventory of version identities, authorities, consumers, durability boundaries, and current update mechanisms.",
+      "dependent_task_id": "define-owner-local-version-configuration",
+      "dependent_input": "Reviewed inventory of version identities, authorities, consumers, durability boundaries, and current update mechanisms.",
+      "rationale": "Owner-local configuration must describe only reviewed version identities and ownership boundaries."
+    },
+    {
+      "prerequisite_task_id": "define-versioning-policy",
+      "prerequisite_output": "Authoritative JSON-first versioning policy and generated Markdown.",
+      "dependent_task_id": "inspect-version-surfaces",
+      "dependent_input": "Authoritative JSON-first versioning policy and generated Markdown.",
+      "rationale": "Inspection categories and durability labels must use accepted policy vocabulary."
+    },
+    {
+      "prerequisite_task_id": "inspect-version-surfaces",
+      "prerequisite_output": "Deterministic version-surface inspection report.",
+      "dependent_task_id": "check-version-conformance",
+      "dependent_input": "Deterministic version-surface inspection report.",
+      "rationale": "Conformance checking evaluates the exact configured state reported by inspection."
+    },
+    {
+      "prerequisite_task_id": "define-versioning-policy",
+      "prerequisite_output": "Authoritative JSON-first versioning policy and generated Markdown.",
+      "dependent_task_id": "check-version-conformance",
+      "dependent_input": "Authoritative JSON-first versioning policy and generated Markdown.",
+      "rationale": "Conformance checks require accepted category, ownership, durability, and compatibility rules."
+    },
+    {
+      "prerequisite_task_id": "inspect-version-surfaces",
+      "prerequisite_output": "Deterministic version-surface inspection report.",
+      "dependent_task_id": "plan-version-change",
+      "dependent_input": "Deterministic version-surface inspection report.",
+      "rationale": "Planning records exact current paths, values, and source hashes from inspection."
+    },
+    {
+      "prerequisite_task_id": "check-version-conformance",
+      "prerequisite_output": "Version-policy conformance report for configured version surfaces.",
+      "dependent_task_id": "plan-version-change",
+      "dependent_input": "Version-policy conformance report for configured version surfaces.",
+      "rationale": "Planning begins only from a state whose relevant policy violations are explicitly reported."
+    },
+    {
+      "prerequisite_task_id": "define-versioning-policy",
+      "prerequisite_output": "Authoritative JSON-first versioning policy and generated Markdown.",
+      "dependent_task_id": "plan-version-change",
+      "dependent_input": "Authoritative JSON-first versioning policy and generated Markdown.",
+      "rationale": "Planned transitions and correlated updates must satisfy accepted policy."
+    },
+    {
+      "prerequisite_task_id": "plan-version-change",
+      "prerequisite_output": "Exact version-change plan with expected source hashes, old values, new values, correlated updates, and prohibited external actions.",
+      "dependent_task_id": "apply-version-change",
+      "dependent_input": "Exact version-change plan with expected source hashes, old values, new values, correlated updates, and prohibited external actions.",
+      "rationale": "Apply may mutate local files only from one complete reviewed plan."
+    },
+    {
+      "prerequisite_task_id": "define-versioning-policy",
+      "prerequisite_output": "Authoritative JSON-first versioning policy and generated Markdown.",
+      "dependent_task_id": "apply-version-change",
+      "dependent_input": "Authoritative JSON-first versioning policy and generated Markdown.",
+      "rationale": "Apply revalidates the plan and current state against accepted policy before mutation."
+    },
+    {
+      "prerequisite_task_id": "define-versioning-policy",
+      "prerequisite_output": "Authoritative JSON-first versioning policy and generated Markdown.",
+      "dependent_task_id": "verify-version-governance",
+      "dependent_input": "Authoritative JSON-first versioning policy and generated Markdown.",
+      "rationale": "Policy rendering, collection, and semantic rules require direct mapped verification."
+    },
+    {
+      "prerequisite_task_id": "implement-version-management-tool",
+      "prerequisite_output": "Deterministic version-management command, owner-local configuration support, bounded open-source adapters, and documented operator interface.",
+      "dependent_task_id": "verify-version-governance",
+      "dependent_input": "Deterministic version-management command, owner-local configuration support, bounded open-source adapters, and documented operator interface.",
+      "rationale": "Tool conformance and authority boundaries require executable evidence against the implemented command."
+    },
+    {
+      "prerequisite_task_id": "define-versioning-policy",
+      "prerequisite_output": "Authoritative JSON-first versioning policy and generated Markdown.",
+      "dependent_task_id": "evaluate-open-source-version-tools",
+      "dependent_input": "Authoritative JSON-first versioning policy and generated Markdown.",
+      "rationale": "Open-source tools must be evaluated against accepted version meaning, transition, compatibility, and authority rules."
+    },
+    {
+      "prerequisite_task_id": "define-versioning-policy",
+      "prerequisite_output": "Authoritative JSON-first versioning policy and generated Markdown.",
+      "dependent_task_id": "define-owner-local-version-configuration",
+      "dependent_input": "Authoritative JSON-first versioning policy and generated Markdown.",
+      "rationale": "Owner-local configuration fields and invariants must implement accepted policy vocabulary and ownership rules."
+    },
+    {
+      "prerequisite_task_id": "evaluate-open-source-version-tools",
+      "prerequisite_output": "Reviewed open-source version-tool evaluation and adoption boundary.",
+      "dependent_task_id": "define-owner-local-version-configuration",
+      "dependent_input": "Reviewed open-source version-tool evaluation and adoption boundary.",
+      "rationale": "Configuration design must account for the exact bounded adapters and rejected authority-expanding behavior."
+    },
+    {
+      "prerequisite_task_id": "define-versioning-policy",
+      "prerequisite_output": "Authoritative JSON-first versioning policy and generated Markdown.",
+      "dependent_task_id": "define-forge-independent-operation-contracts",
+      "dependent_input": "Authoritative JSON-first versioning policy and generated Markdown.",
+      "rationale": "Operation contracts must implement accepted transition, durability, compatibility, and authority rules."
+    },
+    {
+      "prerequisite_task_id": "evaluate-open-source-version-tools",
+      "prerequisite_output": "Reviewed open-source version-tool evaluation and adoption boundary.",
+      "dependent_task_id": "define-forge-independent-operation-contracts",
+      "dependent_input": "Reviewed open-source version-tool evaluation and adoption boundary.",
+      "rationale": "Operation contracts must bound the behavior of each adopted open-source component."
+    },
+    {
+      "prerequisite_task_id": "define-owner-local-version-configuration",
+      "prerequisite_output": "Owner-local version-surface configuration contract and representative configuration.",
+      "dependent_task_id": "define-forge-independent-operation-contracts",
+      "dependent_input": "Owner-local version-surface configuration contract and representative configuration.",
+      "rationale": "Inspect, check, plan, and apply contracts operate only on explicit owner-local configuration."
+    },
+    {
+      "prerequisite_task_id": "evaluate-open-source-version-tools",
+      "prerequisite_output": "Reviewed open-source version-tool evaluation and adoption boundary.",
+      "dependent_task_id": "implement-version-management-tool",
+      "dependent_input": "Reviewed open-source version-tool evaluation and adoption boundary.",
+      "rationale": "Implementation may use only the reviewed bounded adapters and adoption boundary."
+    },
+    {
+      "prerequisite_task_id": "define-owner-local-version-configuration",
+      "prerequisite_output": "Owner-local version-surface configuration contract and representative configuration.",
+      "dependent_task_id": "implement-version-management-tool",
+      "dependent_input": "Owner-local version-surface configuration contract and representative configuration.",
+      "rationale": "The implementation consumes repository-owned configuration rather than a central mutable inventory."
+    },
+    {
+      "prerequisite_task_id": "define-forge-independent-operation-contracts",
+      "prerequisite_output": "Forge-independent inspect, check, plan, and apply contract set.",
+      "dependent_task_id": "implement-version-management-tool",
+      "dependent_input": "Forge-independent inspect, check, plan, and apply contract set.",
+      "rationale": "The core command implements the accepted forge-independent operation contracts."
+    },
+    {
+      "prerequisite_task_id": "define-owner-local-version-configuration",
+      "prerequisite_output": "Owner-local version-surface configuration contract and representative configuration.",
+      "dependent_task_id": "inspect-version-surfaces",
+      "dependent_input": "Owner-local version-surface configuration contract and representative configuration.",
+      "rationale": "Inspection discovers only surfaces declared by the invoked repository."
+    },
+    {
+      "prerequisite_task_id": "define-forge-independent-operation-contracts",
+      "prerequisite_output": "Forge-independent inspect, check, plan, and apply contract set.",
+      "dependent_task_id": "inspect-version-surfaces",
+      "dependent_input": "Forge-independent inspect, check, plan, and apply contract set.",
+      "rationale": "Inspection behavior and output must satisfy the accepted non-mutating contract."
+    },
+    {
+      "prerequisite_task_id": "define-forge-independent-operation-contracts",
+      "prerequisite_output": "Forge-independent inspect, check, plan, and apply contract set.",
+      "dependent_task_id": "check-version-conformance",
+      "dependent_input": "Forge-independent inspect, check, plan, and apply contract set.",
+      "rationale": "Conformance checking must remain non-mutating and follow the accepted contract."
+    },
+    {
+      "prerequisite_task_id": "define-forge-independent-operation-contracts",
+      "prerequisite_output": "Forge-independent inspect, check, plan, and apply contract set.",
+      "dependent_task_id": "plan-version-change",
+      "dependent_input": "Forge-independent inspect, check, plan, and apply contract set.",
+      "rationale": "Planning must be deterministic, non-mutating, and based on explicit human-selected targets."
+    },
+    {
+      "prerequisite_task_id": "define-forge-independent-operation-contracts",
+      "prerequisite_output": "Forge-independent inspect, check, plan, and apply contract set.",
+      "dependent_task_id": "apply-version-change",
+      "dependent_input": "Forge-independent inspect, check, plan, and apply contract set.",
+      "rationale": "Apply must consume one exact reviewed plan and remain limited to local repository mutations."
+    },
+    {
+      "prerequisite_task_id": "define-owner-local-version-configuration",
+      "prerequisite_output": "Owner-local version-surface configuration contract and representative configuration.",
+      "dependent_task_id": "verify-version-governance",
+      "dependent_input": "Owner-local version-surface configuration contract and representative configuration.",
+      "rationale": "Verification must cover valid, invalid, ambiguous, stale, and unsupported owner-local configurations."
+    },
+    {
+      "prerequisite_task_id": "define-forge-independent-operation-contracts",
+      "prerequisite_output": "Forge-independent inspect, check, plan, and apply contract set.",
+      "dependent_task_id": "verify-version-governance",
+      "dependent_input": "Forge-independent inspect, check, plan, and apply contract set.",
+      "rationale": "Verification must prove each operation's mutation and authority boundary."
+    },
+    {
+      "prerequisite_task_id": "verify-version-governance",
+      "prerequisite_output": "Mapped validation and test evidence for version-policy and tool conformance.",
+      "dependent_task_id": "integrate-github-app-authorization",
+      "dependent_input": "Mapped validation and test evidence for version-policy and tool conformance.",
+      "rationale": "Forge-specific authorization integration begins only after the forge-independent core is verified."
+    },
+    {
+      "prerequisite_task_id": "implement-version-management-tool",
+      "prerequisite_output": "Deterministic version-management command, owner-local configuration support, bounded open-source adapters, and documented operator interface.",
+      "dependent_task_id": "integrate-github-app-authorization",
+      "dependent_input": "Deterministic version-management command, owner-local configuration support, bounded open-source adapters, and documented operator interface.",
+      "rationale": "The final integration binds restricted credentials to an already reviewed local tool boundary."
+    },
+    {
+      "prerequisite_task_id": "define-forge-independent-operation-contracts",
+      "prerequisite_output": "Forge-independent inspect, check, plan, and apply contract set.",
+      "dependent_task_id": "integrate-github-app-authorization",
+      "dependent_input": "Forge-independent inspect, check, plan, and apply contract set.",
+      "rationale": "GitHub integration must preserve the core operation contracts and may not expand their authority."
+    }
+  ]
+}
