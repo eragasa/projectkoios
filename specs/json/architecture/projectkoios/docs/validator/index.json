@@ -1,0 +1,15 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.validator",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.docs.validator",
+  "sections": [
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module owns strict bounded loading of one authoritative JSON object and its pinned local Draft 2020-12 schema. It rejects unsafe paths, oversized inputs, duplicate members, nonstandard numeric constants, non-object roots, invalid schemas, and nonconforming documents while retaining exact source bytes."}], "sections": []},
+    {"title": "Public symbols", "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`MAX_INPUT_BYTES`", "One-million-byte maximum for every loaded source or schema input."], ["`JsonObject`", "String-keyed parsed JSON object alias used by family validators."], ["`ValidatedJsonDocument`", "Correlated validated object and exact authoritative bytes."], ["`JsonDocumentValidator`", "Pinned-schema validation action for one source path."]]}], "sections": []},
+    {"title": "Family consumption", "blocks": [{"type": "paragraph", "text": "Architecture, Policy, and Tasks validators compose this shared action and then apply their own semantic reconstruction or rendering boundaries. The shared validator does not infer a family type or mutate parsed values."}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`ValidatedJsonDocument`](ValidatedJsonDocument/index.md)", "[`JsonDocumentValidator`](JsonDocumentValidator/index.md)", "[Parent package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/validator.py`"]}], "sections": []}
+  ]
+}

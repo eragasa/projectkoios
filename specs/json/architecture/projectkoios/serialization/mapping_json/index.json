@@ -1,0 +1,30 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.serialization.mapping-json",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.serialization.mapping_json",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [{"type": "paragraph", "text": "The module adapts the generic typed-value codec to string-keyed mapping roots. It validates the root boundary, delegates canonical JSON behavior, restores tuples and nested values, and supplies no domain fields or defaults."}],
+      "sections": []
+    },
+    {
+      "title": "Public symbols",
+      "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`TypedJsonMappingSerializer`", "Serialize a supported mapping root to canonical UTF-8 JSON bytes."], ["`TypedJsonMappingDeserializer`", "Decode strict JSON bytes and require a reconstructed mapping root."]]}],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [{"type": "bullet_list", "items": ["[`TypedJsonMappingSerializer`](TypedJsonMappingSerializer/index.md)", "[`TypedJsonMappingDeserializer`](TypedJsonMappingDeserializer/index.md)", "[Parent package](../index.md)"]}],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/mapping_json.py`"]}],
+      "sections": []
+    }
+  ]
+}

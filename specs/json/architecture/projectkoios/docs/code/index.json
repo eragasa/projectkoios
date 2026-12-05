@@ -1,0 +1,15 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.code",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.docs.code",
+  "sections": [
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module owns the format-neutral semantic representation of a source-code block. It preserves source text and an optional syntax-language name without executing, parsing, formatting, or otherwise interpreting the represented program."}], "sections": []},
+    {"title": "Public symbols", "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`CodeBlock`", "Immutable nonempty source text with an optional syntax-language name and deterministic Markdown/LaTeX rendering."]]}], "sections": []},
+    {"title": "Family consumption", "blocks": [{"type": "paragraph", "text": "Architecture and Policy rendering compose `CodeBlock` for structured code blocks. `MermaidDiagram` also delegates its Markdown fence construction to this primitive. Tasks uses its own task-specific renderer and does not consume it."}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`CodeBlock`](CodeBlock/index.md)", "[Parent package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/code.py`"]}], "sections": []}
+  ]
+}

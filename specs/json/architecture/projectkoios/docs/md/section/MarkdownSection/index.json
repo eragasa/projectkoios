@@ -1,0 +1,14 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.md.section.markdown-section",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class MarkdownSection",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`MarkdownSection` is a frozen `DocumentSection` specialization with a positive heading level. Recursive headings cap at level six. Paragraphs, equations, bullet and numbered lists, tables, code, Mermaid diagrams, and nested sections retain semantic order and use optional bibliography and citation-style context."}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__DocumentSection.py` verifies recursive Markdown rendering across the universal component vocabulary."]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Parent package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/md/section.py`"]}], "sections": []}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.repository.base.repository-worktree",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class RepositoryWorktree",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`RepositoryWorktree` is a frozen, slotted `DataObjectModel` representing one local checkout of a logical `Repository`."}, {"type": "table", "columns": ["Field", "Type", "Meaning"], "rows": [["`repository`", "`Repository`", "Composed logical repository identity."], ["`root`", "`Path`", "Local worktree root supplied by the owning boundary."]]}, {"type": "paragraph", "text": "The class composes `Repository`; it does not inherit from it. This preserves the one-to-many relationship in which distinct local roots can share one repository identity. The record retains the supplied `Path` exactly and performs no filesystem access, canonicalization, `.git` inspection, branch discovery, or permission inference."}], "sections": []},
+    {"title": "Compatibility boundary", "blocks": [{"type": "bullet_list", "items": ["`projectkoios.repository.RepositoryWorktree` is the canonical package export.", "`projectkoios.repositories.models.RepositoryWorktree` is the same class object for compatibility.", "Bootstrap's `GitRepositoryWorktree` specializes this generic contract and separately owns Git behavior."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/repository/base/test__RepositoryWorktree.py` verifies composition, shared repository identity, exact local roots, immutability, slots, and canonical and compatibility exports."]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/repository/base.py`"]}], "sections": []}
+  ]
+}

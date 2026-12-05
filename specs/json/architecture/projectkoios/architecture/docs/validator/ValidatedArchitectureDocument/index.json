@@ -1,0 +1,14 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.architecture.docs.validator.validated-architecture-document",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class ValidatedArchitectureDocument",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`ValidatedArchitectureDocument` is a frozen, slotted result correlating one reconstructed `ArchitectureDocumentIndex`, the exact authoritative source bytes used for validation and hashing, and the configuration-derived `DocumentRenderingContext`. The semantic document owns reconstructed fields while the result owns exact source evidence and routing; the result performs no filesystem effects."}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/architecture/docs/test__ArchitectureDocumentValidator.py` verifies exact source-byte retention, Architecture identity, and derived output context."]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/architecture/docs/validator.py`"]}], "sections": []}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.tasks.docs.index.task-source-material",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class TaskSourceMaterial",
+  "sections": [
+    {
+      "title": "Current contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "TaskSourceMaterial is a frozen, slotted DataObjectModel identifying one human-readable source ID, repository-relative path, role, exact SHA-256, and byte count. The configured validator verifies the declared bytes before rendering."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Evidence",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": ["tests/projectkoios/tasks/docs/test__TasksDocumentValidator.py", "src/python/projectkoios/tasks/docs/index.py"]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

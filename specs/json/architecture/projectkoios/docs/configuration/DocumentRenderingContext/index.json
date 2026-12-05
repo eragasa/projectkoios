@@ -1,0 +1,14 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.configuration.document-rendering-context",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class DocumentRenderingContext",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`DocumentRenderingContext` is a frozen, slotted record binding one repository-relative authoritative source path to its derived generated output path and canonical regeneration command. It contains no filesystem action or family semantic state."}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__DocumentFamilyConfiguration.py` verifies nested source mirroring and the exact standard command without assuming a checkout location."]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/configuration.py`"]}], "sections": []}
+  ]
+}

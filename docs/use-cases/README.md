@@ -10,13 +10,13 @@ authorizing implementation, or granting authority for private-data effects.
 | `UC-02` | [Evidence-grounded manuscript and course-note development](uc-02.evidence-grounded-manuscript-development.md) | Draft |
 | `UC-03` | [Evidence-grounded prospective research](uc-03.evidence-grounded-prospective-research.md) | Draft |
 
-UC-01 applies the living [ingestion](../architecture.ingestion.md) and
-[search](../architecture.search.md) boundaries. UC-02 applies the
-[evidence-grounded long-form authoring](../architecture/v0/index.md#evidence-grounded-long-form-authoring)
-design. UC-03 applies [search](../architecture.search.md),
-[application](../architecture.applications.md), and the
-[planned workflow boundary](../architecture.md#planned-architecture) for
-bounded planning, execution, and reconciliation.
+UC-01 applies the [Ingestion and Search](../architecture/_system/product/index.md#ingestion-and-search)
+boundary. UC-02 applies the
+[evidence-grounded long-form authoring](../architecture/_system/product/index.md#evidence-grounded-long-form-authoring)
+boundary. UC-03 applies the same product architecture, the
+[application](../architecture.applications.md) boundary, and the
+[planned architecture](../architecture/_system/product/index.md#planned-architecture)
+for bounded planning, execution, and reconciliation.
 
 The use cases are independent product outcomes. They may reuse ingestion,
 evidence, retrieval, provenance, workflow, and review contracts, but none is a

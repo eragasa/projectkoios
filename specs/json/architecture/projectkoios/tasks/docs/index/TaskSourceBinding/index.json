@@ -1,0 +1,30 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.tasks.docs.index.task-source-binding",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class TaskSourceBinding",
+  "sections": [
+    {
+      "title": "Current contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "TaskSourceBinding is a frozen, slotted DataObjectModel linking one task to a declared source ID and a human-reviewable source label. TasksDocumentIndex rejects bindings that do not resolve locally."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Evidence",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": ["tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py", "src/python/projectkoios/tasks/docs/index.py"]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

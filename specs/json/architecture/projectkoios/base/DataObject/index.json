@@ -1,0 +1,15 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.base.data-object",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class DataObject",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`DataObject` is the thin abstract struct-like boundary for represented domain state or values. Its abstract initializer requires each concrete implementation to define construction of one complete value."}, {"type": "paragraph", "text": "A concrete DataObject owns its intrinsic invariants and may expose valid cheap deterministic behavior. The base class adds no fields, storage, serializer, validation framework, identity generator, or mutable lifecycle."}], "sections": []},
+    {"title": "Boundary", "blocks": [{"type": "bullet_list", "items": ["`DataObject` is one of the two roles included by the architectural `BaseObject` classification.", "Immutable implementations specialize `DataObjectModel` rather than adding another shared base."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/base/test__DataObject.py` verifies that `DataObject` is abstract and owns only the abstract `__init__` contract."]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Parent package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/base.py`"]}], "sections": []}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.configuration.document-family",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class DocumentFamily",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`DocumentFamily` is a frozen, slotted configuration record containing one full family name, closed document type, repository-relative source and output roots, and pinned JSON Schema path. Construction rejects absolute paths, parent traversal, file-shaped roots, and non-JSON schemas."}, {"type": "paragraph", "text": "`source_paths()` discovers JSON sources deterministically while excluding the configured schema. `rendering_context()` enforces source containment, mirrors the relative `.json` path to `.md`, and derives the canonical unified render command. `from_mapping()` requires the exact configuration field inventory."}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__DocumentFamilyConfiguration.py` covers source discovery, schema exclusion, nested output mirroring, and canonical command derivation.", "Architecture, Policy, and Tasks renderer tests consume the configured paths end to end."]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/configuration.py`"]}], "sections": []}
+  ]
+}

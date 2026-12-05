@@ -1,0 +1,86 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.system.product",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Project Koios product architecture",
+  "sections": [
+    {
+      "title": "Current product architecture",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Project Koios is a multi-repository system. This repository owns product and cross-repository architecture. Capability repositories own their implementation architecture. Repository routing is maintained by `projectkoios-bootstrap/maps/repositories.md`."
+        },
+        {
+          "type": "paragraph",
+          "text": "The local Python package is limited to shared foundations and JSON-authoritative Architecture, Policy, and Tasks document tooling. It does not contain Search, chunking, Ingestion, API, References, Workflow, or application implementations."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Ingestion and Search",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "`projectkoios-ingestion` owns source ingestion, canonical evidence, and exact page projection. `projectkoios-search` owns deterministic chunk derivation, indexing, ranking, and retrieval. Search may consume an exact owner-defined Ingestion leaf contract through a narrow dependency; Ingestion does not import Search."
+        },
+        {
+          "type": "paragraph",
+          "text": "Chunking is not a standalone package in this repository. The current page-projection chunking implementation belongs to `projectkoios.search.page_projection_chunking` in `projectkoios-search`."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Evidence-grounded long-form authoring",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Long-form authoring composes owner-defined References, Ingestion, Search, Applications, Workflow, API, and Web capabilities without transferring their contracts into this repository. References owns source and citation identity. Ingestion owns canonical source evidence. Search owns retrieval evidence. Applications owns cross-capability composition. Workflow owns execution state and replay. API and Web expose bounded interfaces."
+        },
+        {
+          "type": "paragraph",
+          "text": "Retrieved evidence, generated text, and automated assessments do not establish scientific validity, publication acceptance, or human approval."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Planned architecture",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Planned capability work is implemented only in its assigned owner repository. A plan or use case does not authorize local duplicate implementations, new repository ownership, scheduling, execution, release, or publication."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Use cases define product outcomes.",
+            "Architecture defines ownership and dependency boundaries.",
+            "Tasks describe non-executable development work.",
+            "Workflow owns runtime orchestration and state.",
+            "Human review remains authoritative for acceptance decisions."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[Project Koios Python foundations](../../projectkoios/index.md)",
+            "[Use-case catalog](../../../use-cases/README.md)",
+            "[Contract catalog](../../../contracts/README.md)"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

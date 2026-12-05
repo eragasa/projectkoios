@@ -1,0 +1,80 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/policy/schema/v0/schema.json",
+  "schema_version": 1,
+  "collection_id": "all_policies",
+  "title": "Project Koios policies",
+  "members": [
+    {
+      "collection_id": "code_policies",
+      "title": "Code policies",
+      "members": [
+        {
+          "collection_id": "python",
+          "title": "Python",
+          "members": [
+            {
+              "name": "code",
+              "source_path": "specs/json/policy/python/code.json"
+            },
+            {
+              "name": "test",
+              "source_path": "specs/json/policy/python/testing.json"
+            }
+          ]
+        },
+        {
+          "collection_id": "typescript",
+          "title": "TypeScript",
+          "members": [
+            {
+              "name": "code",
+              "source_path": "specs/json/policy/typescript/code.json"
+            },
+            {
+              "name": "test",
+              "source_path": "specs/json/policy/typescript/testing.json"
+            }
+          ]
+        },
+        {
+          "collection_id": "rust",
+          "title": "Rust",
+          "members": [
+            {
+              "name": "code",
+              "source_path": "specs/json/policy/rust/code.json"
+            },
+            {
+              "name": "test",
+              "source_path": "specs/json/policy/rust/testing.json"
+            }
+          ]
+        },
+        {
+          "collection_id": "mojo",
+          "title": "Mojo",
+          "members": [
+            {
+              "name": "code",
+              "source_path": "specs/json/policy/mojo/code.json"
+            },
+            {
+              "name": "test",
+              "source_path": "specs/json/policy/mojo/testing.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "collection_id": "task_policies",
+      "title": "Task policies",
+      "members": [
+        {
+          "name": "continuity_and_handoff",
+          "source_path": "specs/json/policy/tasks/continuity-and-handoff.json"
+        }
+      ]
+    }
+  ]
+}

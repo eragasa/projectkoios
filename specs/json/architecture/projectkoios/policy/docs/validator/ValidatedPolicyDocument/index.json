@@ -1,0 +1,58 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.policy.docs.validator.validated-policy-document",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class ValidatedPolicyDocument",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "`ValidatedPolicyDocument` is a frozen, slotted correlation record that encapsulates one reconstructed `PolicyDocumentIndex` or resolved `PolicyDocumentCollection`, the exact authoritative root source bytes that produced it, and the configuration-derived rendering context."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Invariants",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`document` is the semantically reconstructed policy leaf or recursive collection.",
+            "`source_bytes` are the exact selected source bytes validated before reconstruction.",
+            "The record duplicates no leaf or collection fields and owns no filesystem effects, policy acceptance, release, or publication authority."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Test evidence",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "tests/projectkoios/policy/docs/test__PolicyDocumentValidator.py covers construction through the strict validator boundary."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "src/python/projectkoios/policy/docs/validator.py"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

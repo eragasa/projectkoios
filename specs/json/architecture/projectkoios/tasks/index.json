@@ -1,0 +1,55 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.tasks",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Subpackage projectkoios.tasks",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The subpackage owns the configured authoritative Tasks document family: immutable development-task records, explicit decomposition and dependency assertions, strict semantic validation, and deterministic Markdown rendering. Task records describe reviewed work structure without performing work, authorizing side effects, establishing readiness, or owning runtime persistence."
+        },
+        {
+          "type": "paragraph",
+          "text": "The concrete projectkoios.tasks.docs family validates and renders non-executable development-task records without inferring identifiers, decomposition, dependencies, priority, or execution order. Coordination and future execution semantics remain outside this package."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Ownership boundary",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "text",
+          "source": "authoritative Tasks JSON\n  -> TasksDocumentIndex.from_json()\n  -> immutable task, source, and edge records\n  -> derived TasksDocumentSection tree\n  -> semantic Markdown and LaTeX\n  -> TasksDocumentValidator\n  -> TasksDocumentRenderer provenance\n  -> deterministic generated Markdown\n  -/> execution\n  -/> side-effect authorization\n  -/> scheduling or dispatch\n  -/> CPN runtime semantics"
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": ["[Tasks documents](docs/index.md)", "[Parent package](../index.md)"]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source and test mapping",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": ["`src/python/projectkoios/tasks/docs/`", "`tests/projectkoios/tasks/docs/`", "`specs/json/tasks/`"]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

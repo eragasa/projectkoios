@@ -1,0 +1,13 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.latex",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Subpackage projectkoios.docs.latex",
+  "sections": [
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The subpackage owns LaTeX specializations for universal document sections, equation syntax, and inline text conversion."}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[LaTeX sections](section/index.md)", "[LaTeX equations](equation_rendering_model/index.md)", "[Parent package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/latex/__init__.py`", "`src/python/projectkoios/docs/latex/section.py`", "`src/python/projectkoios/docs/latex/equation_rendering_model.py`", "`src/python/projectkoios/docs/latex/text.py`"]}], "sections": []}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.base.document.base-document",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class BaseDocument",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`BaseDocument[SectionT: DocumentSection]` is the specialization-only abstract document boundary. Concrete Architecture, Policy, Tasks, and other document classes specialize `SectionT` while retaining direct document fields, shared final typed-record JSON reconstruction, and abstract Markdown and LaTeX operations."}, {"type": "paragraph", "text": "`BaseDocument` inherits `BaseTypedRecord`; concrete document classes own exact `_mapping()` and `_from_mapping()` behavior rather than overriding the final JSON pipeline. Universal components do not imply mandatory presence. `author` and `bibliography` may be `None`, and `sections` may be empty where the concrete family permits it. Absence uses `None` or an empty immutable tuple rather than placeholder values."}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__BaseDocument.py` verifies generic section specialization, complete reconstruction, both text outputs, and direct optional-component absence.", "`tests/projectkoios/docs/test__DocumentCollection.py` verifies stable document identities through the base boundary."]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Base package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/base/document.py`"]}], "sections": []}
+  ]
+}

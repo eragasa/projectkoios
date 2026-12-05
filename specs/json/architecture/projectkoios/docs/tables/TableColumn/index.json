@@ -1,0 +1,14 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.tables.table-column",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class TableColumn",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`TableColumn` is a frozen, slotted `DataObjectModel` containing one nonempty, single-line built-in string name. A containing `Table` requires all column names to be unique."}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__Table.py` covers valid column order, duplicate names, empty tables, and multiline-name rejection."]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/tables.py`"]}], "sections": []}
+  ]
+}

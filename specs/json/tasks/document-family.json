@@ -1,0 +1,275 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json",
+  "schema_version": 1,
+  "document_id": "projectkoios.tasks.document-family",
+  "document_version": "0.1.0",
+  "status": "Accepted",
+  "title": "Establish the Tasks document family",
+  "purpose": "Define and verify a genuine JSON-authoritative Tasks family for human-reviewable, non-executable development-task records without manufacturing execution order.",
+  "source_materials": [
+    {
+      "source_id": "python-code-policy",
+      "role": "requirements_source",
+      "repository_path": "specs/json/policy/python/code.json",
+      "sha256": "1bc5ea7ea1196240b7734d37d1e99261d349ecf073592b6dbcc23cffc1158780",
+      "byte_count": 99087
+    },
+    {
+      "source_id": "python-testing-policy",
+      "role": "requirements_source",
+      "repository_path": "specs/json/policy/python/testing.json",
+      "sha256": "f88b31f7bc32a01f58621137b78b1127008cd469d3c9470d1ed8946af2e429ed",
+      "byte_count": 28059
+    },
+    {
+      "source_id": "projectkoios-architecture",
+      "role": "requirements_source",
+      "repository_path": "specs/json/architecture/projectkoios/index.json",
+      "sha256": "2c2a7bfb00aca6f8ef71b3c3abdbc97937a4b17b2af69b9587e29185170f33a8",
+      "byte_count": 9017
+    },
+    {
+      "source_id": "document-family-configuration",
+      "role": "requirements_source",
+      "repository_path": "specs/json/document-families/configuration.json",
+      "sha256": "a1d5e266dacd267ff26cb641635c32cf2c6f30f9399bd6fd54d317b5e2454055",
+      "byte_count": 796
+    },
+    {
+      "source_id": "task-document-contract",
+      "role": "requirements_source",
+      "repository_path": "specs/json/tasks/schema/v0/schema.json",
+      "sha256": "88307415e0b14149c3caa7c9c7ca7e2d92f9cf4a45cd800199c8cc2ae90cb533",
+      "byte_count": 6852
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "establish-tasks-document-family",
+      "title": "Establish the Tasks document family",
+      "objective": "Provide one coherent configured family for authoritative development-task JSON, semantic validation, deterministic Markdown, architecture, and mapped evidence.",
+      "inputs": [
+        "Authoritative Python code, testing, and product architecture sources.",
+        "Configured document-family roots and commands.",
+        "The authoritative task-document contract."
+      ],
+      "outputs": [
+        "A genuine Tasks family with current generated documentation and validation evidence."
+      ],
+      "changes": [
+        "Replace the policy-shaped Tasks alias with a task-specific document type.",
+        "Implement the complete task-document vertical slice.",
+        "Keep task records declarative and non-executable."
+      ],
+      "acceptance": [
+        "The Tasks renderer validates and renders every authoritative task source.",
+        "The complete repository verification suite passes.",
+        "No task or graph relationship grants execution authority."
+      ],
+      "non_goals": [
+        "A workflow engine, scheduler, task database, or authorization service.",
+        "Automatic inference of identifiers, decomposition, or dependencies."
+      ],
+      "value": "continuity",
+      "estimated_size": "large",
+      "source_bindings": [
+        {
+          "source_id": "python-code-policy",
+          "source_label": "Python object and helper ownership rules"
+        },
+        {
+          "source_id": "python-testing-policy",
+          "source_label": "Test organization and verification rules"
+        },
+        {
+          "source_id": "projectkoios-architecture",
+          "source_label": "Product architecture ownership"
+        },
+        {
+          "source_id": "document-family-configuration",
+          "source_label": "Configured family ownership"
+        },
+        {
+          "source_id": "task-document-contract",
+          "source_label": "Task structure and graph invariants"
+        }
+      ]
+    },
+    {
+      "task_id": "define-task-contract",
+      "title": "Define the task-document contract",
+      "objective": "Make task identities, source evidence, decomposition, and direct prerequisites strict and human-reviewable.",
+      "inputs": [
+        "Authoritative product architecture constraints.",
+        "Configured document-family roots and commands."
+      ],
+      "outputs": [
+        "An authoritative Tasks JSON Schema with readable identifiers and typed graph relationships."
+      ],
+      "changes": [
+        "Place the canonical schema under the Tasks source tree.",
+        "Separate decomposition from direct output-to-input dependencies.",
+        "Require one composite root and meaningful child decomposition."
+      ],
+      "acceptance": [
+        "The schema accepts valid decomposed task documents.",
+        "The schema rejects unknown fields and opaque generic counter identifiers."
+      ],
+      "non_goals": [
+        "Generating identifiers or graph edges for authors.",
+        "Encoding execution order in task IDs or array positions."
+      ],
+      "value": "reviewability",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "projectkoios-architecture",
+          "source_label": "Architecture constraints"
+        },
+        {
+          "source_id": "document-family-configuration",
+          "source_label": "Family source and output roots"
+        }
+      ]
+    },
+    {
+      "task_id": "implement-task-semantics",
+      "title": "Implement task semantics and validation",
+      "objective": "Reconstruct immutable task records and reject invalid identities, evidence, references, and graph structure.",
+      "inputs": [
+        "The authoritative task-document contract.",
+        "Authoritative Python object and helper ownership rules."
+      ],
+      "outputs": [
+        "Immutable task records and a configured validator with correlated invariants."
+      ],
+      "changes": [
+        "Add task source, task node, edge, document, and validator classes.",
+        "Verify requirements-source hashes and byte counts.",
+        "Reject unresolved endpoints, duplicate identities, self-edges, unary decomposition, unreachable tasks, and graph cycles."
+      ],
+      "acceptance": [
+        "Semantic reconstruction round-trips canonical JSON.",
+        "Invalid graph and source evidence fails through public validators."
+      ],
+      "non_goals": [
+        "Judging task value or semantic clarity without human review.",
+        "Inferring omitted tasks or relationships from prose."
+      ],
+      "value": "integrity",
+      "estimated_size": "large",
+      "source_bindings": [
+        {
+          "source_id": "task-document-contract",
+          "source_label": "Structural contract"
+        },
+        {
+          "source_id": "python-code-policy",
+          "source_label": "DataObject and helper ownership rules"
+        }
+      ]
+    },
+    {
+      "task_id": "render-task-documents",
+      "title": "Render task documents deterministically",
+      "objective": "Produce readable Markdown without deriving unstated task identity, order, or graph facts.",
+      "inputs": [
+        "The authoritative task-document contract.",
+        "Configured document-family roots and commands."
+      ],
+      "outputs": [
+        "A task-specific renderer and unified CLI dispatch."
+      ],
+      "changes": [
+        "Render provenance, source evidence, task fields, decomposition, and dependencies.",
+        "State explicitly when no dependencies are asserted.",
+        "Keep generated output byte-current through the unified command."
+      ],
+      "acceptance": [
+        "Rendered Markdown identifies its authoritative source and exact source hash.",
+        "Task array order is never described as execution order.",
+        "The Tasks family no longer uses Policy validators or renderers."
+      ],
+      "non_goals": [
+        "Reconstructing JSON from Markdown.",
+        "Scheduling, dispatching, or executing task nodes."
+      ],
+      "value": "usability",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "task-document-contract",
+          "source_label": "Rendered task fields"
+        },
+        {
+          "source_id": "document-family-configuration",
+          "source_label": "Derived rendering context"
+        }
+      ]
+    },
+    {
+      "task_id": "document-and-verify-task-family",
+      "title": "Document and verify the task family",
+      "objective": "Bind the implementation to current architecture pages, schema catalog evidence, generated outputs, and focused tests.",
+      "inputs": [
+        "Authoritative product architecture and Python testing rules.",
+        "The authoritative task-document contract."
+      ],
+      "outputs": [
+        "Current architecture documentation and mapped verification evidence."
+      ],
+      "changes": [
+        "Add authoritative architecture JSON for task document classes.",
+        "Register the canonical task schema and exact bytes.",
+        "Add class-owned schema, semantic, validator, renderer, and configuration tests."
+      ],
+      "acceptance": [
+        "Architecture topology and all configured render checks pass.",
+        "Ruff, Mypy, Pytest, and diff checks pass."
+      ],
+      "non_goals": [
+        "Release publication, committing, or pushing.",
+        "Migrating unrelated architecture subtrees."
+      ],
+      "value": "maintainability",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "projectkoios-architecture",
+          "source_label": "Architecture ownership and vertical-slice rules"
+        },
+        {
+          "source_id": "python-testing-policy",
+          "source_label": "Verification and test organization rules"
+        },
+        {
+          "source_id": "task-document-contract",
+          "source_label": "Schema and semantic evidence"
+        }
+      ]
+    }
+  ],
+  "decomposition_edges": [
+    {
+      "parent_task_id": "establish-tasks-document-family",
+      "child_task_id": "define-task-contract",
+      "contribution": "Defines the authoritative structure and identity rules used by the family."
+    },
+    {
+      "parent_task_id": "establish-tasks-document-family",
+      "child_task_id": "implement-task-semantics",
+      "contribution": "Enforces the document's correlated identity, evidence, and graph invariants."
+    },
+    {
+      "parent_task_id": "establish-tasks-document-family",
+      "child_task_id": "render-task-documents",
+      "contribution": "Provides deterministic human-readable output without adding graph authority."
+    },
+    {
+      "parent_task_id": "establish-tasks-document-family",
+      "child_task_id": "document-and-verify-task-family",
+      "contribution": "Binds the implementation to architecture and executable verification evidence."
+    }
+  ],
+  "dependency_edges": []
+}

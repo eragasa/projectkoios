@@ -1,0 +1,14 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.bibliography.bibliography",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class Bibliography",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`Bibliography` is the semantic abstract document component for an ordered tuple of `BibliographyEntry` values. It resolves `InlineCitation` values for selected human-readable styles and LaTeX commands and renders complete BibTeX, IEEE, and MLA bibliographies."}, {"type": "paragraph", "text": "The abstraction uses no `Base` prefix because bibliography is the semantic role rather than a specialization-only implementation superclass."}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__Bibliography.py` covers entry composition and deterministic BibTeX, IEEE, and MLA outputs.", "`tests/projectkoios/docs/test__Paragraph.py` covers inline and LaTeX citation resolution through a bibliography implementation."]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Parent package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/bibliography.py`"]}], "sections": []}
+  ]
+}

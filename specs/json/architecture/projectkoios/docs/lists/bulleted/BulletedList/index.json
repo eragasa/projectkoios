@@ -1,0 +1,13 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.lists.bulleted.bulleted-list",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class BulletedList",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`BulletedList` specializes `DocumentList` for non-ordinal grouping. Stable item order supports deterministic output but does not assert rank, priority, dependency, or execution order. Markdown uses bullet markers and LaTeX uses `itemize`."}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__BulletedList.py` covers inheritance, validation, Markdown, LaTeX, multiline indentation, and citation-style rejection."]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/lists/bulleted.py`"]}], "sections": []}
+  ]
+}

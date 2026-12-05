@@ -1,0 +1,13 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.structured-section.mapping-reader",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class StructuredDocumentMappingReader",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`StructuredDocumentMappingReader` is a narrowly named non-coercing collaborator for exact structured document mappings. It requires exact keys and exact built-in string, integer, and list values while retaining family-specific diagnostic labels."}], "sections": []},
+    {"title": "Boundary", "blocks": [{"type": "bullet_list", "items": ["It does not parse bytes or validate JSON Schema.", "It supplies no defaults, aliases, compatibility migrations, or filesystem behavior.", "Family documents retain identity and correlated invariants."]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/structured_section.py`"]}], "sections": []}
+  ]
+}

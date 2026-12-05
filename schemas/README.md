@@ -4,17 +4,21 @@ This directory is the canonical discovery registry for published or cross-reposi
 
 `catalog.json` records each canonical `$id`, semantic owner, source path, exact SHA-256 identity, byte count, and publication state.
 
-## Semantic-owner namespaces
+## Semantic owners
 
-Current allocations are:
+Current ownership families are:
 
-| Code | Domain | Current owner repository |
+| Owner | Scope | Current owner repository |
 |---|---|---|
-| `ARCH` | Product architecture and accepted policy | `projectkoios` |
-| `DEV` | Development coordination | `projectkoios-bootstrap` |
-| `API` | HTTP API boundary | `projectkoios-api` |
+| `Architecture` | System structure and boundaries | `projectkoios` |
+| `Policy` | Normative rules | `projectkoios` |
+| `Tasks` | Non-executable development-task records | `projectkoios` |
 
-A code identifies a stable semantic domain, not permanent repository placement. Additional codes are allocated only when a schema is registered; this registry does not pre-assign identities to independent projects.
+The owner names are written in full. They identify semantic responsibility, not
+permanent repository placement. New authoritative JSON specifications use
+`specs/json/architecture/`, `specs/json/policy/`, or `specs/json/tasks/`.
+Unpublished prototype schemas are replaced canonically in place. Published
+schema identities remain immutable and require an explicit versioned migration.
 
 ## Resolution policy
 

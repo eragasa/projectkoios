@@ -1,0 +1,69 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.policy.docs.validator",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.policy.docs.validator",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The module owns strict loading and validation of one authoritative structured-policy JSON source before rendering."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Public symbols",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Public symbol",
+            "Responsibility"
+          ],
+          "rows": [
+            [
+              "ValidatedPolicyDocument",
+              "Correlates one reconstructed PolicyDocumentIndex with its exact authoritative source bytes."
+            ],
+            [
+              "PolicyDocumentValidator",
+              "Validates safe input shape, the pinned schema, semantic reconstruction, and declared source identity."
+            ]
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "ValidatedPolicyDocument",
+            "PolicyDocumentValidator",
+            "Parent package: projectkoios.policy.docs"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "src/python/projectkoios/policy/docs/validator.py"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

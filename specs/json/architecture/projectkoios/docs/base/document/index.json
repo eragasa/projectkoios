@@ -1,0 +1,13 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.base.document",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.docs.base.document",
+  "sections": [
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module defines `BaseDocument[SectionT: DocumentSection]`, the specialization-only boundary for complete semantic documents. It retains direct document identity, title, optional author, an immutable tuple of family-specialized sections, an optional bibliography, shared final typed-record JSON reconstruction, and Markdown and LaTeX rendering obligations."}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`BaseDocument`](BaseDocument/index.md)", "[Parent package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/base/document.py`"]}], "sections": []}
+  ]
+}

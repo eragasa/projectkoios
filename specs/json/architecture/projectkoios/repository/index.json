@@ -1,0 +1,15 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.repository",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Subpackage projectkoios.repository",
+  "sections": [
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The subpackage owns canonical generic repository identity records. It separates one logical repository from any number of local worktrees without adding Git, hosting-provider, branch, task, mutation-policy, or filesystem-discovery state."}, {"type": "paragraph", "text": "The package exports `Repository` and `RepositoryWorktree` from `projectkoios.repository.base`. The provisional plural package `projectkoios.repositories.models` re-exports the same class objects for existing consumers while retaining its separate `RepositoryFile` record."}], "sections": []},
+    {"title": "Cross-repository ownership", "blocks": [{"type": "paragraph", "text": "Project Koios owns these generic contracts. `projectkoios-bootstrap` depends on them and owns Git-specific `GitRepository` and `GitRepositoryWorktree` specializations. Moving or removing the generic contracts therefore requires an explicitly accepted replacement owner and coordinated dependency and import migration."}, {"type": "diagram", "notation": "mermaid", "source": "flowchart TD\n    R[projectkoios.repository.Repository]\n    W[projectkoios.repository.RepositoryWorktree]\n    GR[projectkoios.bootstrap GitRepository]\n    GW[projectkoios.bootstrap GitRepositoryWorktree]\n    R --> DM[projectkoios.base.DataObjectModel]\n    W --> DM\n    W --> R\n    GR --> R\n    GW --> W"}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Generic repository identities](base/index.md)", "[Parent package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/repository/__init__.py`", "`src/python/projectkoios/repository/base.py`", "`src/python/projectkoios/repositories/models.py` compatibility re-exports"]}], "sections": []},
+    {"title": "Evidence mapping", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/repository/base/test__Repository.py`", "`tests/projectkoios/repository/base/test__RepositoryWorktree.py`", "`projectkoios-bootstrap/python/src/projectkoios/bootstrap/integrations/git/repository/base.py`", "`projectkoios-bootstrap/python/src/projectkoios/bootstrap/integrations/git/worktree/base.py`"]}], "sections": []}
+  ]
+}

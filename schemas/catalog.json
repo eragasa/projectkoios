@@ -4,40 +4,49 @@
   "resolution_policy": "local_pinned_only",
   "schemas": [
     {
-      "schema_id": "https://projectkoios.com/schemas/policies/code/python-0.1.0.json",
-      "contract_id": "projectkoios.arch.python-code-policy",
+      "schema_id": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+      "contract_id": "projectkoios.architecture.document",
       "version": "0.1.0",
-      "semantic_owner": "ARCH",
-      "source_path": "docs/policies/code/python.schema.json",
-      "sha256": "ddc44139dae9b306336c741fbb82c5551fd0c547bd047b4622fb2f24bb9b97fd",
-      "byte_count": 12928
+      "semantic_owner": "Architecture",
+      "source_path": "specs/json/architecture/schema/v0/schema.json",
+      "sha256": "c879a1e59833d55999dace0514a09c80981b68b871f38138ba3770cc35573545",
+      "byte_count": 5235
     },
     {
-      "schema_id": "https://projectkoios.com/schemas/policies/code/python-test-0.1.0.json",
-      "contract_id": "projectkoios.arch.python-test-policy",
+      "schema_id": "https://projectkoios.com/specs/json/policy/schema/v0/schema.json",
+      "contract_id": "projectkoios.policy.document",
       "version": "0.1.0",
-      "semantic_owner": "ARCH",
-      "source_path": "docs/policies/code/python_test.schema.json",
-      "sha256": "be942e13481e653f7bc87045ed5858687b6dc1170a23bedff2b82a27ff2b1e06",
-      "byte_count": 8641
+      "semantic_owner": "Policy",
+      "source_path": "specs/json/policy/schema/v0/schema.json",
+      "sha256": "eec570077ff8e93ba02b2932b2c133f272e76a1aa44ac5c6989bccce2cc70c67",
+      "byte_count": 7569
+    },
+    {
+      "schema_id": "https://projectkoios.com/specs/json/document-families/schema/v0/schema.json",
+      "contract_id": "projectkoios.architecture.document-families",
+      "version": "0.1.0",
+      "semantic_owner": "Architecture",
+      "source_path": "specs/json/document-families/schema/v0/schema.json",
+      "sha256": "677810fc986581ee2b1f85f6c504d27da5fe3e3221b58a09479a4d14a05bab6d",
+      "byte_count": 1555
     },
     {
       "schema_id": "https://projectkoios.com/schemas/arch/python-test-declaration/0.1.0.schema.json",
       "contract_id": "projectkoios.arch.python-test-declaration",
       "version": "0.1.0",
-      "semantic_owner": "ARCH",
+      "semantic_owner": "Architecture",
       "source_path": "schemas/arch/python-test-declaration/0.1.0.schema.json",
       "sha256": "9b0a9f32f9bd55b7e71a67d8e39dbacf9353919056cdf29693e0f66aa8c96d75",
       "byte_count": 21134
     },
     {
-      "schema_id": "https://projectkoios.com/schemas/dev/development-task/0.1.0.schema.json",
-      "contract_id": "projectkoios.dev.development-task",
+      "schema_id": "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json",
+      "contract_id": "projectkoios.tasks.document",
       "version": "0.1.0",
-      "semantic_owner": "DEV",
-      "source_path": "schemas/dev/development-task/0.1.0.schema.json",
-      "sha256": "1f3adaa79254274a86a017ba46c9363d1aca69de116bd323f1ba494e30a6fc0b",
-      "byte_count": 6871
+      "semantic_owner": "Tasks",
+      "source_path": "specs/json/tasks/schema/v0/schema.json",
+      "sha256": "88307415e0b14149c3caa7c9c7ca7e2d92f9cf4a45cd800199c8cc2ae90cb533",
+      "byte_count": 6852
     }
   ]
 }
