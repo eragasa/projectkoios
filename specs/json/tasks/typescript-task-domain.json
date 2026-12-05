@@ -3,7 +3,7 @@
   "schema_version": 1,
   "document_id": "projectkoios.tasks.typescript-task-domain",
   "document_version": "0.1.0",
-  "status": "Draft",
+  "status": "Accepted",
   "title": "Establish the TypeScript task domain",
   "purpose": "Implement and verify a bounded TypeScript mirror of the current Project Koios task semantic model so owner repositories consume one authoritative task-domain implementation rather than reconstructing task invariants independently.",
   "source_materials": [

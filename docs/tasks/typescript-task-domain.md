@@ -8,8 +8,8 @@
 
 - Task document ID: `projectkoios.tasks.typescript-task-domain`
 - Document version: `0.1.0`
-- Status: **Draft**
-- Source SHA-256: `ac307b0e69b3d92afe069b143e628c9b016fcc2c3ceff0ca65c2c6e10edb48e1`
+- Status: **Accepted**
+- Source SHA-256: `778471b9239824663e8583a09e45d646f2dd68919a00bfc074506c91b6cdb2e1`
 
 ## Purpose
 
