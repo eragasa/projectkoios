@@ -9,18 +9,18 @@
 - Architecture ID: `projectkoios.architecture.repository.base.repository-worktree`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `bcc4e1a9a9fba0be67c7961dbf709f291fde32b104d8b3c5602ffc04c85cf09f`
+- Source SHA-256: `808ef816d29b5ccbe771e124b4e5635c109c1510ed51ad36ac03aa946fa613a7`
 
 ## Current contract
 
-`RepositoryWorktree` is a frozen, slotted `DataObjectModel` representing one local checkout of a logical `Repository`.
+`RepositoryWorktree` is a frozen, slotted Python `DataObjectModel` and a runtime-frozen TypeScript class representing one local checkout of a logical `Repository`.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `repository` | `Repository` | Composed logical repository identity. |
-| `root` | `Path` | Local worktree root supplied by the owning boundary. |
+| `root` | `Path` / `string` | Local worktree root supplied by the owning boundary. |
 
-The class composes `Repository`; it does not inherit from it. This preserves the one-to-many relationship in which distinct local roots can share one repository identity. The record retains the supplied `Path` exactly and performs no filesystem access, canonicalization, `.git` inspection, branch discovery, or permission inference.
+The class composes `Repository`; it does not inherit from it. This preserves the one-to-many relationship in which distinct local roots can share one repository identity. Python retains the supplied `Path` exactly; TypeScript retains the supplied path string exactly. Neither implementation performs filesystem access, canonicalization, `.git` inspection, branch discovery, or permission inference.
 
 ## Compatibility boundary
 
@@ -31,6 +31,7 @@ The class composes `Repository`; it does not inherit from it. This preserves the
 ## Evidence
 
 - `tests/projectkoios/repository/base/test__RepositoryWorktree.py` verifies composition, shared repository identity, exact local roots, immutability, slots, and canonical and compatibility exports.
+- `tests/typescript/projectkoios/repository/base.test.ts` verifies composition, shared identity, exact path-string retention, and runtime freezing.
 
 ## Navigation
 
@@ -40,3 +41,4 @@ The class composes `Repository`; it does not inherit from it. This preserves the
 ## Source mapping
 
 - `src/python/projectkoios/repository/base.py`
+- `src/typescript/projectkoios/repository/base.ts`

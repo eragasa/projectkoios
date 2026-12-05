@@ -9,10 +9,15 @@ interface TypedRecordClass<RecordT extends BaseTypedRecord> {
 }
 
 export abstract class BaseTypedRecord {
-  public abstract toMapping(): SerializableMapping;
+  protected abstract mapping(): SerializableMapping;
+
+  public static fromMapping(values: SerializableMapping): BaseTypedRecord {
+    void values;
+    throw new Error("concrete records must implement fromMapping");
+  }
 
   public toDict(): SerializableMapping {
-    return this.toMapping();
+    return this.mapping();
   }
 
   public static fromDict<RecordT extends BaseTypedRecord>(

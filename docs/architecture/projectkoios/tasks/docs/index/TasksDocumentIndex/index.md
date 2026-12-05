@@ -9,13 +9,13 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.index.tasks-document-index`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `d463ee21492c03023f267edabacd478e13e4aea1601359f7c5bc5be7138f2af2`
+- Source SHA-256: `701bb5a35a31b6261388a6a0b29b0d94f4d67bce0065982f0bfdcd5339033e28`
 
 ## Current contract
 
 `TasksDocumentIndex` is a frozen `BaseDocument[TasksDocumentSection]` representing one complete authoritative Tasks source. It preserves the existing wire fields while owning document-local identity uniqueness, source-binding resolution, rooted decomposition, direct prerequisite validation, and a derived universal semantic section tree.
 
-Python inherits final typed-record operations over concrete `_mapping()` and `_from_mapping()` implementations. TypeScript inherits the corresponding fromDict(), toDict(), fromJson(), and toJson() pipeline over its fromMapping() and toMapping() hooks. Python `to_md()` and `to_tex()` render derived sections; exact source bytes, source-material file checking, provenance, containment, writing, and byte-current checks remain external.
+Python inherits final typed-record operations over concrete `_mapping()` and `_from_mapping()` implementations. TypeScript inherits the corresponding fromDict(), toDict(), fromJson(), and toJson() pipeline over its fromMapping() and protected mapping() hooks. Python `to_md()` and `to_tex()` render derived sections; exact source bytes, source-material file checking, provenance, containment, writing, and byte-current checks remain external.
 
 ## Inheritance
 

@@ -28,10 +28,10 @@ describe("TasksDocumentIndex", () => {
   it("round-trips the shared rooted-decomposition fixture", async () => {
     const values = await fixture("valid-rooted-decomposition.json");
 
-    const document = TasksDocumentIndex.fromMapping(values);
+    const document = TasksDocumentIndex.fromDict(values);
 
     expect(document.documentId).toBe("projectkoios.tasks.fixture");
-    expect(document.toMapping()).toEqual(values);
+    expect(document.toDict()).toEqual(values);
     expect(document.dependencyEdges).toEqual([]);
     expect(Object.isFrozen(document)).toBe(true);
   });
@@ -52,17 +52,17 @@ describe("TasksDocumentIndex", () => {
   it("accepts the shared direct output-to-input dependency fixture", async () => {
     const values = await fixture("valid-direct-dependency.json");
 
-    const document = TasksDocumentIndex.fromMapping(values);
+    const document = TasksDocumentIndex.fromDict(values);
 
     expect(document.dependencyEdges).toHaveLength(1);
-    expect(document.toMapping()).toEqual(values);
+    expect(document.toDict()).toEqual(values);
   });
 
   it("rejects unknown mapping fields", async () => {
     const values = await fixture("valid-rooted-decomposition.json");
     values.documentId = "projectkoios.tasks.not-snake-case";
 
-    expect(() => TasksDocumentIndex.fromMapping(values)).toThrow(
+    expect(() => TasksDocumentIndex.fromDict(values)).toThrow(
       "task document fields must be exact",
     );
   });
@@ -75,7 +75,7 @@ describe("TasksDocumentIndex", () => {
     const binding = mapping(bindings[0], "source binding");
     binding.source_id = "missing-source";
 
-    expect(() => TasksDocumentIndex.fromMapping(values)).toThrow(
+    expect(() => TasksDocumentIndex.fromDict(values)).toThrow(
       "must resolve to source_materials",
     );
   });
@@ -95,7 +95,7 @@ describe("TasksDocumentIndex", () => {
       task.task_id = identifier;
       edge.child_task_id = identifier;
 
-      expect(() => TasksDocumentIndex.fromMapping(values)).toThrow();
+      expect(() => TasksDocumentIndex.fromDict(values)).toThrow();
     }
   });
 
@@ -106,7 +106,7 @@ describe("TasksDocumentIndex", () => {
     duplicate.contribution = "Different prose for the same endpoints.";
     edges.push(duplicate);
 
-    expect(() => TasksDocumentIndex.fromMapping(values)).toThrow(
+    expect(() => TasksDocumentIndex.fromDict(values)).toThrow(
       "decomposition endpoint pairs must be unique",
     );
   });
@@ -120,7 +120,7 @@ describe("TasksDocumentIndex", () => {
       contribution: "Introduces a prohibited cycle.",
     });
 
-    expect(() => TasksDocumentIndex.fromMapping(values)).toThrow(
+    expect(() => TasksDocumentIndex.fromDict(values)).toThrow(
       "decomposition graph must be acyclic",
     );
   });
@@ -132,7 +132,7 @@ describe("TasksDocumentIndex", () => {
     tasks.splice(2);
     edges.splice(1);
 
-    expect(() => TasksDocumentIndex.fromMapping(values)).toThrow(
+    expect(() => TasksDocumentIndex.fromDict(values)).toThrow(
       "at least two children",
     );
   });
@@ -143,7 +143,7 @@ describe("TasksDocumentIndex", () => {
     const edge = mapping(edges[0], "dependency edge");
     edge.prerequisite_output = "An undeclared output.";
 
-    expect(() => TasksDocumentIndex.fromMapping(values)).toThrow(
+    expect(() => TasksDocumentIndex.fromDict(values)).toThrow(
       "prerequisite_output must match task outputs",
     );
   });
@@ -155,7 +155,7 @@ describe("TasksDocumentIndex", () => {
     duplicate.rationale = "Different prose for the same endpoints.";
     edges.push(duplicate);
 
-    expect(() => TasksDocumentIndex.fromMapping(values)).toThrow(
+    expect(() => TasksDocumentIndex.fromDict(values)).toThrow(
       "dependency endpoint pairs must be unique",
     );
   });

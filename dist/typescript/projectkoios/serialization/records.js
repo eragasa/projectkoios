@@ -1,7 +1,11 @@
 import { TypedJsonMappingDeserializer, TypedJsonMappingSerializer, } from "./mapping_json.js";
 export class BaseTypedRecord {
+    static fromMapping(values) {
+        void values;
+        throw new Error("concrete records must implement fromMapping");
+    }
     toDict() {
-        return this.toMapping();
+        return this.mapping();
     }
     static fromDict(values) {
         if (!BaseTypedRecord.isMapping(values)) {

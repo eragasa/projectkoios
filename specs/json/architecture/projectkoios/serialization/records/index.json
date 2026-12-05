@@ -8,7 +8,7 @@
   "sections": [
     {
       "title": "Current responsibility",
-      "blocks": [{"type": "paragraph", "text": "The module owns the typed-mapping and canonical-JSON operations shared by immutable records. Concrete records retain ownership of field inventory, enum conversion, reconstruction, and correlated domain invariants. The TypeScript base reuses each concrete class's `fromMapping()` and `toMapping()` hooks to supply `fromDict()`, `toDict()`, `fromJson()`, and `toJson()`."}],
+      "blocks": [{"type": "paragraph", "text": "The module owns the typed-mapping and canonical-JSON operations shared by immutable records. Concrete records retain ownership of field inventory, enum conversion, reconstruction, and correlated domain invariants. The TypeScript base reuses each concrete class's `fromMapping()` and protected `mapping()` hooks to supply `fromDict()`, `toDict()`, `fromJson()`, and `toJson()`."}],
       "sections": []
     },
     {

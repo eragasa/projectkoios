@@ -652,7 +652,7 @@ export class TasksDocumentIndex extends BaseTypedRecord {
     });
   }
 
-  public toMapping(): JsonMapping {
+  protected mapping(): JsonMapping {
     return {
       $schema: this.schemaId,
       schema_version: this.schemaVersion,

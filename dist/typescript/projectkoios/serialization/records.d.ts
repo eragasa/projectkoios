@@ -3,7 +3,8 @@ interface TypedRecordClass<RecordT extends BaseTypedRecord> {
     fromMapping(values: SerializableMapping): RecordT;
 }
 export declare abstract class BaseTypedRecord {
-    abstract toMapping(): SerializableMapping;
+    protected abstract mapping(): SerializableMapping;
+    static fromMapping(values: SerializableMapping): BaseTypedRecord;
     toDict(): SerializableMapping;
     static fromDict<RecordT extends BaseTypedRecord>(this: TypedRecordClass<RecordT>, values: unknown): RecordT;
     toJson(): Uint8Array;

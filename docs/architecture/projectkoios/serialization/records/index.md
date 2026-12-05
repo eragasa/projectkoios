@@ -9,11 +9,11 @@
 - Architecture ID: `projectkoios.architecture.serialization.records`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `fd8254d9057142ca159031fa9c227df908b58aecb05f9e5f90b5598b6ce9c7fd`
+- Source SHA-256: `06f7ff88f38d3acef0032b80402ae33713a20ff7c85bd6a094b7f8c6aef1273d`
 
 ## Current responsibility
 
-The module owns the typed-mapping and canonical-JSON operations shared by immutable records. Concrete records retain ownership of field inventory, enum conversion, reconstruction, and correlated domain invariants. The TypeScript base reuses each concrete class's `fromMapping()` and `toMapping()` hooks to supply `fromDict()`, `toDict()`, `fromJson()`, and `toJson()`.
+The module owns the typed-mapping and canonical-JSON operations shared by immutable records. Concrete records retain ownership of field inventory, enum conversion, reconstruction, and correlated domain invariants. The TypeScript base reuses each concrete class's `fromMapping()` and protected `mapping()` hooks to supply `fromDict()`, `toDict()`, `fromJson()`, and `toJson()`.
 
 ## Public symbols
 

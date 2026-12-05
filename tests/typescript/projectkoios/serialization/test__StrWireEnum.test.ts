@@ -37,7 +37,7 @@ class ExampleProbeRecord extends BaseTypedRecord {
     return new ExampleProbeRecord(ExampleStrWireEnum.fromWire(wire));
   }
 
-  public toMapping(): SerializableMapping {
+  protected mapping(): SerializableMapping {
     return { probe: this.probe.toWire() };
   }
 }

@@ -126,7 +126,7 @@ export declare class TasksDocumentIndex extends BaseTypedRecord {
     readonly dependencyEdges: readonly TaskDependencyEdge[];
     constructor(values: TasksDocumentIndexValues);
     static fromMapping(values: unknown): TasksDocumentIndex;
-    toMapping(): JsonMapping;
+    protected mapping(): JsonMapping;
     private requireText;
     private requireUnique;
     private validateSourceBindings;

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.repository`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `b4b3735e0fc38891f1b091d7499f9d6fffe5e9e481415b9f7660dafc460aa507`
+- Source SHA-256: `5c27b6eb77df8771c4eb978641e3699c880dc53f6ce4771d628b0b35fe6c67b6`
 
 ## Current responsibility
 
@@ -43,11 +43,13 @@ flowchart TD
 
 - `src/python/projectkoios/repository/__init__.py`
 - `src/python/projectkoios/repository/base.py`
+- `src/typescript/projectkoios/repository/base.ts`
 - `src/python/projectkoios/repositories/models.py` compatibility re-exports
 
 ## Evidence mapping
 
 - `tests/projectkoios/repository/base/test__Repository.py`
 - `tests/projectkoios/repository/base/test__RepositoryWorktree.py`
+- `tests/typescript/projectkoios/repository/base.test.ts`
 - `projectkoios-bootstrap/python/src/projectkoios/bootstrap/integrations/git/repository/base.py`
 - `projectkoios-bootstrap/python/src/projectkoios/bootstrap/integrations/git/worktree/base.py`

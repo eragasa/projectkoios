@@ -492,7 +492,7 @@ export class TasksDocumentIndex extends BaseTypedRecord {
                 .map((value) => TaskDependencyEdge.fromMapping(value)),
         });
     }
-    toMapping() {
+    mapping() {
         return {
             $schema: this.schemaId,
             schema_version: this.schemaVersion,

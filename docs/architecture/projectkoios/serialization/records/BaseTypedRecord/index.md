@@ -9,11 +9,11 @@
 - Architecture ID: `projectkoios.architecture.serialization.records.base-typed-record`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `e991395c60d0cbcb84acbdd5dd6a7a0ef44a0a70473fa4b58692ffb1cdd4cbe9`
+- Source SHA-256: `d762a69e0481063f653194bd59bc83a1c3db8510c1b5210f22f154017192c9ba`
 
 ## Current contract
 
-Python `BaseTypedRecord` finalizes `to_dict()`, `from_dict()`, `to_json()`, and `from_json()` over concrete `_mapping()` and `_from_mapping()` hooks. TypeScript supplies the corresponding `toDict()`, `fromDict()`, `toJson()`, and `fromJson()` operations over concrete `toMapping()` and `fromMapping()` hooks. Concrete classes own exact fields, explicit enum conversion, and correlated domain invariants.
+Python `BaseTypedRecord` finalizes `to_dict()`, `from_dict()`, `to_json()`, and `from_json()` over concrete `_mapping()` and `_from_mapping()` hooks. TypeScript supplies the corresponding `toDict()`, `fromDict()`, `toJson()`, and `fromJson()` operations over concrete protected `mapping()` and static `fromMapping()` hooks. Concrete classes own exact fields, explicit enum conversion, and correlated domain invariants.
 
 The base validates only the mapping root and composes `TypedJsonMappingSerializer` and `TypedJsonMappingDeserializer`. It supplies no defaults, performs no filesystem effects, and does not infer a domain schema.
 
