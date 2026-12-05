@@ -114,6 +114,42 @@ def test__typescript_policy__requires_strict_typed_validation(
     assert "accessible role and label queries" in testing_policy
 
 
+def test__typescript_policy__reserves_mathematical_terminology(
+    repository_root: Path,
+) -> None:
+    code_policy: str = json.dumps(
+        _document(
+            repository_root=repository_root,
+            language="typescript",
+            name="code",
+        )
+    )
+
+    assert "Mathematical terminology in software names" in code_policy
+    for term in (
+        "projection",
+        "vector",
+        "tensor",
+        "kernel",
+        "manifold",
+        "orthogonal",
+        "scalar",
+    ):
+        assert term in code_policy
+    for alternative in (
+        "snapshot",
+        "view model",
+        "transport record",
+        "mapping",
+        "conversion",
+        "selection",
+        "transformation",
+    ):
+        assert alternative in code_policy
+    assert "does not create a distinct semantic boundary" in code_policy
+    assert "must not be used to avoid an ownership conflict" in code_policy
+
+
 def test__rust_policy__bounds_unsafe_and_compile_fail_testing(
     repository_root: Path,
 ) -> None:

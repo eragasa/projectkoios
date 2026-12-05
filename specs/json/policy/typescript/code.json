@@ -125,7 +125,7 @@
                 "Perform one named operation expressed by an exact request type and return one exact result type.",
                 "Own cross-object policy and operation-specific validation.",
                 "Receive stores, clocks, clients, configuration, and authority explicitly.",
-                "Retain an accurate semantic noun such as Composer, Processor, Reconciler, Executor, Validator, Detector, Projector, Coordinator, Assembler, Recognizer, Checker, or Ingester; `Actionizer` is an architecture role, not a mandatory suffix.",
+                "Retain an accurate semantic noun such as Composer, Processor, Reconciler, Executor, Validator, Detector, Coordinator, Assembler, Recognizer, Checker, or Ingester; `Actionizer` is an architecture role, not a mandatory suffix.",
                 "Do not use service-location globals, reflective discovery, hidden mutable state, or a generic registry that erases domain ownership."
               ]
             }
@@ -197,6 +197,26 @@
                 "Do not fragment a source mirror into class-per-file modules merely because that layout is common in some TypeScript projects. Fragmentation requires an explicit architecture change that applies to the authoritative source and every maintained mirror.",
                 "Keep private parsing, validation, and invariant collaborators in the mirrored owning module unless they have independent domain ownership or are genuinely shared across multiple modules.",
                 "When code is not a source mirror, use the smallest cohesive named module that preserves clear ownership; neither one-class-per-file nor multi-class modules are universal defaults."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Mathematical terminology in software names",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Mathematically loaded vocabulary carries established technical meaning and must not be used as ornamental or generic software terminology. This principle is language-independent even though it is recorded here in the current authoritative TypeScript policy."
+            },
+            {
+              "type": "bullet_list",
+              "items": [
+                "Use terms such as projection, vector, tensor, kernel, manifold, orthogonal, scalar, or similar mathematical vocabulary only when the represented object, operation, or algorithm genuinely has that established mathematical meaning.",
+                "The implementation contract, equations or algorithm, invariants, and mapped evidence must support the mathematical term; superficial resemblance, dimensional shape, or movement between software layers is insufficient.",
+                "For ordinary data, UI, serialization, application, or transport changes, choose a precise domain term such as snapshot, view, view model, transport record, mapping, conversion, selection, or transformation according to the actual responsibility.",
+                "Renaming a DTO, application shape, or transport record to `Projection` does not create a distinct semantic boundary and must not be used to avoid an ownership conflict, type-name collision, or required qualification.",
+                "The same restriction applies to related class and operation names such as `Projector`: use them only for genuine mathematical projection, not as generic mapping or presentation behavior."
               ]
             }
           ],

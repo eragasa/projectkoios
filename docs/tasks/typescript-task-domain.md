@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.typescript-task-domain`
 - Document version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `a22395a8e2688aa06e65b95ea907e3b89cd1a983eed38f2c867d017de04ee936`
+- Source SHA-256: `b6da180999584f2cc13a9383bd44f5727ddb208f34a720e4b20a9436f7e7a621`
 
 ## Purpose
 
@@ -28,7 +28,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | `task-document-schema` | specs/json/tasks/schema/v0/schema.json | `395241e4dcf85f8d8fe1329d38046dddc8c1710991832f1a2f39652e1bf3c2a8` | 6891 |
 | `task-semantics` | src/python/projectkoios/tasks/docs/index.py | `69a64055a5973613139a09945e1621f49ac4cf79b70aaa0a37b85d66bf2b4f00` | 46313 |
 | `task-validator` | src/python/projectkoios/tasks/docs/validator.py | `473d33e3df304eb1839a3f16c27dc4fea183afcbf7e14b1b9b84ff76ac4669e3` | 5117 |
-| `typescript-code-policy` | specs/json/policy/typescript/code.json | `d6786bc690809e14ce4829e66976013ddeb38b00e921cfc28afc9f8d79ec8b7c` | 22311 |
+| `typescript-code-policy` | specs/json/policy/typescript/code.json | `df6745ae5fe74440640a82a375cb6a91f90d78347b0bca62ffa016e4a9611f37` | 24090 |
 | `typescript-testing-policy` | specs/json/policy/typescript/testing.json | `30e9a336f53888157e201ac3336b2eefb2689136d68fb41001e36cfa123b0070` | 18534 |
 | `product-architecture` | specs/json/architecture/_system/product/index.json | `fef9f88f65d34e86d9c0d30597370e90563910c3af24d6213a846b47b8e11b2b` | 3808 |
 | `continuity-and-authorization-policy` | specs/json/policy/tasks/continuity-and-handoff.json | `20dd5223b59ca2fdde8a86ae2c9a87bef023069a6d5b568d386fde5bb90fb8a8` | 17104 |
