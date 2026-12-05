@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.typescript-task-domain`
 - Document version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `b6da180999584f2cc13a9383bd44f5727ddb208f34a720e4b20a9436f7e7a621`
+- Source SHA-256: `ac307b0e69b3d92afe069b143e628c9b016fcc2c3ceff0ca65c2c6e10edb48e1`
 
 ## Purpose
 
@@ -77,7 +77,7 @@ Provide one private commit-consumable TypeScript package that mirrors the canoni
 
 - A generic TypeScript serialization, document, data-object, or workflow framework.
 - TypeScript Markdown or LaTeX task rendering.
-- Bootstrap application transport or projection changes in this owner task.
+- Bootstrap application transport or task-view changes in this owner task.
 - Npm registry publication, release tagging, deployment, or compatibility migration machinery.
 
 ### `mirror-task-semantic-model` — Mirror the task semantic model

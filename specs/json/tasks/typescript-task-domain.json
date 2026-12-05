@@ -97,7 +97,7 @@
       "non_goals": [
         "A generic TypeScript serialization, document, data-object, or workflow framework.",
         "TypeScript Markdown or LaTeX task rendering.",
-        "Bootstrap application transport or projection changes in this owner task.",
+        "Bootstrap application transport or task-view changes in this owner task.",
         "Npm registry publication, release tagging, deployment, or compatibility migration machinery."
       ],
       "value": "cross-language-integrity",
