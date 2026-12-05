@@ -1,0 +1,14 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.tasks.docs",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Subpackage projectkoios.tasks.docs",
+  "sections": [
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The subpackage owns inherited semantic Tasks documents, immutable task-specific records, correlated identity and graph validation, exact requirements-source evidence, and deterministic one-way Markdown rendering. It does not schedule, dispatch, execute, track progress, or authorize task work."}], "sections": []},
+    {"title": "Module map", "blocks": [{"type": "table", "columns": ["Module", "Responsibility"], "rows": [["`index`", "Task-specific records and graph invariants plus `BaseDocument` and `DocumentSection` specializations."], ["`validator`", "Configured schema, semantic graph, and exact source-evidence validation."], ["`renderer`", "Exact-source provenance, output containment, checks, and writes around document-owned Markdown."]]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Tasks semantic documents](index/index.md)", "[Tasks validation](validator/index.md)", "[Tasks rendering](renderer/index.md)", "[Parent package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/tasks/docs/`"]}], "sections": []}
+  ]
+}

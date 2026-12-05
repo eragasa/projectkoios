@@ -1,0 +1,41 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.diagrams.mermaid-diagram",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class MermaidDiagram",
+  "sections": [
+    {
+      "title": "Current contract",
+      "blocks": [
+        {"type": "paragraph", "text": "`MermaidDiagram` is the concrete Mermaid implementation of abstract `Diagram`. It inherits the nonempty source invariant and implements deterministic Markdown and LaTeX source rendering without executing or validating Mermaid source."}
+      ],
+      "sections": []
+    },
+    {
+      "title": "Rendering behavior",
+      "blocks": [
+        {"type": "paragraph", "text": "`to_md()` delegates collision-safe fenced rendering to `CodeBlock` with the exact `mermaid` info string. `to_tex()` preserves the Mermaid source in a deterministic verbatim environment; it does not claim visual Mermaid rendering. Mermaid interpretation and layout remain the responsibility of a capable consumer."}
+      ],
+      "sections": []
+    },
+    {
+      "title": "Evidence",
+      "blocks": [
+        {"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__Diagram.py` covers nominal inheritance, source validation, exact Mermaid fencing, LaTeX verbatim rendering, and source preservation.", "Architecture and Policy renderer tests cover structured Mermaid diagram composition."]}
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[`Diagram`](../Diagram/index.md)", "[Package](../../index.md)"]}],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/diagrams.py`"]}],
+      "sections": []
+    }
+  ]
+}

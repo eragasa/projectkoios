@@ -1,0 +1,30 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.serialization.records",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.serialization.records",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [{"type": "paragraph", "text": "The module owns the final typed-mapping and canonical-JSON operations shared by immutable records. Concrete records retain ownership of field inventory, enum conversion, reconstruction, and correlated domain invariants."}],
+      "sections": []
+    },
+    {
+      "title": "Public symbols",
+      "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`BaseTypedRecord`", "Finalize dictionary and JSON boundaries while delegating concrete mapping and reconstruction."]]}],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [{"type": "bullet_list", "items": ["[`BaseTypedRecord`](BaseTypedRecord/index.md)", "[Parent package](../index.md)"]}],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/records.py`"]}],
+      "sections": []
+    }
+  ]
+}

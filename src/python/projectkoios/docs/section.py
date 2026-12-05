@@ -1,67 +1,98 @@
-"""Format-neutral recursive semantic document section."""
+"""Universal recursive semantic document sections."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from projectkoios.docs.base.section import BaseSection
+from projectkoios.base import DataObjectModel
+from projectkoios.docs.code import CodeBlock
+from projectkoios.docs.diagrams import MermaidDiagram
 from projectkoios.docs.equation import Equation
 from projectkoios.docs.inline_math import inline_equation_parts
+from projectkoios.docs.lists.bulleted import BulletedList
+from projectkoios.docs.lists.numbered import NumberedList
 from projectkoios.docs.paragraph import Paragraph
+from projectkoios.docs.tables import Table
 
 if TYPE_CHECKING:
     from projectkoios.docs.latex.section import TexSection
     from projectkoios.docs.md.section import MarkdownSection
 
-type SectionContent = Section | Paragraph | Equation
+
+type DocumentSectionContent = (
+    DocumentSection
+    | Paragraph
+    | Equation
+    | BulletedList
+    | NumberedList
+    | Table[str]
+    | CodeBlock
+    | MermaidDiagram
+)
 
 
 @dataclass(frozen=True, slots=True)
-class Section(BaseSection):
-    """Represent a titled ordered tree of semantic document blocks.
+class DocumentSection(DataObjectModel):
+    """Represent one universal recursive semantic document section.
 
     Parameters
     ----------
     title
-        Human-readable title. Inline equations may appear using balanced
+        Human-readable nonempty title. Inline equations may use balanced
         ``$...$`` delimiters.
     content
-        Ordered semantic blocks. A nested ``Section`` is a subsection at the
-        next rendering depth; ``Paragraph`` represents prose and inline
-        citations; ``Equation`` represents display mathematics.
+        Ordered optional semantic blocks. Supported values are nested document
+        sections, paragraphs, equations, bullet lists, numbered lists, tables,
+        source-code blocks, and Mermaid diagrams.
 
     Notes
     -----
-    ``Section`` contains no Markdown or LaTeX state. Format-specific
-    specializations are produced by :meth:`to_md` and :meth:`to_tex`.
+    A concrete document family may specialize this class and impose stricter
+    content requirements. Any universal component may be absent; absence is
+    represented by an empty immutable tuple rather than placeholder values.
     """
 
     title: str
-    content: tuple[SectionContent, ...] = ()
+    content: tuple[DocumentSectionContent, ...] = ()
 
     def __post_init__(self) -> None:
-        """Validate semantic title and content invariants.
+        """Validate the universal section title and content inventory.
 
         Raises
         ------
         TypeError
             ``content`` is not a built-in tuple or contains an unsupported
-            semantic block.
+            semantic component.
         ValueError
             ``title`` is empty or contains malformed inline-equation syntax.
         """
+
         if type(self.title) is not str or not self.title.strip():
             raise ValueError("section title must be a nonempty string")
         inline_equation_parts(self.title)
         if type(self.content) is not tuple:
             raise TypeError("section content must be a built-in tuple")
         if not all(
-            isinstance(item, (Section, Paragraph, Equation))
+            isinstance(
+                item,
+                (
+                    DocumentSection,
+                    Paragraph,
+                    Equation,
+                    BulletedList,
+                    NumberedList,
+                    Table,
+                    CodeBlock,
+                    MermaidDiagram,
+                ),
+            )
             for item in self.content
         ):
             raise TypeError(
-                "section content must contain Section, Paragraph, or Equation"
+                "section content must contain DocumentSection, Paragraph, "
+                "Equation, BulletedList, NumberedList, Table, CodeBlock, or "
+                "MermaidDiagram"
             )
 
     def to_md(self, *, heading_level: int = 2) -> MarkdownSection:
@@ -70,20 +101,15 @@ class Section(BaseSection):
         Parameters
         ----------
         heading_level
-            Markdown heading level assigned to this section. Nested sections
-            increment the level during rendering.
+            Positive Markdown heading level assigned to this section. Nested
+            sections increment the level during rendering.
 
         Returns
         -------
         MarkdownSection
-            Immutable Markdown specialization retaining the same semantic
-            title and ordered content.
-
-        Raises
-        ------
-        ValueError
-            ``heading_level`` is not a positive built-in integer.
+            Immutable Markdown specialization retaining the semantic tree.
         """
+
         from projectkoios.docs.md.section import MarkdownSection
 
         return MarkdownSection(
@@ -98,20 +124,15 @@ class Section(BaseSection):
         Parameters
         ----------
         section_level
-            Zero-based LaTeX sectioning level assigned to this section.
-            Nested sections increment the level during rendering.
+            Nonnegative zero-based LaTeX sectioning level assigned to this
+            section. Nested sections increment the level during rendering.
 
         Returns
         -------
         TexSection
-            Immutable LaTeX specialization retaining the same semantic title
-            and ordered content.
-
-        Raises
-        ------
-        ValueError
-            ``section_level`` is not a nonnegative built-in integer.
+            Immutable LaTeX specialization retaining the semantic tree.
         """
+
         from projectkoios.docs.latex.section import TexSection
 
         return TexSection(

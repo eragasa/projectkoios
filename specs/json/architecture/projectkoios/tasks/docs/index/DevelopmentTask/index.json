@@ -1,0 +1,30 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.tasks.docs.index.development-task",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class DevelopmentTask",
+  "sections": [
+    {
+      "title": "Current contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "DevelopmentTask is a frozen, slotted non-executable task node. Its manually chosen task_id is a stable lowercase semantic slug scoped to one task document and does not encode sequence, status, repository, depth, or execution order."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Boundary",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": ["Tasks represent objective, bounded inputs and outputs, changes, acceptance, non-goals, value, estimate, and evidence bindings.", "A task record does not schedule work or grant authorization.", "Human review decides whether the identifier and scope are meaningful."]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

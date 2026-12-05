@@ -11,17 +11,17 @@ authority.
 
 Contract identity, pre-release versioning, lifecycle, compatibility, and
 conformance follow the
-[`contract governance policy`](../policies/contracts.md). Task and recovery
-authority follow the
-[`task and recovery policy`](../policies/task-and-recovery-records.md).
+[`contract governance policy`](../policies/contracts.md). Task continuity and
+handoff authority follow the
+[`task continuity and handoff policy`](../policy/tasks/continuity-and-handoff.md).
 
 | Contract ID | Owner | Current authoritative document | Architecture | Parent roadmap | Accepted baseline |
 |---|---|---|---|---|---|
-| `projectkoios.arch.python-test-declaration` | `projectkoios` | [`python-test-declaration.md`](python-test-declaration.md) | [Architecture v0](../architecture/v0/index.md) | None | None |
-| `projectkoios.references.candidate-manifest` | `projectkoios-references` | [`reference-evidence.md`](https://github.com/eragasa/projectkoios-references/blob/master/docs/contracts/reference-evidence.md#contract-metadata-candidate-manifest) | [Long-form authoring](../architecture/v0/index.md#evidence-grounded-long-form-authoring) | [`RAG-ROADMAP-01`](https://github.com/eragasa/projectkoios/issues/2) | None |
-| `projectkoios.references.claim-locator` | `projectkoios-references` | [`reference-evidence.md`](https://github.com/eragasa/projectkoios-references/blob/master/docs/contracts/reference-evidence.md#contract-metadata-claim-locator) | [Long-form authoring](../architecture/v0/index.md#evidence-grounded-long-form-authoring) | [`RAG-ROADMAP-01`](https://github.com/eragasa/projectkoios/issues/2) | None |
-| `projectkoios.search.evidence-unit` | `projectkoios-search` | [`retrieval-evidence.md`](https://github.com/eragasa/projectkoios-search/blob/master/docs/contracts/retrieval-evidence.md#contract-metadata-evidence-unit) | [Long-form authoring](../architecture/v0/index.md#evidence-grounded-long-form-authoring) | [`RAG-ROADMAP-01`](https://github.com/eragasa/projectkoios/issues/2) | None |
-| `projectkoios.search.evidence-bundle` | `projectkoios-search` | [`retrieval-evidence.md`](https://github.com/eragasa/projectkoios-search/blob/master/docs/contracts/retrieval-evidence.md#contract-metadata-evidence-bundle) | [Long-form authoring](../architecture/v0/index.md#evidence-grounded-long-form-authoring) | [`RAG-ROADMAP-01`](https://github.com/eragasa/projectkoios/issues/2) | None |
+| `projectkoios.arch.python-test-declaration` | `projectkoios` | [`python-test-declaration.md`](python-test-declaration.md) | [Product architecture](../architecture/_system/product/index.md) | None | None |
+| `projectkoios.references.candidate-manifest` | `projectkoios-references` | [`reference-evidence.md`](https://github.com/eragasa/projectkoios-references/blob/master/docs/contracts/reference-evidence.md#contract-metadata-candidate-manifest) | [Long-form authoring](../architecture/_system/product/index.md#evidence-grounded-long-form-authoring) | [`RAG-ROADMAP-01`](https://github.com/eragasa/projectkoios/issues/2) | None |
+| `projectkoios.references.claim-locator` | `projectkoios-references` | [`reference-evidence.md`](https://github.com/eragasa/projectkoios-references/blob/master/docs/contracts/reference-evidence.md#contract-metadata-claim-locator) | [Long-form authoring](../architecture/_system/product/index.md#evidence-grounded-long-form-authoring) | [`RAG-ROADMAP-01`](https://github.com/eragasa/projectkoios/issues/2) | None |
+| `projectkoios.search.evidence-unit` | `projectkoios-search` | [`retrieval-evidence.md`](https://github.com/eragasa/projectkoios-search/blob/master/docs/contracts/retrieval-evidence.md#contract-metadata-evidence-unit) | [Long-form authoring](../architecture/_system/product/index.md#evidence-grounded-long-form-authoring) | [`RAG-ROADMAP-01`](https://github.com/eragasa/projectkoios/issues/2) | None |
+| `projectkoios.search.evidence-bundle` | `projectkoios-search` | [`retrieval-evidence.md`](https://github.com/eragasa/projectkoios-search/blob/master/docs/contracts/retrieval-evidence.md#contract-metadata-evidence-bundle) | [Long-form authoring](../architecture/_system/product/index.md#evidence-grounded-long-form-authoring) | [`RAG-ROADMAP-01`](https://github.com/eragasa/projectkoios/issues/2) | None |
 | `projectkoios.workflow.core` | `projectkoios-workflow` | [`workflow-core.md`](https://github.com/eragasa/projectkoios-workflow/blob/master/docs/contracts/workflow-core.md#contract-metadata) | Pending focused current architecture | [`WORKFLOW-TRANSFER-01`](https://github.com/eragasa/projectkoios/issues/1) | None |
 
 Default-branch links locate the current proposal. Only an exact commit link in

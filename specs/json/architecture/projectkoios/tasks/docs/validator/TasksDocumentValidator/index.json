@@ -1,0 +1,30 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.tasks.docs.validator.tasks-document-validator",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class TasksDocumentValidator",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "TasksDocumentValidator consumes the configured Tasks family, validates one selected JSON source against the local pinned schema, reconstructs TasksDocumentIndex, and verifies every requirements source against exact contained repository bytes."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Validation boundary",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": ["Inputs are regular non-symlinked files within the shared JSON byte bound.", "Schema and semantic validation fail closed before rendering.", "Source material paths remain repository-relative and contained.", "Declared source hashes and byte counts must match current exact bytes."]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

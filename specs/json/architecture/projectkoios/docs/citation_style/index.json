@@ -1,0 +1,13 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.citation-style",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.docs.citation_style",
+  "sections": [
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module defines exact built-in string wire identities for supported human-readable citation styles."}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`CitationStyle`](CitationStyle/index.md)", "[Parent package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/citation_style.py`"]}], "sections": []}
+  ]
+}

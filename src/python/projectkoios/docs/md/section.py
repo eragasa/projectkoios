@@ -4,24 +4,31 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from projectkoios.docs.base.bibliography import BaseBibliography
+from projectkoios.docs.bibliography import Bibliography
 from projectkoios.docs.citation_style import CitationStyle
+from projectkoios.docs.code import CodeBlock
+from projectkoios.docs.diagrams import MermaidDiagram
 from projectkoios.docs.equation import Equation
+from projectkoios.docs.lists.bulleted import BulletedList
+from projectkoios.docs.lists.numbered import NumberedList
 from projectkoios.docs.paragraph import Paragraph
-from projectkoios.docs.section import Section
+from projectkoios.docs.section import DocumentSection
+from projectkoios.docs.tables import Table
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
-class MarkdownSection(Section):
+class MarkdownSection(DocumentSection):
     """Represent a semantic section specialized for Markdown output.
 
     Parameters
     ----------
     title
-        Human-readable section title inherited from :class:`Section`.
+        Human-readable section title inherited from
+        :class:`DocumentSection`.
     content
-        Ordered semantic blocks inherited from :class:`Section`. Nested
-        ``Section`` values become subsections according to their depth.
+        Ordered semantic blocks inherited from :class:`DocumentSection`.
+        Nested ``DocumentSection`` values become subsections according to
+        their depth.
     heading_level
         Markdown heading level assigned to this section. Nested sections
         increment the level, with rendered headings capped at level six.
@@ -42,14 +49,14 @@ class MarkdownSection(Section):
         ValueError
             ``heading_level`` is not a positive built-in integer.
         """
-        Section.__post_init__(self)
+        DocumentSection.__post_init__(self)
         if type(self.heading_level) is not int or self.heading_level < 1:
             raise ValueError("heading_level must be a positive integer")
 
     def render(
         self,
         *,
-        bibliography: BaseBibliography | None = None,
+        bibliography: Bibliography | None = None,
         citation_style: CitationStyle = CitationStyle.IEEE,
     ) -> str:
         """Render this section tree as deterministic Markdown text.
@@ -88,15 +95,15 @@ class MarkdownSection(Section):
     def _render(
         self,
         *,
-        section: Section,
+        section: DocumentSection,
         heading_level: int,
-        bibliography: BaseBibliography | None,
+        bibliography: Bibliography | None,
         citation_style: CitationStyle,
     ) -> str:
         heading = "#" * min(heading_level, 6)
         blocks = [f"{heading} {section.title.strip()}"]
         for item in section.content:
-            if isinstance(item, Section):
+            if isinstance(item, DocumentSection):
                 blocks.append(
                     self._render(
                         section=item,
@@ -112,7 +119,19 @@ class MarkdownSection(Section):
                         citation_style=citation_style,
                     ).rstrip()
                 )
-            else:
-                assert isinstance(item, Equation)
+            elif isinstance(item, Equation):
                 blocks.append(item.to_md().rstrip())
+            elif isinstance(item, BulletedList | NumberedList):
+                blocks.append(
+                    item.to_md(
+                        bibliography=bibliography,
+                        citation_style=citation_style,
+                    ).rstrip()
+                )
+            elif isinstance(item, Table):
+                blocks.append(item.to_md().rstrip())
+            elif isinstance(item, CodeBlock | MermaidDiagram):
+                blocks.append(item.to_md().rstrip())
+            else:
+                raise TypeError("unsupported document section content")
         return "\n\n".join(blocks) + "\n"

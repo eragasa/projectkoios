@@ -1,0 +1,14 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.serialization.records.base-typed-record",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class BaseTypedRecord",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`BaseTypedRecord` is an abstract boundary that finalizes `to_dict()`, `from_dict()`, `to_json()`, and `from_json()` for one immutable typed record. Concrete classes implement `_mapping()` and polymorphic `_from_mapping()` to own exact fields, explicit enum conversion, and correlated domain invariants."}, {"type": "paragraph", "text": "The base validates only the mapping root and composes `TypedJsonMappingSerializer` and `TypedJsonMappingDeserializer`. It supplies no defaults, performs no filesystem effects, and does not infer a domain schema."}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/serialization/test__StrWireEnum.py` covers dictionary and JSON round trips with explicit enum conversion.", "`tests/projectkoios/policy/docs/test__PolicyDocumentIndex.py` and `tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py` cover production record compositions and reconstruction failures."]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/records.py`"]}], "sections": []}
+  ]
+}

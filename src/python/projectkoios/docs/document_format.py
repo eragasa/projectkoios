@@ -6,7 +6,7 @@ from projectkoios.serialization.enums import StrWireEnum
 
 
 class DocumentFormat(StrWireEnum):
-    """Select one exact semantic-document projection."""
+    """Select one exact semantic-document output format."""
 
     JSON = "json"
     MARKDOWN = "markdown"

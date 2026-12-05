@@ -1,0 +1,30 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.serialization.lists",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.serialization.lists",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [{"type": "paragraph", "text": "The module owns the immutable ordered-list primitive shared by structured records and documents. It preserves exact item order and requires an exact built-in tuple at construction."}],
+      "sections": []
+    },
+    {
+      "title": "Public symbols",
+      "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`DataList`", "Immutable generic `Sequence` backed by an exact tuple of items."]]}],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [{"type": "bullet_list", "items": ["[`DataList`](DataList/index.md)", "[Parent package](../index.md)"]}],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/lists.py`"]}],
+      "sections": []
+    }
+  ]
+}

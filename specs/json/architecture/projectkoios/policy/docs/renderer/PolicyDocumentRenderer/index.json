@@ -1,0 +1,14 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.policy.docs.renderer.policy-document-renderer",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class PolicyDocumentRenderer",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`PolicyDocumentRenderer` consumes one existing validator, delegates semantic Markdown to `PolicyDocumentIndex` or `PolicyDocumentCollection`, and adds generated-file provenance, source links and commands, family identity metadata, and SHA-256 of exact authoritative bytes."}], "sections": []},
+    {"title": "Filesystem boundary", "blocks": [{"type": "bullet_list", "items": ["Derived output must remain beneath the repository `docs` tree.", "`write()` creates parent directories and writes exact rendered bytes.", "`check()` accepts only a regular non-symlinked byte-identical output.", "The renderer grants no policy acceptance, release, or publication authority."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/policy/docs/test__PolicyDocumentRenderer.py` verifies every configured leaf and collection output remains byte-current.", "Leaf and collection model tests cover semantic Markdown and LaTeX delegated by this renderer."]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/policy/docs/renderer.py`"]}], "sections": []}
+  ]
+}

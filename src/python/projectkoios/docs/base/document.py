@@ -3,15 +3,19 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Self
 
 from projectkoios.base import DataObjectModel
-from projectkoios.docs.base.bibliography import BaseBibliography
-from projectkoios.docs.base.section import BaseSection
+from projectkoios.docs.bibliography import Bibliography
+from projectkoios.docs.section import DocumentSection
+from projectkoios.serialization.records import BaseTypedRecord
 
 
-class BaseDocument(DataObjectModel, ABC):
-    """Define complete semantic state and deterministic document projections.
+class BaseDocument[SectionT: DocumentSection](
+    DataObjectModel,
+    BaseTypedRecord,
+    ABC,
+):
+    """Define complete semantic state and deterministic document rendering.
 
     Attributes
     ----------
@@ -20,61 +24,27 @@ class BaseDocument(DataObjectModel, ABC):
     title
         Human-readable document title.
     author
-        Human-readable document author.
+        Optional human-readable document author.
     sections
-        Ordered top-level semantic sections.
+        Ordered optional top-level semantic sections specialized by the
+        concrete document family.
     bibliography
         Optional semantic bibliography used to resolve inline citations and
-        produce bibliography projections.
+        produce bibliography renderings.
 
     Notes
     -----
-    Implementations own semantic projections but do not own filesystem access.
-    Encoding and atomic persistence remain writer responsibilities.
+    Implementations own semantic rendering but do not own filesystem access.
+    Encoding and persistence remain separate operation responsibilities.
     """
 
     __slots__ = ()
 
     document_id: str
     title: str
-    author: str
-    sections: tuple[BaseSection, ...]
-    bibliography: BaseBibliography | None
-
-    @abstractmethod
-    def to_json(self) -> bytes:
-        """Serialize the complete semantic document to canonical JSON.
-
-        Returns
-        -------
-        bytes
-            UTF-8 canonical JSON ending in exactly one newline.
-        """
-
-    @classmethod
-    @abstractmethod
-    def from_json(cls, wire: bytes) -> Self:
-        """Reconstruct a complete semantic document from canonical JSON.
-
-        Parameters
-        ----------
-        wire
-            Canonical JSON bytes produced by :meth:`to_json`.
-
-        Returns
-        -------
-        BaseDocument
-            Validated concrete document instance.
-
-        Raises
-        ------
-        TypeError
-            The root value or one of its represented fields has an invalid
-            runtime type.
-        ValueError
-            JSON syntax, schema identity, field identity, or a semantic
-            document invariant is invalid.
-        """
+    author: str | None
+    sections: tuple[SectionT, ...]
+    bibliography: Bibliography | None
 
     @abstractmethod
     def to_md(self) -> str:

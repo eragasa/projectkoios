@@ -1,0 +1,419 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/policy/schema/v0/schema.json",
+  "schema_version": 1,
+  "policy_id": "projectkoios.code.mojo",
+  "policy_version": "0.1.0",
+  "status": "Draft",
+  "title": "Project Koios Mojo code policy",
+  "sections": [
+    {
+      "title": "Purpose",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Define the default Mojo object model and implementation practices for Project Koios owner repositories. This policy mirrors the Python code policy where Mojo permits and adapts ownership, traits, parameterization, error values, packages, and the evolving Mojo toolchain to Mojo semantics."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Scope",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "New or materially changed production code in the named language within Project Koios owner repositories.",
+            "Architecture documents that classify language types by role.",
+            "Repository-local documentation, command-line, service, package, and scientific tooling implemented in the language."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Exclusions",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Automatic repository-wide taxonomy renames or style rewrites of existing code.",
+            "Scientific acceptance or correctness of domain algorithms.",
+            "Replacement of owner-repository validation commands.",
+            "A behavior-bearing universal object framework or required `BaseObject` runtime type.",
+            "Unannounced removal of existing public package APIs."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Precedence",
+      "blocks": [
+        {
+          "type": "numbered_list",
+          "items": [
+            "Accepted architecture and policy documents.",
+            "The owning repository's `AGENTS.md`, Mojo project configuration, and pinned toolchain.",
+            "This Project Koios Mojo code policy.",
+            "Pinned official Mojo language, standard-library, and tooling guidance referenced by this policy."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Object model",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The language-independent operation flow is `DataObjectActionRequest` to `DataObjectActionizer` to `DataObjectActionResult`. `BaseObject` is the architecture classification for struct-like represented state and function-like behavior; it is not a required runtime type or inheritance edge."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Public boundaries",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "`DataObject` is a role implemented by a value-semantic struct; no universal marker trait is required.",
+                "`DataObjectModel` is the immutable struct-like specialization used by requests and results.",
+                "`DataObjectActionRequest` represents complete operation intent.",
+                "`DataObjectActionResult` represents the immutable outcome of one exact request.",
+                "`DataObjectActionizer[Request, Result]` is a semantic trait or concrete operation struct whose `action` function accepts the exact request and returns the exact result or raises only as declared.",
+                "The owning package adds no registry, ambient discovery, persistence, rendering, or transport behavior to these boundaries."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "DataObject",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Represent complete domain state with explicit fields and value semantics.",
+                "Validate intrinsic field invariants at construction or parsing boundaries.",
+                "Expose cheap, deterministic invariant methods and derived values without external effects.",
+                "Do not own filesystem, network, process, clock, database, ambient discovery, mutable-global, rendering, or persistence effects."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "DataObjectActionRequest",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Represent complete operation intent, including every input, parameter, applicable model identity, and operation identity.",
+                "Derive request identity from represented intent rather than execution time, attempt number, or outcome.",
+                "Do not contain live clients, open resources, stores, clocks, dependency containers, mutable progress, retry state, or transport response fields."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "DataObjectActionizer",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Perform one named operation expressed by an exact request type and return one exact result type.",
+                "Own cross-object policy and operation-specific validation.",
+                "Receive stores, clocks, clients, configuration, and authority explicitly.",
+                "Retain an accurate semantic noun such as Composer, Processor, Reconciler, Executor, Validator, Detector, Projector, Coordinator, Assembler, Recognizer, Checker, or Ingester; `Actionizer` is a role, not a mandatory suffix.",
+                "Do not use ambient service location, reflective discovery, hidden mutable state, or a generic registry that erases domain ownership."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "DataObjectActionResult",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Bind the request, implementation or operation identity, configuration, model, output, and evidence identities that apply.",
+                "Represent expected domain failure with a closed outcome vocabulary rather than only unstructured error text.",
+                "State limitations without implying human or scientific acceptance.",
+                "Do not mutate the request or inputs and do not invent success values after an indeterminate or rejected operation."
+              ]
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "title": "Package entry points",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Package entry modules define small intentional APIs; they are not implementation modules or dumping grounds for every declaration below the package.",
+            "Keep implementation structs, traits, aliases, and functions in cohesive named modules even when an entry point re-exports them.",
+            "List intentional exports explicitly and avoid broad import or export aggregation.",
+            "Keep package APIs narrower than the combined implementation surface.",
+            "Before removing an existing public API, inventory consumers and make an explicit compatibility or breaking-release decision."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Mojo rules",
+      "blocks": [],
+      "sections": [
+        {
+          "title": "Base traits and semantic traits",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "A `base.mojo` module primarily defines traits or structs intended for specialization.",
+                "A trait that exists only as a specialization point is named `BaseTypeName`.",
+                "A trait with its own semantic role is named `TypeName`.",
+                "A concrete struct is named `TypeName`, including when it supports parameterized reuse.",
+                "Prefer small semantic traits and composition over broad inheritance-shaped abstractions."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Ownership and value semantics",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Choose owned values, immutable references, mutable references, and explicit transfers according to the operation contract.",
+                "Do not copy values merely to avoid understanding ownership; require `Copyable` only when copying is semantically correct and operationally acceptable.",
+                "Use explicit transfer behavior when an operation consumes a value and do not use a value after transfer.",
+                "Keep mutable aliases narrow and do not expose shared mutable state without a documented synchronization and invariant boundary.",
+                "Declare origin and lifetime relationships explicitly where inference would hide a public borrowing contract."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Helper ownership",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Private helper behavior belongs to the struct or concrete Actionizer that owns the invariant or action.",
+                "Do not accumulate unrelated module-level helpers or generic utility containers.",
+                "Behavior genuinely shared by multiple owners belongs to a narrowly named module, trait, or collaborator with one real responsibility.",
+                "A public module function is an intentional entry point or factory, not hidden implementation behavior."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Use of static methods",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "A static method MUST be a non-polymorphic alternative constructor.",
+                "A static method MUST return a complete, valid instance of its exact containing struct.",
+                "A static method MUST NOT bypass validation performed by `__init__`.",
+                "A static method MUST NOT depend on instance state or mutable global state.",
+                "A static alternative constructor MUST use a construction-oriented name such as `from_json` or `from_record`.",
+                "Subclass- or trait-aware construction MUST use an explicit factory abstraction rather than pretending a static method is polymorphic.",
+                "An alternative constructor MUST NOT have an empty implementation."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Constructors",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "A concrete `__init__` MUST initialize complete, valid instance state.",
+                "A concrete struct with no initialization work MUST use generated value semantics or omit a redundant custom initializer.",
+                "An empty initializer body is prohibited.",
+                "Construction MUST NOT perform hidden network, filesystem, process, database, or other externally observable effects.",
+                "Fallible parsing or external loading belongs in an explicit raising factory or Actionizer, not a misleading pure initializer."
+              ]
+            },
+            {
+              "type": "code",
+              "language": "mojo",
+              "source": "struct Repository:\n    var path: String\n\n    fn __init__(out self, path: String) raises:\n        if len(path) == 0:\n            raise Error(\"path must be nonempty\")\n        self.path = path^"
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Functions, errors, and parameterization",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Use `fn` for statically checked, performance-sensitive, or ownership-explicit boundaries and `def` only where its dynamic conveniences are intentionally required.",
+                "A function that can raise MUST declare `raises`; expected domain outcomes SHOULD use closed result values when callers need machine-readable distinctions.",
+                "Catch and translate errors only when adding stable domain context, preserving the original cause where the language and API permit.",
+                "Use traits to state compile-time requirements for parameterized code and keep constraints as narrow as the implementation needs.",
+                "Do not use metaprogramming or compile-time reflection to erase domain ownership or create implicit registries."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Foreign and unsafe boundaries",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Treat pointer operations, foreign-function interfaces, device memory, and unchecked indexing as explicit safety boundaries.",
+                "State ownership, lifetime, alignment, shape, initialization, aliasing, device, and synchronization requirements next to the boundary.",
+                "Encapsulate unsafe or unchecked operations behind the smallest practical validated API.",
+                "Test normal, boundary, and malformed inputs without claiming that tests prove memory safety or scientific correctness."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Prototype persistence",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Before an external, released, or irreplaceable durability boundary, maintain one current canonical representation and replace or regenerate it in place.",
+                "Do not create `V1`, `V2`, generation, schema-version, or migration machinery merely to preserve prototype history; Git preserves superseded prototype history.",
+                "Strict closed-shape validation, deterministic identities, and hashes still apply before durability.",
+                "Freeze the first numbered format only at an explicit durability boundary with versioning, compatibility, and migration policy."
+              ]
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "title": "Tooling profile",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Concern",
+            "Default"
+          ],
+          "rows": [
+            [
+              "Compilation",
+              "The pinned Mojo compiler and owner-maintained build command"
+            ],
+            [
+              "Formatting",
+              "The pinned Mojo formatter when available and authorized by the owner repository"
+            ],
+            [
+              "Testing",
+              "`TestSuite` discovery with owner-maintained `mojo run` commands"
+            ],
+            [
+              "Documentation",
+              "The owner repository's maintained documentation checks"
+            ],
+            [
+              "Toolchain",
+              "A repository-pinned Modular and Mojo version"
+            ]
+          ]
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Pin the Mojo toolchain because language and standard-library behavior continue to evolve.",
+            "Do not assume source compatibility across toolchain updates; review diagnostics, ownership behavior, and generated artifacts explicitly.",
+            "Keep CPU, accelerator, and platform support claims bounded to the tested owner configuration.",
+            "Do not add a CI workflow where the owner repository has not authorized one."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Official guidance",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Source",
+            "Use"
+          ],
+          "rows": [
+            [
+              "[Mojo Manual](https://docs.modular.com/mojo/manual/)",
+              "Language semantics and syntax"
+            ],
+            [
+              "[Mojo ownership](https://docs.modular.com/mojo/manual/values/ownership)",
+              "Ownership, borrowing, and transfer"
+            ],
+            [
+              "[Mojo traits](https://docs.modular.com/mojo/manual/traits)",
+              "Polymorphism and generic constraints"
+            ],
+            [
+              "[Mojo errors](https://docs.modular.com/mojo/manual/errors)",
+              "Raising and handling errors"
+            ],
+            [
+              "[Mojo testing](https://docs.modular.com/mojo/tools/testing)",
+              "Assertions and TestSuite discovery"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Official guidance informs this policy but does not override repository-owned architecture, policy, or maintained commands."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Validation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Run the owning repository's compile, format, test, documentation, and package checks that apply to the changed surface using its pinned Mojo toolchain.",
+            "Validate generated artifacts byte-for-byte against authoritative sources.",
+            "Reject compiler errors, ownership errors, failing tests, unexpected skips, stale generated output, and toolchain drift.",
+            "A passing Mojo toolchain establishes software conformance only; it does not establish numerical correctness, accelerator portability, scientific validation, release authority, publication authority, or human acceptance."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Deferred",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Repository-specific Modular version, accelerator targets, packaging, formatter, benchmarking, and numerical-library selection.",
+            "Migration of unchanged legacy Mojo code.",
+            "Cross-repository enforcement beyond each owner's maintained commands."
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

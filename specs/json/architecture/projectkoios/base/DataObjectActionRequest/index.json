@@ -1,0 +1,15 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.base.data-object-action-request",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class DataObjectActionRequest",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`DataObjectActionRequest` is the abstract immutable input classification for one data-object action. It inherits `DataObjectModel`; a concrete request record identifies the complete typed inputs required by its paired operation."}], "sections": []},
+    {"title": "Boundary", "blocks": [{"type": "bullet_list", "items": ["The request carries represented input values and parameters, not hidden runtime dependencies.", "Stores, clocks, clients, and similar operational collaborators remain explicit dependencies of the concrete actionizer rather than request state unless they are themselves represented domain input.", "The boundary does not authorize execution or imply workflow scheduling."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/base/test__DataObjectActionRequest.py` verifies the exact inheritance from `DataObjectModel` and one concrete frozen request."]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Parent package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/base.py`"]}], "sections": []}
+  ]
+}

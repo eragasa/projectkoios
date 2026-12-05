@@ -1,0 +1,35 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.diagrams.diagram",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class Diagram",
+  "sections": [
+    {
+      "title": "Current contract",
+      "blocks": [
+        {"type": "paragraph", "text": "`Diagram` is an abstract, frozen, slotted `DataObjectModel` containing nonempty source text independently of a concrete diagram notation. Semantic abstract naming retains `Diagram` rather than adding a `Base` prefix."},
+        {"type": "paragraph", "text": "Concrete notation classes implement `to_md()` and `to_tex()` and own their rendering envelopes. The abstract boundary does not execute, parse, validate, or select a notation."}
+      ],
+      "sections": []
+    },
+    {
+      "title": "Evidence",
+      "blocks": [
+        {"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__Diagram.py` verifies that `Diagram` is abstract, `MermaidDiagram` is its nominal subtype, and the shared source invariant applies to the concrete class."]}
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[`MermaidDiagram`](../MermaidDiagram/index.md)", "[Package](../../index.md)"]}],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/diagrams.py`"]}],
+      "sections": []
+    }
+  ]
+}

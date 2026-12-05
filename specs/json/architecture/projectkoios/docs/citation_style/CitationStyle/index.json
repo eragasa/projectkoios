@@ -1,0 +1,14 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.citation-style.citation-style",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class CitationStyle",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`CitationStyle` is a `StrWireEnum` selecting supported human-readable bibliography and inline-citation output. It does not alter semantic citation identities."}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["Bibliography and paragraph tests exercise IEEE and MLA selection through production rendering calls."]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Parent package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/citation_style.py`"]}], "sections": []}
+  ]
+}

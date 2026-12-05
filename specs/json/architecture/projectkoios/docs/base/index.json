@@ -1,0 +1,13 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.base",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Subpackage projectkoios.docs.base",
+  "sections": [
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The subpackage contains the specialization-only `BaseDocument` hierarchy boundary. Semantic document components such as sections, paragraphs, equations, citations, bibliographies, and tables use semantic names in the parent package rather than `Base` prefixes."}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Document base](document/index.md)", "[Parent package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/base/__init__.py`", "`src/python/projectkoios/docs/base/document.py`"]}], "sections": []}
+  ]
+}

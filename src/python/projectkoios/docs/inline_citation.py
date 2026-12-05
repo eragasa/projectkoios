@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from projectkoios.docs.base.inline_citation import BaseInlineCitation
+from projectkoios.base import DataObjectModel
 
 
 @dataclass(frozen=True, slots=True)
-class InlineCitation(BaseInlineCitation):
+class InlineCitation(DataObjectModel):
     """Reference one or more bibliography entries at an optional locator."""
 
     citation_keys: tuple[str, ...]

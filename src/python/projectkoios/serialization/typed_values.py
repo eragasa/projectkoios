@@ -34,7 +34,7 @@ _TAG = "__projectkoios_type__"
 class TypedJsonValueCodec:
     """Encode and decode the closed dependency-free Project Koios inventory.
 
-    Domain enums are intentionally not serialized implicitly. Owners project a
+    Domain enums are intentionally not serialized implicitly. Owners map a
     ``StrWireEnum`` with ``to_wire()`` and reconstruct it with ``from_wire()``.
     """
 

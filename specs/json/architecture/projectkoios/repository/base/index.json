@@ -1,0 +1,15 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.repository.base",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.repository.base",
+  "sections": [
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module defines immutable generic repository and worktree identities. Both are concrete `DataObjectModel` records that retain supplied identity values without filesystem access, Git commands, URL parsing, path normalization, or policy inference."}, {"type": "paragraph", "text": "A repository is path-free logical identity. A worktree composes that identity with one local root instead of inheriting from `Repository`, so multiple worktree values may refer to the same repository identity."}], "sections": []},
+    {"title": "Public symbols", "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`Repository`", "Identify one logical repository independently of any local checkout."], ["`RepositoryWorktree`", "Identify one local worktree by composing a repository identity with a root path."]]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`Repository`](Repository/index.md)", "[`RepositoryWorktree`](RepositoryWorktree/index.md)", "[Parent package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/repository/base.py`"]}], "sections": []},
+    {"title": "Evidence mapping", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/repository/base/test__Repository.py`", "`tests/projectkoios/repository/base/test__RepositoryWorktree.py`"]}], "sections": []}
+  ]
+}

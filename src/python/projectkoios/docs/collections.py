@@ -7,10 +7,13 @@ from dataclasses import dataclass
 from typing import overload
 
 from projectkoios.docs.base.document import BaseDocument
+from projectkoios.docs.section import DocumentSection
 
 
 @dataclass(frozen=True, slots=True)
-class DocumentCollection[DocumentT: BaseDocument](Sequence[DocumentT]):
+class DocumentCollection[
+    DocumentT: BaseDocument[DocumentSection]
+](Sequence[DocumentT]):
     """Provide ordered, identity-unique access to semantic documents."""
 
     documents: tuple[DocumentT, ...]

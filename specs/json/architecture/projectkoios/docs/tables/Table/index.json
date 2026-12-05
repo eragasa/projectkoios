@@ -1,0 +1,14 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.tables.table",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class Table",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`Table[ValueT]` is a frozen, slotted `DataObjectModel` and immutable `Sequence` of `TableRow[ValueT]` values. It contains a nonempty `DataList` of uniquely named columns and a `DataList` of rows. Every row width equals the column count; an empty row collection is valid."}, {"type": "paragraph", "text": "The table stores no presentation markers. It renders string-valued cells as deterministic Markdown and LaTeX with target-specific escaping."}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__Table.py` covers column and row order, typed cells, unique and nonempty columns, rectangular width, indexing, sequence length, and Markdown and LaTeX rendering."]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/tables.py`"]}], "sections": []}
+  ]
+}

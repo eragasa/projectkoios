@@ -1,12 +1,12 @@
-"""Contracts for semantic equation rendering models."""
+"""Class-owned contracts for semantic equation-rendering models.
+
+These routine software-verification tests establish the common rendering-model
+interface and inline syntax. They do not verify mathematical correctness.
+"""
 
 from __future__ import annotations
 
-from projectkoios.docs.base.equation import BaseEquation
-from projectkoios.docs.base.equation_rendering_model import (
-    BaseEquationRenderingModel,
-)
-from projectkoios.docs.equation import Equation
+from projectkoios.docs.equation_rendering_model import EquationRenderingModel
 from projectkoios.docs.latex.equation_rendering_model import (
     LatexEquationRenderingModel,
 )
@@ -15,31 +15,22 @@ from projectkoios.docs.md.equation_rendering_model import (
 )
 
 
-def test__Equation__uses_distinct_markdown_and_tex_rendering_models() -> None:
-    equation = Equation(
-        expression=r"E = mc^2",
-        label="eq:energy",
-        tag="1",
-    )
+class TestEquationRenderingModel:
+    """Own shared Markdown and LaTeX rendering-model evidence."""
 
-    assert isinstance(equation, BaseEquation)
-    assert equation.to_md() == (
-        "$$\nE = mc^2\n\\tag{1}\n\\label{eq:energy}\n$$\n"
-    )
-    assert equation.to_tex() == (
-        "\\begin{equation}\n"
-        "E = mc^2\n"
-        "\\tag{1}\n"
-        "\\label{eq:energy}\n"
-        "\\end{equation}\n"
-    )
+    def test__render_inline__supports_dollar_delimited_math(self) -> None:
+        """Render one inline expression through both output specializations.
 
+        Exact dollar-delimited strings are the independent syntax oracle.
+        Passing does not validate the represented expression mathematically.
+        """
 
-def test__EquationRenderingModel__renders_inline_dollar_math() -> None:
-    markdown = MarkdownEquationRenderingModel()
-    latex = LatexEquationRenderingModel()
+        markdown: MarkdownEquationRenderingModel = (
+            MarkdownEquationRenderingModel()
+        )
+        latex: LatexEquationRenderingModel = LatexEquationRenderingModel()
 
-    assert isinstance(markdown, BaseEquationRenderingModel)
-    assert isinstance(latex, BaseEquationRenderingModel)
-    assert markdown.render_inline(expression="k^2") == "$k^2$"
-    assert latex.render_inline(expression="k^2") == "$k^2$"
+        assert isinstance(markdown, EquationRenderingModel)
+        assert isinstance(latex, EquationRenderingModel)
+        assert markdown.render_inline(expression="k^2") == "$k^2$"
+        assert latex.render_inline(expression="k^2") == "$k^2$"

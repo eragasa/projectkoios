@@ -5,16 +5,16 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from projectkoios.docs.base.equation import BaseEquation
+from projectkoios.base import DataObjectModel
 
 if TYPE_CHECKING:
-    from projectkoios.docs.base.equation_rendering_model import (
-        BaseEquationRenderingModel,
+    from projectkoios.docs.equation_rendering_model import (
+        EquationRenderingModel,
     )
 
 
 @dataclass(frozen=True, slots=True)
-class Equation(BaseEquation):
+class Equation(DataObjectModel):
     """Represent one display equation with optional label and visible tag."""
 
     expression: str
@@ -30,7 +30,7 @@ class Equation(BaseEquation):
     def to_md(
         self,
         *,
-        rendering_model: BaseEquationRenderingModel | None = None,
+        rendering_model: EquationRenderingModel | None = None,
     ) -> str:
         """Render using the supplied or default Markdown equation model."""
         if rendering_model is None:
@@ -44,7 +44,7 @@ class Equation(BaseEquation):
     def to_tex(
         self,
         *,
-        rendering_model: BaseEquationRenderingModel | None = None,
+        rendering_model: EquationRenderingModel | None = None,
     ) -> str:
         """Render using the supplied or default TeX equation model."""
         if rendering_model is None:
@@ -55,8 +55,12 @@ class Equation(BaseEquation):
             rendering_model = LatexEquationRenderingModel()
         return rendering_model.render_equation(equation=self)
 
-    @staticmethod
-    def _validate_optional_text(*, name: str, value: str | None) -> None:
+    def _validate_optional_text(
+        self,
+        *,
+        name: str,
+        value: str | None,
+    ) -> None:
         if value is None:
             return
         if type(value) is not str or not value:

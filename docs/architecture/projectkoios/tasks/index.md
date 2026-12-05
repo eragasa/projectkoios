@@ -1,61 +1,46 @@
-# Subpackage `projectkoios.tasks`
+<!-- Generated from specs/json/architecture/projectkoios/tasks/index.json. -->
+
+# Subpackage projectkoios.tasks
+
+> **GENERATED MARKDOWN.**
+> [`specs/json/architecture/projectkoios/tasks/index.json`](../../../../specs/json/architecture/projectkoios/tasks/index.json) is authoritative.
+> Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/projectkoios/tasks/index.json --write`; do not edit it independently.
+
+- Architecture ID: `projectkoios.architecture.tasks`
+- Architecture version: `0.1.0`
+- Status: **Draft**
+- Source SHA-256: `a4bbc40a326ef943a95b5558da062506a7eab6f25ca4f4a2a5ba75791d8bf579`
 
 ## Current responsibility
 
-The subpackage defines immutable semantic task records and task-document
-associations. A task owns its complete canonical JSON reconstruction contract
-but does not perform work, authorize side effects, establish readiness, or own
-persistence.
+The subpackage owns the configured authoritative Tasks document family: immutable development-task records, explicit decomposition and dependency assertions, strict semantic validation, and deterministic Markdown rendering. Task records describe reviewed work structure without performing work, authorizing side effects, establishing readiness, or owning runtime persistence.
 
-`projectkoios.tasks` is not a control-plane or workflow runtime. Coordination
-belongs under `projectkoios.control`; future execution semantics belong under
-`projectkoios.workflow`. Package initializers do not aggregate or re-export task
-classes.
-
-## Public symbol map
-
-| Public symbol | Implementation behavior and invariants |
-| --- | --- |
-| `BaseTask` | Abstract `DataObjectModel` requiring concrete immutable task families to implement complete `to_json()` and `from_json()` reconstruction. Concrete classes own fields, schema identity, field validation, and correlated invariants. Canonical output ends in one newline. |
-| `BaseTaskDocument[TaskT]` | Abstract `BaseDocument` specialization declaring one `task_id` associated with the bounded `BaseTask` family. It stores identity only and deliberately does not embed a task object. |
+The concrete projectkoios.tasks.docs family validates and renders non-executable development-task records without inferring identifiers, decomposition, dependencies, priority, or execution order. Coordination and future execution semantics remain outside this package.
 
 ## Ownership boundary
 
 ```text
-BaseTask
-  -> semantic task state
-  -> complete canonical reconstruction
+authoritative Tasks JSON
+  -> TasksDocumentIndex.from_json()
+  -> immutable task, source, and edge records
+  -> derived TasksDocumentSection tree
+  -> semantic Markdown and LaTeX
+  -> TasksDocumentValidator
+  -> TasksDocumentRenderer provenance
+  -> deterministic generated Markdown
   -/> execution
   -/> side-effect authorization
-  -/> persistence
-
-BaseTaskDocument[TaskT]
-  -> ordinary BaseDocument contract
-  -> task_id association
-  -/> embedded TaskT instance
-  -/> task execution authority
+  -/> scheduling or dispatch
+  -/> CPN runtime semantics
 ```
-
-The `TaskT` parameter preserves the task-family relationship for type checking.
-Runtime state remains the stable task identity selected by the concrete
-task-document family. The base does not validate a universal identity format;
-that invariant belongs to the concrete family.
-
-## Test evidence
-
-| Test | Covered contracts |
-| --- | --- |
-| `tests/projectkoios/tasks/test__BaseTask.py::test__BaseTask__supports_object_owned_json_round_trip` | Concrete task-owned JSON mapping and complete round trip. |
-| `tests/projectkoios/tasks/test__BaseTaskDocument.py::test__BaseTaskDocument__keeps_only_a_typed_task_identity` | `BaseDocument` specialization, retained `task_id`, and absence of an embedded `task` object. |
 
 ## Navigation
 
-- [Module `base`](base/index.md)
-- [Module `document`](document/index.md)
+- [Tasks documents](docs/index.md)
 - [Parent package](../index.md)
 
-## Source mapping
+## Source and test mapping
 
-- `src/python/projectkoios/tasks/__init__.py`
-- `src/python/projectkoios/tasks/base.py`
-- `src/python/projectkoios/tasks/document.py`
+- `src/python/projectkoios/tasks/docs/`
+- `tests/projectkoios/tasks/docs/`
+- `specs/json/tasks/`

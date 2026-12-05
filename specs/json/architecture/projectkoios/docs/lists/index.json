@@ -1,0 +1,13 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.lists",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Subpackage projectkoios.docs.lists",
+  "sections": [
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The subpackage owns shared immutable paragraph-list state plus distinct non-ordinal and ordinal semantic list specializations. Both retain source order; only `NumberedList` assigns ordinal meaning to item positions."}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Shared list state](base/index.md)", "[Bulleted lists](bulleted/index.md)", "[Numbered lists](numbered/index.md)", "[Parent package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/lists/__init__.py`", "`src/python/projectkoios/docs/lists/base.py`", "`src/python/projectkoios/docs/lists/bulleted.py`", "`src/python/projectkoios/docs/lists/numbered.py`"]}], "sections": []}
+  ]
+}

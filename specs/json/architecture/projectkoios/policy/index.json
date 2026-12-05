@@ -1,0 +1,46 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.policy",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Subpackage projectkoios.policy",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The subpackage owns policy-specific semantic documents, source/rendered-output indexes, collections, strict validation, and Markdown rendering. It composes portable document and serialization values while thin tools provide command-line argument handling only."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[Policy document package](docs/index.md)",
+            "[Parent package](../index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`src/python/projectkoios/policy/__init__.py`",
+            "`src/python/projectkoios/policy/docs/`"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

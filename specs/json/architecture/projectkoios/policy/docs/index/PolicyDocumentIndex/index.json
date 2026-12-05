@@ -1,0 +1,15 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.policy.docs.index.policy-document-index",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class PolicyDocumentIndex",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`PolicyDocumentIndex` is a frozen `BaseDocument[PolicyDocumentSection]` representing one complete authoritative Policy leaf. Direct fields retain schema identity, schema version, policy identity, policy version, status, title, and nonempty recursive sections; `document_id` is the policy identity and optional universal author and bibliography values are absent."}, {"type": "paragraph", "text": "Inherited final typed-record operations use concrete `_mapping()` and `_from_mapping()` implementations to preserve the existing Policy wire schema exactly. `to_md()` and `to_tex()` delegate semantic behavior to universal document components; source bytes, routing, provenance, writing, and checking remain external."}], "sections": []},
+    {"title": "Inheritance", "blocks": [{"type": "code", "language": "text", "source": "BaseTypedRecord\n  -> BaseDocument[PolicyDocumentSection]\n       -> PolicyDocumentIndex\n\nDocumentSection\n  -> PolicyDocumentSection"}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/policy/docs/test__PolicyDocumentIndex.py` covers inheritance, every supported block type, recursion, exact mapping and JSON round trips, Markdown, and LaTeX.", "`tests/projectkoios/policy/docs/test__PolicyDocumentRenderer.py` covers byte-current generated mirrors for every configured Policy source."]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/policy/docs/index.py`"]}], "sections": []}
+  ]
+}

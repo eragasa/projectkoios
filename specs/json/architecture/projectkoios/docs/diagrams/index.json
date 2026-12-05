@@ -1,0 +1,15 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.diagrams",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.docs.diagrams",
+  "sections": [
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module owns the notation-independent semantic diagram boundary and the current concrete Mermaid implementation. A diagram preserves notation source without treating the represented value as executable code."}], "sections": []},
+    {"title": "Public symbols", "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`Diagram`", "Abstract semantic diagram with a shared nonempty source invariant."], ["`MermaidDiagram`", "Concrete Mermaid source with deterministic fenced Markdown rendering."]]}], "sections": []},
+    {"title": "Relationships", "blocks": [{"type": "diagram", "notation": "mermaid", "source": "classDiagram\n    class Diagram {\n        <<abstract>>\n        +source: str\n        +to_md() str\n    }\n    class MermaidDiagram {\n        +to_md() str\n    }\n    Diagram <|-- MermaidDiagram"}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`Diagram`](Diagram/index.md)", "[`MermaidDiagram`](MermaidDiagram/index.md)", "[Parent package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/diagrams.py`"]}], "sections": []}
+  ]
+}

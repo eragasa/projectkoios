@@ -1,0 +1,14 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.inline-citation.inline-citation",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class InlineCitation",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`InlineCitation` is the complete frozen semantic value; no separate base class exists. It retains a nonempty ordered tuple of unique citation keys and an optional nonempty single-line source locator without selecting a human-readable or LaTeX citation style."}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__InlineCitation.py` covers ordered identities, optional locators, and duplicate-key rejection."]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Parent package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/inline_citation.py`"]}], "sections": []}
+  ]
+}
