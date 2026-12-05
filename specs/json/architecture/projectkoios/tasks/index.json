@@ -19,7 +19,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The private @projectkoios/tasks TypeScript package source-mirrors the bounded task record and validator modules. Its ./docs export is browser-safe, its ./docs/validator export is Node-only, and neither export includes rendering, workflow, Bootstrap transport, release, or publication behavior."
+          "text": "The private @projectkoios/tasks TypeScript package source-mirrors the bounded task record and validator modules. Its ./docs export is browser-safe, its ./docs/validator export is Node-only, and neither export includes rendering, workflow, Bootstrap transport, release, or publication behavior. Deterministically generated JavaScript and declarations are committed as non-authoritative derived files so exact Git-commit consumers do not execute dependency lifecycle scripts."
         }
       ],
       "sections": []
@@ -67,7 +67,8 @@
             "`tsconfig.typescript.build.json`",
             "`tsconfig.typescript.json`",
             "`eslint.config.js`",
-            "`vitest.config.ts`"
+            "`vitest.config.ts`",
+            "`dist/typescript/projectkoios/tasks/docs/`"
           ]
         }
       ],

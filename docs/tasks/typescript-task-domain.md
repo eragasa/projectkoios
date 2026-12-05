@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.typescript-task-domain`
 - Document version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `c06d3aa8937949cd8c9dfff47bceb0f4d80e0b8ceacbbecd7619d152c83efb8f`
+- Source SHA-256: `a22395a8e2688aa06e65b95ea907e3b89cd1a983eed38f2c867d017de04ee936`
 
 ## Purpose
 
@@ -32,7 +32,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | `typescript-testing-policy` | specs/json/policy/typescript/testing.json | `30e9a336f53888157e201ac3336b2eefb2689136d68fb41001e36cfa123b0070` | 18534 |
 | `product-architecture` | specs/json/architecture/_system/product/index.json | `fef9f88f65d34e86d9c0d30597370e90563910c3af24d6213a846b47b8e11b2b` | 3808 |
 | `continuity-and-authorization-policy` | specs/json/policy/tasks/continuity-and-handoff.json | `20dd5223b59ca2fdde8a86ae2c9a87bef023069a6d5b568d386fde5bb90fb8a8` | 17104 |
-| `specialized-task-plan` | specs/json/tasks/development/task-specialization/index.json | `ccc6fac103784e44b396601a27ef6cb5593b921f7bd8c28f2a90b53374a4aad4` | 77997 |
+| `specialized-task-plan` | specs/json/tasks/development/task-specialization/index.json | `b10928db39c650b0714b4679dee140e64b497e42ba80806210db2a0ddff9827f` | 77997 |
 
 ## Tasks
 

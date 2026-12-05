@@ -12,7 +12,8 @@ build/
 node_modules/
 *.tgz
 develop-eggs/
-dist/
+dist/*
+!dist/typescript/
 downloads/
 eggs/
 .eggs/

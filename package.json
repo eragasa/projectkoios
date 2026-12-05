@@ -29,9 +29,9 @@
   "scripts": {
     "build": "rm -rf dist/typescript && tsc -p tsconfig.typescript.build.json",
     "lint": "eslint src/typescript tests/typescript",
-    "prepare": "npm run build",
     "test": "vitest run --config vitest.config.ts",
-    "typecheck": "tsc -p tsconfig.typescript.json --noEmit"
+    "typecheck": "tsc -p tsconfig.typescript.json --noEmit",
+    "verify:dist": "npm run build && git diff --exit-code -- dist/typescript && test -z \"$(git ls-files --others --exclude-standard dist/typescript)\""
   },
   "dependencies": {
     "ajv": "8.20.0",

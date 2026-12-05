@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `cc38069cade3905d8b8f4a40400f4b654b14dfb385f3e7440cc60375d398b4a6`
+- Source SHA-256: `32b716c5462c5efcd91b8101267178b291ea6af2df8bc140596566dff19b223f`
 
 ## Current responsibility
 
@@ -17,7 +17,7 @@ The subpackage owns the configured authoritative Tasks document family: immutabl
 
 The concrete projectkoios.tasks.docs family validates and renders non-executable development-task records without inferring identifiers, decomposition, dependencies, priority, or execution order. Coordination and future execution semantics remain outside this package.
 
-The private @projectkoios/tasks TypeScript package source-mirrors the bounded task record and validator modules. Its ./docs export is browser-safe, its ./docs/validator export is Node-only, and neither export includes rendering, workflow, Bootstrap transport, release, or publication behavior.
+The private @projectkoios/tasks TypeScript package source-mirrors the bounded task record and validator modules. Its ./docs export is browser-safe, its ./docs/validator export is Node-only, and neither export includes rendering, workflow, Bootstrap transport, release, or publication behavior. Deterministically generated JavaScript and declarations are committed as non-authoritative derived files so exact Git-commit consumers do not execute dependency lifecycle scripts.
 
 ## Ownership boundary
 
@@ -57,3 +57,4 @@ authoritative Tasks JSON
 - `tsconfig.typescript.json`
 - `eslint.config.js`
 - `vitest.config.ts`
+- `dist/typescript/projectkoios/tasks/docs/`
