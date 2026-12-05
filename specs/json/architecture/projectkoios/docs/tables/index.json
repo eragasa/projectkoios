@@ -1,0 +1,30 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.tables",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.docs.tables",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [{"type": "paragraph", "text": "The module owns immutable generic table primitives: named columns, typed cells, ordered rows, and rectangular tables. These universal document components retain structure and shape and render deterministic Markdown and LaTeX."}],
+      "sections": []
+    },
+    {
+      "title": "Public symbols",
+      "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`TableColumn`", "One unique, nonempty, single-line column name."], ["`TableCell`", "One typed cell value."], ["`TableRow`", "Ordered `DataList` of typed cells with immutable sequence behavior."], ["`Table`", "Nonzero unique columns, ordered rows, and rectangular row widths."]]}],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [{"type": "bullet_list", "items": ["[`TableColumn`](TableColumn/index.md)", "[`TableCell`](TableCell/index.md)", "[`TableRow`](TableRow/index.md)", "[`Table`](Table/index.md)", "[Parent package](../index.md)"]}],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/tables.py`"]}],
+      "sections": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.configuration.document-family-name",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class DocumentFamilyName",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`DocumentFamilyName` is a closed `StrWireEnum` containing exactly the operator-facing names `Architecture`, `Policy`, and `Tasks`. These exact values appear in configuration lookup and the unified rendering command."}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__DocumentFamilyConfiguration.py` verifies the complete ordered family inventory and exact lookup."]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/configuration.py`"]}], "sections": []}
+  ]
+}

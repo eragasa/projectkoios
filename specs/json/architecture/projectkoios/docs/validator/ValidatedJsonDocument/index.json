@@ -1,0 +1,14 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.validator.validated-json-document",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class ValidatedJsonDocument",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`ValidatedJsonDocument` is a frozen, slotted result correlating one schema-validated JSON object with the exact authoritative bytes used for parsing and validation. It performs no family-specific semantic reconstruction."}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__JsonDocumentValidator.py` verifies exact source-byte retention and parsed object identity.", "Family validators preserve this correlation while constructing Architecture, Policy, or Tasks results."]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/validator.py`"]}], "sections": []}
+  ]
+}

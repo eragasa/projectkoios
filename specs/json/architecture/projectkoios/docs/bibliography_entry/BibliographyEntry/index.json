@@ -1,0 +1,14 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.bibliography-entry.bibliography-entry",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class BibliographyEntry",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`BibliographyEntry` is the semantic abstract document component for one exact citation key and deterministic BibTeX representation. Concrete entry types own their complete bibliographic fields and invariants."}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__Bibliography.py` uses a concrete entry to verify citation-keyed bibliography composition and normalized BibTeX output."]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Parent package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/bibliography_entry.py`"]}], "sections": []}
+  ]
+}

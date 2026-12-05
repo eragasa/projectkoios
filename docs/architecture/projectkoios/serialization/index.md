@@ -1,38 +1,39 @@
-# Subpackage `projectkoios.serialization`
+<!-- Generated from specs/json/architecture/projectkoios/serialization/index.json. -->
+
+# Subpackage projectkoios.serialization
+
+> **GENERATED MARKDOWN.**
+> [`specs/json/architecture/projectkoios/serialization/index.json`](../../../../specs/json/architecture/projectkoios/serialization/index.json) is authoritative.
+> Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/projectkoios/serialization/index.json --write`; do not edit it independently.
+
+- Architecture ID: `projectkoios.architecture.serialization`
+- Architecture version: `0.1.0`
+- Status: **Draft**
+- Source SHA-256: `4f82a9b4777a1ade18b8e66ff8409109e39efa84b4d6cf427d7e4ad1ae34d143`
 
 ## Current responsibility
 
-The subpackage provides dependency-free, strict, reversible JSON boundaries for
-immutable Project Koios records. It owns the supported typed-value inventory,
-canonical byte representation, explicit tuple envelopes, duplicate-key and
-nonstandard-number rejection, record reconstruction, and explicit string-wire
-enum conversion.
+The subpackage provides dependency-free, strict, reversible JSON boundaries for immutable Project Koios records. It owns immutable generic list structures, the supported typed-value inventory, canonical byte representation, explicit tuple envelopes, duplicate-key and nonstandard-number rejection, record reconstruction, and explicit string-wire enum conversion.
 
-Scientific array, unit, sparse-matrix, and scientific-enum registries are not
-part of this package. Package initializers do not aggregate or re-export the
-contracts below.
+Scientific arrays, units, sparse matrices, and scientific-enum registries remain domain-owned and are not part of this package. The package initializer does not aggregate or re-export these contracts.
 
 ## Public contract map
 
-| Module | Public symbol | Implementation behavior and invariants |
+| Module | Public symbol | Responsibility |
 | --- | --- | --- |
-| `contracts.py` | `JsonSerializer[RecordT, WireT]` | Abstract, effect-free `serialize(record)` boundary for JSON `str` or `bytes`; concrete serializers own accepted record types and error policy. |
-| `contracts.py` | `JsonDeserializer[RecordT, WireT]` | Abstract, effect-free `deserialize(wire)` boundary; concrete deserializers reconstruct one exact record type. |
-| `contracts.py` | `JsonCodec[RecordT, WireT]` | Combines matching serializer and deserializer contracts without adding state or behavior. |
-| `enums.py` | `StrWireEnum` | Remains an ordinary `Enum`, not a `str` subclass. Member definitions, `to_wire()`, and `from_wire()` accept exact built-in strings only; unknown labels raise `ValueError`. |
-| `typed_values.py` | `JsonScalar`, `JsonValue` | Define the normalized JSON inventory: `None`, exact booleans, integers, finite floats, strings, arrays, and string-keyed objects. |
-| `typed_values.py` | `DictionaryRecord` | Runtime-checkable structural protocol for values that expose `to_dict()` before generic normalization. |
-| `typed_values.py` | `SerializableValue` | Extends JSON values with nested `DictionaryRecord`, tuple, list, and mapping values. Enums are deliberately absent and require owner-controlled projection. |
-| `typed_values.py` | `TypedJsonValueCodec` | Recursively converts the closed typed inventory to and from normalized JSON values and canonical UTF-8 bytes. |
-| `mapping_json.py` | `TypedJsonMappingSerializer` | Requires a mapping root and delegates typed normalization plus canonical byte production to `TypedJsonValueCodec`. |
-| `mapping_json.py` | `TypedJsonMappingDeserializer` | Decodes strict JSON bytes, restores typed values, and rejects a non-mapping root. It supplies no domain defaults. |
-| `records.py` | `BaseTypedRecord` | Finalizes `to_dict()`, `from_dict()`, `to_json()`, and `from_json()` while leaving domain fields and invariants in `_mapping()` and `_from_mapping()`. |
+| `contracts.py` | `JsonSerializer`, `JsonDeserializer`, `JsonCodec` | Effect-free abstract JSON boundaries for exact record and wire types. |
+| `enums.py` | `StrWireEnum` | Ordinary Enum behavior with exact built-in string wire conversion. |
+| `lists.py` | `DataList` | Immutable generic sequence backed by an exact built-in tuple. |
+| `typed_values.py` | `JsonScalar`, `JsonValue`, `SerializableValue` | Closed normalized JSON and reversible serializable-value inventories. |
+| `typed_values.py` | `DictionaryRecord` | Runtime-checkable structural protocol for records exposing `to_dict()`. |
+| `typed_values.py` | `TypedJsonValueCodec` | Recursive typed normalization, reconstruction, and canonical UTF-8 JSON bytes. |
+| `mapping_json.py` | `TypedJsonMappingSerializer` | Mapping-root validation and canonical byte serialization through the typed-value codec. |
+| `mapping_json.py` | `TypedJsonMappingDeserializer` | Strict byte decoding, typed reconstruction, and mapping-root validation. |
+| `records.py` | `BaseTypedRecord` | Final dictionary and canonical-JSON pipeline with domain-owned field mapping and reconstruction. |
 
 ## Typed-value representation
 
-`TypedJsonValueCodec.serialize()` preserves JSON scalars and lists, recursively
-normalizes string-keyed mappings, and invokes `DictionaryRecord.to_dict()` for
-record-like values. It represents a tuple with the reserved envelope:
+`TypedJsonValueCodec.serialize()` preserves JSON scalars and lists, recursively normalizes string-keyed mappings, and invokes `DictionaryRecord.to_dict()` for record-like values. Tuples use one reserved envelope.
 
 ```json
 {
@@ -41,16 +42,7 @@ record-like values. It represents a tuple with the reserved envelope:
 }
 ```
 
-The `__projectkoios_type__` key is forbidden in caller-owned mappings so a
-caller value cannot be mistaken for codec metadata. The tuple envelope must
-contain exactly the tag and `items` fields, `items` must be a JSON array, the
-tag must be a built-in string, and unknown tags are rejected.
-
-The supported scalar checks are exact where Python subtype ambiguity matters:
-`bool` is handled before `int`, mapping keys must be built-in strings, and all
-floating values must be finite. Implicit `Enum` conversion is unsupported;
-domain records must explicitly map a `StrWireEnum` through `to_wire()` and
-`from_wire()`.
+Caller-owned mappings may not contain the reserved `__projectkoios_type__` key. A tuple envelope contains exactly the tag and `items` fields; unknown tags and malformed envelopes are rejected. Boolean handling precedes integer handling, mapping keys must be exact built-in strings, and floating values must be finite. Enums require explicit owner-controlled `StrWireEnum.to_wire()` and `from_wire()` conversion.
 
 ## Canonical and strict JSON flow
 
@@ -63,15 +55,7 @@ SerializableValue
   -> UTF-8 bytes
 ```
 
-Deserialization decodes UTF-8 with `json.loads`, rejects duplicate object keys
-through an object-pairs hook, and rejects `NaN`, `Infinity`, and
-`-Infinity` through `parse_constant`. It then reconstructs tuples and nested
-values through `TypedJsonValueCodec.deserialize()`.
-
-Canonical output therefore has sorted object keys, two-space indentation,
-strict finite numbers, UTF-8 encoding, and one final newline. Canonical form is
-a production guarantee; deserialization also validates any supplied JSON bytes
-rather than trusting their producer.
+Deserialization decodes UTF-8 with `json.loads`, rejects duplicate object keys through an object-pairs hook, rejects `NaN`, `Infinity`, and `-Infinity`, and reconstructs tuples and nested values. Canonical output has sorted object keys, two-space indentation, strict finite numbers, UTF-8 encoding, and one terminal newline.
 
 ## Record reconstruction flow
 
@@ -90,48 +74,45 @@ canonical JSON bytes
   -> validated concrete record
 ```
 
-The four public `BaseTypedRecord` operations are final. A concrete record owns
-its exact field inventory, field types, enum conversion, and correlated domain
-invariants. The generic base owns only root-mapping validation and the common
-serialization pipeline; it does not add missing fields or infer schemas.
+The four public `BaseTypedRecord` operations are final. Concrete records own exact fields, field types, enum conversion, and correlated domain invariants. The generic base owns only root-mapping validation and the shared serialization pipeline; it supplies no defaults and infers no domain schema.
 
 ## Error contract
 
 | Condition | Result |
 | --- | --- |
 | Unsupported value or non-string mapping key | `TypeError` |
-| Reserved metadata key or unknown/malformed typed envelope | `ValueError` or `TypeError`, according to the invalid field |
-| Nonfinite float during normalization | `ValueError` |
+| Reserved metadata key or malformed typed envelope | `ValueError` or `TypeError` according to the invalid field |
+| Nonfinite float | `ValueError` |
 | Duplicate JSON object key or nonstandard numeric constant | `ValueError` |
-| Non-byte input to `deserialize_bytes()` | `TypeError` |
-| Non-mapping root at the mapping-deserializer boundary | `TypeError` |
-| Unknown enum wire label | `ValueError` |
-| Non-string enum member or wire value | `TypeError` |
-| Concrete record field or invariant failure | Propagated from `_from_mapping()` |
+| Non-byte typed-value input | `TypeError` |
+| Non-mapping root at the mapping boundary | `TypeError` |
+| Unknown enum label | `ValueError` |
+| Wrong enum string type | `TypeError` |
+| Invalid list structure | `TypeError` or `ValueError` according to the violated invariant |
+| Concrete record invariant failure | Propagated from `_from_mapping()` |
 
-## Test evidence
+## Evidence
 
-| Test | Covered contracts |
-| --- | --- |
-| `tests/projectkoios/serialization/test__TypedJsonValueCodec.py::test__round_trip__nested_values_and_tuples__preserves_types` | Recursive scalar/list/mapping conversion and tuple envelope reconstruction. |
-| `tests/projectkoios/serialization/test__TypedJsonValueCodec.py::test__serialize_bytes__mapping_order__is_canonical` | Sorted-key canonical bytes. |
-| `tests/projectkoios/serialization/test__TypedJsonValueCodec.py::test__deserialize_bytes__invalid_json_extensions__rejects` | Duplicate-key and nonstandard-number rejection. |
-| `tests/projectkoios/serialization/test__TypedJsonValueCodec.py::test__serialize__reserved_tag_and_implicit_enum__rejects` | Reserved metadata and closed type inventory. |
-| `tests/projectkoios/serialization/test__TypedJsonValueCodec.py::test__deserialize__unknown_tag__rejects` | Closed typed-envelope vocabulary. |
-| `tests/projectkoios/serialization/test__StrWireEnum.py::test__subclass__remains_ordinary_enum_not_string` | Ordinary-enum semantics. |
-| `tests/projectkoios/serialization/test__StrWireEnum.py::test__mapping__round_trips_exact_built_in_strings` | Exact string wire conversion. |
-| `tests/projectkoios/serialization/test__StrWireEnum.py::test__record__uses_explicit_enum_mapping_conversion` | `BaseTypedRecord` dictionary and JSON flow with owner-controlled enum conversion. |
-| `tests/projectkoios/serialization/test__StrWireEnum.py::test__from_wire__rejects_wrong_or_unknown_strings` | Wrong-type and unknown enum labels. |
-| `tests/projectkoios/serialization/test__StrWireEnum.py::test__subclass__rejects_non_string_member_values` | Enum-definition invariant. |
+- `tests/projectkoios/serialization/test__TypedJsonValueCodec.py` covers typed round trips, canonical bytes, closed metadata, duplicate keys, and nonstandard numbers.
+- `tests/projectkoios/serialization/test__StrWireEnum.py` covers ordinary-enum behavior, exact wire labels, explicit record conversion, and failure cases.
+- `tests/projectkoios/serialization/test__DataList.py` covers immutable tuple-backed sequence behavior.
+- Policy and Tasks document-index tests exercise `BaseTypedRecord` and mapping serialization through production compositions.
+
+## Navigation
+
+- [JSON contracts](contracts/index.md)
+- [String-wire enums](enums/index.md)
+- [Immutable lists](lists/index.md)
+- [Typed values](typed_values/index.md)
+- [Mapping JSON](mapping_json/index.md)
+- [Typed records](records/index.md)
+- [Parent package](../index.md)
 
 ## Source mapping
 
 - `src/python/projectkoios/serialization/contracts.py`
 - `src/python/projectkoios/serialization/enums.py`
+- `src/python/projectkoios/serialization/lists.py`
 - `src/python/projectkoios/serialization/typed_values.py`
 - `src/python/projectkoios/serialization/mapping_json.py`
 - `src/python/projectkoios/serialization/records.py`
-
-## Navigation
-
-- [Parent package](../index.md)

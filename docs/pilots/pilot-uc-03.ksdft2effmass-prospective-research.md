@@ -7,10 +7,11 @@
 - **Execution status:** Not authorized
 - **Use case:**
   [UC-03](../use-cases/uc-03.evidence-grounded-prospective-research.md)
-- **Evidence architecture:** [search](../architecture.search.md) and
+- **Evidence architecture:**
+  [product architecture](../architecture/_system/product/index.md) and
   [applications](../architecture.applications.md)
 - **Workflow architecture:**
-  [planned workflow boundary](../architecture.md#planned-architecture)
+  [planned architecture](../architecture/_system/product/index.md#planned-architecture)
 - **Parent roadmaps:** `RAG-ROADMAP-01` and `WORKFLOW-TRANSFER-01`
 
 This definition does not authorize a computation, software or manuscript

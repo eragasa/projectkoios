@@ -16,7 +16,7 @@ from .typed_values import SerializableValue
 class BaseTypedRecord(ABC):
     """Enforce final dictionary and JSON boundaries for one typed record.
 
-    Concrete records explicitly project a ``StrWireEnum`` with ``to_wire()``
+    Concrete records explicitly map a ``StrWireEnum`` with ``to_wire()``
     in ``_mapping`` and reconstruct it with ``from_wire()`` in
     ``_from_mapping``. Enum conversion remains domain-owned while this base
     owns the final mapping and canonical-JSON pipeline.
@@ -56,7 +56,7 @@ class BaseTypedRecord(ABC):
         Notes
         -----
         The returned values retain tuples and nested records. Concrete records
-        project ``StrWireEnum`` members to stable built-in strings before this
+        map ``StrWireEnum`` members to stable built-in strings before this
         boundary. This method does not normalize typed values to JSON.
         """
         return self._mapping()

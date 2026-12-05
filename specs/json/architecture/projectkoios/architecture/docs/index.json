@@ -1,0 +1,15 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.architecture.docs",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Subpackage projectkoios.architecture.docs",
+  "sections": [
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The subpackage reconstructs authoritative Architecture JSON as typed `BaseDocument` specializations, correlates those semantic documents with exact authoritative source bytes and configuration-derived routing, and produces deterministic generated Markdown with containment, checking, and writing."}], "sections": []},
+    {"title": "Dependency flow", "blocks": [{"type": "diagram", "notation": "mermaid", "source": "flowchart TD\n    SRC[Architecture JSON] --> JV[JsonDocumentValidator]\n    JV --> AD[ArchitectureDocumentIndex]\n    AD --> AS[ArchitectureDocumentSection]\n    AS --> DS[DocumentSection components]\n    AD --> V[ValidatedArchitectureDocument]\n    V --> R[ArchitectureDocumentRenderer]\n    R --> OUT[Generated Markdown]\n    V --> BYTES[Exact authoritative source bytes]"}], "sections": []},
+    {"title": "Public symbols", "blocks": [{"type": "table", "columns": ["Module", "Public symbol", "Responsibility"], "rows": [["`index.py`", "`ArchitectureDocumentSection`, `ArchitectureDocumentIndex`", "Specialize universal section/document boundaries and reconstruct exact Architecture mappings."], ["`validator.py`", "`ValidatedArchitectureDocument`, `ArchitectureDocumentValidator`", "Correlate semantic reconstruction, strict schema validation, exact source evidence, and configured rendering context."], ["`renderer.py`", "`ArchitectureDocumentRenderer`", "Add provenance to semantic Markdown and own output containment, byte-current checks, and exact writes."]]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Architecture semantic documents](index/index.md)", "[Architecture validation](validator/index.md)", "[Architecture rendering](renderer/index.md)", "[Parent package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/architecture/docs/__init__.py`", "`src/python/projectkoios/architecture/docs/index.py`", "`src/python/projectkoios/architecture/docs/validator.py`", "`src/python/projectkoios/architecture/docs/renderer.py`"]}], "sections": []}
+  ]
+}

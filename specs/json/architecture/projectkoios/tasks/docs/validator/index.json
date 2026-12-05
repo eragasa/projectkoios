@@ -1,0 +1,44 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.tasks.docs.validator",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.tasks.docs.validator",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The module validates one configured Tasks source against the pinned schema, reconstructs its semantic document, and verifies every requirements source against exact repository bytes."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Public symbols",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": ["Public symbol", "Responsibility"],
+          "rows": [
+            ["ValidatedTasksDocument", "Correlates the semantic document, source bytes, and rendering context."],
+            ["TasksDocumentValidator", "Owns configured schema, semantic, containment, and source-evidence validation."]
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": ["src/python/projectkoios/tasks/docs/validator.py"]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

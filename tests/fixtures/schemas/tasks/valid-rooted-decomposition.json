@@ -1,0 +1,110 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json",
+  "schema_version": 1,
+  "document_id": "projectkoios.tasks.fixture",
+  "document_version": "0.1.0",
+  "status": "Draft",
+  "title": "Rooted task decomposition fixture",
+  "purpose": "Exercise the structural and semantic Tasks contract.",
+  "source_materials": [
+    {
+      "source_id": "requirements",
+      "role": "requirements_source",
+      "repository_path": "AGENTS.md",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "byte_count": 1
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "deliver-feature",
+      "title": "Deliver the feature",
+      "objective": "Provide one composite verified outcome.",
+      "inputs": [],
+      "outputs": ["One complete feature."],
+      "changes": ["Coordinate the bounded child tasks."],
+      "acceptance": ["Every child contribution is present."],
+      "non_goals": ["Execution authority."],
+      "value": "clarity",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "requirements",
+          "source_label": "Composite requirement"
+        }
+      ]
+    },
+    {
+      "task_id": "define-contract",
+      "title": "Define the contract",
+      "objective": "Define the bounded feature contract.",
+      "inputs": ["Requirements."],
+      "outputs": ["One contract."],
+      "changes": ["Write the contract."],
+      "acceptance": ["The contract is complete."],
+      "non_goals": ["Runtime execution."],
+      "value": "clarity",
+      "estimated_size": "small",
+      "source_bindings": [
+        {
+          "source_id": "requirements",
+          "source_label": "Contract requirement"
+        }
+      ]
+    },
+    {
+      "task_id": "implement-contract",
+      "title": "Implement the contract",
+      "objective": "Implement the bounded feature contract.",
+      "inputs": ["Requirements."],
+      "outputs": ["One implementation."],
+      "changes": ["Implement the contract."],
+      "acceptance": ["The implementation conforms."],
+      "non_goals": ["Release publication."],
+      "value": "capability",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "requirements",
+          "source_label": "Implementation requirement"
+        }
+      ]
+    },
+    {
+      "task_id": "verify-contract",
+      "title": "Verify the contract",
+      "objective": "Verify the bounded feature contract.",
+      "inputs": ["Requirements."],
+      "outputs": ["Verification evidence."],
+      "changes": ["Add bounded evidence."],
+      "acceptance": ["The evidence passes."],
+      "non_goals": ["Lifecycle promotion."],
+      "value": "integrity",
+      "estimated_size": "small",
+      "source_bindings": [
+        {
+          "source_id": "requirements",
+          "source_label": "Verification requirement"
+        }
+      ]
+    }
+  ],
+  "decomposition_edges": [
+    {
+      "parent_task_id": "deliver-feature",
+      "child_task_id": "define-contract",
+      "contribution": "Defines the bounded feature contract."
+    },
+    {
+      "parent_task_id": "deliver-feature",
+      "child_task_id": "implement-contract",
+      "contribution": "Implements the bounded feature contract."
+    },
+    {
+      "parent_task_id": "deliver-feature",
+      "child_task_id": "verify-contract",
+      "contribution": "Verifies the bounded feature contract."
+    }
+  ],
+  "dependency_edges": []
+}

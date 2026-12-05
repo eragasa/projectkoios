@@ -1,0 +1,129 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json",
+  "schema_version": 1,
+  "document_id": "projectkoios.tasks.plantuml-evaluation",
+  "document_version": "0.1.0",
+  "status": "Draft",
+  "title": "Deferred PlantUML evaluation",
+  "purpose": "Record deferred-priority work to evaluate PlantUML only if Mermaid layout and edge routing remain inadequate for reviewed architecture diagrams.",
+  "source_materials": [
+    {
+      "source_id": "diagram-architecture",
+      "role": "requirements_source",
+      "repository_path": "specs/json/architecture/projectkoios/docs/diagrams/index.json",
+      "sha256": "8f2e316d9b66701437378a10a5e5f57bd24898ff285ecfc130b038e570edd68d",
+      "byte_count": 1596
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "evaluate-plantuml-support",
+      "title": "Evaluate PlantUML support at deferred priority",
+      "objective": "Determine whether PlantUML provides enough class-diagram layout and edge-routing improvement to justify a second concrete Diagram implementation and rendering toolchain.",
+      "inputs": [
+        "Current Diagram and MermaidDiagram architecture.",
+        "Representative architecture diagrams whose edge routing is difficult to review."
+      ],
+      "outputs": [
+        "Reviewed PlantUML adoption decision."
+      ],
+      "changes": [
+        "Compare representative output and define the smallest acceptable adoption boundary."
+      ],
+      "acceptance": [
+        "The decision explicitly retains Mermaid or authorizes a bounded PlantUML implementation.",
+        "The decision accounts for deterministic rendering, local dependencies, generated artifacts, and Markdown reviewability."
+      ],
+      "non_goals": [
+        "Implement PlantUML support before explicit reprioritization.",
+        "Replace Mermaid solely because PlantUML has a larger feature inventory.",
+        "Add workflow, execution, or CPN semantics to diagram records."
+      ],
+      "value": "diagram-legibility",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "diagram-architecture",
+          "source_label": "Current diagram ownership and Mermaid implementation"
+        }
+      ]
+    },
+    {
+      "task_id": "compare-diagram-layouts",
+      "title": "Compare Mermaid and PlantUML layout quality",
+      "objective": "Render the same representative class and architecture relationships with Mermaid and PlantUML and compare line crossings, edge routing, stability, and readability.",
+      "inputs": [
+        "Representative architecture diagrams whose edge routing is difficult to review."
+      ],
+      "outputs": [
+        "Reviewed diagram-layout comparison."
+      ],
+      "changes": [
+        "Create equivalent temporary Mermaid and PlantUML examples without changing production rendering.",
+        "Record observed line crossings, routing controls, output stability, and renderer requirements."
+      ],
+      "acceptance": [
+        "The comparison uses equivalent semantic relationships.",
+        "The comparison identifies whether PlantUML materially improves the problematic layouts."
+      ],
+      "non_goals": [
+        "Select a tool based only on feature lists or isolated trivial diagrams.",
+        "Commit generated image artifacts as architecture authority."
+      ],
+      "value": "layout-quality",
+      "estimated_size": "small",
+      "source_bindings": [
+        {
+          "source_id": "diagram-architecture",
+          "source_label": "Current Mermaid architecture boundary"
+        }
+      ]
+    },
+    {
+      "task_id": "define-plantuml-boundary",
+      "title": "Define a bounded PlantUML adoption boundary",
+      "objective": "Describe the minimum architecture, dependency, rendering, and validation changes that a future PlantUML implementation would require.",
+      "inputs": [
+        "Current Diagram and MermaidDiagram architecture."
+      ],
+      "outputs": [
+        "PlantUML adoption boundary proposal."
+      ],
+      "changes": [
+        "Specify the prospective PlantUmlDiagram relationship to Diagram.",
+        "Specify local deterministic rendering requirements and whether Markdown source or generated SVG is reviewed.",
+        "Identify schema and renderer changes without implementing them."
+      ],
+      "acceptance": [
+        "The proposal preserves authoritative JSON and one-way generated Markdown.",
+        "The proposal does not require a network rendering service.",
+        "The proposal keeps PlantUML optional until explicitly authorized."
+      ],
+      "non_goals": [
+        "Add PlantUML, Java, Graphviz, containers, or external services now.",
+        "Redesign task or CPN models."
+      ],
+      "value": "operational-simplicity",
+      "estimated_size": "small",
+      "source_bindings": [
+        {
+          "source_id": "diagram-architecture",
+          "source_label": "Current diagram class hierarchy and renderer relationship"
+        }
+      ]
+    }
+  ],
+  "decomposition_edges": [
+    {
+      "parent_task_id": "evaluate-plantuml-support",
+      "child_task_id": "compare-diagram-layouts",
+      "contribution": "Provides representative evidence about layout quality and edge routing."
+    },
+    {
+      "parent_task_id": "evaluate-plantuml-support",
+      "child_task_id": "define-plantuml-boundary",
+      "contribution": "Defines the smallest operationally acceptable adoption shape if the comparison supports PlantUML."
+    }
+  ],
+  "dependency_edges": []
+}

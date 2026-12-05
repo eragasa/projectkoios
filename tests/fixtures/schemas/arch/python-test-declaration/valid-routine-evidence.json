@@ -23,10 +23,10 @@
     {
       "reference_id": "python-test-policy",
       "kind": "repository_path",
-      "locator": "docs/policies/code/python_test.json",
+      "locator": "specs/json/policy/python/testing.json",
       "version": "0.1.0",
-      "sha256": "701d8b8529612e9a6821851877155459eb0fdbe5f72284dbb12ed62ced65c03d",
-      "byte_count": 19437,
+      "sha256": "f88b31f7bc32a01f58621137b78b1127008cd469d3c9470d1ed8946af2e429ed",
+      "byte_count": 28059,
       "resolution_status": "resolved"
     }
   ],

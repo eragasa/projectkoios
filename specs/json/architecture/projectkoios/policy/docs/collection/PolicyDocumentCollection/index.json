@@ -1,0 +1,16 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.policy.docs.collection.policy-document-collection",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class PolicyDocumentCollection",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`PolicyDocumentCollection` is the frozen authoritative Policy collection root and inherits `BaseDocument[PolicyDocumentSection]`. Direct fields preserve schema identity, schema version, collection identity, title, and recursive members. Exact JSON reconstruction retains unresolved source references; configured validation resolves every leaf before semantic rendering."}], "sections": []},
+    {"title": "Inheritance", "blocks": [{"type": "code", "language": "text", "source": "BaseTypedRecord\n  -> BaseDocument[PolicyDocumentSection]\n       -> PolicyDocumentCollection\n\nPolicyCollection\n  -> nested non-document collection nodes"}], "sections": []},
+    {"title": "Semantic output", "blocks": [{"type": "paragraph", "text": "Resolved members derive `PolicyDocumentSection`, `BulletedList`, and `Table` components that preserve the existing collection-index Markdown. Markdown and LaTeX are document-owned; exact-source provenance, hashing, containment, writing, and checking remain renderer-owned."}], "sections": []},
+    {"title": "Invariants", "blocks": [{"type": "bullet_list", "items": ["Collection IDs and source paths are globally unique.", "Resolved Policy IDs are globally unique.", "Every nested node is homogeneous and nonempty.", "Semantic rendering rejects unresolved references.", "Collection order is explicit presentation order rather than policy precedence."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/policy/docs/test__PolicyDocumentCollection.py` covers inheritance, traversal, lookup, uniqueness, and exact JSON behavior.", "`tests/projectkoios/policy/docs/test__PolicyDocumentRenderer.py` verifies byte-current collection Markdown."]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/policy/docs/collection.py`", "`specs/json/policy/policy.json`"]}], "sections": []}
+  ]
+}

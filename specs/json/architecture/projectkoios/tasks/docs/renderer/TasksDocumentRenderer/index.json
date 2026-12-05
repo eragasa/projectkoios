@@ -1,0 +1,15 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.tasks.docs.renderer.tasks-document-renderer",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class TasksDocumentRenderer",
+  "sections": [
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "`TasksDocumentRenderer` validates one configured Tasks source, delegates purpose, identity semantics, source evidence, task fields, decomposition, and dependencies to `TasksDocumentIndex.to_md()`, and adds generated-file provenance plus SHA-256 of exact authoritative source bytes."}], "sections": []},
+    {"title": "Rendering boundary", "blocks": [{"type": "bullet_list", "items": ["The authoritative JSON path, exact source hash, and standard command are visible.", "The document-owned semantic view preserves source order only for presentation.", "The renderer derives no task identity, graph relationship, progress, execution order, or authority.", "Output must remain beneath `docs/tasks`.", "`write()` creates parents and writes exact bytes; `check()` accepts only a regular non-symlinked byte-identical output.", "Markdown is never reconstructed into task JSON."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/tasks/docs/test__TasksDocumentRenderer.py` verifies every configured Tasks source has its exact generated mirror.", "`tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py` covers the semantic Markdown and LaTeX delegated by this renderer."]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/tasks/docs/renderer.py`"]}], "sections": []}
+  ]
+}

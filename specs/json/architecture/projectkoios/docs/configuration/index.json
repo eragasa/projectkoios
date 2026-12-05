@@ -1,0 +1,14 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.configuration",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.docs.configuration",
+  "sections": [
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module owns the closed Architecture, Policy, and Tasks family inventory and repository-relative routing from authoritative JSON sources to generated Markdown outputs. It derives deterministic source discovery, output mirroring, pinned schemas, and canonical rendering commands from validated configuration."}], "sections": []},
+    {"title": "Public symbols", "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`DocumentFamilyName`", "Full operator-facing family names: Architecture, Policy, and Tasks."], ["`DocumentType`", "Closed semantic implementation selection for the three families."], ["`DocumentRenderingContext`", "One source path, derived output path, and canonical render command."], ["`DocumentFamily`", "Validated roots, schema, discovery, containment, and path mirroring for one family."], ["`DocumentFamilyConfiguration`", "Unique complete family inventory with exact lookup and mapping reconstruction."]]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`DocumentFamilyName`](DocumentFamilyName/index.md)", "[`DocumentType`](DocumentType/index.md)", "[`DocumentRenderingContext`](DocumentRenderingContext/index.md)", "[`DocumentFamily`](DocumentFamily/index.md)", "[`DocumentFamilyConfiguration`](DocumentFamilyConfiguration/index.md)", "[Parent package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/configuration.py`", "`specs/json/document-families/configuration.json`", "`specs/json/document-families/schema/v0/schema.json`"]}], "sections": []}
+  ]
+}

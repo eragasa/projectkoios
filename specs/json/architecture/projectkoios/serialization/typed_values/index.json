@@ -1,0 +1,35 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.serialization.typed-values",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.serialization.typed_values",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [{"type": "paragraph", "text": "The module defines the closed dependency-free serializable-value inventory and its reversible JSON representation. It owns strict canonical UTF-8 bytes, tuple envelopes, duplicate-key rejection, finite-number enforcement, and typed reconstruction."}],
+      "sections": []
+    },
+    {
+      "title": "Public symbols",
+      "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`JsonScalar`", "Normalized JSON scalar types."], ["`JsonValue`", "Recursive normalized JSON values with string-keyed objects."], ["`SerializableValue`", "JSON values extended with dictionary records, tuples, lists, and mappings."], ["`DictionaryRecord`", "Runtime-checkable structural protocol exposing `to_dict()`."], ["`TypedJsonValueCodec`", "Normalize, reconstruct, serialize, and deserialize the closed inventory."]]}],
+      "sections": []
+    },
+    {
+      "title": "Representation boundary",
+      "blocks": [{"type": "paragraph", "text": "The type aliases are documented at module scope rather than as named-type pages. Domain enums, arrays, units, sparse matrices, and scientific registries remain outside this generic inventory."}],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [{"type": "bullet_list", "items": ["[`DictionaryRecord`](DictionaryRecord/index.md)", "[`TypedJsonValueCodec`](TypedJsonValueCodec/index.md)", "[Parent package](../index.md)"]}],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/typed_values.py`"]}],
+      "sections": []
+    }
+  ]
+}

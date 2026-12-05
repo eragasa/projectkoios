@@ -1,0 +1,14 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.structured-section",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.docs.structured_section",
+  "sections": [
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module owns the shared exact Architecture/Policy structured-section JSON collaborator. It reconstructs universal components without owning family document identity, source bytes, filesystem routing, or generated provenance."}], "sections": []},
+    {"title": "Public symbols", "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`StructuredDocumentMappingReader`", "Read exact built-in members without coercion, defaults, or aliases."], ["`StructuredDocumentSectionCodec`", "Map the shared closed section/block wire shape to and from universal semantic components."]]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`StructuredDocumentMappingReader`](StructuredDocumentMappingReader/index.md)", "[`StructuredDocumentSectionCodec`](StructuredDocumentSectionCodec/index.md)", "[Parent package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/structured_section.py`"]}], "sections": []}
+  ]
+}

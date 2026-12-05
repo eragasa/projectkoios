@@ -5,9 +5,6 @@ from pathlib import Path
 from typing import cast
 from urllib.parse import urlsplit
 
-REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-CATALOG_PATH = REPOSITORY_ROOT / "public/project-catalog.json"
-
 
 def _reject_duplicate_fields(
     pairs: list[tuple[str, object]],
@@ -20,20 +17,20 @@ def _reject_duplicate_fields(
     return result
 
 
-def _catalog() -> dict[str, object]:
+def _catalog(*, repository_root: Path) -> dict[str, object]:
     return cast(
         dict[str, object],
         json.loads(
-            CATALOG_PATH.read_bytes(),
+            (repository_root / "public/project-catalog.json").read_bytes(),
             object_pairs_hook=_reject_duplicate_fields,
         ),
     )
 
 
-def test__public_project_catalog__has_bounded_root_and_unique_identity() -> (
-    None
-):
-    catalog = _catalog()
+def test__public_project_catalog__has_bounded_root_and_unique_identity(
+    repository_root: Path,
+) -> None:
+    catalog = _catalog(repository_root=repository_root)
 
     assert set(catalog) == {"schema_version", "projects"}
     assert catalog["schema_version"] == "1"
@@ -45,10 +42,13 @@ def test__public_project_catalog__has_bounded_root_and_unique_identity() -> (
     assert len(slugs) == len(set(slugs))
 
 
-def test__projectkoios_public_record__separates_capabilities_and_limits() -> (
-    None
-):
-    project = cast(list[dict[str, object]], _catalog()["projects"])[0]
+def test__projectkoios_public_record__separates_capabilities_and_limits(
+    repository_root: Path,
+) -> None:
+    project = cast(
+        list[dict[str, object]],
+        _catalog(repository_root=repository_root)["projects"],
+    )[0]
 
     assert set(project) == {
         "id",
@@ -83,8 +83,10 @@ def test__projectkoios_public_record__separates_capabilities_and_limits() -> (
     assert any("remote-user authentication" in item for item in limitations)
 
 
-def test__public_catalog__contains_only_safe_links_and_text() -> None:
-    document = _catalog()
+def test__public_catalog__contains_only_safe_links_and_text(
+    repository_root: Path,
+) -> None:
+    document = _catalog(repository_root=repository_root)
     serialized = json.dumps(document, ensure_ascii=False)
 
     assert "/Users/" not in serialized

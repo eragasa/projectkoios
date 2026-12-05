@@ -72,6 +72,7 @@ evidence statement.
 
 ## Current indexes
 
+- [`Product architecture`](_system/product/index.md)
 - [`Citation-document control`](_system/citation-document-control/index.md)
 - [`Project Koios Python components`](projectkoios/index.md)
 

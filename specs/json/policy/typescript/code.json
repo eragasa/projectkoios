@@ -1,0 +1,426 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/policy/schema/v0/schema.json",
+  "schema_version": 1,
+  "policy_id": "projectkoios.code.typescript",
+  "policy_version": "0.1.0",
+  "status": "Draft",
+  "title": "Project Koios TypeScript code policy",
+  "sections": [
+    {
+      "title": "Purpose",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Define the default TypeScript object model and implementation practices for Project Koios owner repositories. This policy mirrors the Python code policy where the language permits and adapts only the module, type-system, runtime, and tooling details specific to TypeScript."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Scope",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "New or materially changed TypeScript production code owned by Project Koios repositories.",
+            "Architecture documents that classify TypeScript types and classes by role.",
+            "Repository-local documentation, command-line, browser, service, and package tooling implemented in TypeScript."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Exclusions",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Automatic repository-wide taxonomy renames or style rewrites of existing code.",
+            "Scientific acceptance or correctness of domain algorithms.",
+            "Replacement of owner-repository validation commands.",
+            "A behavior-bearing universal object framework or required `BaseObject` runtime class.",
+            "Unannounced removal of existing public package exports."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Precedence",
+      "blocks": [
+        {
+          "type": "numbered_list",
+          "items": [
+            "Accepted architecture and policy documents.",
+            "The owning repository's `AGENTS.md`, `package.json`, and `tsconfig.json`.",
+            "This Project Koios TypeScript code policy.",
+            "Pinned official TypeScript, Node.js, and typescript-eslint guidance referenced by this policy."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Object model",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The language-independent operation flow is `DataObjectActionRequest` to `DataObjectActionizer` to `DataObjectActionResult`. `BaseObject` is the architecture classification for struct-like represented state and function-like behavior; it is not a required runtime class or inheritance edge."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Public boundaries",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "`DataObject` is the nominal boundary for represented domain state or values.",
+                "`DataObjectModel` is the immutable struct-like specialization used by requests and results.",
+                "`DataObjectActionRequest` represents complete immutable intent for one domain operation.",
+                "`DataObjectActionResult` represents the immutable outcome of one exact request.",
+                "`DataObjectActionizer<Request, Result>` performs the operation through `action(request: Request): Result | Promise<Result>` and is not a `DataObject`.",
+                "The containing package defines these boundaries without adding registries, ambient discovery, persistence, rendering, or transport behavior."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "DataObject",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Represent complete domain state with `readonly` properties and closed, explicit types.",
+                "Validate intrinsic field invariants at the construction or parsing boundary.",
+                "Expose only cheap, deterministic, unsurprising invariant methods and derived values.",
+                "Do not own filesystem, network, process, clock, database, ambient discovery, mutable-global, rendering, or persistence effects."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "DataObjectActionRequest",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Represent complete immutable operation intent, including every input, parameter, applicable model identity, and operation identity.",
+                "Derive request identity from represented intent rather than execution time, attempt number, or outcome.",
+                "Do not contain live clients, open resources, stores, clocks, dependency containers, mutable progress, retry state, or transport response fields."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "DataObjectActionizer",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Perform one named operation expressed by an exact request type and return one exact result type.",
+                "Own cross-object policy and operation-specific validation.",
+                "Receive stores, clocks, clients, configuration, and authority explicitly.",
+                "Retain an accurate semantic noun such as Composer, Processor, Reconciler, Executor, Validator, Detector, Projector, Coordinator, Assembler, Recognizer, Checker, or Ingester; `Actionizer` is an architecture role, not a mandatory suffix.",
+                "Do not use service-location globals, reflective discovery, hidden mutable state, or a generic registry that erases domain ownership."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "DataObjectActionResult",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Bind the request, implementation or operation identity, configuration, model, output, and evidence identities that apply.",
+                "Represent expected domain failure with a closed discriminated union rather than unbounded exception text.",
+                "State limitations without implying human or scientific acceptance.",
+                "Do not mutate the request or any input `DataObject`, and do not invent success values after an indeterminate or rejected operation."
+              ]
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "title": "Package entry points",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Package and subpackage `index.ts` files define small intentional APIs or remain absent; they are not implementation modules or dumping grounds for every export below the package.",
+            "Keep implementation classes, types, and functions in cohesive named modules even when an entry point re-exports them.",
+            "List every intentional re-export explicitly. Do not use wildcard aggregation or reflective export discovery.",
+            "A root package API is normally narrower than the combined APIs of its subpackages.",
+            "Before removing an existing public export, inventory documented imports and known consumers and make an explicit compatibility or breaking-release decision.",
+            "Use the `exports` field in `package.json` to define supported package entry points when publishing a package."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "TypeScript rules",
+      "blocks": [],
+      "sections": [
+        {
+          "title": "Base classes and abstract classes",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "A `base.ts` module primarily defines classes intended for specialization.",
+                "An abstract class that exists only as a specialization point is named `BaseClassName`.",
+                "An abstract class with its own semantic role is named `ClassName`.",
+                "A concrete class is named `ClassName`, including when it supports specialization.",
+                "Use an interface, type alias, or composition instead of an abstract class when no shared runtime implementation or protected invariant exists."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Type safety",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Production projects MUST enable `strict`, `noUncheckedIndexedAccess`, and `exactOptionalPropertyTypes` unless a repository documents a bounded incompatibility.",
+                "Use `unknown` for untrusted values and narrow or parse it before use; do not replace uncertainty with `any`.",
+                "Do not use unchecked type assertions to bypass validation at JSON, environment, storage, network, or plugin boundaries.",
+                "Use discriminated unions and exhaustive `never` checks for closed variants.",
+                "Prefer inference for obvious local values and explicit annotations for exported APIs, recursive definitions, overloads, and boundaries where inference would hide intent.",
+                "Use `readonly` arrays, tuples, and properties for represented immutable state; avoid exposing mutable containers through public APIs.",
+                "Do not use numeric or heterogeneous enums for new domain vocabularies; prefer string-literal unions or `as const` objects when runtime values are required."
+              ]
+            },
+            {
+              "type": "code",
+              "language": "typescript",
+              "source": "type Outcome =\n  | { readonly kind: \"accepted\"; readonly value: number }\n  | { readonly kind: \"rejected\"; readonly reason: string };\n\nfunction describeOutcome(outcome: Outcome): string {\n  switch (outcome.kind) {\n    case \"accepted\":\n      return `accepted: ${outcome.value}`;\n    case \"rejected\":\n      return `rejected: ${outcome.reason}`;\n    default: {\n      const unreachable: never = outcome;\n      return unreachable;\n    }\n  }\n}"
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Helper ownership",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "In touched code, private helper behavior belongs to the `DataObject` or concrete Actionizer that owns the invariant or action.",
+                "Do not accumulate module-level private helper functions or generic `Utils` and `Helpers` containers.",
+                "Behavior genuinely shared by multiple owners belongs to a narrowly named collaborator with one real responsibility.",
+                "A public module function is allowed only as an intentional entry point or factory, not as hidden implementation behavior."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Use of static methods",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "A static method MUST be a non-polymorphic alternative constructor.",
+                "A static method MUST return a complete, valid instance of its exact containing class.",
+                "A static method MUST NOT bypass validation performed by the primary constructor.",
+                "A static method MUST NOT depend on instance state or mutable class state.",
+                "A static alternative constructor MUST use a construction-oriented name such as `fromJson` or `fromRecord`.",
+                "Subclass-aware construction MUST use an explicit factory parameter or a separate polymorphic factory; TypeScript static members MUST NOT assume Python-style `cls` semantics.",
+                "An alternative constructor MUST NOT have an empty implementation."
+              ]
+            },
+            {
+              "type": "code",
+              "language": "typescript",
+              "source": "class Repository {\n  readonly path: string;\n\n  constructor(path: string) {\n    if (path.length === 0) {\n      throw new TypeError(\"path must be nonempty\");\n    }\n    this.path = path;\n  }\n\n  static fromRecord(record: { readonly path: string }): Repository {\n    return new Repository(record.path);\n  }\n}"
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Constructors",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "A concrete constructor MUST initialize complete, valid instance state.",
+                "A concrete class with no initialization work MUST omit its constructor.",
+                "An empty constructor body is prohibited.",
+                "Parameter-property shorthand MAY initialize state when the resulting visibility, mutability, and validation remain explicit.",
+                "An abstract class MAY declare a protected constructor boundary when it establishes a real shared invariant.",
+                "Do not perform network, filesystem, process, database, or other externally observable effects in constructors."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Modules, imports, and runtime compatibility",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Use one documented module system per published package; prefer standards-based ESM for new packages unless an owner requirement selects CommonJS.",
+                "Use `import type` and `export type` when an import or export is erased and has no runtime role.",
+                "Use runtime-correct file extensions and module resolution settings for the selected execution environment.",
+                "Do not rely on path aliases that work only in the type checker unless the runtime, bundler, tests, and published declarations resolve them identically.",
+                "Library packages publish JavaScript and declarations rather than raw TypeScript unless the consumer and runtime contract explicitly requires source publication.",
+                "Generated declarations and build output are replaced deterministically and are not treated as authoritative source."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Asynchronous code and errors",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Every created promise MUST be awaited, returned, deliberately aggregated, or explicitly marked as intentionally detached with documented error handling.",
+                "Do not use an async executor function inside `new Promise`.",
+                "Catch values are `unknown` and MUST be narrowed before reading fields.",
+                "Expected domain outcomes use closed result values; exceptions represent programming errors, violated preconditions, cancellation, or unexpected operational failure.",
+                "Preserve causal information when translating errors and do not expose secrets, tokens, or unbounded external payloads in messages."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Prototype persistence",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Before an external, released, or irreplaceable durability boundary, maintain one current canonical representation and replace or regenerate it in place.",
+                "Do not create `V1`, `V2`, generation, schema-version, or migration machinery merely to preserve prototype history; Git preserves superseded prototype history.",
+                "Strict closed-shape validation, deterministic identities, and hashes still apply before durability.",
+                "Freeze the first numbered format only at an explicit durability boundary with versioning, compatibility, and migration policy."
+              ]
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "title": "Tooling profile",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Concern",
+            "Default"
+          ],
+          "rows": [
+            [
+              "Type checking",
+              "`tsc --noEmit` with strict compiler options"
+            ],
+            [
+              "Linting",
+              "ESLint flat configuration with typescript-eslint type-checked rules"
+            ],
+            [
+              "Formatting",
+              "The owning repository's deterministic formatter"
+            ],
+            [
+              "Testing",
+              "The owning repository's maintained TypeScript test command"
+            ],
+            [
+              "Package inspection",
+              "A dry-run pack or equivalent exact published-file inspection"
+            ]
+          ]
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Use `typescript-eslint` typed linting with `parserOptions.projectService: true` or an owner-documented equivalent.",
+            "Treat lint and type checking as separate maintained checks; a transpiler or test runner that erases types does not establish type correctness.",
+            "Pin the runtime and package-manager major versions through repository-owned configuration and use lockfile-respecting clean installation in automated validation.",
+            "Do not add a CI workflow where the owner repository has not authorized one."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Official guidance",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Source",
+            "Use"
+          ],
+          "rows": [
+            [
+              "[TypeScript TSConfig reference](https://www.typescriptlang.org/tsconfig/)",
+              "Strict compiler options and module configuration"
+            ],
+            [
+              "[typescript-eslint typed linting](https://typescript-eslint.io/getting-started/typed-linting/)",
+              "Type-aware ESLint configuration"
+            ],
+            [
+              "[Node.js package documentation](https://nodejs.org/api/packages.html)",
+              "Package entry points and module semantics"
+            ],
+            [
+              "[Node.js TypeScript package guidance](https://nodejs.org/learn/typescript/publishing-a-ts-package)",
+              "Published JavaScript and declaration generation"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Official guidance informs this policy but does not override repository-owned architecture, policy, or maintained commands. Any future source pinning records an immutable revision and content identity without changing the policy version outside an authorized release branch."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Validation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Run the owning repository's clean install, type-check, lint, test, build, and package-inspection commands that apply to the changed surface.",
+            "Validate generated artifacts byte-for-byte against their authoritative sources.",
+            "Reject duplicate JSON members, unknown configuration fields where the tool supports closed validation, unresolved imports, type errors, lint errors, focused tests, unexpected skips, and stale generated output.",
+            "A passing toolchain establishes software conformance only; it does not establish scientific correctness, release authority, publication authority, or human acceptance."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Deferred",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Repository-specific formatter, package manager, bundler, test runner, browser environment, and runtime-version selection.",
+            "Migration of unchanged legacy JavaScript or TypeScript code.",
+            "Cross-repository enforcement beyond each owner's maintained commands."
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

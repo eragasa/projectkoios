@@ -1,135 +1,114 @@
-# Subpackage `projectkoios.docs`
+<!-- Generated from specs/json/architecture/projectkoios/docs/index.json. -->
+
+# Subpackage projectkoios.docs
+
+> **GENERATED MARKDOWN.**
+> [`specs/json/architecture/projectkoios/docs/index.json`](../../../../specs/json/architecture/projectkoios/docs/index.json) is authoritative.
+> Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/projectkoios/docs/index.json --write`; do not edit it independently.
+
+- Architecture ID: `projectkoios.architecture.docs`
+- Architecture version: `0.1.0`
+- Status: **Draft**
+- Source SHA-256: `0f3976289b28c6ed501f89243f7d849925c865b62a5f64bba20503e96c22029a`
 
 ## Current responsibility
 
-The subpackage owns portable semantic-document values and deterministic JSON,
-Markdown, LaTeX, citation, bibliography, collection, and document-writing
-boundaries. Semantic values remain independent of API frameworks and external
-scientific record owners.
+The subpackage owns universal semantic document components and shared infrastructure for the configured Architecture, Policy, and Tasks families. `BaseDocument[SectionT: DocumentSection]` is the specialization-only complete-document boundary; `DocumentSection` is the universal recursive component specialized by concrete families.
 
-Concrete values are frozen dataclasses. Format-neutral sections specialize into
-Markdown or LaTeX renderers without changing the underlying semantic tree.
-Filesystem effects are isolated in the document-writing subpackage. Package
-initializers do not aggregate or re-export domain classes.
+Universal section content includes paragraphs, display equations, bulleted and numbered lists, string-valued tables, source-code blocks, Mermaid diagrams, and nested sections. Components may be absent. Markdown and LaTeX specializations preserve represented order without inventing placeholder content.
 
-## Root public symbol map
+The package also owns family identity and repository-relative routing, strict bounded JSON validation, exact authoritative-byte retention, and reusable code and diagram values. Family-specific schema invariants and generated-file provenance remain with the Architecture, Policy, and Tasks packages.
 
-| Module | Public symbol | Implementation behavior and invariants |
-| --- | --- | --- |
-| `document_format.py` | `DocumentFormat` | Closed `StrWireEnum` vocabulary: `json`, `markdown`, and `tex`. The writer uses it to select projection and required suffix. |
-| `citation_style.py` | `CitationStyle` | Closed `StrWireEnum` vocabulary: `IEEE` and `MLA`. It selects human-readable citation rendering without changing citation identity. |
-| `inline_math.py` | `inline_equation_parts(value)` | Splits ordinary text at `$` delimiters into alternating prose/equation parts. Delimiters must balance; equation spans must be nonempty and single-line. |
-| `inline_citation.py` | `InlineCitation` | Frozen citation value with a nonempty tuple of unique, nonempty string keys and an optional nonempty, single-line locator. |
-| `equation.py` | `Equation` | Frozen display equation with a nonblank expression and optional nonempty, single-line label and tag. `to_md()` and `to_tex()` accept an optional rendering model and otherwise select the package default. |
-| `paragraph.py` | `ParagraphPart` | Concrete paragraph-part inventory: `str` or `InlineCitation`. |
-| `paragraph.py` | `Paragraph` | Frozen, nonempty tuple of text and citations. Text must be nonempty and must contain valid inline-equation delimiters. Rendering preserves order and appends one newline. |
-| `section.py` | `SectionContent` | Recursive inventory: `Section`, `Paragraph`, or `Equation`. |
-| `section.py` | `Section` | Frozen format-neutral section with a nonblank title and built-in tuple content. Titles use the same inline-equation validation as paragraph text. |
-| `collections.py` | `DocumentCollection[DocumentT]` | Frozen sequence preserving insertion order while requiring `BaseDocument` items with unique, nonempty `document_id` values. |
+## Semantic hierarchy
 
-## Inline mathematics
-
-Inline equations are not separate document objects. They are ordinary text
-spans delimited by balanced dollar signs, for example:
-
-```text
-hello, this is an equation $E = mc^2$
+```mermaid
+flowchart TD
+    BD[BaseDocument SectionT] --> DS[DocumentSection]
+    DS --> P[Paragraph]
+    DS --> E[Equation]
+    DS --> DL[DocumentList]
+    DL --> BL[BulletedList]
+    DL --> NL[NumberedList]
+    DS --> BL
+    DS --> NL
+    DS --> T[Table]
+    DS --> C[CodeBlock]
+    DS --> D[MermaidDiagram]
+    DS --> DS
+    DS --> MS[MarkdownSection]
+    DS --> TS[TexSection]
+    P --> IC[InlineCitation]
+    IC --> B[Bibliography]
+    E --> ER[EquationRenderingModel]
 ```
 
-`inline_equation_parts()` returns alternating prose and equation strings. An
-odd tuple index is always equation content. The function rejects wrong input
-types, unbalanced delimiters, empty `$$` inline spans, and equations containing
-line breaks. Markdown leaves validated text unchanged. LaTeX escapes prose but
-preserves equation content and delimiters.
+## Shared family flow
 
-`Equation` is reserved for display mathematics. It delegates to a supplied
-`BaseEquationRenderingModel` when one is given, enabling a caller-owned output
-model without changing equation state.
-
-## Citation and paragraph flow
-
-```text
-InlineCitation(citation_keys, locator)
-  -> stored in Paragraph.parts beside ordinary text
-  -> Paragraph.to_md(bibliography, citation_style)
-     -> bibliography.render_inline_citation(...)
-  -> Paragraph.to_tex(bibliography)
-     -> bibliography.render_tex_citation(...)
+```mermaid
+flowchart TD
+    C[Document-family configuration JSON] --> FC[DocumentFamilyConfiguration]
+    FC --> F[DocumentFamily]
+    F --> SD[Source discovery]
+    F --> RC[DocumentRenderingContext]
+    AV[Architecture validator] --> JV[JsonDocumentValidator]
+    PV[Policy validator] --> JV
+    TV[Tasks validator] --> JV
+    JV --> SB[Pinned schema and exact source bytes]
+    AR[Architecture renderer] --> DOC[Universal document components]
+    PR[Policy renderer] --> DOC
+    TR[Tasks renderer] --> DOC
 ```
-
-A bibliography is required only if a paragraph actually encounters an inline
-citation during rendering. Text-only paragraphs may render with `None`.
-`Paragraph.to_md()` preserves `$...$` spans and joins rendered parts without
-injecting spaces. `Paragraph.to_tex()` escapes prose through
-`text_with_inline_equations_to_tex()` and keeps BibTeX-backed citation commands
-in their original part position.
-
-## Section specialization and rendering flow
-
-```text
-Section(title, ordered content)
-  -> to_md(heading_level)
-  -> MarkdownSection.render(bibliography, citation_style)
-
-Section(title, ordered content)
-  -> to_tex(section_level)
-  -> TexSection.render(bibliography)
-```
-
-Specialization copies the same title and content into an immutable
-format-specific section carrying only its starting depth. Recursive rendering
-preserves the original block order. A nested `Section` increments depth; a
-`Paragraph` renders with the current bibliography; an `Equation` renders using
-its default model. Details of heading caps, TeX commands, and escaping are in
-the format subpackage pages.
-
-## Collection behavior
-
-`DocumentCollection` implements `Sequence`: iteration and indexing preserve the
-input tuple, and slices return tuples. `find(document_id=...)` returns the first
-exact identity match or `None`; uniqueness guarantees at most one result.
-`require(document_id=...)` returns that document or raises `KeyError` with the
-missing identity. Construction rejects non-tuples, non-document values, empty
-or non-string identities, and duplicates.
-
-## Error contract
-
-| Value or operation | Rejected state |
-| --- | --- |
-| `inline_equation_parts` | Non-string input, unbalanced `$`, empty equation span, or multiline equation span. |
-| `InlineCitation` | Empty/non-tuple keys, empty/non-string key, duplicate key, or empty/multiline locator. |
-| `Equation` | Blank expression or empty/multiline optional label/tag. |
-| `Paragraph` | Empty/non-tuple parts, empty text, malformed inline equation, or unsupported part type. |
-| `Paragraph` rendering | Inline citation encountered without a bibliography. |
-| `Section` | Blank title, malformed title equation, non-tuple content, or unsupported block type. |
-| `DocumentCollection` | Non-tuple input, non-document item, invalid identity, or duplicate identity. |
-
-## Test evidence
-
-| Test | Covered contracts |
-| --- | --- |
-| `tests/projectkoios/docs/test__Bibliography.py::test__InlineCitation__renders_in_different_markdown_styles` | `CitationStyle`, `InlineCitation`, `ParagraphPart`, `Paragraph`, inline `$...$` preservation, bibliography lookup, and format-dependent citations. |
-| `tests/projectkoios/docs/equations/test__EquationRenderingModel.py::test__Equation__uses_distinct_markdown_and_tex_rendering_models` | `Equation` display state and default model delegation. |
-| `tests/projectkoios/docs/test__Section.py::test__Section__keeps_subsection_as_ordered_nested_block` | `SectionContent`, `Section`, `inline_equation_parts`, `Paragraph`, `Equation`, recursive order, and both specialization flows. |
-| `tests/projectkoios/docs/test__DocumentCollection.py::test__DocumentCollection__preserves_order_and_identity_lookup` | Sequence behavior, exact `find()`, and `require()`. |
-| `tests/projectkoios/docs/test__DocumentCollection.py::test__DocumentCollection__rejects_duplicate_document_identity` | Unique document identity invariant. |
-| `tests/projectkoios/docs/writing/test__DocumentWriter.py` | `DocumentFormat` projection selection through the writer boundary. |
 
 ## Navigation
 
-- [Base document boundaries](base/index.md)
-- [Markdown projections](md/index.md)
-- [LaTeX projections](latex/index.md)
-- [Document writing](writing/index.md)
+- [Document base](base/index.md)
+- [Document sections](section/index.md)
+- [Document collections](collections/index.md)
+- [Paragraphs](paragraph/index.md)
+- [Equations](equation/index.md)
+- [Equation rendering models](equation_rendering_model/index.md)
+- [Inline citations](inline_citation/index.md)
+- [Citation styles](citation_style/index.md)
+- [Bibliographies](bibliography/index.md)
+- [Bibliography entries](bibliography_entry/index.md)
+- [Document lists](lists/index.md)
+- [Structured section JSON](structured_section/index.md)
+- [Tables](tables/index.md)
+- [Code blocks](code/index.md)
+- [Diagrams](diagrams/index.md)
+- [Markdown specializations](md/index.md)
+- [LaTeX specializations](latex/index.md)
+- [Document-family configuration](configuration/index.md)
+- [Strict JSON validation](validator/index.md)
 - [Parent package](../index.md)
+
+## Evidence
+
+- `tests/projectkoios/docs/test__BaseDocument.py` and `test__DocumentCollection.py` cover the complete-document boundary and identity collections.
+- `tests/projectkoios/docs/test__DocumentSection.py` covers recursion and every universal component in Markdown and LaTeX.
+- `tests/projectkoios/docs/test__Bibliography.py`, `test__InlineCitation.py`, and `test__Paragraph.py` cover citation semantics.
+- `tests/projectkoios/docs/equations/` covers equations and rendering models.
+- `tests/projectkoios/docs/test__BulletedList.py`, `test__NumberedList.py`, `test__Table.py`, `test__CodeBlock.py`, and `test__Diagram.py` cover universal block values.
+- Configuration and validator tests cover repository routing and strict authoritative JSON validation.
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/document_format.py`
-- `src/python/projectkoios/docs/citation_style.py`
-- `src/python/projectkoios/docs/inline_math.py`
-- `src/python/projectkoios/docs/inline_citation.py`
-- `src/python/projectkoios/docs/equation.py`
-- `src/python/projectkoios/docs/paragraph.py`
+- `src/python/projectkoios/docs/base/document.py`
 - `src/python/projectkoios/docs/section.py`
 - `src/python/projectkoios/docs/collections.py`
+- `src/python/projectkoios/docs/paragraph.py`
+- `src/python/projectkoios/docs/equation.py`
+- `src/python/projectkoios/docs/equation_rendering_model.py`
+- `src/python/projectkoios/docs/inline_citation.py`
+- `src/python/projectkoios/docs/citation_style.py`
+- `src/python/projectkoios/docs/bibliography.py`
+- `src/python/projectkoios/docs/bibliography_entry.py`
+- `src/python/projectkoios/docs/lists/`
+- `src/python/projectkoios/docs/structured_section.py`
+- `src/python/projectkoios/docs/tables.py`
+- `src/python/projectkoios/docs/code.py`
+- `src/python/projectkoios/docs/diagrams.py`
+- `src/python/projectkoios/docs/md/`
+- `src/python/projectkoios/docs/latex/`
+- `src/python/projectkoios/docs/configuration.py`
+- `src/python/projectkoios/docs/validator.py`

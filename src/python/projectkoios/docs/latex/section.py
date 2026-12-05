@@ -4,11 +4,16 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from projectkoios.docs.base.bibliography import BaseBibliography
+from projectkoios.docs.bibliography import Bibliography
+from projectkoios.docs.code import CodeBlock
+from projectkoios.docs.diagrams import MermaidDiagram
 from projectkoios.docs.equation import Equation
 from projectkoios.docs.latex.text import text_with_inline_equations_to_tex
+from projectkoios.docs.lists.bulleted import BulletedList
+from projectkoios.docs.lists.numbered import NumberedList
 from projectkoios.docs.paragraph import Paragraph
-from projectkoios.docs.section import Section
+from projectkoios.docs.section import DocumentSection
+from projectkoios.docs.tables import Table
 
 _LATEX_SECTION_COMMANDS = (
     "section",
@@ -20,16 +25,18 @@ _LATEX_SECTION_COMMANDS = (
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
-class TexSection(Section):
+class TexSection(DocumentSection):
     """Represent a semantic section specialized for LaTeX output.
 
     Parameters
     ----------
     title
-        Human-readable section title inherited from :class:`Section`.
+        Human-readable section title inherited from
+        :class:`DocumentSection`.
     content
-        Ordered semantic blocks inherited from :class:`Section`. Nested
-        ``Section`` values become LaTeX subsections according to their depth.
+        Ordered semantic blocks inherited from :class:`DocumentSection`.
+        Nested ``DocumentSection`` values become LaTeX subsections according
+        to their depth.
     section_level
         Zero-based LaTeX sectioning level. Levels deeper than
         ``\\subparagraph`` retain ``\\subparagraph`` as the command while
@@ -51,14 +58,14 @@ class TexSection(Section):
         ValueError
             ``section_level`` is not a nonnegative built-in integer.
         """
-        Section.__post_init__(self)
+        DocumentSection.__post_init__(self)
         if type(self.section_level) is not int or self.section_level < 0:
             raise ValueError("section_level must be a nonnegative integer")
 
     def render(
         self,
         *,
-        bibliography: BaseBibliography | None = None,
+        bibliography: Bibliography | None = None,
     ) -> str:
         """Render this section tree as deterministic LaTeX text.
 
@@ -90,9 +97,9 @@ class TexSection(Section):
     def _render(
         self,
         *,
-        section: Section,
+        section: DocumentSection,
         section_level: int,
-        bibliography: BaseBibliography | None,
+        bibliography: Bibliography | None,
     ) -> str:
         command = _LATEX_SECTION_COMMANDS[
             min(section_level, len(_LATEX_SECTION_COMMANDS) - 1)
@@ -100,7 +107,7 @@ class TexSection(Section):
         title = text_with_inline_equations_to_tex(section.title.strip())
         blocks = [f"\\{command}{{{title}}}"]
         for item in section.content:
-            if isinstance(item, Section):
+            if isinstance(item, DocumentSection):
                 blocks.append(
                     self._render(
                         section=item,
@@ -110,7 +117,16 @@ class TexSection(Section):
                 )
             elif isinstance(item, Paragraph):
                 blocks.append(item.to_tex(bibliography=bibliography).rstrip())
-            else:
-                assert isinstance(item, Equation)
+            elif isinstance(item, Equation):
                 blocks.append(item.to_tex().rstrip())
+            elif isinstance(item, BulletedList | NumberedList):
+                blocks.append(
+                    item.to_tex(bibliography=bibliography).rstrip()
+                )
+            elif isinstance(item, Table):
+                blocks.append(item.to_tex().rstrip())
+            elif isinstance(item, CodeBlock | MermaidDiagram):
+                blocks.append(item.to_tex().rstrip())
+            else:
+                raise TypeError("unsupported document section content")
         return "\n\n".join(blocks) + "\n"

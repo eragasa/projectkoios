@@ -5,9 +5,6 @@ from pathlib import Path
 from typing import cast
 from urllib.parse import urlsplit
 
-REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-CATALOG_PATH = REPOSITORY_ROOT / "public/course-catalog.json"
-
 
 def _reject_duplicate_fields(
     pairs: list[tuple[str, object]],
@@ -20,18 +17,21 @@ def _reject_duplicate_fields(
     return result
 
 
-def _catalog() -> dict[str, object]:
+def _catalog(*, repository_root: Path) -> dict[str, object]:
     return cast(
         dict[str, object],
         json.loads(
-            CATALOG_PATH.read_bytes(),
+            (repository_root / "public/course-catalog.json").read_bytes(),
             object_pairs_hook=_reject_duplicate_fields,
         ),
     )
 
 
-def _courses() -> list[dict[str, object]]:
-    institutions = cast(list[dict[str, object]], _catalog()["institutions"])
+def _courses(*, repository_root: Path) -> list[dict[str, object]]:
+    institutions = cast(
+        list[dict[str, object]],
+        _catalog(repository_root=repository_root)["institutions"],
+    )
     return [
         course
         for institution in institutions
@@ -39,10 +39,12 @@ def _courses() -> list[dict[str, object]]:
     ]
 
 
-def test__public_course_catalog__covers_all_identified_course_codes() -> None:
-    catalog = _catalog()
+def test__public_course_catalog__covers_all_identified_course_codes(
+    repository_root: Path,
+) -> None:
+    catalog = _catalog(repository_root=repository_root)
     institutions = cast(list[dict[str, object]], catalog["institutions"])
-    courses = _courses()
+    courses = _courses(repository_root=repository_root)
 
     assert set(catalog) == {
         "schema_version",
@@ -64,8 +66,10 @@ def test__public_course_catalog__covers_all_identified_course_codes() -> None:
     assert len(identifiers) == len(set(identifiers))
 
 
-def test__public_course_catalog__publishes_no_course_materials() -> None:
-    courses = _courses()
+def test__public_course_catalog__publishes_no_course_materials(
+    repository_root: Path,
+) -> None:
+    courses = _courses(repository_root=repository_root)
     statuses = [course["materials_status"] for course in courses]
 
     assert statuses.count("review-candidate") == 3
@@ -83,10 +87,10 @@ def test__public_course_catalog__publishes_no_course_materials() -> None:
     }
 
 
-def test__public_course_catalog__uses_stable_public_inventory_evidence() -> (
-    None
-):
-    catalog = _catalog()
+def test__public_course_catalog__uses_stable_public_inventory_evidence(
+    repository_root: Path,
+) -> None:
+    catalog = _catalog(repository_root=repository_root)
     source = cast(dict[str, object], catalog["source"])
     source_url = cast(str, source["url"])
     parsed = urlsplit(source_url)

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from projectkoios.docs.base.bibliography import BaseBibliography
-from projectkoios.docs.base.paragraph import BaseParagraph
+from projectkoios.base import DataObjectModel
+from projectkoios.docs.bibliography import Bibliography
 from projectkoios.docs.citation_style import CitationStyle
 from projectkoios.docs.inline_citation import InlineCitation
 from projectkoios.docs.inline_math import inline_equation_parts
@@ -15,7 +15,7 @@ type ParagraphPart = str | InlineCitation
 
 
 @dataclass(frozen=True, slots=True)
-class Paragraph(BaseParagraph):
+class Paragraph(DataObjectModel):
     """Preserve ordered prose and inline citation semantics."""
 
     parts: tuple[ParagraphPart, ...]
@@ -38,7 +38,7 @@ class Paragraph(BaseParagraph):
     def to_md(
         self,
         *,
-        bibliography: BaseBibliography | None,
+        bibliography: Bibliography | None,
         citation_style: CitationStyle,
     ) -> str:
         """Render prose, `$...$` equations, and Markdown/web citations."""
@@ -48,7 +48,9 @@ class Paragraph(BaseParagraph):
                 rendered.append(part)
             else:
                 rendered.append(
-                    self._bibliography(bibliography).render_inline_citation(
+                    self._bibliography(
+                        bibliography=bibliography
+                    ).render_inline_citation(
                         citation=part,
                         style=citation_style,
                     )
@@ -58,7 +60,7 @@ class Paragraph(BaseParagraph):
     def to_tex(
         self,
         *,
-        bibliography: BaseBibliography | None,
+        bibliography: Bibliography | None,
     ) -> str:
         """Render LaTeX prose with BibTeX-backed citation commands."""
         rendered: list[str] = []
@@ -67,16 +69,19 @@ class Paragraph(BaseParagraph):
                 rendered.append(text_with_inline_equations_to_tex(part))
             else:
                 rendered.append(
-                    self._bibliography(bibliography).render_tex_citation(
+                    self._bibliography(
+                        bibliography=bibliography
+                    ).render_tex_citation(
                         citation=part,
                     )
                 )
         return "".join(rendered) + "\n"
 
-    @staticmethod
     def _bibliography(
-        bibliography: BaseBibliography | None,
-    ) -> BaseBibliography:
+        self,
+        *,
+        bibliography: Bibliography | None,
+    ) -> Bibliography:
         if bibliography is None:
             raise ValueError(
                 "a bibliography is required to render inline citations"

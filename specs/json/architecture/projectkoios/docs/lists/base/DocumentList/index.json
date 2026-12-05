@@ -1,0 +1,13 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.lists.base.document-list",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class DocumentList",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`DocumentList` is a frozen semantic abstraction containing one nonempty `DataList` of `Paragraph` values. It centralizes list state and validation without assigning marker syntax, ordinal sequence, workflow dependency, priority, or execution authority."}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__BulletedList.py` verifies shared inheritance and construction invariants.", "`tests/projectkoios/docs/test__NumberedList.py` verifies the ordinal specialization retains the same item boundary."]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/lists/base.py`"]}], "sections": []}
+  ]
+}

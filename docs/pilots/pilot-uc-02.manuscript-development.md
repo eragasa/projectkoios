@@ -8,7 +8,7 @@
 - **Use case:**
   [UC-02](../use-cases/uc-02.evidence-grounded-manuscript-development.md)
 - **Architecture:**
-  [evidence-grounded long-form authoring](../architecture/v0/index.md#evidence-grounded-long-form-authoring)
+  [evidence-grounded long-form authoring](../architecture/_system/product/index.md#evidence-grounded-long-form-authoring)
 - **Supporting control slice:**
   [citation-document control](../architecture/_system/citation-document-control/index.md)
 - **Parent roadmap:** `RAG-ROADMAP-01`

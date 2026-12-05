@@ -1,0 +1,30 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.tasks.docs.index.task-dependency-edge",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class TaskDependencyEdge",
+  "sections": [
+    {
+      "title": "Current contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "TaskDependencyEdge asserts one direct prerequisite output consumed as one dependent input and records why that relationship is necessary. Presentation order, shared sources, and common decomposition do not create dependency edges."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Correlated invariants",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": ["Both endpoints resolve to distinct tasks.", "The named output and input exactly match the endpoint task records.", "Endpoint pairs are unique and the dependency graph is acyclic.", "An empty dependency graph is valid and preferable to invented ordering."]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

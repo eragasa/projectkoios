@@ -1,0 +1,14 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.serialization.lists.data-list",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class DataList",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`DataList[ItemT]` is a frozen, slotted `DataObjectModel` and generic immutable `Sequence`. Its `items` field must be an exact built-in tuple. Empty and nonempty values are valid; domain owners impose cardinality and item-type restrictions."}, {"type": "paragraph", "text": "Iteration, integer indexing, and length preserve tuple order. Slice access returns a tuple rather than another `DataList`."}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/serialization/test__DataList.py` covers tuple validation, order, iteration, indexing, slicing, and length.", "`tests/projectkoios/docs/test__BulletedList.py` covers composition by a document structure with domain-owned nonempty constraints."]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/lists.py`"]}], "sections": []}
+  ]
+}

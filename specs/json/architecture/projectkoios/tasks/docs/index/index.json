@@ -1,0 +1,15 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.tasks.docs.index",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.tasks.docs.index",
+  "sections": [
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module reconstructs complete task documents from exact typed mappings, validates task-specific identity and graph invariants, and derives universal semantic sections for Markdown and LaTeX. Identifiers remain human-readable document-local slugs; decomposition and direct output-to-input dependency remain separate non-executable relations."}], "sections": []},
+    {"title": "Dependency flow", "blocks": [{"type": "diagram", "notation": "mermaid", "source": "flowchart TD\n    JSON[Tasks JSON] --> TD[TasksDocumentIndex]\n    TD --> RECORDS[Task-specific records and graph invariants]\n    TD --> TS[TasksDocumentSection]\n    TS --> UC[Universal document components]\n    UC --> MD[Semantic Markdown]\n    UC --> TEX[Semantic LaTeX]\n    TD -.- NO[No execution or scheduling authority]"}], "sections": []},
+    {"title": "Public symbols", "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`TaskSourceMaterial`", "Exact repository source identity, hash, and byte count."], ["`TaskSourceBinding`", "Reviewable binding from a task statement to a declared source."], ["`DevelopmentTask`", "One bounded non-executable task node."], ["`TaskDecompositionEdge`", "One non-temporal parent-to-child contribution."], ["`TaskDependencyEdge`", "One direct prerequisite output consumed as dependent input."], ["`TasksDocumentSection`", "Derived universal section specialization for task records and graph presentation."], ["`TasksDocumentIndex`", "Inherited semantic document with exact Tasks JSON and correlated graph invariants."]]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`TasksDocumentSection`](TasksDocumentSection/index.md)", "[`TasksDocumentIndex`](TasksDocumentIndex/index.md)", "[Parent package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/tasks/docs/index.py`"]}], "sections": []}
+  ]
+}

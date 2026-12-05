@@ -1,0 +1,166 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.serialization",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Subpackage projectkoios.serialization",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The subpackage provides dependency-free, strict, reversible JSON boundaries for immutable Project Koios records. It owns immutable generic list structures, the supported typed-value inventory, canonical byte representation, explicit tuple envelopes, duplicate-key and nonstandard-number rejection, record reconstruction, and explicit string-wire enum conversion."
+        },
+        {
+          "type": "paragraph",
+          "text": "Scientific arrays, units, sparse matrices, and scientific-enum registries remain domain-owned and are not part of this package. The package initializer does not aggregate or re-export these contracts."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Public contract map",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": ["Module", "Public symbol", "Responsibility"],
+          "rows": [
+            ["`contracts.py`", "`JsonSerializer`, `JsonDeserializer`, `JsonCodec`", "Effect-free abstract JSON boundaries for exact record and wire types."],
+            ["`enums.py`", "`StrWireEnum`", "Ordinary Enum behavior with exact built-in string wire conversion."],
+            ["`lists.py`", "`DataList`", "Immutable generic sequence backed by an exact built-in tuple."],
+            ["`typed_values.py`", "`JsonScalar`, `JsonValue`, `SerializableValue`", "Closed normalized JSON and reversible serializable-value inventories."],
+            ["`typed_values.py`", "`DictionaryRecord`", "Runtime-checkable structural protocol for records exposing `to_dict()`."],
+            ["`typed_values.py`", "`TypedJsonValueCodec`", "Recursive typed normalization, reconstruction, and canonical UTF-8 JSON bytes."],
+            ["`mapping_json.py`", "`TypedJsonMappingSerializer`", "Mapping-root validation and canonical byte serialization through the typed-value codec."],
+            ["`mapping_json.py`", "`TypedJsonMappingDeserializer`", "Strict byte decoding, typed reconstruction, and mapping-root validation."],
+            ["`records.py`", "`BaseTypedRecord`", "Final dictionary and canonical-JSON pipeline with domain-owned field mapping and reconstruction."]
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Typed-value representation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "`TypedJsonValueCodec.serialize()` preserves JSON scalars and lists, recursively normalizes string-keyed mappings, and invokes `DictionaryRecord.to_dict()` for record-like values. Tuples use one reserved envelope."
+        },
+        {
+          "type": "code",
+          "language": "json",
+          "source": "{\n  \"__projectkoios_type__\": \"tuple\",\n  \"items\": []\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Caller-owned mappings may not contain the reserved `__projectkoios_type__` key. A tuple envelope contains exactly the tag and `items` fields; unknown tags and malformed envelopes are rejected. Boolean handling precedes integer handling, mapping keys must be exact built-in strings, and floating values must be finite. Enums require explicit owner-controlled `StrWireEnum.to_wire()` and `from_wire()` conversion."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Canonical and strict JSON flow",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "text",
+          "source": "SerializableValue\n  -> TypedJsonValueCodec.serialize()\n  -> normalized JsonValue\n  -> json.dumps(allow_nan=False, indent=2, sort_keys=True)\n  -> exactly one terminal newline\n  -> UTF-8 bytes"
+        },
+        {
+          "type": "paragraph",
+          "text": "Deserialization decodes UTF-8 with `json.loads`, rejects duplicate object keys through an object-pairs hook, rejects `NaN`, `Infinity`, and `-Infinity`, and reconstructs tuples and nested values. Canonical output has sorted object keys, two-space indentation, strict finite numbers, UTF-8 encoding, and one terminal newline."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Record reconstruction flow",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "text",
+          "source": "concrete record\n  -> BaseTypedRecord.to_dict()\n  -> concrete _mapping()\n  -> TypedJsonMappingSerializer.serialize()\n  -> canonical JSON bytes\n\ncanonical JSON bytes\n  -> TypedJsonMappingDeserializer.deserialize()\n  -> typed mapping with tuples restored\n  -> BaseTypedRecord.from_dict()\n  -> concrete _from_mapping()\n  -> validated concrete record"
+        },
+        {
+          "type": "paragraph",
+          "text": "The four public `BaseTypedRecord` operations are final. Concrete records own exact fields, field types, enum conversion, and correlated domain invariants. The generic base owns only root-mapping validation and the shared serialization pipeline; it supplies no defaults and infers no domain schema."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Error contract",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": ["Condition", "Result"],
+          "rows": [
+            ["Unsupported value or non-string mapping key", "`TypeError`"],
+            ["Reserved metadata key or malformed typed envelope", "`ValueError` or `TypeError` according to the invalid field"],
+            ["Nonfinite float", "`ValueError`"],
+            ["Duplicate JSON object key or nonstandard numeric constant", "`ValueError`"],
+            ["Non-byte typed-value input", "`TypeError`"],
+            ["Non-mapping root at the mapping boundary", "`TypeError`"],
+            ["Unknown enum label", "`ValueError`"],
+            ["Wrong enum string type", "`TypeError`"],
+            ["Invalid list structure", "`TypeError` or `ValueError` according to the violated invariant"],
+            ["Concrete record invariant failure", "Propagated from `_from_mapping()`"]
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Evidence",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`tests/projectkoios/serialization/test__TypedJsonValueCodec.py` covers typed round trips, canonical bytes, closed metadata, duplicate keys, and nonstandard numbers.",
+            "`tests/projectkoios/serialization/test__StrWireEnum.py` covers ordinary-enum behavior, exact wire labels, explicit record conversion, and failure cases.",
+            "`tests/projectkoios/serialization/test__DataList.py` covers immutable tuple-backed sequence behavior.",
+            "Policy and Tasks document-index tests exercise `BaseTypedRecord` and mapping serialization through production compositions."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[JSON contracts](contracts/index.md)",
+            "[String-wire enums](enums/index.md)",
+            "[Immutable lists](lists/index.md)",
+            "[Typed values](typed_values/index.md)",
+            "[Mapping JSON](mapping_json/index.md)",
+            "[Typed records](records/index.md)",
+            "[Parent package](../index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`src/python/projectkoios/serialization/contracts.py`",
+            "`src/python/projectkoios/serialization/enums.py`",
+            "`src/python/projectkoios/serialization/lists.py`",
+            "`src/python/projectkoios/serialization/typed_values.py`",
+            "`src/python/projectkoios/serialization/mapping_json.py`",
+            "`src/python/projectkoios/serialization/records.py`"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

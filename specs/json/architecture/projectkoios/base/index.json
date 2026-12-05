@@ -1,0 +1,83 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.base",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.base",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The module defines the exact thin abstract hierarchy for struct-like represented state and function-like operations. `BaseObject` is the architecture classification containing the `DataObject` and `DataObjectActionizer` roles; it is deliberately not a Python class or public symbol."
+        },
+        {
+          "type": "paragraph",
+          "text": "The hierarchy supplies classification and typed operation boundaries only. It provides no persistence, validation framework, automatic serialization, dependency injection, orchestration, or shared mutable state. Concrete semantic classes retain their domain names rather than acquiring a mandatory `Actionizer` suffix."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Exact hierarchy",
+      "blocks": [
+        {
+          "type": "diagram",
+          "notation": "mermaid",
+          "source": "classDiagram\n    class BaseObjectClassification {\n        <<architecture classification only>>\n    }\n    class DataObject {\n        <<abstract>>\n        +__init__()\n    }\n    class DataObjectModel {\n        <<abstract>>\n    }\n    class DataObjectActionRequest {\n        <<abstract>>\n    }\n    class DataObjectActionResult {\n        <<abstract>>\n    }\n    class DataObjectActionizer {\n        <<abstract generic>>\n        +action(request) ResultT\n    }\n    BaseObjectClassification --> DataObject : includes\n    BaseObjectClassification --> DataObjectActionizer : includes\n    DataObjectModel --|> DataObject\n    DataObjectActionRequest --|> DataObjectModel\n    DataObjectActionResult --|> DataObjectModel\n    DataObjectActionizer --> DataObjectActionRequest : accepts RequestT\n    DataObjectActionizer --> DataObjectActionResult : returns ResultT"
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Public symbols",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": ["Public symbol", "Responsibility"],
+          "rows": [
+            ["`DataObject`", "Struct-like abstract boundary for one complete represented value."],
+            ["`DataObjectModel`", "Abstract specialization identifying an immutable DataObject implementation."],
+            ["`DataObjectActionRequest`", "Immutable complete input record for one data-object action."],
+            ["`DataObjectActionResult`", "Immutable complete result record returned by one data-object action."],
+            ["`DataObjectActionizer`", "Generic function-like abstract boundary mapping one typed request to one typed result."]
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[`DataObject`](DataObject/index.md)",
+            "[`DataObjectModel`](DataObjectModel/index.md)",
+            "[`DataObjectActionRequest`](DataObjectActionRequest/index.md)",
+            "[`DataObjectActionResult`](DataObjectActionResult/index.md)",
+            "[`DataObjectActionizer`](DataObjectActionizer/index.md)",
+            "[Parent package](../index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source and evidence mapping",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`src/python/projectkoios/base.py`",
+            "`tests/projectkoios/base/`",
+            "`specs/json/policy/python/code.json` governs the BaseObject classification and exact hierarchy."
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

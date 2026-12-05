@@ -7,8 +7,8 @@
 - **Execution status:** Not authorized
 - **Use case:**
   [UC-01](../use-cases/uc-01.evidence-grounded-textbook-ingestion-and-rag.md)
-- **Architecture:** [ingestion](../architecture.ingestion.md) and
-  [search](../architecture.search.md)
+- **Architecture:**
+  [Ingestion and Search](../architecture/_system/product/index.md#ingestion-and-search)
 - **Parent roadmap:** `RAG-ROADMAP-01`
 
 This definition does not authorize ingestion, model execution, private artifact

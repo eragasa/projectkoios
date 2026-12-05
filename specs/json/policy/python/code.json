@@ -1,0 +1,2611 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/policy/schema/v0/schema.json",
+  "schema_version": 1,
+  "policy_id": "projectkoios.code.python",
+  "policy_version": "0.1.0",
+  "status": "Draft",
+  "title": "Project Koios Python code policy",
+  "sections": [
+    {
+      "title": "Purpose",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Define the default Python object model and selected implementation practices for Project Koios owner repositories."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Scope",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "New or materially changed Python production code owned by Project Koios repositories.",
+            "Architecture records that classify Python classes by role.",
+            "Repository-local documentation tooling implemented in Python."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Exclusions",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Automatic repository-wide taxonomy renames or style rewrites of existing code.",
+            "Scientific acceptance or correctness of domain algorithms.",
+            "Replacement of owner-repository validation commands.",
+            "A behavior-bearing universal object framework or required BaseObject class.",
+            "Unannounced removal of existing public package re-exports."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Precedence",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "From highest to lowest:"
+        },
+        {
+          "type": "numbered_list",
+          "items": [
+            "Accepted contracts and architecture decisions.",
+            "The owning repository's AGENTS.md and pyproject.toml.",
+            "This Project Koios Python policy.",
+            "Selected guidance from the Google Python Style Guide."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Object model",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Operation flow:"
+        },
+        {
+          "type": "numbered_list",
+          "items": [
+            "`data_object_action_request`",
+            "`data_object_actionizer`",
+            "`data_object_action_result`"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "BaseObject classification",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "BaseObject is the architecture classification for the thin struct-like and function-like object boundaries; no public BaseObject class or inheritance edge is required."
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Display name",
+                  "`BaseObject`"
+                ],
+                [
+                  "Public base required",
+                  "`false`"
+                ],
+                [
+                  "Members",
+                  "`DataObject`, `DataObjectActionizer`"
+                ]
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Public abstract classes",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Module",
+                  "`projectkoios.base`"
+                ],
+                [
+                  "Action method",
+                  "`action(*, request: RequestT) -> ResultT`"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Hierarchy:"
+            },
+            {
+              "type": "bullet_list",
+              "items": [
+                "`DataObject(ABC)`",
+                "`DataObjectModel(DataObject, ABC)`",
+                "`DataObjectActionRequest(DataObjectModel, ABC)`",
+                "`DataObjectActionResult(DataObjectModel, ABC)`",
+                "`DataObjectActionizer[RequestT: DataObjectActionRequest, ResultT: DataObjectActionResult](ABC)`"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Rules:"
+            },
+            {
+              "type": "bullet_list",
+              "items": [
+                "These ABCs are intentionally thin and distinguish struct-like represented state from function-like behavior.",
+                "DataObject uses an abstract initializer boundary so concrete dataclasses or explicit constructors provide complete represented state.",
+                "DataObjectActionizer owns the abstract action method and is not a DataObject.",
+                "Actionizer is the noun that does the action: the performer or agent, not the action itself and not merely a suffix transformation.",
+                "A concrete implementation inherits DataObjectActionizer[Request, Result] while retaining a meaningful agent noun such as Composer, Processor, Reconciler, Executor, Validator, Detector, Projector, Coordinator, Assembler, Recognizer, Checker, or Ingester.",
+                "The module adds no BaseObject class, registry, discovery mechanism, persistence behavior, or serialization behavior."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "DataObject",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Default Python form: thin ABC implemented by a struct-like record."
+            },
+            {
+              "type": "paragraph",
+              "text": "Responsibilities:"
+            },
+            {
+              "type": "bullet_list",
+              "items": [
+                "Provide the nominal boundary for represented domain state or values.",
+                "Validate intrinsic field invariants in the concrete implementation.",
+                "Expose cheap, deterministic, unsurprising invariant methods and derived properties when useful."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Prohibitions:"
+            },
+            {
+              "type": "bullet_list",
+              "items": [
+                "Filesystem, network, process, clock, or database effects.",
+                "Ambient discovery or mutable global state.",
+                "Generic persistence, rendering, or serialization behavior.",
+                "Cross-object policy or scientific acceptance decisions."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "DataObjectActionRequest",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Default Python form: frozen, slotted DataObjectModel with explicit identities."
+            },
+            {
+              "type": "paragraph",
+              "text": "Responsibilities:"
+            },
+            {
+              "type": "bullet_list",
+              "items": [
+                "Represent the complete immutable intent for one domain operation.",
+                "Identify the operation contract and version, every input DataObject, operation parameters, and any applicable domain model.",
+                "Provide a request identity derived from represented intent rather than execution time, attempt number, or outcome."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Prohibitions:"
+            },
+            {
+              "type": "bullet_list",
+              "items": [
+                "Live clients, open resources, stores, clocks, or dependency containers.",
+                "Execution results, mutable progress, or retry state.",
+                "Implicit discovery of a DataObject or domain model.",
+                "Transport-specific response fields."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "DataObjectActionizer",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Default Python form: thin generic ABC implemented by a function-like domain operation."
+            },
+            {
+              "type": "paragraph",
+              "text": "Responsibilities:"
+            },
+            {
+              "type": "bullet_list",
+              "items": [
+                "Perform one named domain operation expressed by an exact DataObjectActionRequest.",
+                "Own cross-object policy and operation-specific validation.",
+                "Receive stores, clocks, clients, configuration, and authority explicitly.",
+                "Return one typed DataObjectActionResult from action(*, request=...)."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Prohibitions:"
+            },
+            {
+              "type": "bullet_list",
+              "items": [
+                "Service-location globals or reflective actionizer discovery.",
+                "Hidden mutable state unrelated to documented immutable configuration.",
+                "A generic registry that erases domain ownership.",
+                "DataObject inheritance or represented-state responsibilities."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "DataObjectActionResult",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Default Python form: frozen, slotted DataObjectModel with closed outcome."
+            },
+            {
+              "type": "paragraph",
+              "text": "Responsibilities:"
+            },
+            {
+              "type": "bullet_list",
+              "items": [
+                "Represent the immutable outcome of one exact request processed by one identified actionizer contract.",
+                "Bind the request, actionizer implementation or contract, configuration, domain-model, output, and evidence identities that apply.",
+                "Represent expected domain failure using a closed outcome vocabulary.",
+                "State limitations without implying human or scientific acceptance."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Prohibitions:"
+            },
+            {
+              "type": "bullet_list",
+              "items": [
+                "Invented success values after an indeterminate or rejected operation.",
+                "Conflation with a workflow ResultObject unless the owner contract states both roles.",
+                "Unbounded exception text as the only machine-readable failure representation.",
+                "Mutation of the request or any input DataObject."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "DataObjectModel",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "DataObjectModel is the public DataObject ABC specialization for immutable struct-like DataObjects; every DataObjectActionRequest and DataObjectActionResult inherits it."
+            },
+            {
+              "type": "bullet_list",
+              "items": [
+                "Concrete DataObjectModel implementations use an immutable form such as dataclass(frozen=True, slots=True) unless a documented domain requirement needs another implementation.",
+                "DataObjectModel describes immutable domain structure; it does not mean an ORM model or machine-learning model unless the owning domain explicitly assigns that meaning.",
+                "A separate domain-model object is introduced only when its independent identity, version, invariants, or reuse are part of the operation contract.",
+                "DataObjectModel owns no external effects and does not replace the actionizer."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Object-model rules",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "BaseObject is a classification, not a required public base class; DataObject and DataObjectActionizer both fill that classification.",
+                "The five thin public ABCs and their exact hierarchy are defined in projectkoios.base; concrete domain classes inherit the applicable ABC while retaining domain names.",
+                "DataObjectActionizer is the functional ABC and architecture role, not a mandatory concrete class-name suffix.",
+                "Request and Result names share a coherent domain-operation stem, for example ScientificMarkdownRenderRequest and ScientificMarkdownRenderResult; the implementation uses its accurate behavior noun, such as ScientificMarkdownRenderer.",
+                "Concrete Composer, Processor, Reconciler, Executor, Validator, Detector, Projector, Coordinator, Assembler, Recognizer, Checker, and Ingester names are domain-specific Actionizers when they accurately describe the implemented verb.",
+                "Do not introduce an intermediate FooActionizer class solely to attach the architecture label.",
+                "The inherited action(*, request) method is the uniform functional boundary; an existing meaningful domain verb such as compose, process, reconcile, or execute may remain the meaningful API, with one method delegating to the other and no duplicated operation logic.",
+                "Do not deprecate a meaningful implementation noun or semantic method merely because the class now inherits DataObjectActionizer; compatibility aliases are reserved for genuinely superseded type names such as Input renamed to Request.",
+                "Request and result identity are distinct: repeated processing of one request may yield separately identified results when execution evidence, external state, or outcomes differ.",
+                "Result is the internal domain term; Response is reserved for a transport boundary such as HTTP, where an adapter maps a result to a response schema.",
+                "In a touched bounded family, implementation helpers are private instance behavior on the DataObject or concrete Actionizer that owns the invariant or action.",
+                "Do not accumulate private module-level _helper functions or generic Utils or Helpers containers.",
+                "Behavior genuinely shared by multiple owners belongs to a narrowly named collaborator object with one real responsibility rather than duplicated or free-floating helpers.",
+                "A module-level function MUST be an intentional public entry point or factory with a named owner; modules MUST NOT contain dangling functions or hidden implementation helpers.",
+                "Existing DataObjects retain valid cheap invariant methods, derived properties, and domain semantics during incremental migration.",
+                "Programming errors and violated caller preconditions raise specific exceptions; expected operational outcomes use result records.",
+                "Runtime validation must not depend on assert.",
+                "Adoption is incremental at a materially changed operation boundary; automatic repository-wide rewrites and unreviewed mechanical renames are prohibited."
+              ]
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "title": "Package initializers",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Package and subpackage __init__.py files define small intentional APIs or remain empty; they are not implementation modules or dumping grounds for every public object below the package."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "Every implementation class and function MUST be defined in a named implementation module, even when it is re-exported through a package facade; __init__.py MUST NOT be a dumping ground for class or function definitions.",
+            "List each intentional re-export explicitly and keep __all__ aligned with the supported facade.",
+            "Do not use wildcard aggregation, reflective export discovery, or transitive re-export merely because an object is public in its defining module.",
+            "A root package facade is normally narrower than the combined APIs of its subpackages; consumers may import from the owning subpackage or module.",
+            "An empty initializer or a small composition root is valid when no broader stable facade is needed."
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": "Implementation extraction",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Move classes, functions, constants, and orchestration bodies out of oversized initializers into cohesive modules without changing domain behavior.",
+                "Preserve existing supported import paths with explicit re-exports while implementation moves, unless a separately authorized breaking change says otherwise."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Facade narrowing",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Inventory documented imports and known consumers before removing root or subpackage re-exports.",
+                "Treat removal of an existing public re-export as an API change with an explicit compatibility, deprecation, or versioned-breaking-release decision.",
+                "Do not add new root re-exports solely to preserve the historical breadth of an accidental facade."
+              ]
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "title": "Google Python Style Guide profile",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Project Koios applies explicit source-linked dispositions to a pinned Google Python Style Guide revision. The owning repository remains authoritative where an extracted rule is adapted."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Field",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Title",
+              "[Google Python Style Guide](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md)"
+            ],
+            [
+              "Repository",
+              "https://github.com/google/styleguide"
+            ],
+            [
+              "Revision",
+              "`3b8822983dc779c498961cc86332a28c07590f64`"
+            ],
+            [
+              "Git blob SHA-1",
+              "`d8bd300157be2c1dd174450cc106ad27dc7e28e4`"
+            ],
+            [
+              "Source SHA-256",
+              "`4905b424258ffe7b4dabe133ca3c44de6e404370eadc7369b4532564ce0ff3cb`"
+            ],
+            [
+              "Source byte count",
+              "`117945`"
+            ],
+            [
+              "License",
+              "[CC-BY-3.0](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/LICENSE)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "This rendering identifies modifications through explicit `ADAPT` dispositions and attributes the upstream guide to Google under CC BY 3.0."
+        },
+        {
+          "type": "paragraph",
+          "text": "Extraction coverage:"
+        },
+        {
+          "type": "paragraph",
+          "text": "All major numbered Python language and style sections, plus Project Koios-relevant module, diagnostic, mathematical-notation, typing-import, and consistency rules."
+        },
+        {
+          "type": "paragraph",
+          "text": "Preserve a pinned upstream excerpt and record an explicit ADOPT or ADAPT disposition with one Project Koios rule and rationale."
+        }
+      ],
+      "sections": [
+        {
+          "title": "2.1 Lint \u2014 ADAPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.2.1`"
+                ],
+                [
+                  "Upstream section",
+                  "[2.1](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s2.1-lint)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Run `pylint` over your code using this [pylintrc](https://google.github.io/styleguide/pylintrc)."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Run the owning repository Ruff configuration and any additional owner checks instead of requiring Pylint."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios repositories standardize on Ruff; the upstream goal of automated linting is retained."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "2.2 Imports \u2014 ADAPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.2.2`"
+                ],
+                [
+                  "Upstream section",
+                  "[2.2](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s2.2-imports)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Use `import` statements for packages and modules only, not for individual types, classes, or functions."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Implementation modules import from the owning module. Package and subpackage __init__.py files remain empty or expose only a small intentional API through explicit re-exports and __all__; they never serve as implementation modules or indiscriminate aggregators."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios preserves implementation ownership while making each initializer an intentional facade rather than an import or implementation dumping ground."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "2.3 Packages \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.2.3`"
+                ],
+                [
+                  "Upstream section",
+                  "[2.3](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s2.3-packages)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Import each module using the full pathname location of the module."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use full absolute package paths for imports."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Absolute imports avoid ambiguous module resolution."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "2.4 Exceptions \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.2.4`"
+                ],
+                [
+                  "Upstream section",
+                  "[2.4](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s2.4-exceptions)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Exceptions are allowed but must be used carefully."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Exceptions are allowed but must be used carefully."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "2.5 Mutable Global State \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.2.5`"
+                ],
+                [
+                  "Upstream section",
+                  "[2.5](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s2.5-global-state)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Avoid mutable global state."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Avoid mutable global state."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "2.6 Nested/Local/Inner Classes and Functions \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.2.6`"
+                ],
+                [
+                  "Upstream section",
+                  "[2.6](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s2.6-nested)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Nested local functions or classes are fine when used to close over a local variable. Inner classes are fine."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Nested local functions or classes are fine when used to close over a local variable. Inner classes are fine."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "2.7 Comprehensions & Generator Expressions \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.2.7`"
+                ],
+                [
+                  "Upstream section",
+                  "[2.7](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s2.7-list_comprehensions)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Okay to use for simple cases."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Okay to use for simple cases."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "2.8 Default Iterators and Operators \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.2.8`"
+                ],
+                [
+                  "Upstream section",
+                  "[2.8](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s2.8-default-iterators-and-operators)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Use default iterators and operators for types that support them, like lists, dictionaries, and files."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use default iterators and operators for types that support them, like lists, dictionaries, and files."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "2.9 Generators \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.2.9`"
+                ],
+                [
+                  "Upstream section",
+                  "[2.9](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s2.9-generators)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Use generators as needed."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use generators as needed."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "2.10 Lambda Functions \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.2.10`"
+                ],
+                [
+                  "Upstream section",
+                  "[2.10](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s2.10-lambda-functions)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Okay for one-liners. Prefer generator expressions over `map()` or `filter()` with a `lambda`."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Okay for one-liners. Prefer generator expressions over map() or filter() with a lambda."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "2.11 Conditional Expressions \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.2.11`"
+                ],
+                [
+                  "Upstream section",
+                  "[2.11](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s2.11-conditional-expressions)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Okay for simple cases."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Okay for simple cases."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "2.12 Default Argument Values \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.2.12`"
+                ],
+                [
+                  "Upstream section",
+                  "[2.12](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s2.12-default-argument-values)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Okay in most cases."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Okay in most cases."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "2.13 Properties \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.2.13`"
+                ],
+                [
+                  "Upstream section",
+                  "[2.13](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s2.13-properties)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Properties may be used to control getting or setting attributes that require trivial computations or logic. Property implementations must match the general expectations of regular attribute access: that they are cheap, straightforward, and unsurprising."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Properties may be used to control getting or setting attributes that require trivial computations or logic. Property implementations must match the general expectations of regular attribute access: that they are cheap, straightforward, and unsurprising."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "2.14 True/False Evaluations \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.2.14`"
+                ],
+                [
+                  "Upstream section",
+                  "[2.14](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s2.14-truefalse-evaluations)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Use the \"implicit\" false if at all possible (with a few caveats)."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use the \"implicit\" false if at all possible (with a few caveats)."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "2.16 Lexical Scoping \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.2.16`"
+                ],
+                [
+                  "Upstream section",
+                  "[2.16](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s2.16-lexical-scoping)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Okay to use."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Okay to use."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "2.17 Function and Method Decorators \u2014 ADAPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.2.17`"
+                ],
+                [
+                  "Upstream section",
+                  "[2.17](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s2.17-function-and-method-decorators)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Use decorators judiciously when there is a clear advantage. Avoid `staticmethod` and limit use of `classmethod`."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use decorators judiciously. Private helper behavior belongs to its owning DataObject or concrete Actionizer as instance behavior or to a narrowly named collaborator. Reserve static methods and class methods for alternative construction under the Project Koios Python rules."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios makes helper ownership explicit and limits construction decorators to named construction behavior."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "2.18 Threading \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.2.18`"
+                ],
+                [
+                  "Upstream section",
+                  "[2.18](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s2.18-threading)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Do not rely on the atomicity of built-in types."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Do not rely on the atomicity of built-in types."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "2.19 Power Features \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.2.19`"
+                ],
+                [
+                  "Upstream section",
+                  "[2.19](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s2.19-power-features)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Avoid these features."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Avoid these features."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "2.20 Modern Python: from __future__ imports \u2014 ADAPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.2.20`"
+                ],
+                [
+                  "Upstream section",
+                  "[2.20](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s2.20-modern-python)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> New language version semantic changes may be gated behind a special future import to enable them on a per-file basis within earlier runtimes."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Every Project Koios Python module retains from __future__ import annotations under the current Python 3.14 repository rule."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "The repository intentionally keeps this declaration as an explicit compatibility and annotation policy."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "2.21 Type Annotated Code \u2014 ADAPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.2.21`"
+                ],
+                [
+                  "Upstream section",
+                  "[2.21](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s2.21-typed-code)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> You can annotate Python code with [type hints](https://docs.python.org/3/library/typing.html). Type-check the code at build time with a type checking tool like [pytype](https://github.com/google/pytype). In most cases, when feasible, type annotations are in source files. For third-party or extension modules, annotations can be in [stub `.pyi` files](https://peps.python.org/pep-0484/#stub-files)."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Annotate public APIs and run MyPy using the owning repository configuration."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "MyPy replaces the upstream pytype recommendation while preserving static type analysis."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.1 Semicolons \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.1`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.1](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s3.1-semicolons)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Do not terminate your lines with semicolons, and do not use semicolons to put two statements on the same line."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Do not terminate your lines with semicolons, and do not use semicolons to put two statements on the same line."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.2 Line length \u2014 ADAPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.2`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.2](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s3.2-line-length)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Maximum line length is *80 characters*."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use the owning Ruff line-length configuration, currently 80 characters, with only tool-supported or clearly documented exceptions."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "The upstream limit is retained and enforced by the repository toolchain."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.3 Parentheses \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.3`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.3](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s3.3-parentheses)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Use parentheses sparingly."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use parentheses sparingly."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.4 Indentation \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.4`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.4](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s3.4-indentation)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Indent your code blocks with *4 spaces*."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use four-space indentation, never tabs, and the owning Ruff formatter for continuation layout."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "The formatter provides the deterministic local realization of the upstream rule."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.5 Blank Lines \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.5`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.5](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s3.5-blank-lines)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Two blank lines between top-level definitions, be they function or class definitions. One blank line between method definitions and between the docstring of a `class` and the first method. No blank line following a `def` line. Use single blank lines as you judge appropriate within functions or methods."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use the owning Ruff formatter for deterministic blank-line layout."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "The upstream spacing rule is retained through automated formatting."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.6 Whitespace \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.6`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.6](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s3.6-whitespace)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Follow standard typographic rules for the use of spaces around punctuation."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use standard Python whitespace as enforced by Ruff and its formatter."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Automated enforcement avoids independent formatting interpretations."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.7 Shebang Line \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.7`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.7](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s3.7-shebang-line)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Most `.py` files do not need to start with a `#!` line. Start the main file of a program with `#!/usr/bin/env python3` (to support virtualenvs) or `#!/usr/bin/python3` per [PEP-394](https://peps.python.org/pep-0394/)."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Most .py files do not need to start with a #! line. Start the main file of a program with #!/usr/bin/env python3 (to support virtualenvs) or #!/usr/bin/python3 per PEP-394."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.8 Comments and Docstrings \u2014 ADAPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.8`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.8](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s3.8-comments)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Be sure to use the right style for module, function, method docstrings and inline comments."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use complete NumPy-style docstrings for modules, classes, methods, and functions, including private methods. Document applicable parameters, returns or yields, raised exceptions, invariants, units, dtype, shape, conventions, and claim boundaries. Add nearby inline comments for non-obvious rationale, transformations, and failure handling without merely restating syntax."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios retains the upstream documentation purpose while standardizing the concrete docstring format on NumPy style and requiring enough local explanation for scientific and maintenance review."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.8.2 Modules \u2014 ADAPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.8.2`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.8.2](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s3.8.2-comments-in-modules)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Every file should contain license boilerplate."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Every module has a useful module docstring; file-level license boilerplate is added only when the owning repository requires it."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "The repository-level Apache-2.0 license remains authoritative without mandatory per-file repetition."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.10 Strings \u2014 ADAPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.10`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.10](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s3.10-strings)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Use an [f-string](https://docs.python.org/3/reference/lexical_analysis.html#f-strings), the `%` operator, or the `format` method for formatting strings, even when the parameters are all strings. Use your best judgment to decide between string formatting options. A single join with `+` is okay but do not format with `+`."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use double quotes under the repository Ruff configuration and use explicit formatting methods rather than repeated string concatenation."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "The upstream permits either quote style; Project Koios chooses deterministic double quotes."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.10.2 Error Messages \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.10.2`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.10.2](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s3.10.2-error-messages)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Error messages (such as: message strings on exceptions like `ValueError`, or messages shown to the user) should follow three guidelines:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Error messages precisely match the condition, identify interpolated values, and support automated processing; stable machine-readable codes accompany expected operational findings."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Machine-readable result codes strengthen the upstream diagnostic rule."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.11 Files, Sockets, and similar Stateful Resources \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.11`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.11](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s3.11-files-and-sockets)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Explicitly close files and sockets when done with them. This rule naturally extends to closeable resources that internally use sockets, such as database connections, and also other resources that need to be closed down in a similar fashion. To name only a few examples, this also includes [mmap](https://docs.python.org/3/library/mmap.html) mappings, [h5py File objects](https://docs.h5py.org/en/stable/high/file.html), and [matplotlib.pyplot figure windows](https://matplotlib.org/2.1.0/api/_as_gen/matplotlib.pyplot.close.html)."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Explicitly close files and sockets when done with them. This rule naturally extends to closeable resources that internally use sockets, such as database connections, and also other resources that need to be closed down in a similar fashion. To name only a few examples, this also includes mmap mappings, h5py File objects, and matplotlib.pyplot figure windows."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.12 TODO Comments \u2014 ADAPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.12`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.12](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s3.12-todo-comments)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Use `TODO` comments for code that is temporary, a short-term solution, or good-enough but not perfect."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "TODO comments identify a durable issue or decision record and explain the remaining work."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios uses owner-repository issue and decision systems rather than Google-internal references."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.13 Imports formatting \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.13`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.13](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s3.13-imports-formatting)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Imports should be on separate lines; there are [exceptions for `typing` and `collections.abc` imports](#typing-imports)."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Group and sort imports using the owning Ruff configuration."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Ruff implements the upstream ordering requirement deterministically."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.14 Statements \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.14`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.14](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s3.14-statements)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Generally only one statement per line."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Generally only one statement per line."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.15 Getters and Setters \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.15`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.15](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s3.15-access-control)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Getter and setter functions (also called accessors and mutators) should be used when they provide a meaningful role or behavior for getting or setting a variable's value."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Getter and setter functions (also called accessors and mutators) should be used when they provide a meaningful role or behavior for getting or setting a variable's value."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.16 Naming \u2014 ADAPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.16`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.16](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s3.16-naming)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> `module_name`, `package_name`, `ClassName`, `method_name`, `ExceptionName`, `function_name`, `GLOBAL_CONSTANT_NAME`, `global_var_name`, `instance_var_name`, `function_parameter_name`, `local_var_name`, `query_proper_noun_for_thing`, `send_acronym_via_https`."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use descriptive Google-style Python names, while repository test functions retain the established test__subject__description convention."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "The repository test convention is deliberate and locally authoritative."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.16.5 Mathematical Notation \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.16.5`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.16.5](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#math-notation)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> For mathematically-heavy code, short variable names that would otherwise violate the style guide are preferred when they match established notation in a reference paper or algorithm."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Established mathematical notation is allowed in narrow scopes when its source and meaning are documented; public APIs prefer descriptive names."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "This is directly applicable to scientific software while retaining source provenance."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.17 Main \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.17`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.17](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s3.17-main)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> In Python, `pydoc` as well as unit tests require modules to be importable. If a file is meant to be used as an executable, its main functionality should be in a `main()` function, and your code should always check `if __name__ == '__main__'` before executing your main program, so that it is not executed when the module is imported."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "In Python, pydoc as well as unit tests require modules to be importable. If a file is meant to be used as an executable, its main functionality should be in a main() function, and your code should always check if __name__ == '__main__' before executing your main program, so that it is not executed when the module is imported."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.18 Function length \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.18`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.18](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s3.18-function-length)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> Prefer small and focused functions."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Prefer small and focused functions."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Adopted as written, subject to repository-local automation and the policy precedence order."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "3.19.12 Imports For Typing \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.3.19.12`"
+                ],
+                [
+                  "Upstream section",
+                  "[3.19.12](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#s3.19.12-imports-for-typing)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> For symbols (including types, functions, and constants) from the `typing` or `collections.abc` modules used to support static analysis and type checking, always import the symbol itself."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Direct symbol imports are allowed from typing and collections.abc for static analysis; other imports remain module-qualified."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "This is the explicit exemption to the module-import rule."
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "4 Parting Words \u2014 ADOPT",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": [
+                "Field",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "Rule ID",
+                  "`google.pyguide.4`"
+                ],
+                [
+                  "Upstream section",
+                  "[4](https://github.com/google/styleguide/blob/3b8822983dc779c498961cc86332a28c07590f64/pyguide.md#consistency)"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Upstream excerpt:"
+            },
+            {
+              "type": "paragraph",
+              "text": "> *BE CONSISTENT*."
+            },
+            {
+              "type": "paragraph",
+              "text": "Project Koios rule:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Prefer local consistency for choices not fixed by higher-precedence contracts, policy, AGENTS.md, or pyproject.toml."
+            },
+            {
+              "type": "paragraph",
+              "text": "Rationale:"
+            },
+            {
+              "type": "paragraph",
+              "text": "Local consistency cannot silently override accepted Project Koios authority."
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "title": "Python rules",
+      "blocks": [],
+      "sections": [
+        {
+          "title": "Base classes and abstract classes",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "A `base` module primarily defines classes intended for specialization.",
+                "An abstract class that exists only as a specialization point is named `BaseClassName`.",
+                "An abstract class with its own semantic role is named `ClassName`.",
+                "A concrete class is named `ClassName`, including when it supports specialization."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Use of static methods",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "A static method MUST be a non-polymorphic alternative constructor.",
+                "A static method MUST return a complete, valid instance of its exact containing class.",
+                "A static method MUST NOT bypass validation performed by the class's primary constructor.",
+                "A static method MUST NOT depend on instance state or class state.",
+                "A static alternative constructor MUST use a construction-oriented name such as `from_<source>`.",
+                "An alternative constructor requiring subclass-aware construction MUST use a class method and MUST construct through `cls`.",
+                "An alternative constructor MUST NOT have an empty implementation."
+              ]
+            },
+            {
+              "type": "code",
+              "language": "python",
+              "source": "from __future__ import annotations\n\nfrom dataclasses import dataclass\nfrom urllib.parse import SplitResult, urlsplit\n\n\n@dataclass(frozen=True, slots=True)\nclass Repository:\n    name: str\n    remote_url: str | None = None\n\n    @staticmethod\n    def from_remote_url(remote_url: str) -> Repository:\n        parsed: SplitResult = urlsplit(remote_url)\n        name: str = parsed.path.rstrip(\"/\").rsplit(\"/\", maxsplit=1)[-1]\n        if (\n            parsed.scheme not in {\"http\", \"https\"}\n            or not parsed.netloc\n            or not name\n        ):\n            raise ValueError(\"remote URL must identify a repository\")\n        return Repository(name=name, remote_url=remote_url)"
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Constructors",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "A concrete constructor MUST initialize complete, valid instance state.",
+                "A concrete class with no initialization work MUST omit `__init__` instead of defining an empty implementation.",
+                "A generated constructor MAY satisfy the construction requirement when it initializes complete, valid state.",
+                "An abstract `__init__` MAY declare a required construction boundary without providing an implementation."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Documentation, typing, and encapsulation",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Every module, class, method, and function MUST have a NumPy-style docstring. Private methods are included; trivial generated methods are documented through the owning class contract rather than duplicated boilerplate.",
+                "A complete docstring has a one-line summary and, when the contract is not obvious, an extended description. It includes Parameters, Returns or Yields, Raises, Attributes, Notes, Examples, References, Warnings, and See Also sections whenever those sections apply; inapplicable sections are omitted rather than emitted empty.",
+                "Scientific and numerical docstrings state applicable units, dtype or precision, shape, basis, gauge, coordinate convention, normalization, tolerances, nonfinite behavior, and the boundary of what the method does and does not establish.",
+                "Non-obvious code MUST have nearby inline comments explaining rationale, invariants, transformations, algorithmic stages, numerical safeguards, and failure handling. Comments SHOULD be plentiful enough that a maintainer can follow the implementation without reconstructing its intent, but MUST NOT merely narrate Python syntax.",
+                "A method SHOULD consume an existing cohesive class when that class already represents the required semantic input. It SHOULD NOT replace that class with an ad hoc mapping, tuple, TypedDict, parallel scalar parameter list, or one-off record that duplicates the same state.",
+                "When an operation needs additional request context, the request object SHOULD encapsulate the existing class through composition rather than copy its fields into a competing custom structure.",
+                "A new request, result, or supporting DataObject is justified only when it owns additional identity, invariants, correlated state, provenance, reconstruction, or reuse that the existing class does not own.",
+                "Every method, including a private method, MUST declare parameter and return types. A method returning no value uses -> None.",
+                "Every named local variable in a private method MUST have an explicit type annotation where Python syntax permits one.",
+                "A named variable receiving a method return value MUST declare the expected concrete return type. The annotation MUST express the semantic contract and MUST NOT use Any, object, an unrelated broad union, or an unjustified cast merely to silence the type checker.",
+                "A direct return expression is allowed when an intermediate variable would add no semantic name, validation, inspection, or readability; do not create pointless temporary variables solely to satisfy the annotation rule."
+              ]
+            },
+            {
+              "type": "code",
+              "language": "python",
+              "source": "@dataclass(frozen=True, slots=True)\nclass AnalysisRequest(DataObjectActionRequest):\n    \"\"\"Request analysis of one existing operator record.\n\n    Parameters\n    ----------\n    record\n        Existing validated operator record. The request retains the object\n        rather than duplicating its matrix and metadata fields.\n    \"\"\"\n\n    record: OperatorRecord\n\n\nclass OperatorAnalyzer(DataObjectActionizer[AnalysisRequest, AnalysisResult]):\n    \"\"\"Analyze an existing operator record.\"\"\"\n\n    def action(self, *, request: AnalysisRequest) -> AnalysisResult:\n        \"\"\"Return the analysis result for ``request.record``.\n\n        Parameters\n        ----------\n        request\n            Validated request containing the existing operator record.\n\n        Returns\n        -------\n        AnalysisResult\n            Immutable analysis result in the record's declared basis and unit.\n\n        Raises\n        ------\n        ValueError\n            The record does not satisfy the analysis preconditions.\n        \"\"\"\n\n        # Preserve the validated record as the semantic input; do not unpack it\n        # into a parallel custom structure before analysis.\n        result: AnalysisResult = self._analyze(record=request.record)\n        return result\n\n    def _analyze(self, *, record: OperatorRecord) -> AnalysisResult:\n        \"\"\"Compute one result from an existing validated record.\n\n        Parameters\n        ----------\n        record\n            Operator record in its declared basis, shape, dtype, and unit.\n\n        Returns\n        -------\n        AnalysisResult\n            Result preserving the record's interpretation metadata.\n        \"\"\"\n\n        normalized_matrix: ComplexMatrix = self._normalize(\n            matrix=record.matrix\n        )\n        return AnalysisResult.from_matrix(matrix=normalized_matrix)"
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "General rules",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "Every module starts with from __future__ import annotations after any required module docstring placement rules.",
+                "Internal immutable records use dataclass(frozen=True, slots=True) unless a documented requirement needs another form.",
+                "Every named variable has an explicit type annotation where Python syntax permits one.",
+                "Public and private methods have explicit parameter and return annotations, and every parameter after self or cls is keyword-only unless a language or framework protocol requires another signature.",
+                "Method calls spell every argument name where the called signature permits keyword arguments.",
+                "Within a touched bounded family, small private helper behavior belongs as an instance method on the DataObject or concrete Actionizer that owns the invariant or action.",
+                "Private module-level _helper functions and generic Utils or Helpers containers are prohibited.",
+                "Genuinely shared helper behavior belongs to a narrowly named collaborator object with a real responsibility rather than duplicated or free-floating functions.",
+                "A module-level function MUST be an intentional public entry point or factory with a named owner; modules MUST NOT contain dangling functions or hidden implementation helpers.",
+                "Implementation modules import from the owning module; package and subpackage __init__.py files follow the package_initializers policy rather than aggregating implementation or every public object.",
+                "None checks use is None or is not None.",
+                "Mutable values are defensively copied or normalized before storage in immutable records.",
+                "Unknown serialized fields, duplicate JSON members, unsupported durable-format versions, and malformed values fail closed.",
+                "Externally supplied JSON is byte-bounded before parsing and depth, collection, and string-bounded before DataObject construction.",
+                "Before an external, released, or irreplaceable persistence durability boundary, maintain exactly one current canonical format and replace or regenerate it in place.",
+                "A pre-durability prototype does not proliferate V1, V2, generation, schema-version, compatibility, or migration formats; Git preserves superseded prototype history.",
+                "Pre-durability canonical formats still require strict closed-shape validation, content hashes where applicable, and deterministic identities.",
+                "Freeze the first numbered format only at an explicit durability boundary.",
+                "An already external, released, or irreplaceable format requires explicit versioning, compatibility, and migration policy rather than in-place replacement.",
+                "Serialization, rendering, persistence, comparison, and external effects belong to named actionizers or adapters.",
+                "Properties remain cheap, deterministic, and free of externally visible effects.",
+                "Public actionizer dependencies are supplied through construction or method parameters, not ambient discovery.",
+                "Expected effect ambiguity produces an indeterminate result and reconciliation evidence rather than an automatic retry."
+              ]
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "title": "Validation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Minimum commands:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "`ruff check .`",
+            "`mypy src/python`",
+            "`pytest`"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Rules:"
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "The owning repository may define stricter or differently scoped commands.",
+            "Passing software checks does not establish architecture acceptance, scientific validity, publication authority, or release readiness.",
+            "Generated Markdown is checked byte-for-byte against the deterministic rendering of this JSON source."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Deferred",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Acceptance of the Draft schema for code-policy JSON records.",
+            "Cross-repository automated policy conformance beyond existing owner commands.",
+            "Whether repeated use justifies extracting documentation tooling into a separate package."
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}
