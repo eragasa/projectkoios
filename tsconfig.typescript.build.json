@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.typescript.base.json",
+  "compilerOptions": {
+    "declaration": true,
+    "noEmit": false,
+    "outDir": "dist/typescript",
+    "rootDir": "src/typescript",
+    "types": ["node"]
+  },
+  "include": ["src/typescript/**/*.ts"]
+}

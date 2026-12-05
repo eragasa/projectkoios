@@ -56,6 +56,29 @@ Bounded cross-repository demonstrations are defined separately in the
 [pilot catalog](docs/pilots/README.md). Pilot definitions do not authorize
 execution or replace component contracts and private run evidence.
 
+## TypeScript task package
+
+This repository owns the private `@projectkoios/tasks` package. It mirrors the
+bounded Python Tasks document records and validation semantics without including
+rendering, workflow execution, Bootstrap transport, release, or publication
+behavior.
+
+Consume it from an exact owner commit rather than a registry release:
+
+```bash
+npm install "github:eragasa/projectkoios#<full-commit-sha>"
+```
+
+The browser-safe semantic records and Node-only validator use separate exports:
+
+```typescript
+import { TasksDocumentIndex } from "@projectkoios/tasks/docs";
+import { TasksDocumentValidator } from "@projectkoios/tasks/docs/validator";
+```
+
+The package also exposes `@projectkoios/tasks/schema` and maintained shared
+fixtures under `@projectkoios/tasks/fixtures/*`.
+
 ## Schema registry
 
 Published and cross-repository JSON Schemas are discoverable through the

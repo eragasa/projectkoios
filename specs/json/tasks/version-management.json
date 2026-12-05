@@ -39,7 +39,7 @@
       "source_id": "schema-catalog",
       "role": "requirements_source",
       "repository_path": "schemas/catalog.json",
-      "sha256": "1eaa292d0046b4b6b5a21fe92370609d79d723242b9d8a445b3f2402501d8d73",
+      "sha256": "d79c5e7b8bd715a38fe850cab04dd99c39caead7574e22603d73cde2ac8c0cac",
       "byte_count": 2171
     },
     {
@@ -67,7 +67,7 @@
       "source_id": "development-task-specialization-plan",
       "role": "requirements_source",
       "repository_path": "specs/json/tasks/development/task-specialization/index.json",
-      "sha256": "eee70973ad99dfb7d3e00ef7813175e5351c6cde4bf3be94a96758a891c8457c",
+      "sha256": "ccc6fac103784e44b396601a27ef6cb5593b921f7bd8c28f2a90b53374a4aad4",
       "byte_count": 77997
     }
   ],

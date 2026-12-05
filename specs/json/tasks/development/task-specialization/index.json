@@ -11,22 +11,22 @@
       "source_id": "task-document-schema",
       "role": "requirements_source",
       "repository_path": "specs/json/tasks/schema/v0/schema.json",
-      "sha256": "88307415e0b14149c3caa7c9c7ca7e2d92f9cf4a45cd800199c8cc2ae90cb533",
-      "byte_count": 6852
+      "sha256": "395241e4dcf85f8d8fe1329d38046dddc8c1710991832f1a2f39652e1bf3c2a8",
+      "byte_count": 6891
     },
     {
       "source_id": "task-architecture",
       "role": "requirements_source",
       "repository_path": "specs/json/architecture/projectkoios/tasks/index.json",
-      "sha256": "a4bbc40a326ef943a95b5558da062506a7eab6f25ca4f4a2a5ba75791d8bf579",
-      "byte_count": 2282
+      "sha256": "cc38069cade3905d8b8f4a40400f4b654b14dfb385f3e7440cc60375d398b4a6",
+      "byte_count": 3182
     },
     {
       "source_id": "task-semantics",
       "role": "requirements_source",
       "repository_path": "src/python/projectkoios/tasks/docs/index.py",
-      "sha256": "310edfa1bf8fc01ece78a9b1201f080a052764e0f8f27955546bab6ba3d26792",
-      "byte_count": 46143
+      "sha256": "69a64055a5973613139a09945e1621f49ac4cf79b70aaa0a37b85d66bf2b4f00",
+      "byte_count": 46313
     },
     {
       "source_id": "task-validator",

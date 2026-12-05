@@ -1,0 +1,6 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json",
+  "schema_version": 1,
+  "document_id": "projectkoios.tasks.duplicate-member",
+  "document_id": "projectkoios.tasks.duplicate-member-again"
+}

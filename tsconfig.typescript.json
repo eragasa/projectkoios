@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.typescript.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node", "vitest/globals"]
+  },
+  "include": [
+    "src/typescript/**/*.ts",
+    "tests/typescript/**/*.ts",
+    "vitest.config.ts"
+  ]
+}

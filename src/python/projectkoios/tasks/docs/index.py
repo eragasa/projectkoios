@@ -32,6 +32,7 @@ _UUID_PATTERN = re.compile(
 )
 _HASH_IDENTIFIER_PATTERN = re.compile(r"^[0-9a-f]{32,80}$")
 _SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
+_MAX_SAFE_BYTE_COUNT = 9_007_199_254_740_991
 
 
 class _TaskMappingReader:
@@ -272,8 +273,14 @@ class TaskSourceMaterial(DataObjectModel):
             raise TypeError("repository_path must be a nonempty string")
         if _SHA256_PATTERN.fullmatch(self.sha256) is None:
             raise ValueError("source sha256 must be lowercase hexadecimal")
-        if type(self.byte_count) is not int or self.byte_count < 0:
-            raise ValueError("source byte_count must be a nonnegative integer")
+        if (
+            type(self.byte_count) is not int
+            or self.byte_count < 0
+            or self.byte_count > _MAX_SAFE_BYTE_COUNT
+        ):
+            raise ValueError(
+                "source byte_count must be a nonnegative safe integer"
+            )
 
     @classmethod
     def from_mapping(

@@ -9,13 +9,17 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.validator.validated-tasks-document`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `926a5b312404959e9a36223143f7998ba1f89f0618aa6559cf6aabbb00a6bc1a`
+- Source SHA-256: `20541fef775e9e128d7bfb5dacb3e2e4554778a873726a1ecc425fdb616f431c`
 
 ## Current contract
 
 ValidatedTasksDocument is a frozen, slotted result that keeps one reconstructed TasksDocumentIndex correlated with the exact authoritative source bytes and configuration-derived rendering context.
 
+The TypeScript mirror defensively copies the exact source bytes and returns a fresh Uint8Array from its accessor so callers cannot mutate the retained validation evidence.
+
 ## Source mapping
 
 - src/python/projectkoios/tasks/docs/validator.py
 - tests/projectkoios/tasks/docs/test__TasksDocumentValidator.py
+- src/typescript/projectkoios/tasks/docs/validator.ts
+- tests/typescript/projectkoios/tasks/docs/tasks_document_validator.test.ts

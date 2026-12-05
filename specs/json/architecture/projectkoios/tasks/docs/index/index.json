@@ -6,10 +6,116 @@
   "status": "Draft",
   "title": "Module projectkoios.tasks.docs.index",
   "sections": [
-    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module reconstructs complete task documents from exact typed mappings, validates task-specific identity and graph invariants, and derives universal semantic sections for Markdown and LaTeX. Identifiers remain human-readable document-local slugs; decomposition and direct output-to-input dependency remain separate non-executable relations."}], "sections": []},
-    {"title": "Dependency flow", "blocks": [{"type": "diagram", "notation": "mermaid", "source": "flowchart TD\n    JSON[Tasks JSON] --> TD[TasksDocumentIndex]\n    TD --> RECORDS[Task-specific records and graph invariants]\n    TD --> TS[TasksDocumentSection]\n    TS --> UC[Universal document components]\n    UC --> MD[Semantic Markdown]\n    UC --> TEX[Semantic LaTeX]\n    TD -.- NO[No execution or scheduling authority]"}], "sections": []},
-    {"title": "Public symbols", "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`TaskSourceMaterial`", "Exact repository source identity, hash, and byte count."], ["`TaskSourceBinding`", "Reviewable binding from a task statement to a declared source."], ["`DevelopmentTask`", "One bounded non-executable task node."], ["`TaskDecompositionEdge`", "One non-temporal parent-to-child contribution."], ["`TaskDependencyEdge`", "One direct prerequisite output consumed as dependent input."], ["`TasksDocumentSection`", "Derived universal section specialization for task records and graph presentation."], ["`TasksDocumentIndex`", "Inherited semantic document with exact Tasks JSON and correlated graph invariants."]]}], "sections": []},
-    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`TasksDocumentSection`](TasksDocumentSection/index.md)", "[`TasksDocumentIndex`](TasksDocumentIndex/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/tasks/docs/index.py`"]}], "sections": []}
+    {
+      "title": "Current responsibility",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The module reconstructs complete task documents from exact typed mappings, validates task-specific identity and graph invariants, and derives universal semantic sections for Markdown and LaTeX. Identifiers remain human-readable document-local slugs; decomposition and direct output-to-input dependency remain separate non-executable relations."
+        },
+        {
+          "type": "paragraph",
+          "text": "The TypeScript index.ts module source-mirrors the Python index.py module boundary for the six authorized wire records and their mapping and graph invariants. It deliberately omits TasksDocumentSection and all rendering behavior while preserving exact canonical snake_case fromMapping() and toMapping() representations."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Dependency flow",
+      "blocks": [
+        {
+          "type": "diagram",
+          "notation": "mermaid",
+          "source": "flowchart TD\n    JSON[Tasks JSON] --> TD[TasksDocumentIndex]\n    TD --> RECORDS[Task-specific records and graph invariants]\n    TD --> TS[TasksDocumentSection]\n    TS --> UC[Universal document components]\n    UC --> MD[Semantic Markdown]\n    UC --> TEX[Semantic LaTeX]\n    TD -.- NO[No execution or scheduling authority]"
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Public symbols",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Public symbol",
+            "Responsibility"
+          ],
+          "rows": [
+            [
+              "`TaskSourceMaterial`",
+              "Exact repository source identity, hash, and byte count."
+            ],
+            [
+              "`TaskSourceBinding`",
+              "Reviewable binding from a task statement to a declared source."
+            ],
+            [
+              "`DevelopmentTask`",
+              "One bounded non-executable task node."
+            ],
+            [
+              "`TaskDecompositionEdge`",
+              "One non-temporal parent-to-child contribution."
+            ],
+            [
+              "`TaskDependencyEdge`",
+              "One direct prerequisite output consumed as dependent input."
+            ],
+            [
+              "`TasksDocumentSection`",
+              "Derived universal section specialization for task records and graph presentation."
+            ],
+            [
+              "`TasksDocumentIndex`",
+              "Inherited semantic document with exact Tasks JSON and correlated graph invariants."
+            ]
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Cross-language boundary",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Python and TypeScript consume the same maintained fixtures under fixtures/tasks/.",
+            "The TypeScript module contains the same six public task record classes rather than fragmenting the source mirror into class-per-file modules.",
+            "Readonly TypeScript properties use idiomatic camelCase internally; fromMapping() and toMapping() expose only the canonical snake_case JSON fields.",
+            "The shared byte_count upper bound is 9007199254740991 so integer evidence remains exact in both languages.",
+            "Python-only TasksDocumentSection, Markdown, and LaTeX behavior are outside the bounded TypeScript package."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[`TasksDocumentSection`](TasksDocumentSection/index.md)",
+            "[`TasksDocumentIndex`](TasksDocumentIndex/index.md)",
+            "[Parent package](../index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`src/python/projectkoios/tasks/docs/index.py`",
+            "`src/typescript/projectkoios/tasks/docs/index.ts`"
+          ]
+        }
+      ],
+      "sections": []
+    }
   ]
 }

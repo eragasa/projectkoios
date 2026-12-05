@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.index.task-decomposition-edge`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `34b50632542f63bd91051bbc906b6e7332ad2e0e266a7fe15a1a9f06e7e1f186`
+- Source SHA-256: `7bf06d2f30f15370e5cf2ba282e67a79a76a8f59b12d70fc42893e7758e13d31`
 
 ## Current contract
 
@@ -21,3 +21,12 @@ TaskDecompositionEdge asserts that one child contributes to one composite parent
 - The decomposition graph is acyclic with exactly one root.
 - Every task is reachable from the root and every decomposed parent has at least two direct children.
 - Shared children remain valid when each contribution is explicit.
+
+## TypeScript source mirror
+
+The TypeScript class preserves the same non-self parent-to-child contribution assertion and exact endpoint mapping.
+
+- `src/typescript/projectkoios/tasks/docs/index.ts`
+- `tests/typescript/projectkoios/tasks/docs/task_records.test.ts`
+- `tests/typescript/projectkoios/tasks/docs/tasks_document_index.test.ts`
+- `fixtures/tasks/`

@@ -1,0 +1,364 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json",
+  "schema_version": 1,
+  "document_id": "projectkoios.tasks.typescript-task-domain",
+  "document_version": "0.1.0",
+  "status": "Draft",
+  "title": "Establish the TypeScript task domain",
+  "purpose": "Implement and verify a bounded TypeScript mirror of the current Project Koios task semantic model so owner repositories consume one authoritative task-domain implementation rather than reconstructing task invariants independently.",
+  "source_materials": [
+    {
+      "source_id": "task-document-schema",
+      "role": "requirements_source",
+      "repository_path": "specs/json/tasks/schema/v0/schema.json",
+      "sha256": "395241e4dcf85f8d8fe1329d38046dddc8c1710991832f1a2f39652e1bf3c2a8",
+      "byte_count": 6891
+    },
+    {
+      "source_id": "task-semantics",
+      "role": "requirements_source",
+      "repository_path": "src/python/projectkoios/tasks/docs/index.py",
+      "sha256": "69a64055a5973613139a09945e1621f49ac4cf79b70aaa0a37b85d66bf2b4f00",
+      "byte_count": 46313
+    },
+    {
+      "source_id": "task-validator",
+      "role": "requirements_source",
+      "repository_path": "src/python/projectkoios/tasks/docs/validator.py",
+      "sha256": "473d33e3df304eb1839a3f16c27dc4fea183afcbf7e14b1b9b84ff76ac4669e3",
+      "byte_count": 5117
+    },
+    {
+      "source_id": "typescript-code-policy",
+      "role": "requirements_source",
+      "repository_path": "specs/json/policy/typescript/code.json",
+      "sha256": "d6786bc690809e14ce4829e66976013ddeb38b00e921cfc28afc9f8d79ec8b7c",
+      "byte_count": 22311
+    },
+    {
+      "source_id": "typescript-testing-policy",
+      "role": "requirements_source",
+      "repository_path": "specs/json/policy/typescript/testing.json",
+      "sha256": "30e9a336f53888157e201ac3336b2eefb2689136d68fb41001e36cfa123b0070",
+      "byte_count": 18534
+    },
+    {
+      "source_id": "product-architecture",
+      "role": "requirements_source",
+      "repository_path": "specs/json/architecture/_system/product/index.json",
+      "sha256": "fef9f88f65d34e86d9c0d30597370e90563910c3af24d6213a846b47b8e11b2b",
+      "byte_count": 3808
+    },
+    {
+      "source_id": "continuity-and-authorization-policy",
+      "role": "requirements_source",
+      "repository_path": "specs/json/policy/tasks/continuity-and-handoff.json",
+      "sha256": "20dd5223b59ca2fdde8a86ae2c9a87bef023069a6d5b568d386fde5bb90fb8a8",
+      "byte_count": 17104
+    },
+    {
+      "source_id": "specialized-task-plan",
+      "role": "requirements_source",
+      "repository_path": "specs/json/tasks/development/task-specialization/index.json",
+      "sha256": "ccc6fac103784e44b396601a27ef6cb5593b921f7bd8c28f2a90b53374a4aad4",
+      "byte_count": 77997
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "establish-typescript-task-domain",
+      "title": "Establish the TypeScript task domain",
+      "objective": "Provide one private commit-consumable TypeScript package that mirrors the canonical Python task records, graph invariants, mapping boundaries, and source-evidence validation.",
+      "inputs": [
+        "Current authoritative Tasks JSON contract.",
+        "Canonical Python task records and graph semantics.",
+        "Canonical Python schema and source-evidence validation.",
+        "Current TypeScript code and testing policies."
+      ],
+      "outputs": [
+        "Verified private @projectkoios/tasks package source, declarations, and package inspection evidence.",
+        "Shared language-neutral task conformance fixtures exercised by Python and TypeScript.",
+        "Current authoritative architecture JSON and generated Markdown for the TypeScript task slice."
+      ],
+      "changes": [
+        "Mirror the eight authorized task-domain and validation classes under src/typescript.",
+        "Add exact snake_case fromMapping and toMapping boundaries without a general TypeScript framework.",
+        "Enforce Python-equivalent intrinsic, graph, schema, containment, and source-evidence semantics.",
+        "Add bounded private npm package tooling and explicit docs and validator exports.",
+        "Add shared fixtures, mapped tests, architecture, and full package validation."
+      ],
+      "acceptance": [
+        "Python and TypeScript reconstruct the same authoritative fixtures to equal snake_case mappings.",
+        "The TypeScript model rejects the same identifier, binding, decomposition, dependency, and source-evidence failures as Python.",
+        "The canonical byte_count maximum is 9007199254740991 in schema, Python, and TypeScript.",
+        "The package is consumable by exact Git commit and npm pack inspection passes without registry publication.",
+        "No task record, graph relation, package, or validator grants execution, scheduling, merge, release, or publication authority."
+      ],
+      "non_goals": [
+        "A generic TypeScript serialization, document, data-object, or workflow framework.",
+        "TypeScript Markdown or LaTeX task rendering.",
+        "Bootstrap application transport or projection changes in this owner task.",
+        "Npm registry publication, release tagging, deployment, or compatibility migration machinery."
+      ],
+      "value": "cross-language-integrity",
+      "estimated_size": "large",
+      "source_bindings": [
+        {
+          "source_id": "task-document-schema",
+          "source_label": "Current authoritative Tasks JSON contract"
+        },
+        {
+          "source_id": "task-semantics",
+          "source_label": "Canonical Python task records and graph semantics"
+        },
+        {
+          "source_id": "task-validator",
+          "source_label": "Canonical Python schema and source-evidence validation"
+        },
+        {
+          "source_id": "typescript-code-policy",
+          "source_label": "TypeScript object, module, package, and validation rules"
+        },
+        {
+          "source_id": "typescript-testing-policy",
+          "source_label": "TypeScript fixtures, conformance, and test evidence rules"
+        },
+        {
+          "source_id": "product-architecture",
+          "source_label": "Mothership and owner-repository boundary"
+        },
+        {
+          "source_id": "continuity-and-authorization-policy",
+          "source_label": "Task continuity and explicit external-action authority"
+        },
+        {
+          "source_id": "specialized-task-plan",
+          "source_label": "Current downstream TypeScript conformance boundary and non-goals"
+        }
+      ]
+    },
+    {
+      "task_id": "mirror-task-semantic-model",
+      "title": "Mirror the task semantic model",
+      "objective": "Implement the authorized immutable task records and strict configured validator with Python-equivalent semantics.",
+      "inputs": [
+        "Current authoritative Tasks JSON contract.",
+        "Canonical Python task records and graph semantics.",
+        "Canonical Python schema and source-evidence validation."
+      ],
+      "outputs": [
+        "TypeScript task-domain semantic classes and strict validator."
+      ],
+      "changes": [
+        "Implement TaskSourceMaterial, TaskSourceBinding, DevelopmentTask, TaskDecompositionEdge, TaskDependencyEdge, and TasksDocumentIndex.",
+        "Implement ValidatedTasksDocument and TasksDocumentValidator as the bounded Node validation boundary.",
+        "Preserve exact snake_case mapping fields while permitting idiomatic readonly TypeScript instance properties.",
+        "Reject duplicate JSON members and unsafe source or schema files before semantic reconstruction."
+      ],
+      "acceptance": [
+        "Every public class validates complete state at construction or fromMapping.",
+        "TasksDocumentIndex enforces source binding, rooted decomposition, direct dependency evidence, endpoint uniqueness, and graph acyclicity.",
+        "TasksDocumentValidator returns exact source bytes and verifies every declared source material against contained regular files."
+      ],
+      "non_goals": [
+        "Generic document rendering or a universal runtime base class.",
+        "Ambient task discovery, task storage, or mutable execution state."
+      ],
+      "value": "semantic-parity",
+      "estimated_size": "large",
+      "source_bindings": [
+        {
+          "source_id": "task-document-schema",
+          "source_label": "Current authoritative Tasks JSON contract"
+        },
+        {
+          "source_id": "task-semantics",
+          "source_label": "Canonical Python task records and graph semantics"
+        },
+        {
+          "source_id": "task-validator",
+          "source_label": "Canonical Python schema and source-evidence validation"
+        },
+        {
+          "source_id": "typescript-code-policy",
+          "source_label": "TypeScript object, module, package, and validation rules"
+        },
+        {
+          "source_id": "typescript-testing-policy",
+          "source_label": "TypeScript fixtures, conformance, and test evidence rules"
+        },
+        {
+          "source_id": "product-architecture",
+          "source_label": "Mothership and owner-repository boundary"
+        },
+        {
+          "source_id": "continuity-and-authorization-policy",
+          "source_label": "Task continuity and explicit external-action authority"
+        },
+        {
+          "source_id": "specialized-task-plan",
+          "source_label": "Current downstream TypeScript conformance boundary and non-goals"
+        }
+      ]
+    },
+    {
+      "task_id": "verify-cross-language-task-conformance",
+      "title": "Verify cross-language task conformance",
+      "objective": "Exercise Python and TypeScript against the same maintained task mappings and source-evidence fixtures.",
+      "inputs": [
+        "TypeScript task-domain semantic classes and strict validator.",
+        "Current Python task semantic and validator implementation."
+      ],
+      "outputs": [
+        "Cross-language task conformance fixtures and mapped verification evidence."
+      ],
+      "changes": [
+        "Promote task fixtures to a language-neutral owner path.",
+        "Add valid and invalid mapping, graph, duplicate-member, and exact source-evidence cases.",
+        "Run both language suites against the same fixture bytes."
+      ],
+      "acceptance": [
+        "Both languages preserve exact snake_case mappings for every public semantic record.",
+        "Both languages reject the maintained invalid semantic and source-evidence fixtures.",
+        "Fixture ownership is not duplicated under language-specific test trees."
+      ],
+      "non_goals": [
+        "Scientific, release, or publication acceptance evidence.",
+        "A generated compatibility matrix or persistent conformance service."
+      ],
+      "value": "conformance",
+      "estimated_size": "large",
+      "source_bindings": [
+        {
+          "source_id": "task-document-schema",
+          "source_label": "Current authoritative Tasks JSON contract"
+        },
+        {
+          "source_id": "task-semantics",
+          "source_label": "Canonical Python task records and graph semantics"
+        },
+        {
+          "source_id": "task-validator",
+          "source_label": "Canonical Python schema and source-evidence validation"
+        },
+        {
+          "source_id": "typescript-code-policy",
+          "source_label": "TypeScript object, module, package, and validation rules"
+        },
+        {
+          "source_id": "typescript-testing-policy",
+          "source_label": "TypeScript fixtures, conformance, and test evidence rules"
+        },
+        {
+          "source_id": "product-architecture",
+          "source_label": "Mothership and owner-repository boundary"
+        },
+        {
+          "source_id": "continuity-and-authorization-policy",
+          "source_label": "Task continuity and explicit external-action authority"
+        },
+        {
+          "source_id": "specialized-task-plan",
+          "source_label": "Current downstream TypeScript conformance boundary and non-goals"
+        }
+      ]
+    },
+    {
+      "task_id": "package-typescript-task-domain",
+      "title": "Package the TypeScript task domain",
+      "objective": "Expose the verified task semantics through a private exact-commit-consumable package with current architecture and deterministic package inspection.",
+      "inputs": [
+        "TypeScript task-domain semantic classes and strict validator.",
+        "Cross-language task conformance fixtures and mapped verification evidence."
+      ],
+      "outputs": [
+        "Verified private @projectkoios/tasks package source, declarations, and package inspection evidence.",
+        "Current authoritative architecture JSON and generated Markdown for the TypeScript task slice."
+      ],
+      "changes": [
+        "Add the minimal ESM build, lint, typecheck, test, and package metadata required by the owner repository.",
+        "Export browser-safe task semantics separately from the Node-only validator.",
+        "Restrict installed package contents to built declarations, JavaScript, schema, and shared fixtures.",
+        "Document the source, class, validation, fixture, and package boundaries in authoritative Architecture JSON."
+      ],
+      "acceptance": [
+        "Clean install, lint, typecheck, test, build, and npm pack dry-run pass.",
+        "The package can be installed from an exact Project Koios Git commit without publishing to a registry.",
+        "The package exports no Bootstrap, React, TypeBox, workflow, or rendering implementation."
+      ],
+      "non_goals": [
+        "Npm publication, semantic release, tag creation, deployment, or Bootstrap integration.",
+        "A monorepo framework or general JavaScript foundation package."
+      ],
+      "value": "owner-consumption",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "task-document-schema",
+          "source_label": "Current authoritative Tasks JSON contract"
+        },
+        {
+          "source_id": "task-semantics",
+          "source_label": "Canonical Python task records and graph semantics"
+        },
+        {
+          "source_id": "task-validator",
+          "source_label": "Canonical Python schema and source-evidence validation"
+        },
+        {
+          "source_id": "typescript-code-policy",
+          "source_label": "TypeScript object, module, package, and validation rules"
+        },
+        {
+          "source_id": "typescript-testing-policy",
+          "source_label": "TypeScript fixtures, conformance, and test evidence rules"
+        },
+        {
+          "source_id": "product-architecture",
+          "source_label": "Mothership and owner-repository boundary"
+        },
+        {
+          "source_id": "continuity-and-authorization-policy",
+          "source_label": "Task continuity and explicit external-action authority"
+        },
+        {
+          "source_id": "specialized-task-plan",
+          "source_label": "Current downstream TypeScript conformance boundary and non-goals"
+        }
+      ]
+    }
+  ],
+  "decomposition_edges": [
+    {
+      "parent_task_id": "establish-typescript-task-domain",
+      "child_task_id": "mirror-task-semantic-model",
+      "contribution": "Implements the bounded owner semantic and validation boundary."
+    },
+    {
+      "parent_task_id": "establish-typescript-task-domain",
+      "child_task_id": "verify-cross-language-task-conformance",
+      "contribution": "Provides shared fixture evidence that the language implementations conform."
+    },
+    {
+      "parent_task_id": "establish-typescript-task-domain",
+      "child_task_id": "package-typescript-task-domain",
+      "contribution": "Makes the verified owner boundary consumable without a registry release."
+    }
+  ],
+  "dependency_edges": [
+    {
+      "prerequisite_task_id": "mirror-task-semantic-model",
+      "prerequisite_output": "TypeScript task-domain semantic classes and strict validator.",
+      "dependent_task_id": "verify-cross-language-task-conformance",
+      "dependent_input": "TypeScript task-domain semantic classes and strict validator.",
+      "rationale": "Cross-language conformance tests exercise the implemented TypeScript boundary."
+    },
+    {
+      "prerequisite_task_id": "verify-cross-language-task-conformance",
+      "prerequisite_output": "Cross-language task conformance fixtures and mapped verification evidence.",
+      "dependent_task_id": "package-typescript-task-domain",
+      "dependent_input": "Cross-language task conformance fixtures and mapped verification evidence.",
+      "rationale": "The consumable package is inspected only after its shared conformance evidence passes."
+    }
+  ]
+}

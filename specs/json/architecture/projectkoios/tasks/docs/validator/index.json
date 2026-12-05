@@ -12,6 +12,10 @@
         {
           "type": "paragraph",
           "text": "The module validates one configured Tasks source against the pinned schema, reconstructs its semantic document, and verifies every requirements source against exact repository bytes."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Node-only TypeScript validator.ts module source-mirrors the Python validator.py ownership boundary. It rejects malformed or duplicate-member JSON, applies the pinned Draft 2020-12 schema, reconstructs the TypeScript TasksDocumentIndex, and verifies exact contained source bytes."
         }
       ],
       "sections": []
@@ -21,10 +25,19 @@
       "blocks": [
         {
           "type": "table",
-          "columns": ["Public symbol", "Responsibility"],
+          "columns": [
+            "Public symbol",
+            "Responsibility"
+          ],
           "rows": [
-            ["ValidatedTasksDocument", "Correlates the semantic document, source bytes, and rendering context."],
-            ["TasksDocumentValidator", "Owns configured schema, semantic, containment, and source-evidence validation."]
+            [
+              "ValidatedTasksDocument",
+              "Correlates the semantic document, source bytes, and rendering context."
+            ],
+            [
+              "TasksDocumentValidator",
+              "Owns configured schema, semantic, containment, and source-evidence validation."
+            ]
           ]
         }
       ],
@@ -35,7 +48,11 @@
       "blocks": [
         {
           "type": "bullet_list",
-          "items": ["src/python/projectkoios/tasks/docs/validator.py"]
+          "items": [
+            "src/python/projectkoios/tasks/docs/validator.py",
+            "src/typescript/projectkoios/tasks/docs/validator.ts",
+            "tests/typescript/projectkoios/tasks/docs/tasks_document_validator.test.ts"
+          ]
         }
       ],
       "sections": []

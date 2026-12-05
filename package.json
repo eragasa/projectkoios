@@ -1,0 +1,47 @@
+{
+  "name": "@projectkoios/tasks",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Project Koios task-domain semantics",
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "npm@12.2.3",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "files": [
+    "dist/typescript",
+    "fixtures/tasks",
+    "specs/json/tasks/schema/v0/schema.json"
+  ],
+  "exports": {
+    "./docs": {
+      "types": "./dist/typescript/projectkoios/tasks/docs/index.d.ts",
+      "import": "./dist/typescript/projectkoios/tasks/docs/index.js"
+    },
+    "./docs/validator": {
+      "types": "./dist/typescript/projectkoios/tasks/docs/validator.d.ts",
+      "import": "./dist/typescript/projectkoios/tasks/docs/validator.js"
+    },
+    "./fixtures/*": "./fixtures/tasks/*",
+    "./schema": "./specs/json/tasks/schema/v0/schema.json"
+  },
+  "scripts": {
+    "build": "rm -rf dist/typescript && tsc -p tsconfig.typescript.build.json",
+    "lint": "eslint src/typescript tests/typescript",
+    "prepare": "npm run build",
+    "test": "vitest run --config vitest.config.ts",
+    "typecheck": "tsc -p tsconfig.typescript.json --noEmit"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "jsonc-parser": "3.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "eslint": "10.16.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "4.1.12"
+  }
+}

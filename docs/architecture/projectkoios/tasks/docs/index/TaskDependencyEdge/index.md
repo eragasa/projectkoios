@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.index.task-dependency-edge`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `dc3f33a144c83fdc2c9067b5949cfd23818749bcb79dc3f150db0fb7d681f34e`
+- Source SHA-256: `8e76254ec7c9a7e81fe2796d4bb70a739f79bb77823cd4ada73dc29c93d3fcde`
 
 ## Current contract
 
@@ -21,3 +21,12 @@ TaskDependencyEdge asserts one direct prerequisite output consumed as one depend
 - The named output and input exactly match the endpoint task records.
 - Endpoint pairs are unique and the dependency graph is acyclic.
 - An empty dependency graph is valid and preferable to invented ordering.
+
+## TypeScript source mirror
+
+The TypeScript class preserves the same non-self direct prerequisite output-to-dependent input assertion and rationale.
+
+- `src/typescript/projectkoios/tasks/docs/index.ts`
+- `tests/typescript/projectkoios/tasks/docs/task_records.test.ts`
+- `tests/typescript/projectkoios/tasks/docs/tasks_document_index.test.ts`
+- `fixtures/tasks/`

@@ -6,11 +6,105 @@
   "status": "Draft",
   "title": "Class TasksDocumentIndex",
   "sections": [
-    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`TasksDocumentIndex` is a frozen `BaseDocument[TasksDocumentSection]` representing one complete authoritative Tasks source. It preserves the existing wire fields while owning document-local identity uniqueness, source-binding resolution, rooted decomposition, direct prerequisite validation, and a derived universal semantic section tree."}, {"type": "paragraph", "text": "Inherited final typed-record operations use concrete `_mapping()` and `_from_mapping()` implementations for exact JSON reconstruction. `to_md()` and `to_tex()` render the derived sections; exact source bytes, source-material file checking, provenance, containment, writing, and byte-current checks remain external."}], "sections": []},
-    {"title": "Inheritance", "blocks": [{"type": "code", "language": "text", "source": "BaseTypedRecord\n  -> BaseDocument[TasksDocumentSection]\n       -> TasksDocumentIndex\n\nDocumentSection\n  -> TasksDocumentSection"}], "sections": []},
-    {"title": "Wire and semantic boundaries", "blocks": [{"type": "bullet_list", "items": ["The Tasks JSON schema remains unchanged and does not gain a `sections` member.", "`sections` is an immutable semantic view derived after task-specific validation.", "Task IDs remain unique within one document; a complete reference is `document_id#task_id`.", "Decomposition means contribution, dependency means direct output-to-input prerequisite, and neither relation authorizes execution.", "Array and section order are presentation order only."]}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py` covers inheritance, exact mapping and JSON round trips, semantic sections, Markdown, LaTeX, identity, decomposition, dependency, and fixture invariants.", "`tests/projectkoios/tasks/docs/test__TasksDocumentRenderer.py` covers byte-current generated mirrors for every configured Tasks source."]}], "sections": []},
-    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[`TasksDocumentSection`](../TasksDocumentSection/index.md)", "[Package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/tasks/docs/index.py`"]}], "sections": []}
+    {
+      "title": "Current contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "`TasksDocumentIndex` is a frozen `BaseDocument[TasksDocumentSection]` representing one complete authoritative Tasks source. It preserves the existing wire fields while owning document-local identity uniqueness, source-binding resolution, rooted decomposition, direct prerequisite validation, and a derived universal semantic section tree."
+        },
+        {
+          "type": "paragraph",
+          "text": "Inherited final typed-record operations use concrete `_mapping()` and `_from_mapping()` implementations for exact JSON reconstruction. `to_md()` and `to_tex()` render the derived sections; exact source bytes, source-material file checking, provenance, containment, writing, and byte-current checks remain external."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Inheritance",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "text",
+          "source": "BaseTypedRecord\n  -> BaseDocument[TasksDocumentSection]\n       -> TasksDocumentIndex\n\nDocumentSection\n  -> TasksDocumentSection"
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Wire and semantic boundaries",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "The Tasks JSON schema remains unchanged and does not gain a `sections` member.",
+            "`sections` is an immutable semantic view derived after task-specific validation.",
+            "Task IDs remain unique within one document; a complete reference is `document_id#task_id`.",
+            "Decomposition means contribution, dependency means direct output-to-input prerequisite, and neither relation authorizes execution.",
+            "Array and section order are presentation order only."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Evidence",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py` covers inheritance, exact mapping and JSON round trips, semantic sections, Markdown, LaTeX, identity, decomposition, dependency, and fixture invariants.",
+            "`tests/projectkoios/tasks/docs/test__TasksDocumentRenderer.py` covers byte-current generated mirrors for every configured Tasks source."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[Module](../index.md)",
+            "[`TasksDocumentSection`](../TasksDocumentSection/index.md)",
+            "[Package](../../index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`src/python/projectkoios/tasks/docs/index.py`",
+            "`src/typescript/projectkoios/tasks/docs/index.ts`"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "TypeScript source mirror",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The TypeScript class preserves exact Tasks JSON fields, source binding resolution, endpoint uniqueness, rooted minimum-two-child decomposition, direct dependency evidence, reachability, and acyclicity. Python-only semantic sections and rendering are intentionally excluded."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "`src/typescript/projectkoios/tasks/docs/index.ts`",
+            "`tests/typescript/projectkoios/tasks/docs/task_records.test.ts`",
+            "`tests/typescript/projectkoios/tasks/docs/tasks_document_index.test.ts`",
+            "`fixtures/tasks/`"
+          ]
+        }
+      ],
+      "sections": []
+    }
   ]
 }

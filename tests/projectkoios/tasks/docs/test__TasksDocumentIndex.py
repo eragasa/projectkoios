@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import json
 from collections.abc import Mapping
 from pathlib import Path
 
@@ -20,6 +21,7 @@ from projectkoios.serialization.typed_values import SerializableValue
 from projectkoios.tasks.docs.index import (
     TasksDocumentIndex,
     TasksDocumentSection,
+    TaskSourceMaterial,
 )
 
 
@@ -286,6 +288,37 @@ class TestTasksDocumentIndex:
         with pytest.raises(ValueError, match="must match task outputs"):
             TasksDocumentIndex.from_dict(values)
 
+    def test__schema__rejects_byte_count_above_safe_integer(
+        self,
+        task_document: TasksDocumentIndex,
+        repository_root: Path,
+    ) -> None:
+        """Keep the authoritative wire contract within exact JS integers."""
+
+        schema_path: Path = (
+            repository_root / "specs/json/tasks/schema/v0/schema.json"
+        )
+        schema_values: Mapping[str, SerializableValue] = (
+            TypedJsonMappingDeserializer().deserialize(
+                schema_path.read_bytes()
+            )
+        )
+        values: dict[str, SerializableValue] = copy.deepcopy(
+            dict(task_document.to_dict())
+        )
+        source_values: SerializableValue = values["source_materials"]
+        if type(source_values) is not list:
+            raise AssertionError("test source inventory must be a list")
+        source: SerializableValue = source_values[0]
+        if type(source) is not dict:
+            raise AssertionError("test source must be a mapping")
+        source["byte_count"] = 9_007_199_254_740_992
+
+        with pytest.raises(jsonschema.ValidationError):
+            jsonschema.Draft202012Validator(dict(schema_values)).validate(
+                values
+            )
+
     def test__fixtures__accept_rooted_decomposition(
         self,
         repository_root: Path,
@@ -308,8 +341,7 @@ class TestTasksDocumentIndex:
             repository_root / "specs/json/tasks/schema/v0/schema.json"
         )
         document_path: Path = (
-            repository_root
-            / "tests/fixtures/schemas/tasks/valid-rooted-decomposition.json"
+            repository_root / "fixtures/tasks/valid-rooted-decomposition.json"
         )
         deserializer: TypedJsonMappingDeserializer = (
             TypedJsonMappingDeserializer()
@@ -350,7 +382,7 @@ class TestTasksDocumentIndex:
         generation behavior is introduced.
         """
 
-        fixture_root: Path = repository_root / "tests/fixtures/schemas/tasks"
+        fixture_root: Path = repository_root / "fixtures/tasks"
         deserializer: TypedJsonMappingDeserializer = (
             TypedJsonMappingDeserializer()
         )
@@ -486,6 +518,85 @@ class TestTasksDocumentIndex:
 
         with pytest.raises(ValueError, match="graph must be acyclic"):
             TasksDocumentIndex.from_dict(values)
+
+    def test__fixtures__accept_direct_output_to_input_dependency(
+        self,
+        repository_root: Path,
+    ) -> None:
+        """Reconstruct the shared direct-dependency fixture."""
+
+        document_path: Path = (
+            repository_root / "fixtures/tasks/valid-direct-dependency.json"
+        )
+
+        document: TasksDocumentIndex = TasksDocumentIndex.from_json(
+            document_path.read_bytes()
+        )
+
+        assert len(document.dependency_edges) == 1
+        assert document.to_dict() == json.loads(document_path.read_bytes())
+
+    def test__from_dict__rejects_duplicate_decomposition_endpoint_pair(
+        self,
+        task_document: TasksDocumentIndex,
+    ) -> None:
+        """Reject repeated parent and child identities with changed prose."""
+
+        values: dict[str, SerializableValue] = copy.deepcopy(
+            dict(task_document.to_dict())
+        )
+        edges_value: SerializableValue = values["decomposition_edges"]
+        if type(edges_value) is not list:
+            raise AssertionError("test edge inventory must be a list")
+        duplicate: SerializableValue = copy.deepcopy(edges_value[0])
+        if type(duplicate) is not dict:
+            raise AssertionError("test edge must be a mapping")
+        duplicate["contribution"] = "Different prose for the same endpoints."
+        edges_value.append(duplicate)
+
+        with pytest.raises(ValueError, match="endpoint pairs must be unique"):
+            TasksDocumentIndex.from_dict(values)
+
+    def test__from_dict__rejects_duplicate_dependency_endpoint_pair(
+        self,
+        repository_root: Path,
+    ) -> None:
+        """Reject repeated prerequisite and dependent task identities."""
+
+        document_path: Path = (
+            repository_root / "fixtures/tasks/valid-direct-dependency.json"
+        )
+        document: TasksDocumentIndex = TasksDocumentIndex.from_json(
+            document_path.read_bytes()
+        )
+        values: dict[str, SerializableValue] = copy.deepcopy(
+            dict(document.to_dict())
+        )
+        edges_value: SerializableValue = values["dependency_edges"]
+        if type(edges_value) is not list:
+            raise AssertionError("test edge inventory must be a list")
+        duplicate: SerializableValue = copy.deepcopy(edges_value[0])
+        if type(duplicate) is not dict:
+            raise AssertionError("test edge must be a mapping")
+        duplicate["rationale"] = "Different prose for the same endpoints."
+        edges_value.append(duplicate)
+
+        with pytest.raises(ValueError, match="endpoint pairs must be unique"):
+            TasksDocumentIndex.from_dict(values)
+
+    def test__TaskSourceMaterial__rejects_byte_count_above_safe_integer(
+        self,
+    ) -> None:
+        """Keep byte-count mappings exact in Python and TypeScript."""
+
+        with pytest.raises(ValueError, match="safe integer"):
+            TaskSourceMaterial(
+                source_id="requirements",
+                role="requirements_source",
+                repository_path="requirements.txt",
+                sha256="0" * 64,
+                byte_count=9_007_199_254_740_992,
+            )
 
     @pytest.fixture
     def task_document(self) -> TasksDocumentIndex:

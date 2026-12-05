@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.index.task-source-material`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `d2c0787e86621159429e48ef95002dcd7d2fa276a8e186c266d6ba2b14e00f16`
+- Source SHA-256: `c2366cd34e89c74d19182ce652176f37fc6fd3b114b1a115f95409a451d72056`
 
 ## Current contract
 
@@ -19,3 +19,12 @@ TaskSourceMaterial is a frozen, slotted DataObjectModel identifying one human-re
 
 - tests/projectkoios/tasks/docs/test__TasksDocumentValidator.py
 - src/python/projectkoios/tasks/docs/index.py
+
+## TypeScript source mirror
+
+The TypeScript class preserves the same semantic source identifier, requirements_source role, repository path, lowercase SHA-256, and nonnegative safe-integer byte count.
+
+- `src/typescript/projectkoios/tasks/docs/index.ts`
+- `tests/typescript/projectkoios/tasks/docs/task_records.test.ts`
+- `tests/typescript/projectkoios/tasks/docs/tasks_document_index.test.ts`
+- `fixtures/tasks/`

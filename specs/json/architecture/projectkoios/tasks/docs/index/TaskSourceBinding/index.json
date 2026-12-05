@@ -21,7 +21,29 @@
       "blocks": [
         {
           "type": "bullet_list",
-          "items": ["tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py", "src/python/projectkoios/tasks/docs/index.py"]
+          "items": [
+            "tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py",
+            "src/python/projectkoios/tasks/docs/index.py"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "TypeScript source mirror",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The TypeScript class preserves the same semantic source reference and nonempty review label with exact snake_case mapping parity."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "`src/typescript/projectkoios/tasks/docs/index.ts`",
+            "`tests/typescript/projectkoios/tasks/docs/task_records.test.ts`",
+            "`tests/typescript/projectkoios/tasks/docs/tasks_document_index.test.ts`",
+            "`fixtures/tasks/`"
+          ]
         }
       ],
       "sections": []

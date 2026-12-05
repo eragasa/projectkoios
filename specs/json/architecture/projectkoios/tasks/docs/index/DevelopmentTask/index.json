@@ -21,7 +21,30 @@
       "blocks": [
         {
           "type": "bullet_list",
-          "items": ["Tasks represent objective, bounded inputs and outputs, changes, acceptance, non-goals, value, estimate, and evidence bindings.", "A task record does not schedule work or grant authorization.", "Human review decides whether the identifier and scope are meaningful."]
+          "items": [
+            "Tasks represent objective, bounded inputs and outputs, changes, acceptance, non-goals, value, estimate, and evidence bindings.",
+            "A task record does not schedule work or grant authorization.",
+            "Human review decides whether the identifier and scope are meaningful."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "TypeScript source mirror",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The TypeScript class preserves the same bounded non-executable task fields, semantic identifiers, unique statement arrays, estimates, and unique source bindings."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "`src/typescript/projectkoios/tasks/docs/index.ts`",
+            "`tests/typescript/projectkoios/tasks/docs/task_records.test.ts`",
+            "`tests/typescript/projectkoios/tasks/docs/tasks_document_index.test.ts`",
+            "`fixtures/tasks/`"
+          ]
         }
       ],
       "sections": []

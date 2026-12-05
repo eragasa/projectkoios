@@ -21,7 +21,31 @@
       "blocks": [
         {
           "type": "bullet_list",
-          "items": ["Endpoints resolve to declared tasks and are not equal.", "The decomposition graph is acyclic with exactly one root.", "Every task is reachable from the root and every decomposed parent has at least two direct children.", "Shared children remain valid when each contribution is explicit."]
+          "items": [
+            "Endpoints resolve to declared tasks and are not equal.",
+            "The decomposition graph is acyclic with exactly one root.",
+            "Every task is reachable from the root and every decomposed parent has at least two direct children.",
+            "Shared children remain valid when each contribution is explicit."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "TypeScript source mirror",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The TypeScript class preserves the same non-self parent-to-child contribution assertion and exact endpoint mapping."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "`src/typescript/projectkoios/tasks/docs/index.ts`",
+            "`tests/typescript/projectkoios/tasks/docs/task_records.test.ts`",
+            "`tests/typescript/projectkoios/tasks/docs/tasks_document_index.test.ts`",
+            "`fixtures/tasks/`"
+          ]
         }
       ],
       "sections": []

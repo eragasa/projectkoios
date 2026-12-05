@@ -1,0 +1,123 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json",
+  "schema_version": 1,
+  "document_id": "projectkoios.tasks.source-evidence-fixture",
+  "document_version": "0.1.0",
+  "status": "Draft",
+  "title": "Task source evidence fixture",
+  "purpose": "Exercise exact contained source bytes across languages.",
+  "source_materials": [
+    {
+      "source_id": "requirements",
+      "role": "requirements_source",
+      "repository_path": "fixtures/tasks/source-evidence/requirements.txt",
+      "sha256": "31885411abc6fdf10ca9274e60623ee1d24e7e17e54c521ac2e465ee304db802",
+      "byte_count": 42
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "deliver-feature",
+      "title": "Deliver the feature",
+      "objective": "Provide one composite verified outcome.",
+      "inputs": [],
+      "outputs": [
+        "One complete feature."
+      ],
+      "changes": [
+        "Coordinate the bounded child tasks."
+      ],
+      "acceptance": [
+        "Every child contribution is present."
+      ],
+      "non_goals": [
+        "Execution authority."
+      ],
+      "value": "clarity",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "requirements",
+          "source_label": "Fixture requirement"
+        }
+      ]
+    },
+    {
+      "task_id": "define-contract",
+      "title": "Define the contract",
+      "objective": "Define the bounded feature contract.",
+      "inputs": [
+        "Requirements."
+      ],
+      "outputs": [
+        "One contract."
+      ],
+      "changes": [
+        "Write the contract."
+      ],
+      "acceptance": [
+        "The contract is complete."
+      ],
+      "non_goals": [
+        "Runtime execution."
+      ],
+      "value": "clarity",
+      "estimated_size": "small",
+      "source_bindings": [
+        {
+          "source_id": "requirements",
+          "source_label": "Fixture requirement"
+        }
+      ]
+    },
+    {
+      "task_id": "implement-contract",
+      "title": "Implement the contract",
+      "objective": "Implement the bounded feature contract.",
+      "inputs": [
+        "One contract."
+      ],
+      "outputs": [
+        "One implementation."
+      ],
+      "changes": [
+        "Implement the contract."
+      ],
+      "acceptance": [
+        "The implementation conforms."
+      ],
+      "non_goals": [
+        "Release publication."
+      ],
+      "value": "capability",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "requirements",
+          "source_label": "Fixture requirement"
+        }
+      ]
+    }
+  ],
+  "decomposition_edges": [
+    {
+      "parent_task_id": "deliver-feature",
+      "child_task_id": "define-contract",
+      "contribution": "Defines the bounded feature contract."
+    },
+    {
+      "parent_task_id": "deliver-feature",
+      "child_task_id": "implement-contract",
+      "contribution": "Implements the bounded feature contract."
+    }
+  ],
+  "dependency_edges": [
+    {
+      "prerequisite_task_id": "define-contract",
+      "prerequisite_output": "One contract.",
+      "dependent_task_id": "implement-contract",
+      "dependent_input": "One contract.",
+      "rationale": "Implementation consumes the exact reviewed contract."
+    }
+  ]
+}

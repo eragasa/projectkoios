@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.validator.tasks-document-validator`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `f3661f9245722c11898a414b21d2a6f75603399517aa84161ee1305e3892f7d0`
+- Source SHA-256: `2a3eb8bd2b0a82f0d5758e69828cff1e52a0051df72495f87e4432d40389245f`
 
 ## Current responsibility
 
@@ -21,3 +21,12 @@ TasksDocumentValidator consumes the configured Tasks family, validates one selec
 - Schema and semantic validation fail closed before rendering.
 - Source material paths remain repository-relative and contained.
 - Declared source hashes and byte counts must match current exact bytes.
+
+## TypeScript source mirror
+
+The Node-only TypeScript class applies the same bounded strict-JSON, schema, semantic reconstruction, containment, regular-file, SHA-256, and byte-count checks without importing rendering or Bootstrap application behavior.
+
+- `src/typescript/projectkoios/tasks/docs/validator.ts`
+- `tests/typescript/projectkoios/tasks/docs/tasks_document_validator.test.ts`
+- `fixtures/tasks/source-evidence/`
+- `fixtures/tasks/duplicate-member.json`

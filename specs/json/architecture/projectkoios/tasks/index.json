@@ -16,6 +16,10 @@
         {
           "type": "paragraph",
           "text": "The concrete projectkoios.tasks.docs family validates and renders non-executable development-task records without inferring identifiers, decomposition, dependencies, priority, or execution order. Coordination and future execution semantics remain outside this package."
+        },
+        {
+          "type": "paragraph",
+          "text": "The private @projectkoios/tasks TypeScript package source-mirrors the bounded task record and validator modules. Its ./docs export is browser-safe, its ./docs/validator export is Node-only, and neither export includes rendering, workflow, Bootstrap transport, release, or publication behavior."
         }
       ],
       "sections": []
@@ -36,7 +40,10 @@
       "blocks": [
         {
           "type": "bullet_list",
-          "items": ["[Tasks documents](docs/index.md)", "[Parent package](../index.md)"]
+          "items": [
+            "[Tasks documents](docs/index.md)",
+            "[Parent package](../index.md)"
+          ]
         }
       ],
       "sections": []
@@ -46,7 +53,22 @@
       "blocks": [
         {
           "type": "bullet_list",
-          "items": ["`src/python/projectkoios/tasks/docs/`", "`tests/projectkoios/tasks/docs/`", "`specs/json/tasks/`"]
+          "items": [
+            "`src/python/projectkoios/tasks/docs/`",
+            "`tests/projectkoios/tasks/docs/`",
+            "`specs/json/tasks/`",
+            "`src/typescript/projectkoios/tasks/docs/`",
+            "`tests/typescript/projectkoios/tasks/docs/`",
+            "`fixtures/tasks/`",
+            "`package.json`",
+            "`package-lock.json`",
+            "`.node-version`",
+            "`tsconfig.typescript.base.json`",
+            "`tsconfig.typescript.build.json`",
+            "`tsconfig.typescript.json`",
+            "`eslint.config.js`",
+            "`vitest.config.ts`"
+          ]
         }
       ],
       "sections": []

@@ -21,7 +21,31 @@
       "blocks": [
         {
           "type": "bullet_list",
-          "items": ["Inputs are regular non-symlinked files within the shared JSON byte bound.", "Schema and semantic validation fail closed before rendering.", "Source material paths remain repository-relative and contained.", "Declared source hashes and byte counts must match current exact bytes."]
+          "items": [
+            "Inputs are regular non-symlinked files within the shared JSON byte bound.",
+            "Schema and semantic validation fail closed before rendering.",
+            "Source material paths remain repository-relative and contained.",
+            "Declared source hashes and byte counts must match current exact bytes."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "TypeScript source mirror",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Node-only TypeScript class applies the same bounded strict-JSON, schema, semantic reconstruction, containment, regular-file, SHA-256, and byte-count checks without importing rendering or Bootstrap application behavior."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "`src/typescript/projectkoios/tasks/docs/validator.ts`",
+            "`tests/typescript/projectkoios/tasks/docs/tasks_document_validator.test.ts`",
+            "`fixtures/tasks/source-evidence/`",
+            "`fixtures/tasks/duplicate-member.json`"
+          ]
         }
       ],
       "sections": []

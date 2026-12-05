@@ -39,8 +39,8 @@
       "source_id": "task-document-contract",
       "role": "requirements_source",
       "repository_path": "specs/json/tasks/schema/v0/schema.json",
-      "sha256": "88307415e0b14149c3caa7c9c7ca7e2d92f9cf4a45cd800199c8cc2ae90cb533",
-      "byte_count": 6852
+      "sha256": "395241e4dcf85f8d8fe1329d38046dddc8c1710991832f1a2f39652e1bf3c2a8",
+      "byte_count": 6891
     }
   ],
   "tasks": [

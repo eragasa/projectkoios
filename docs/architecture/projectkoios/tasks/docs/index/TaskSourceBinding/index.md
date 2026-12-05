@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.index.task-source-binding`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `ce6a061b0e2bf93048e2dd61eac2829378d839a35c7876e7173968801e5a535b`
+- Source SHA-256: `9efb1189fa26ee8585579bdacb26a481139f80232a8136ea7d737b16daffed2e`
 
 ## Current contract
 
@@ -19,3 +19,12 @@ TaskSourceBinding is a frozen, slotted DataObjectModel linking one task to a dec
 
 - tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py
 - src/python/projectkoios/tasks/docs/index.py
+
+## TypeScript source mirror
+
+The TypeScript class preserves the same semantic source reference and nonempty review label with exact snake_case mapping parity.
+
+- `src/typescript/projectkoios/tasks/docs/index.ts`
+- `tests/typescript/projectkoios/tasks/docs/task_records.test.ts`
+- `tests/typescript/projectkoios/tasks/docs/tasks_document_index.test.ts`
+- `fixtures/tasks/`

@@ -9,11 +9,13 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.validator`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `1d096b2cab9e4cd8eace4a5e2f3e0f38e271c40703cdfefeb61e6147508d76c5`
+- Source SHA-256: `2fa8c1fc904d0c79d4ef8f2c65ab413a8d4e6504ba4776dbb3cc36a1ea18f0be`
 
 ## Current responsibility
 
 The module validates one configured Tasks source against the pinned schema, reconstructs its semantic document, and verifies every requirements source against exact repository bytes.
+
+The Node-only TypeScript validator.ts module source-mirrors the Python validator.py ownership boundary. It rejects malformed or duplicate-member JSON, applies the pinned Draft 2020-12 schema, reconstructs the TypeScript TasksDocumentIndex, and verifies exact contained source bytes.
 
 ## Public symbols
 
@@ -25,3 +27,5 @@ The module validates one configured Tasks source against the pinned schema, reco
 ## Source mapping
 
 - src/python/projectkoios/tasks/docs/validator.py
+- src/typescript/projectkoios/tasks/docs/validator.ts
+- tests/typescript/projectkoios/tasks/docs/tasks_document_validator.test.ts

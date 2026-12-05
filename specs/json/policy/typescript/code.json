@@ -155,7 +155,7 @@
         {
           "type": "bullet_list",
           "items": [
-            "Package and subpackage `index.ts` files define small intentional APIs or remain absent; they are not implementation modules or dumping grounds for every export below the package.",
+            "Package and subpackage `index.ts` files normally define small intentional APIs or remain absent; they are not dumping grounds for every export below the package. An explicitly authorized source mirror may retain an authoritative sibling `index` module as a cohesive implementation module when changing that module boundary would defeat the mirror.",
             "Keep implementation classes, types, and functions in cohesive named modules even when an entry point re-exports them.",
             "List every intentional re-export explicitly. Do not use wildcard aggregation or reflective export discovery.",
             "A root package API is normally narrower than the combined APIs of its subpackages.",
@@ -181,6 +181,22 @@
                 "An abstract class with its own semantic role is named `ClassName`.",
                 "A concrete class is named `ClassName`, including when it supports specialization.",
                 "Use an interface, type alias, or composition instead of an abstract class when no shared runtime implementation or protected invariant exists."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "title": "Source mirroring and file organization",
+          "blocks": [
+            {
+              "type": "bullet_list",
+              "items": [
+                "TypeScript does not impose a one-class-per-file convention. File boundaries follow domain cohesion, ownership, effects, and the authoritative architecture rather than class count.",
+                "When TypeScript is an authorized source mirror of an implementation in another language, preserve the authoritative package, subpackage, and module boundaries where TypeScript permits. For example, `index.py` maps to `index.ts` and `validator.py` maps to `validator.ts` when those Python modules own the mirrored behavior.",
+                "Do not fragment a source mirror into class-per-file modules merely because that layout is common in some TypeScript projects. Fragmentation requires an explicit architecture change that applies to the authoritative source and every maintained mirror.",
+                "Keep private parsing, validation, and invariant collaborators in the mirrored owning module unless they have independent domain ownership or are genuinely shared across multiple modules.",
+                "When code is not a source mirror, use the smallest cohesive named module that preserves clear ownership; neither one-class-per-file nor multi-class modules are universal defaults."
               ]
             }
           ],

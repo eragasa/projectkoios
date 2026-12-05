@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.index.tasks-document-index`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `bc74bb4eac0be84badf71f1ec2f529c5eeeb016509c85350dc5c7f95c687dbf2`
+- Source SHA-256: `2c6f35a107e41b767bab8406f33b041d0dc2418638b485aed305865525238853`
 
 ## Current contract
 
@@ -50,3 +50,13 @@ DocumentSection
 ## Source mapping
 
 - `src/python/projectkoios/tasks/docs/index.py`
+- `src/typescript/projectkoios/tasks/docs/index.ts`
+
+## TypeScript source mirror
+
+The TypeScript class preserves exact Tasks JSON fields, source binding resolution, endpoint uniqueness, rooted minimum-two-child decomposition, direct dependency evidence, reachability, and acyclicity. Python-only semantic sections and rendering are intentionally excluded.
+
+- `src/typescript/projectkoios/tasks/docs/index.ts`
+- `tests/typescript/projectkoios/tasks/docs/task_records.test.ts`
+- `tests/typescript/projectkoios/tasks/docs/tasks_document_index.test.ts`
+- `fixtures/tasks/`

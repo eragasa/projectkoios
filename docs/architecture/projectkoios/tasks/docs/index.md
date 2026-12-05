@@ -9,11 +9,13 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `e4d613539c35d7cabc7f262295777f5e0f08bd06b007d25d778ae0639f821fc3`
+- Source SHA-256: `6b96591a4942c59f46e91ff287f68686807c2d154e73147c939ef25801fcb3b5`
 
 ## Current responsibility
 
 The subpackage owns inherited semantic Tasks documents, immutable task-specific records, correlated identity and graph validation, exact requirements-source evidence, and deterministic one-way Markdown rendering. It does not schedule, dispatch, execute, track progress, or authorize task work.
+
+The TypeScript source mirror implements only the six task records and two validation classes. Python remains the owner of universal semantic sections and Markdown or LaTeX rendering; those rendering concerns are intentionally absent from @projectkoios/tasks.
 
 ## Module map
 
@@ -33,3 +35,4 @@ The subpackage owns inherited semantic Tasks documents, immutable task-specific 
 ## Source mapping
 
 - `src/python/projectkoios/tasks/docs/`
+- `src/typescript/projectkoios/tasks/docs/`
