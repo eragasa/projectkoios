@@ -8,7 +8,7 @@
   "sections": [
     {
       "title": "Current responsibility",
-      "blocks": [{"type": "paragraph", "text": "The module owns the immutable ordered-list primitive shared by structured records and documents. It preserves exact item order and requires an exact built-in tuple at construction."}],
+      "blocks": [{"type": "paragraph", "text": "The module owns the immutable ordered-list primitive shared by structured records and documents. It preserves exact item order. Python requires an exact built-in tuple; TypeScript copies the supplied array into a frozen readonly array because JavaScript has no tuple runtime type."}],
       "sections": []
     },
     {
@@ -23,7 +23,7 @@
     },
     {
       "title": "Source mapping",
-      "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/lists.py`"]}],
+      "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/lists.py`", "`src/typescript/projectkoios/serialization/lists.ts`"]}],
       "sections": []
     }
   ]

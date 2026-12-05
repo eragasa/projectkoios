@@ -9,17 +9,18 @@
 - Architecture ID: `projectkoios.architecture.serialization.records.base-typed-record`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `cda81c93dbfcfe4bdc7848868a5f94866485029b6e0c971bddea3c811f1c33f7`
+- Source SHA-256: `e991395c60d0cbcb84acbdd5dd6a7a0ef44a0a70473fa4b58692ffb1cdd4cbe9`
 
 ## Current contract
 
-`BaseTypedRecord` is an abstract boundary that finalizes `to_dict()`, `from_dict()`, `to_json()`, and `from_json()` for one immutable typed record. Concrete classes implement `_mapping()` and polymorphic `_from_mapping()` to own exact fields, explicit enum conversion, and correlated domain invariants.
+Python `BaseTypedRecord` finalizes `to_dict()`, `from_dict()`, `to_json()`, and `from_json()` over concrete `_mapping()` and `_from_mapping()` hooks. TypeScript supplies the corresponding `toDict()`, `fromDict()`, `toJson()`, and `fromJson()` operations over concrete `toMapping()` and `fromMapping()` hooks. Concrete classes own exact fields, explicit enum conversion, and correlated domain invariants.
 
 The base validates only the mapping root and composes `TypedJsonMappingSerializer` and `TypedJsonMappingDeserializer`. It supplies no defaults, performs no filesystem effects, and does not infer a domain schema.
 
 ## Evidence
 
 - `tests/projectkoios/serialization/test__StrWireEnum.py` covers dictionary and JSON round trips with explicit enum conversion.
+- `tests/typescript/projectkoios/serialization/test__StrWireEnum.test.ts` covers the source-mirrored TypeScript record pipeline.
 - `tests/projectkoios/policy/docs/test__PolicyDocumentIndex.py` and `tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py` cover production record compositions and reconstruction failures.
 
 ## Navigation
@@ -30,3 +31,4 @@ The base validates only the mapping root and composes `TypedJsonMappingSerialize
 ## Source mapping
 
 - `src/python/projectkoios/serialization/records.py`
+- `src/typescript/projectkoios/serialization/records.ts`

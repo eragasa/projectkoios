@@ -9,6 +9,10 @@
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
-    "lib": ["ES2023"]
+    "lib": ["ES2023"],
+    "baseUrl": ".",
+    "paths": {
+      "#projectkoios/*": ["src/typescript/projectkoios/*"]
+    }
   }
 }

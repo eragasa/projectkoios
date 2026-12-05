@@ -8,7 +8,7 @@ import {
   TaskDependencyEdge,
   TaskSourceBinding,
   TaskSourceMaterial,
-} from "../../../../../src/typescript/projectkoios/tasks/docs/index.js";
+} from "#projectkoios/tasks/docs/index.js";
 
 function mapping(value: unknown, label: string): Record<string, unknown> {
   if (!isMapping(value)) throw new Error(`${label} must be a mapping`);

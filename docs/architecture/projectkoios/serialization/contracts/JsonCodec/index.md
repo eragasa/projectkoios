@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.serialization.contracts.json-codec`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `c3559d99c45e132dec3690a845cc3df3af72a40111dce697ac7ddd2b53bed69b`
+- Source SHA-256: `d986f7902817ed925763d27c812549b129cc9538ef2339143e0ed4f6c46f04af`
 
 ## Current contract
 
@@ -27,3 +27,4 @@ The class exists as a nominal combined boundary and has no concrete implementati
 ## Source mapping
 
 - `src/python/projectkoios/serialization/contracts.py`
+- `src/typescript/projectkoios/serialization/contracts.ts`

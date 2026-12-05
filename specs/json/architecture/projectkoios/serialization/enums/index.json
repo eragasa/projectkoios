@@ -8,7 +8,7 @@
   "sections": [
     {
       "title": "Current responsibility",
-      "blocks": [{"type": "paragraph", "text": "The module owns behavior for ordinary closed enums whose stable wire representation is an exact built-in string. It deliberately avoids `str` inheritance and leaves concrete member vocabularies with domain owners."}],
+      "blocks": [{"type": "paragraph", "text": "The module owns behavior for ordinary closed enum vocabularies whose stable wire representation is an exact string. Python uses ordinary `Enum` subclasses without `str` inheritance; TypeScript uses frozen class members declared by each concrete owner. Both leave concrete vocabularies with domain owners."}],
       "sections": []
     },
     {
@@ -23,7 +23,7 @@
     },
     {
       "title": "Source mapping",
-      "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/enums.py`"]}],
+      "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/enums.py`", "`src/typescript/projectkoios/serialization/enums.ts`"]}],
       "sections": []
     }
   ]

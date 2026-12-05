@@ -8,7 +8,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { TasksDocumentValidator } from "../../../../../src/typescript/projectkoios/tasks/docs/validator.js";
+import { TasksDocumentValidator } from "#projectkoios/tasks/docs/validator.js";
 
 const repositoryRoot = path.resolve(".");
 const schemaPath = "specs/json/tasks/schema/v0/schema.json";

@@ -9,6 +9,6 @@
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`JsonCodec[RecordT, WireT]` combines matching `JsonSerializer` and `JsonDeserializer` abstract contracts. It adds no state, methods, representation policy, or side effects."}], "sections": []},
     {"title": "Evidence boundary", "blocks": [{"type": "paragraph", "text": "The class exists as a nominal combined boundary and has no concrete implementation or focused test in this repository. Concrete mapping actions currently consume the serializer and deserializer contracts separately."}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/contracts.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/contracts.py`", "`src/typescript/projectkoios/serialization/contracts.ts`"]}], "sections": []}
   ]
 }

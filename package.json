@@ -14,6 +14,9 @@
     "fixtures/tasks",
     "specs/json/tasks/schema/v0/schema.json"
   ],
+  "imports": {
+    "#projectkoios/*": "./dist/typescript/projectkoios/*"
+  },
   "exports": {
     "./docs": {
       "types": "./dist/typescript/projectkoios/tasks/docs/index.d.ts",

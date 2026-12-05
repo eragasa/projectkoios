@@ -8,7 +8,7 @@
   "sections": [
     {
       "title": "Current responsibility",
-      "blocks": [{"type": "paragraph", "text": "The module defines effect-free abstract JSON serialization, deserialization, and combined codec boundaries parameterized by exact record and `str` or `bytes` wire types. Concrete implementations own supported records, representation details, and error policy."}],
+      "blocks": [{"type": "paragraph", "text": "The module defines effect-free abstract JSON serialization, deserialization, and combined codec boundaries parameterized by exact record and text or byte wire types. Python uses `str | bytes`; TypeScript uses `string | Uint8Array`. Concrete implementations own supported records, representation details, and error policy."}],
       "sections": []
     },
     {
@@ -28,7 +28,7 @@
     },
     {
       "title": "Source mapping",
-      "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/contracts.py`"]}],
+      "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/contracts.py`", "`src/typescript/projectkoios/serialization/contracts.ts`"]}],
       "sections": []
     }
   ]

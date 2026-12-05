@@ -9,11 +9,11 @@
 - Architecture ID: `projectkoios.architecture.serialization.typed-values`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `3d4f575e7d3ebbc9429d59cd027c004c3eb0e79591a2a5370df36a2cecea0a4e`
+- Source SHA-256: `c8ffb1d6f790e974389e459eae75b103c3dd4efc77b97352b231443454167630`
 
 ## Current responsibility
 
-The module defines the closed dependency-free serializable-value inventory and its reversible JSON representation. It owns strict canonical UTF-8 bytes, tuple envelopes, duplicate-key rejection, finite-number enforcement, and typed reconstruction.
+The module defines the closed dependency-free serializable-value inventory and its reversible JSON representation. It owns strict canonical UTF-8 bytes, tuple envelopes, duplicate-key rejection, finite-number enforcement, and typed reconstruction. TypeScript represents Python tuples as frozen arrays and ordinary Python lists as unfrozen arrays at this boundary.
 
 ## Public symbols
 
@@ -38,3 +38,4 @@ The type aliases are documented at module scope rather than as named-type pages.
 ## Source mapping
 
 - `src/python/projectkoios/serialization/typed_values.py`
+- `src/typescript/projectkoios/serialization/typed_values.ts`

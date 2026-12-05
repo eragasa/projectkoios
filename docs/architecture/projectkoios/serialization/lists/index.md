@@ -9,11 +9,11 @@
 - Architecture ID: `projectkoios.architecture.serialization.lists`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `238681658390a9a8eac11b39847417da429280dd5aad19aecac76ef2e2b855e0`
+- Source SHA-256: `a362739b356e4810a7535d79539aad48f40293b823555c0b50c6f5cd6d4fd3b9`
 
 ## Current responsibility
 
-The module owns the immutable ordered-list primitive shared by structured records and documents. It preserves exact item order and requires an exact built-in tuple at construction.
+The module owns the immutable ordered-list primitive shared by structured records and documents. It preserves exact item order. Python requires an exact built-in tuple; TypeScript copies the supplied array into a frozen readonly array because JavaScript has no tuple runtime type.
 
 ## Public symbols
 
@@ -29,3 +29,4 @@ The module owns the immutable ordered-list primitive shared by structured record
 ## Source mapping
 
 - `src/python/projectkoios/serialization/lists.py`
+- `src/typescript/projectkoios/serialization/lists.ts`

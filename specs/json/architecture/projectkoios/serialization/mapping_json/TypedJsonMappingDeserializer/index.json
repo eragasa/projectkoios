@@ -9,6 +9,6 @@
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`TypedJsonMappingDeserializer` is a concrete `JsonDeserializer` from strict UTF-8 JSON bytes to a typed-value mapping. It delegates byte decoding and typed reconstruction to `TypedJsonValueCodec`, rejects a non-mapping root, and supplies no defaults for absent domain fields."}], "sections": []},
     {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/serialization/test__StrWireEnum.py` exercises record reconstruction through this action.", "`tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py` directly consumes the action for strict mapping fixtures.", "Policy and Tasks document-index tests exercise the action through `BaseTypedRecord.from_json()`."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/mapping_json.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/mapping_json.py`", "`src/typescript/projectkoios/serialization/mapping_json.ts`"]}], "sections": []}
   ]
 }

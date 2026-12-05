@@ -1,3 +1,5 @@
+import { BaseTypedRecord } from "#projectkoios/serialization/records.js";
+
 type JsonPrimitive = null | boolean | number | string;
 
 interface JsonMapping {
@@ -518,7 +520,7 @@ export interface TasksDocumentIndexValues {
   readonly dependencyEdges: readonly TaskDependencyEdge[];
 }
 
-export class TasksDocumentIndex {
+export class TasksDocumentIndex extends BaseTypedRecord {
   public readonly schemaId: string;
   public readonly schemaVersion: 1;
   public readonly documentId: string;
@@ -532,6 +534,7 @@ export class TasksDocumentIndex {
   public readonly dependencyEdges: readonly TaskDependencyEdge[];
 
   public constructor(values: TasksDocumentIndexValues) {
+    super();
     if (values.schemaId !== TASK_SCHEMA_ID) {
       throw new Error("task schema identity is invalid");
     }

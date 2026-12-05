@@ -8,7 +8,7 @@
   "sections": [
     {
       "title": "Current responsibility",
-      "blocks": [{"type": "paragraph", "text": "The module defines the closed dependency-free serializable-value inventory and its reversible JSON representation. It owns strict canonical UTF-8 bytes, tuple envelopes, duplicate-key rejection, finite-number enforcement, and typed reconstruction."}],
+      "blocks": [{"type": "paragraph", "text": "The module defines the closed dependency-free serializable-value inventory and its reversible JSON representation. It owns strict canonical UTF-8 bytes, tuple envelopes, duplicate-key rejection, finite-number enforcement, and typed reconstruction. TypeScript represents Python tuples as frozen arrays and ordinary Python lists as unfrozen arrays at this boundary."}],
       "sections": []
     },
     {
@@ -28,7 +28,7 @@
     },
     {
       "title": "Source mapping",
-      "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/typed_values.py`"]}],
+      "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/typed_values.py`", "`src/typescript/projectkoios/serialization/typed_values.ts`"]}],
       "sections": []
     }
   ]

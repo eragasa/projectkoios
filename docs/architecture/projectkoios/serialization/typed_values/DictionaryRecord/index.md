@@ -9,11 +9,11 @@
 - Architecture ID: `projectkoios.architecture.serialization.typed-values.dictionary-record`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `026c2f250f5b26b7334950b9d323b8750245e08085d6b0dddb8f326252d38444`
+- Source SHA-256: `b5d4e6f7faabe74e7d4d9f692565bd3f526515fddcdde67050e5ea6dd69e21be`
 
 ## Current contract
 
-`DictionaryRecord` is a runtime-checkable structural protocol for values exposing `to_dict()` as a string-keyed mapping of `SerializableValue`. The typed-value codec recognizes conforming records before tuple, list, and generic mapping handling.
+`DictionaryRecord` is a structural protocol for values exposing a string-keyed mapping of `SerializableValue`: `to_dict()` in Python and `toDict()` in TypeScript. The typed-value codec recognizes conforming records before tuple, list, and generic mapping handling.
 
 The protocol supplies no identity, mutation, schema, or reconstruction behavior. Record owners remain responsible for their mapping fields and inverse construction.
 
@@ -30,3 +30,4 @@ The protocol supplies no identity, mutation, schema, or reconstruction behavior.
 ## Source mapping
 
 - `src/python/projectkoios/serialization/typed_values.py`
+- `src/typescript/projectkoios/serialization/typed_values.ts`

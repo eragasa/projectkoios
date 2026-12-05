@@ -9,13 +9,13 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.index`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `ea3bb51dfb56324bad8608c7fb1ab6810191af8b8b86da009783845ce3a42178`
+- Source SHA-256: `31ca8d41952afca2f58abeee6723bdda29f632202a1d573677770f385a2f5c34`
 
 ## Current responsibility
 
 The module reconstructs complete task documents from exact typed mappings, validates task-specific identity and graph invariants, and derives universal semantic sections for Markdown and LaTeX. Identifiers remain human-readable document-local slugs; decomposition and direct output-to-input dependency remain separate non-executable relations.
 
-The TypeScript index.ts module source-mirrors the Python index.py module boundary for the six authorized wire records and their mapping and graph invariants. It deliberately omits TasksDocumentSection and all rendering behavior while preserving exact canonical snake_case fromMapping() and toMapping() representations.
+The TypeScript index.ts module source-mirrors the Python index.py module boundary for the six authorized wire records and their mapping and graph invariants. It deliberately omits TasksDocumentSection and all rendering behavior. Leaf records preserve exact canonical snake_case through fromMapping() and toMapping(); TasksDocumentIndex additionally reuses the source-mirrored BaseTypedRecord dictionary and canonical-JSON pipeline.
 
 ## Dependency flow
 
@@ -46,7 +46,8 @@ flowchart TD
 
 - Python and TypeScript consume the same maintained fixtures under fixtures/tasks/.
 - The TypeScript module contains the same six public task record classes rather than fragmenting the source mirror into class-per-file modules.
-- Readonly TypeScript properties use idiomatic camelCase internally; fromMapping() and toMapping() expose only the canonical snake_case JSON fields.
+- Readonly TypeScript properties use idiomatic camelCase internally; mapping and dictionary boundaries expose only the canonical snake_case JSON fields.
+- TasksDocumentIndex supplies fromDict(), toDict(), fromJson(), and toJson() through the source-mirrored BaseTypedRecord.
 - The shared byte_count upper bound is 9007199254740991 so integer evidence remains exact in both languages.
 - Python-only TasksDocumentSection, Markdown, and LaTeX behavior are outside the bounded TypeScript package.
 

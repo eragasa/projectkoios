@@ -9,11 +9,11 @@
 - Architecture ID: `projectkoios.architecture.serialization.contracts`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `bbfc55803470f1836b8323bbc902dbb4d48a219784c06759bc9aeef8da234f1c`
+- Source SHA-256: `28e3afcaf2d8596ab30be46fb35689947b635e627f462e1dccbe644f88edbdab`
 
 ## Current responsibility
 
-The module defines effect-free abstract JSON serialization, deserialization, and combined codec boundaries parameterized by exact record and `str` or `bytes` wire types. Concrete implementations own supported records, representation details, and error policy.
+The module defines effect-free abstract JSON serialization, deserialization, and combined codec boundaries parameterized by exact record and text or byte wire types. Python uses `str | bytes`; TypeScript uses `string | Uint8Array`. Concrete implementations own supported records, representation details, and error policy.
 
 ## Public symbols
 
@@ -37,3 +37,4 @@ The abstract contracts have no focused direct test. `TypedJsonMappingSerializer`
 ## Source mapping
 
 - `src/python/projectkoios/serialization/contracts.py`
+- `src/typescript/projectkoios/serialization/contracts.ts`

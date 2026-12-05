@@ -9,11 +9,11 @@
 - Architecture ID: `projectkoios.architecture.serialization.enums`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `e67a36bc3b0b91753cde61a9955d87f229f4dbc5af4ad485212f62f4f45f198b`
+- Source SHA-256: `d6fd2431bb8c354f79d2671431fc28082cc2bff559a90c0a4c5a1fbd01071473`
 
 ## Current responsibility
 
-The module owns behavior for ordinary closed enums whose stable wire representation is an exact built-in string. It deliberately avoids `str` inheritance and leaves concrete member vocabularies with domain owners.
+The module owns behavior for ordinary closed enum vocabularies whose stable wire representation is an exact string. Python uses ordinary `Enum` subclasses without `str` inheritance; TypeScript uses frozen class members declared by each concrete owner. Both leave concrete vocabularies with domain owners.
 
 ## Public symbols
 
@@ -29,3 +29,4 @@ The module owns behavior for ordinary closed enums whose stable wire representat
 ## Source mapping
 
 - `src/python/projectkoios/serialization/enums.py`
+- `src/typescript/projectkoios/serialization/enums.ts`

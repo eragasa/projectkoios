@@ -161,7 +161,7 @@ export class TasksDocumentValidator {
     if (!validate(source)) {
       throw new Error(this.validationMessage(validate));
     }
-    const document = TasksDocumentIndex.fromMapping(source);
+    const document = TasksDocumentIndex.fromJson(sourceBytes);
     for (const sourceMaterial of document.sourceMaterials) {
       await this.validateSourceMaterial(repositoryRoot, sourceMaterial);
     }

@@ -1,3 +1,4 @@
+import { BaseTypedRecord } from "#projectkoios/serialization/records.js";
 type JsonPrimitive = null | boolean | number | string;
 interface JsonMapping {
     readonly [key: string]: JsonValue;
@@ -111,7 +112,7 @@ export interface TasksDocumentIndexValues {
     readonly decompositionEdges: readonly TaskDecompositionEdge[];
     readonly dependencyEdges: readonly TaskDependencyEdge[];
 }
-export declare class TasksDocumentIndex {
+export declare class TasksDocumentIndex extends BaseTypedRecord {
     readonly schemaId: string;
     readonly schemaVersion: 1;
     readonly documentId: string;

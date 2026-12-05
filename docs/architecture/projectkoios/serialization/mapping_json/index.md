@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.serialization.mapping-json`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `0b722b7afd007eaad7f77d40b08e039dbc2fdbce994522224492295e9ed16aa4`
+- Source SHA-256: `a5c1d48aad428100044fe4a9a0a3987b4ea89a801de4b7231967ad75fb422a48`
 
 ## Current responsibility
 
@@ -31,3 +31,4 @@ The module adapts the generic typed-value codec to string-keyed mapping roots. I
 ## Source mapping
 
 - `src/python/projectkoios/serialization/mapping_json.py`
+- `src/typescript/projectkoios/serialization/mapping_json.ts`

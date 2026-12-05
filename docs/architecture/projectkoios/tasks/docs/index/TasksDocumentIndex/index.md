@@ -9,13 +9,13 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.index.tasks-document-index`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `2c6f35a107e41b767bab8406f33b041d0dc2418638b485aed305865525238853`
+- Source SHA-256: `d463ee21492c03023f267edabacd478e13e4aea1601359f7c5bc5be7138f2af2`
 
 ## Current contract
 
 `TasksDocumentIndex` is a frozen `BaseDocument[TasksDocumentSection]` representing one complete authoritative Tasks source. It preserves the existing wire fields while owning document-local identity uniqueness, source-binding resolution, rooted decomposition, direct prerequisite validation, and a derived universal semantic section tree.
 
-Inherited final typed-record operations use concrete `_mapping()` and `_from_mapping()` implementations for exact JSON reconstruction. `to_md()` and `to_tex()` render the derived sections; exact source bytes, source-material file checking, provenance, containment, writing, and byte-current checks remain external.
+Python inherits final typed-record operations over concrete `_mapping()` and `_from_mapping()` implementations. TypeScript inherits the corresponding fromDict(), toDict(), fromJson(), and toJson() pipeline over its fromMapping() and toMapping() hooks. Python `to_md()` and `to_tex()` render derived sections; exact source bytes, source-material file checking, provenance, containment, writing, and byte-current checks remain external.
 
 ## Inheritance
 
@@ -58,5 +58,5 @@ The TypeScript class preserves exact Tasks JSON fields, source binding resolutio
 
 - `src/typescript/projectkoios/tasks/docs/index.ts`
 - `tests/typescript/projectkoios/tasks/docs/task_records.test.ts`
-- `tests/typescript/projectkoios/tasks/docs/tasks_document_index.test.ts`
+- `tests/typescript/projectkoios/tasks/docs/tasks_document_index.test.ts` verifies mapping, dictionary, and canonical-JSON round trips
 - `fixtures/tasks/`

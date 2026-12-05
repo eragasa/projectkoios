@@ -7,13 +7,13 @@
 > Render this file with `python3.14 -m tools.render_documents --family Tasks --source specs/json/tasks/typescript-task-domain.json --write`; do not edit it independently.
 
 - Task document ID: `projectkoios.tasks.typescript-task-domain`
-- Document version: `0.1.0`
+- Document version: `0.2.0`
 - Status: **Accepted**
-- Source SHA-256: `778471b9239824663e8583a09e45d646f2dd68919a00bfc074506c91b6cdb2e1`
+- Source SHA-256: `a02e52dc638723ec45c6bfe78af8d6bbb3219c4252772901a77b3eee5497e02e`
 
 ## Purpose
 
-Implement and verify a bounded TypeScript mirror of the current Project Koios task semantic model so owner repositories consume one authoritative task-domain implementation rather than reconstructing task invariants independently.
+Implement and verify bounded TypeScript source mirrors of the current Project Koios serialization foundation and task semantic model so owner repositories consume the authoritative Python boundaries without reconstructing them independently.
 
 ## Identity and graph semantics
 
@@ -33,6 +33,15 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | `product-architecture` | specs/json/architecture/_system/product/index.json | `fef9f88f65d34e86d9c0d30597370e90563910c3af24d6213a846b47b8e11b2b` | 3808 |
 | `continuity-and-authorization-policy` | specs/json/policy/tasks/continuity-and-handoff.json | `20dd5223b59ca2fdde8a86ae2c9a87bef023069a6d5b568d386fde5bb90fb8a8` | 17104 |
 | `specialized-task-plan` | specs/json/tasks/development/task-specialization/index.json | `b10928db39c650b0714b4679dee140e64b497e42ba80806210db2a0ddff9827f` | 77997 |
+| `serialization-contracts` | src/python/projectkoios/serialization/contracts.py | `f2e287950a2fdd94c1a54af16363ee0b43bcfa96777e3203ddf1be49eec4885b` | 1894 |
+| `serialization-enums` | src/python/projectkoios/serialization/enums.py | `e4b48f313449f69c26927c8504efc7d7883c855c99da0e6c975e2b970710188f` | 1486 |
+| `serialization-lists` | src/python/projectkoios/serialization/lists.py | `b4863069ef4a5bd1f60bf1e6026575374c9d264e8c931cdec8fa2429a2859b23` | 991 |
+| `serialization-mapping-json` | src/python/projectkoios/serialization/mapping_json.py | `90046f57a7fb6ae5797b24bdfc75fbf5347bea58900001f49da495fb1d1f3a10` | 2937 |
+| `serialization-records` | src/python/projectkoios/serialization/records.py | `fc6d81e6ae2deb7047ea39b5aa8fe599a022025e46f0ff37007d852dcb2a869f` | 3833 |
+| `serialization-typed-values` | src/python/projectkoios/serialization/typed_values.py | `1f74e3689d0e073df7af139a372b52e7a13196741f8dfa54411f6ad3a99896fd` | 5434 |
+| `serialization-list-tests` | tests/projectkoios/serialization/test__DataList.py | `cf0b2e6d72442fa069565b40ccc8d153e275d37566bfa083489bd0e28d946fb5` | 762 |
+| `serialization-enum-tests` | tests/projectkoios/serialization/test__StrWireEnum.py | `953d32f592328ca66e2b22d1d2cf205e617b85bfd5b11eecf84468ce9ce7daf7` | 2575 |
+| `serialization-codec-tests` | tests/projectkoios/serialization/test__TypedJsonValueCodec.py | `512610cc79e49933c9e57b9a0202a9037f6340a76f355825fc260ba425c1e765` | 1937 |
 
 ## Tasks
 
@@ -42,7 +51,7 @@ Provide one private commit-consumable TypeScript package that mirrors the canoni
 
 - Value: `cross-language-integrity`
 - Estimated size: `large`
-- Requirements bindings: `task-document-schema` (Current authoritative Tasks JSON contract), `task-semantics` (Canonical Python task records and graph semantics), `task-validator` (Canonical Python schema and source-evidence validation), `typescript-code-policy` (TypeScript object, module, package, and validation rules), `typescript-testing-policy` (TypeScript fixtures, conformance, and test evidence rules), `product-architecture` (Mothership and owner-repository boundary), `continuity-and-authorization-policy` (Task continuity and explicit external-action authority), `specialized-task-plan` (Current downstream TypeScript conformance boundary and non-goals)
+- Requirements bindings: `task-document-schema` (Current authoritative Tasks JSON contract), `task-semantics` (Canonical Python task records and graph semantics), `task-validator` (Canonical Python schema and source-evidence validation), `typescript-code-policy` (TypeScript object, module, package, and validation rules), `typescript-testing-policy` (TypeScript fixtures, conformance, and test evidence rules), `product-architecture` (Mothership and owner-repository boundary), `continuity-and-authorization-policy` (Task continuity and explicit external-action authority), `specialized-task-plan` (Current downstream TypeScript conformance boundary and non-goals), `serialization-contracts` (Canonical Python JSON serializer contracts), `serialization-enums` (Canonical Python string-wire enum behavior), `serialization-lists` (Canonical Python immutable list behavior), `serialization-mapping-json` (Canonical Python mapping JSON boundaries), `serialization-records` (Canonical Python typed-record pipeline), `serialization-typed-values` (Canonical Python typed-value codec), `serialization-list-tests` (Canonical Python immutable-list evidence), `serialization-enum-tests` (Canonical Python enum and record evidence), `serialization-codec-tests` (Canonical Python typed-codec evidence)
 
 #### Inputs
 
@@ -59,6 +68,7 @@ Provide one private commit-consumable TypeScript package that mirrors the canoni
 
 #### Changes
 
+- Source-mirror the authoritative Python serialization modules under src/typescript/projectkoios/serialization without an index module.
 - Mirror the eight authorized task-domain and validation classes under src/typescript.
 - Add exact snake_case fromMapping and toMapping boundaries without a general TypeScript framework.
 - Enforce Python-equivalent intrinsic, graph, schema, containment, and source-evidence semantics.
@@ -67,6 +77,7 @@ Provide one private commit-consumable TypeScript package that mirrors the canoni
 
 #### Acceptance
 
+- The TypeScript serialization module tree mirrors contracts.py, enums.py, lists.py, mapping_json.py, records.py, and typed_values.py directly.
 - Python and TypeScript reconstruct the same authoritative fixtures to equal snake_case mappings.
 - The TypeScript model rejects the same identifier, binding, decomposition, dependency, and source-evidence failures as Python.
 - The canonical byte_count maximum is 9007199254740991 in schema, Python, and TypeScript.
@@ -75,10 +86,47 @@ Provide one private commit-consumable TypeScript package that mirrors the canoni
 
 #### Non-goals
 
-- A generic TypeScript serialization, document, data-object, or workflow framework.
+- Serialization behavior beyond the authoritative Python serialization modules, or a generic document, data-object, or workflow framework.
 - TypeScript Markdown or LaTeX task rendering.
 - Bootstrap application transport or task-view changes in this owner task.
 - Npm registry publication, release tagging, deployment, or compatibility migration machinery.
+
+### `mirror-serialization-foundation` — Mirror the serialization foundation
+
+Source-mirror the authoritative Python serialization contracts, enum conversion, immutable list, typed-value codec, mapping JSON, and typed-record modules in TypeScript.
+
+- Value: `cross-language-integrity`
+- Estimated size: `medium`
+- Requirements bindings: `serialization-contracts` (Canonical Python JSON serializer contracts), `serialization-enums` (Canonical Python string-wire enum behavior), `serialization-lists` (Canonical Python immutable list behavior), `serialization-mapping-json` (Canonical Python mapping JSON boundaries), `serialization-records` (Canonical Python typed-record pipeline), `serialization-typed-values` (Canonical Python typed-value codec), `serialization-list-tests` (Canonical Python immutable-list evidence), `serialization-enum-tests` (Canonical Python enum and record evidence), `serialization-codec-tests` (Canonical Python typed-codec evidence)
+
+#### Inputs
+
+- Canonical Python serialization modules.
+- Canonical Python serialization tests.
+- TypeScript code and testing policies.
+
+#### Outputs
+
+- TypeScript serialization source mirror and mapped tests.
+
+#### Changes
+
+- Mirror each Python serialization module to the same TypeScript namespace and module stem.
+- Preserve canonical UTF-8 JSON bytes, sorted keys, terminal newline, tuple envelopes, duplicate-member rejection, finite-number enforcement, mapping-root validation, string-wire conversion, and typed-record dictionary and JSON boundaries.
+- Use the #projectkoios source namespace for cross-namespace imports instead of filesystem traversal.
+
+#### Acceptance
+
+- Every authoritative Python serialization module has one TypeScript sibling module with mapped behavior.
+- TypedJsonValueCodec distinguishes immutable tuple arrays from ordinary arrays, preserves the reserved tuple envelope, and rejects unsupported values and malformed JSON.
+- BaseTypedRecord supplies toDict, fromDict, toJson, and fromJson while concrete records retain mapping ownership.
+- Mapped TypeScript tests cover the maintained Python serialization evidence.
+
+#### Non-goals
+
+- Add an index.ts module or aggregate serialization exports.
+- Add persistence, filesystem, network, scientific-array, unit, sparse-matrix, or registry behavior.
+- Change the authoritative Python serialization contracts.
 
 ### `mirror-task-semantic-model` — Mirror the task semantic model
 
@@ -86,10 +134,11 @@ Implement the authorized immutable task records and strict configured validator 
 
 - Value: `semantic-parity`
 - Estimated size: `large`
-- Requirements bindings: `task-document-schema` (Current authoritative Tasks JSON contract), `task-semantics` (Canonical Python task records and graph semantics), `task-validator` (Canonical Python schema and source-evidence validation), `typescript-code-policy` (TypeScript object, module, package, and validation rules), `typescript-testing-policy` (TypeScript fixtures, conformance, and test evidence rules), `product-architecture` (Mothership and owner-repository boundary), `continuity-and-authorization-policy` (Task continuity and explicit external-action authority), `specialized-task-plan` (Current downstream TypeScript conformance boundary and non-goals)
+- Requirements bindings: `task-document-schema` (Current authoritative Tasks JSON contract), `task-semantics` (Canonical Python task records and graph semantics), `task-validator` (Canonical Python schema and source-evidence validation), `typescript-code-policy` (TypeScript object, module, package, and validation rules), `typescript-testing-policy` (TypeScript fixtures, conformance, and test evidence rules), `product-architecture` (Mothership and owner-repository boundary), `continuity-and-authorization-policy` (Task continuity and explicit external-action authority), `specialized-task-plan` (Current downstream TypeScript conformance boundary and non-goals), `serialization-records` (Canonical Python typed-record pipeline), `serialization-mapping-json` (Canonical Python mapping JSON boundaries), `serialization-typed-values` (Canonical Python typed-value codec)
 
 #### Inputs
 
+- TypeScript serialization source mirror and mapped tests.
 - Current authoritative Tasks JSON contract.
 - Canonical Python task records and graph semantics.
 - Canonical Python schema and source-evidence validation.
@@ -110,6 +159,7 @@ Implement the authorized immutable task records and strict configured validator 
 - Every public class validates complete state at construction or fromMapping.
 - TasksDocumentIndex enforces source binding, rooted decomposition, direct dependency evidence, endpoint uniqueness, and graph acyclicity.
 - TasksDocumentValidator returns exact source bytes and verifies every declared source material against contained regular files.
+- TasksDocumentIndex reuses the mirrored BaseTypedRecord dictionary and canonical-JSON pipeline.
 
 #### Non-goals
 
@@ -122,7 +172,7 @@ Exercise Python and TypeScript against the same maintained task mappings and sou
 
 - Value: `conformance`
 - Estimated size: `large`
-- Requirements bindings: `task-document-schema` (Current authoritative Tasks JSON contract), `task-semantics` (Canonical Python task records and graph semantics), `task-validator` (Canonical Python schema and source-evidence validation), `typescript-code-policy` (TypeScript object, module, package, and validation rules), `typescript-testing-policy` (TypeScript fixtures, conformance, and test evidence rules), `product-architecture` (Mothership and owner-repository boundary), `continuity-and-authorization-policy` (Task continuity and explicit external-action authority), `specialized-task-plan` (Current downstream TypeScript conformance boundary and non-goals)
+- Requirements bindings: `task-document-schema` (Current authoritative Tasks JSON contract), `task-semantics` (Canonical Python task records and graph semantics), `task-validator` (Canonical Python schema and source-evidence validation), `typescript-code-policy` (TypeScript object, module, package, and validation rules), `typescript-testing-policy` (TypeScript fixtures, conformance, and test evidence rules), `product-architecture` (Mothership and owner-repository boundary), `continuity-and-authorization-policy` (Task continuity and explicit external-action authority), `specialized-task-plan` (Current downstream TypeScript conformance boundary and non-goals), `serialization-list-tests` (Canonical Python immutable-list evidence), `serialization-enum-tests` (Canonical Python enum and record evidence), `serialization-codec-tests` (Canonical Python typed-codec evidence)
 
 #### Inputs
 
@@ -190,6 +240,7 @@ Expose the verified task semantics through a private exact-commit-consumable pac
 
 | Parent task | Child task | Contribution |
 | --- | --- | --- |
+| `establish-typescript-task-domain` | `mirror-serialization-foundation` | Provides the authoritative serialization foundation reused by the task document mirror. |
 | `establish-typescript-task-domain` | `mirror-task-semantic-model` | Implements the bounded owner semantic and validation boundary. |
 | `establish-typescript-task-domain` | `verify-cross-language-task-conformance` | Provides shared fixture evidence that the language implementations conform. |
 | `establish-typescript-task-domain` | `package-typescript-task-domain` | Makes the verified owner boundary consumable without a registry release. |
@@ -198,5 +249,6 @@ Expose the verified task semantics through a private exact-commit-consumable pac
 
 | Prerequisite task | Required output | Dependent task | Consumed input | Rationale |
 | --- | --- | --- | --- | --- |
+| `mirror-serialization-foundation` | TypeScript serialization source mirror and mapped tests. | `mirror-task-semantic-model` | TypeScript serialization source mirror and mapped tests. | The TypeScript task document reuses the source-mirrored typed-record and canonical-JSON boundaries. |
 | `mirror-task-semantic-model` | TypeScript task-domain semantic classes and strict validator. | `verify-cross-language-task-conformance` | TypeScript task-domain semantic classes and strict validator. | Cross-language conformance tests exercise the implemented TypeScript boundary. |
 | `verify-cross-language-task-conformance` | Cross-language task conformance fixtures and mapped verification evidence. | `package-typescript-task-domain` | Cross-language task conformance fixtures and mapped verification evidence. | The consumable package is inspected only after its shared conformance evidence passes. |

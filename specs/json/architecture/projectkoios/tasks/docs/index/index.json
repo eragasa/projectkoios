@@ -15,7 +15,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The TypeScript index.ts module source-mirrors the Python index.py module boundary for the six authorized wire records and their mapping and graph invariants. It deliberately omits TasksDocumentSection and all rendering behavior while preserving exact canonical snake_case fromMapping() and toMapping() representations."
+          "text": "The TypeScript index.ts module source-mirrors the Python index.py module boundary for the six authorized wire records and their mapping and graph invariants. It deliberately omits TasksDocumentSection and all rendering behavior. Leaf records preserve exact canonical snake_case through fromMapping() and toMapping(); TasksDocumentIndex additionally reuses the source-mirrored BaseTypedRecord dictionary and canonical-JSON pipeline."
         }
       ],
       "sections": []
@@ -82,7 +82,8 @@
           "items": [
             "Python and TypeScript consume the same maintained fixtures under fixtures/tasks/.",
             "The TypeScript module contains the same six public task record classes rather than fragmenting the source mirror into class-per-file modules.",
-            "Readonly TypeScript properties use idiomatic camelCase internally; fromMapping() and toMapping() expose only the canonical snake_case JSON fields.",
+            "Readonly TypeScript properties use idiomatic camelCase internally; mapping and dictionary boundaries expose only the canonical snake_case JSON fields.",
+            "TasksDocumentIndex supplies fromDict(), toDict(), fromJson(), and toJson() through the source-mirrored BaseTypedRecord.",
             "The shared byte_count upper bound is 9007199254740991 so integer evidence remains exact in both languages.",
             "Python-only TasksDocumentSection, Markdown, and LaTeX behavior are outside the bounded TypeScript package."
           ]

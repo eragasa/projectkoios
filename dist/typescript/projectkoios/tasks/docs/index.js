@@ -1,3 +1,4 @@
+import { BaseTypedRecord } from "#projectkoios/serialization/records.js";
 class TaskMappingReader {
     #values;
     constructor(values) {
@@ -384,7 +385,7 @@ export class TaskDependencyEdge {
     }
 }
 export const TASK_SCHEMA_ID = "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json";
-export class TasksDocumentIndex {
+export class TasksDocumentIndex extends BaseTypedRecord {
     schemaId;
     schemaVersion;
     documentId;
@@ -397,6 +398,7 @@ export class TasksDocumentIndex {
     decompositionEdges;
     dependencyEdges;
     constructor(values) {
+        super();
         if (values.schemaId !== TASK_SCHEMA_ID) {
             throw new Error("task schema identity is invalid");
         }

@@ -23,7 +23,7 @@
     },
     {
       "title": "Source mapping",
-      "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/mapping_json.py`"]}],
+      "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/mapping_json.py`", "`src/typescript/projectkoios/serialization/mapping_json.ts`"]}],
       "sections": []
     }
   ]

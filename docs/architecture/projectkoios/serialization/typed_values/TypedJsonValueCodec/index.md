@@ -9,17 +9,18 @@
 - Architecture ID: `projectkoios.architecture.serialization.typed-values.typed-json-value-codec`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `e9a3155b790e9ef977240d1de95124b90cec9bed978f357dbf223b5b2e1b2976`
+- Source SHA-256: `2329dbedf686c14cfd7d2225f2c17cd1fa34da76f7e4f7bf421aca029ca09f87`
 
 ## Current contract
 
-`TypedJsonValueCodec` recursively normalizes the closed `SerializableValue` inventory into `JsonValue`, reconstructs typed values, and serializes strict canonical UTF-8 JSON bytes. It uses a reserved tagged envelope for tuples and forbids that metadata key in caller-owned mappings.
+`TypedJsonValueCodec` recursively normalizes the closed `SerializableValue` inventory into `JsonValue`, reconstructs typed values, and serializes strict canonical UTF-8 JSON bytes. It uses a reserved tagged envelope for tuples and forbids that metadata key in caller-owned mappings. TypeScript uses frozen arrays for tuple values and unfrozen arrays for list values.
 
 Canonical bytes use sorted keys, two-space indentation, finite standard JSON numbers, and one terminal newline. Decoding rejects duplicate object keys, nonstandard numeric constants, malformed or unknown typed envelopes, and unsupported values. Domain enums are intentionally excluded.
 
 ## Evidence
 
 - `tests/projectkoios/serialization/test__TypedJsonValueCodec.py` covers recursive round trips, tuple restoration, canonical ordering, reserved metadata, duplicate keys, nonstandard numbers, and unknown tags.
+- `tests/typescript/projectkoios/serialization/test__TypedJsonValueCodec.test.ts` mirrors that maintained evidence.
 
 ## Navigation
 
@@ -29,3 +30,4 @@ Canonical bytes use sorted keys, two-space indentation, finite standard JSON num
 ## Source mapping
 
 - `src/python/projectkoios/serialization/typed_values.py`
+- `src/typescript/projectkoios/serialization/typed_values.ts`

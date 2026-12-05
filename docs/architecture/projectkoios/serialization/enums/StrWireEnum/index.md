@@ -9,17 +9,18 @@
 - Architecture ID: `projectkoios.architecture.serialization.enums.str-wire-enum`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `b05d6ae178105efa3784e3b6ba20c193a733917cdf9c7acce3cacf28d5d94a10`
+- Source SHA-256: `3ee63babebe942bebc1a022750c3e86a0d53e62082f1d9f270a2a35186163f23`
 
 ## Current contract
 
-`StrWireEnum` is an ordinary `Enum`, not a `str` subclass. Concrete member values must be exact built-in strings. `to_wire()` returns that exact value and polymorphic `from_wire()` reconstructs the matching concrete member or rejects an unknown label.
+Python `StrWireEnum` is an ordinary `Enum`, not a `str` subclass. TypeScript `StrWireEnum` is an abstract class whose concrete owners declare frozen members. Concrete values must be strings; `to_wire()` / `toWire()` return the exact value and `from_wire()` / `fromWire()` reconstruct the matching concrete member or reject an unknown label.
 
 Domain records call these methods explicitly during mapping and reconstruction. The generic typed-value codec does not serialize enums implicitly.
 
 ## Evidence
 
 - `tests/projectkoios/serialization/test__StrWireEnum.py` covers ordinary-enum semantics, exact round trips, explicit record conversion, wrong types, unknown labels, and invalid member definitions.
+- `tests/typescript/projectkoios/serialization/test__StrWireEnum.test.ts` mirrors exact labels, record conversion, and failures.
 
 ## Navigation
 
@@ -29,3 +30,4 @@ Domain records call these methods explicitly during mapping and reconstruction. 
 ## Source mapping
 
 - `src/python/projectkoios/serialization/enums.py`
+- `src/typescript/projectkoios/serialization/enums.ts`

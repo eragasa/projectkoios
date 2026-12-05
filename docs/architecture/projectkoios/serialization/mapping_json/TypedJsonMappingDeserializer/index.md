@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.serialization.mapping-json.typed-json-mapping-deserializer`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `9088df4d37a9960609aa7b03adff708aa3ba3714b7292171c3c1ad67028cec21`
+- Source SHA-256: `8d7007f11afd465d8d868d63cf1fa8d739dfd8f15b87bec78d44769c87afbe50`
 
 ## Current contract
 
@@ -29,3 +29,4 @@
 ## Source mapping
 
 - `src/python/projectkoios/serialization/mapping_json.py`
+- `src/typescript/projectkoios/serialization/mapping_json.ts`

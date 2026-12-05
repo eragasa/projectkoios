@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { TasksDocumentIndex } from "../../../../../src/typescript/projectkoios/tasks/docs/index.js";
+import { TasksDocumentIndex } from "#projectkoios/tasks/docs/index.js";
 
 function mapping(value: unknown, label: string): Record<string, unknown> {
   if (!isMapping(value)) throw new Error(`${label} must be a mapping`);
@@ -34,6 +34,19 @@ describe("TasksDocumentIndex", () => {
     expect(document.toMapping()).toEqual(values);
     expect(document.dependencyEdges).toEqual([]);
     expect(Object.isFrozen(document)).toBe(true);
+  });
+
+  it("round-trips dictionary and canonical JSON boundaries", async () => {
+    const values = await fixture("valid-rooted-decomposition.json");
+    const document = TasksDocumentIndex.fromDict(values);
+
+    const reconstructed = TasksDocumentIndex.fromJson(document.toJson());
+
+    expect(document.toDict()).toEqual(values);
+    expect(reconstructed.toDict()).toEqual(values);
+    expect(new TextDecoder().decode(document.toJson()).endsWith("\n")).toBe(
+      true,
+    );
   });
 
   it("accepts the shared direct output-to-input dependency fixture", async () => {

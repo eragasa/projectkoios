@@ -15,7 +15,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Inherited final typed-record operations use concrete `_mapping()` and `_from_mapping()` implementations for exact JSON reconstruction. `to_md()` and `to_tex()` render the derived sections; exact source bytes, source-material file checking, provenance, containment, writing, and byte-current checks remain external."
+          "text": "Python inherits final typed-record operations over concrete `_mapping()` and `_from_mapping()` implementations. TypeScript inherits the corresponding fromDict(), toDict(), fromJson(), and toJson() pipeline over its fromMapping() and toMapping() hooks. Python `to_md()` and `to_tex()` render derived sections; exact source bytes, source-material file checking, provenance, containment, writing, and byte-current checks remain external."
         }
       ],
       "sections": []
@@ -99,7 +99,7 @@
           "items": [
             "`src/typescript/projectkoios/tasks/docs/index.ts`",
             "`tests/typescript/projectkoios/tasks/docs/task_records.test.ts`",
-            "`tests/typescript/projectkoios/tasks/docs/tasks_document_index.test.ts`",
+            "`tests/typescript/projectkoios/tasks/docs/tasks_document_index.test.ts` verifies mapping, dictionary, and canonical-JSON round trips",
             "`fixtures/tasks/`"
           ]
         }

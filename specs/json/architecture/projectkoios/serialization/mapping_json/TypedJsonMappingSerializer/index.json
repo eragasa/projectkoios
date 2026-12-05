@@ -9,6 +9,6 @@
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`TypedJsonMappingSerializer` is a concrete `JsonSerializer` for string-keyed typed-value mappings. Construction creates one closed `TypedJsonValueCodec`; serialization requires a mapping root and delegates normalization and canonical byte production without filesystem effects or domain schema."}], "sections": []},
     {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/serialization/test__StrWireEnum.py` exercises canonical record serialization through this action.", "Policy and Tasks document-index tests exercise the action through `BaseTypedRecord.to_json()`."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/mapping_json.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/mapping_json.py`", "`src/typescript/projectkoios/serialization/mapping_json.ts`"]}], "sections": []}
   ]
 }

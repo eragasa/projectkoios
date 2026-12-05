@@ -9,13 +9,13 @@
 - Architecture ID: `projectkoios.architecture.serialization`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `4f82a9b4777a1ade18b8e66ff8409109e39efa84b4d6cf427d7e4ad1ae34d143`
+- Source SHA-256: `d9f28656931689c241435ac1e7c67df522a4e02c62a4a91e6c1ee60fcbb0f89a`
 
 ## Current responsibility
 
 The subpackage provides dependency-free, strict, reversible JSON boundaries for immutable Project Koios records. It owns immutable generic list structures, the supported typed-value inventory, canonical byte representation, explicit tuple envelopes, duplicate-key and nonstandard-number rejection, record reconstruction, and explicit string-wire enum conversion.
 
-Scientific arrays, units, sparse matrices, and scientific-enum registries remain domain-owned and are not part of this package. The package initializer does not aggregate or re-export these contracts.
+The TypeScript modules source-mirror the same six Python module boundaries under `src/typescript/projectkoios/serialization/` without an `index.ts`. Scientific arrays, units, sparse matrices, and scientific-enum registries remain domain-owned and are not part of this package. The package initializer does not aggregate or re-export these contracts.
 
 ## Public contract map
 
@@ -96,6 +96,9 @@ The four public `BaseTypedRecord` operations are final. Concrete records own exa
 - `tests/projectkoios/serialization/test__TypedJsonValueCodec.py` covers typed round trips, canonical bytes, closed metadata, duplicate keys, and nonstandard numbers.
 - `tests/projectkoios/serialization/test__StrWireEnum.py` covers ordinary-enum behavior, exact wire labels, explicit record conversion, and failure cases.
 - `tests/projectkoios/serialization/test__DataList.py` covers immutable tuple-backed sequence behavior.
+- `tests/typescript/projectkoios/serialization/test__TypedJsonValueCodec.test.ts` mirrors typed-value codec evidence.
+- `tests/typescript/projectkoios/serialization/test__StrWireEnum.test.ts` mirrors enum and typed-record evidence.
+- `tests/typescript/projectkoios/serialization/test__DataList.test.ts` mirrors immutable-list evidence.
 - Policy and Tasks document-index tests exercise `BaseTypedRecord` and mapping serialization through production compositions.
 
 ## Navigation
@@ -111,8 +114,14 @@ The four public `BaseTypedRecord` operations are final. Concrete records own exa
 ## Source mapping
 
 - `src/python/projectkoios/serialization/contracts.py`
+- `src/typescript/projectkoios/serialization/contracts.ts`
 - `src/python/projectkoios/serialization/enums.py`
+- `src/typescript/projectkoios/serialization/enums.ts`
 - `src/python/projectkoios/serialization/lists.py`
+- `src/typescript/projectkoios/serialization/lists.ts`
 - `src/python/projectkoios/serialization/typed_values.py`
+- `src/typescript/projectkoios/serialization/typed_values.ts`
 - `src/python/projectkoios/serialization/mapping_json.py`
+- `src/typescript/projectkoios/serialization/mapping_json.ts`
 - `src/python/projectkoios/serialization/records.py`
+- `src/typescript/projectkoios/serialization/records.ts`

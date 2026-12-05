@@ -2,10 +2,10 @@
   "$schema": "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json",
   "schema_version": 1,
   "document_id": "projectkoios.tasks.typescript-task-domain",
-  "document_version": "0.1.0",
+  "document_version": "0.2.0",
   "status": "Accepted",
   "title": "Establish the TypeScript task domain",
-  "purpose": "Implement and verify a bounded TypeScript mirror of the current Project Koios task semantic model so owner repositories consume one authoritative task-domain implementation rather than reconstructing task invariants independently.",
+  "purpose": "Implement and verify bounded TypeScript source mirrors of the current Project Koios serialization foundation and task semantic model so owner repositories consume the authoritative Python boundaries without reconstructing them independently.",
   "source_materials": [
     {
       "source_id": "task-document-schema",
@@ -62,6 +62,69 @@
       "repository_path": "specs/json/tasks/development/task-specialization/index.json",
       "sha256": "b10928db39c650b0714b4679dee140e64b497e42ba80806210db2a0ddff9827f",
       "byte_count": 77997
+    },
+    {
+      "source_id": "serialization-contracts",
+      "role": "requirements_source",
+      "repository_path": "src/python/projectkoios/serialization/contracts.py",
+      "sha256": "f2e287950a2fdd94c1a54af16363ee0b43bcfa96777e3203ddf1be49eec4885b",
+      "byte_count": 1894
+    },
+    {
+      "source_id": "serialization-enums",
+      "role": "requirements_source",
+      "repository_path": "src/python/projectkoios/serialization/enums.py",
+      "sha256": "e4b48f313449f69c26927c8504efc7d7883c855c99da0e6c975e2b970710188f",
+      "byte_count": 1486
+    },
+    {
+      "source_id": "serialization-lists",
+      "role": "requirements_source",
+      "repository_path": "src/python/projectkoios/serialization/lists.py",
+      "sha256": "b4863069ef4a5bd1f60bf1e6026575374c9d264e8c931cdec8fa2429a2859b23",
+      "byte_count": 991
+    },
+    {
+      "source_id": "serialization-mapping-json",
+      "role": "requirements_source",
+      "repository_path": "src/python/projectkoios/serialization/mapping_json.py",
+      "sha256": "90046f57a7fb6ae5797b24bdfc75fbf5347bea58900001f49da495fb1d1f3a10",
+      "byte_count": 2937
+    },
+    {
+      "source_id": "serialization-records",
+      "role": "requirements_source",
+      "repository_path": "src/python/projectkoios/serialization/records.py",
+      "sha256": "fc6d81e6ae2deb7047ea39b5aa8fe599a022025e46f0ff37007d852dcb2a869f",
+      "byte_count": 3833
+    },
+    {
+      "source_id": "serialization-typed-values",
+      "role": "requirements_source",
+      "repository_path": "src/python/projectkoios/serialization/typed_values.py",
+      "sha256": "1f74e3689d0e073df7af139a372b52e7a13196741f8dfa54411f6ad3a99896fd",
+      "byte_count": 5434
+    },
+    {
+      "source_id": "serialization-list-tests",
+      "role": "requirements_source",
+      "repository_path": "tests/projectkoios/serialization/test__DataList.py",
+      "sha256": "cf0b2e6d72442fa069565b40ccc8d153e275d37566bfa083489bd0e28d946fb5",
+      "byte_count": 762
+    },
+    {
+      "source_id": "serialization-enum-tests",
+      "role": "requirements_source",
+      "repository_path": "tests/projectkoios/serialization/test__StrWireEnum.py",
+      "sha256": "953d32f592328ca66e2b22d1d2cf205e617b85bfd5b11eecf84468ce9ce7daf7",
+      "byte_count": 2575
+    },
+    {
+      "source_id": "serialization-codec-tests",
+      "role": "requirements_source",
+      "repository_path": "tests/projectkoios/serialization/test__TypedJsonValueCodec.py",
+      "sha256": "512610cc79e49933c9e57b9a0202a9037f6340a76f355825fc260ba425c1e765",
+      "byte_count": 1937
     }
   ],
   "tasks": [
@@ -81,6 +144,7 @@
         "Current authoritative architecture JSON and generated Markdown for the TypeScript task slice."
       ],
       "changes": [
+        "Source-mirror the authoritative Python serialization modules under src/typescript/projectkoios/serialization without an index module.",
         "Mirror the eight authorized task-domain and validation classes under src/typescript.",
         "Add exact snake_case fromMapping and toMapping boundaries without a general TypeScript framework.",
         "Enforce Python-equivalent intrinsic, graph, schema, containment, and source-evidence semantics.",
@@ -88,6 +152,7 @@
         "Add shared fixtures, mapped tests, architecture, and full package validation."
       ],
       "acceptance": [
+        "The TypeScript serialization module tree mirrors contracts.py, enums.py, lists.py, mapping_json.py, records.py, and typed_values.py directly.",
         "Python and TypeScript reconstruct the same authoritative fixtures to equal snake_case mappings.",
         "The TypeScript model rejects the same identifier, binding, decomposition, dependency, and source-evidence failures as Python.",
         "The canonical byte_count maximum is 9007199254740991 in schema, Python, and TypeScript.",
@@ -95,7 +160,7 @@
         "No task record, graph relation, package, or validator grants execution, scheduling, merge, release, or publication authority."
       ],
       "non_goals": [
-        "A generic TypeScript serialization, document, data-object, or workflow framework.",
+        "Serialization behavior beyond the authoritative Python serialization modules, or a generic document, data-object, or workflow framework.",
         "TypeScript Markdown or LaTeX task rendering.",
         "Bootstrap application transport or task-view changes in this owner task.",
         "Npm registry publication, release tagging, deployment, or compatibility migration machinery."
@@ -134,6 +199,111 @@
         {
           "source_id": "specialized-task-plan",
           "source_label": "Current downstream TypeScript conformance boundary and non-goals"
+        },
+        {
+          "source_id": "serialization-contracts",
+          "source_label": "Canonical Python JSON serializer contracts"
+        },
+        {
+          "source_id": "serialization-enums",
+          "source_label": "Canonical Python string-wire enum behavior"
+        },
+        {
+          "source_id": "serialization-lists",
+          "source_label": "Canonical Python immutable list behavior"
+        },
+        {
+          "source_id": "serialization-mapping-json",
+          "source_label": "Canonical Python mapping JSON boundaries"
+        },
+        {
+          "source_id": "serialization-records",
+          "source_label": "Canonical Python typed-record pipeline"
+        },
+        {
+          "source_id": "serialization-typed-values",
+          "source_label": "Canonical Python typed-value codec"
+        },
+        {
+          "source_id": "serialization-list-tests",
+          "source_label": "Canonical Python immutable-list evidence"
+        },
+        {
+          "source_id": "serialization-enum-tests",
+          "source_label": "Canonical Python enum and record evidence"
+        },
+        {
+          "source_id": "serialization-codec-tests",
+          "source_label": "Canonical Python typed-codec evidence"
+        }
+      ]
+    },
+    {
+      "task_id": "mirror-serialization-foundation",
+      "title": "Mirror the serialization foundation",
+      "objective": "Source-mirror the authoritative Python serialization contracts, enum conversion, immutable list, typed-value codec, mapping JSON, and typed-record modules in TypeScript.",
+      "inputs": [
+        "Canonical Python serialization modules.",
+        "Canonical Python serialization tests.",
+        "TypeScript code and testing policies."
+      ],
+      "outputs": [
+        "TypeScript serialization source mirror and mapped tests."
+      ],
+      "changes": [
+        "Mirror each Python serialization module to the same TypeScript namespace and module stem.",
+        "Preserve canonical UTF-8 JSON bytes, sorted keys, terminal newline, tuple envelopes, duplicate-member rejection, finite-number enforcement, mapping-root validation, string-wire conversion, and typed-record dictionary and JSON boundaries.",
+        "Use the #projectkoios source namespace for cross-namespace imports instead of filesystem traversal."
+      ],
+      "acceptance": [
+        "Every authoritative Python serialization module has one TypeScript sibling module with mapped behavior.",
+        "TypedJsonValueCodec distinguishes immutable tuple arrays from ordinary arrays, preserves the reserved tuple envelope, and rejects unsupported values and malformed JSON.",
+        "BaseTypedRecord supplies toDict, fromDict, toJson, and fromJson while concrete records retain mapping ownership.",
+        "Mapped TypeScript tests cover the maintained Python serialization evidence."
+      ],
+      "non_goals": [
+        "Add an index.ts module or aggregate serialization exports.",
+        "Add persistence, filesystem, network, scientific-array, unit, sparse-matrix, or registry behavior.",
+        "Change the authoritative Python serialization contracts."
+      ],
+      "value": "cross-language-integrity",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "serialization-contracts",
+          "source_label": "Canonical Python JSON serializer contracts"
+        },
+        {
+          "source_id": "serialization-enums",
+          "source_label": "Canonical Python string-wire enum behavior"
+        },
+        {
+          "source_id": "serialization-lists",
+          "source_label": "Canonical Python immutable list behavior"
+        },
+        {
+          "source_id": "serialization-mapping-json",
+          "source_label": "Canonical Python mapping JSON boundaries"
+        },
+        {
+          "source_id": "serialization-records",
+          "source_label": "Canonical Python typed-record pipeline"
+        },
+        {
+          "source_id": "serialization-typed-values",
+          "source_label": "Canonical Python typed-value codec"
+        },
+        {
+          "source_id": "serialization-list-tests",
+          "source_label": "Canonical Python immutable-list evidence"
+        },
+        {
+          "source_id": "serialization-enum-tests",
+          "source_label": "Canonical Python enum and record evidence"
+        },
+        {
+          "source_id": "serialization-codec-tests",
+          "source_label": "Canonical Python typed-codec evidence"
         }
       ]
     },
@@ -142,6 +312,7 @@
       "title": "Mirror the task semantic model",
       "objective": "Implement the authorized immutable task records and strict configured validator with Python-equivalent semantics.",
       "inputs": [
+        "TypeScript serialization source mirror and mapped tests.",
         "Current authoritative Tasks JSON contract.",
         "Canonical Python task records and graph semantics.",
         "Canonical Python schema and source-evidence validation."
@@ -158,7 +329,8 @@
       "acceptance": [
         "Every public class validates complete state at construction or fromMapping.",
         "TasksDocumentIndex enforces source binding, rooted decomposition, direct dependency evidence, endpoint uniqueness, and graph acyclicity.",
-        "TasksDocumentValidator returns exact source bytes and verifies every declared source material against contained regular files."
+        "TasksDocumentValidator returns exact source bytes and verifies every declared source material against contained regular files.",
+        "TasksDocumentIndex reuses the mirrored BaseTypedRecord dictionary and canonical-JSON pipeline."
       ],
       "non_goals": [
         "Generic document rendering or a universal runtime base class.",
@@ -198,6 +370,18 @@
         {
           "source_id": "specialized-task-plan",
           "source_label": "Current downstream TypeScript conformance boundary and non-goals"
+        },
+        {
+          "source_id": "serialization-records",
+          "source_label": "Canonical Python typed-record pipeline"
+        },
+        {
+          "source_id": "serialization-mapping-json",
+          "source_label": "Canonical Python mapping JSON boundaries"
+        },
+        {
+          "source_id": "serialization-typed-values",
+          "source_label": "Canonical Python typed-value codec"
         }
       ]
     },
@@ -260,6 +444,18 @@
         {
           "source_id": "specialized-task-plan",
           "source_label": "Current downstream TypeScript conformance boundary and non-goals"
+        },
+        {
+          "source_id": "serialization-list-tests",
+          "source_label": "Canonical Python immutable-list evidence"
+        },
+        {
+          "source_id": "serialization-enum-tests",
+          "source_label": "Canonical Python enum and record evidence"
+        },
+        {
+          "source_id": "serialization-codec-tests",
+          "source_label": "Canonical Python typed-codec evidence"
         }
       ]
     },
@@ -331,6 +527,11 @@
   "decomposition_edges": [
     {
       "parent_task_id": "establish-typescript-task-domain",
+      "child_task_id": "mirror-serialization-foundation",
+      "contribution": "Provides the authoritative serialization foundation reused by the task document mirror."
+    },
+    {
+      "parent_task_id": "establish-typescript-task-domain",
       "child_task_id": "mirror-task-semantic-model",
       "contribution": "Implements the bounded owner semantic and validation boundary."
     },
@@ -346,6 +547,13 @@
     }
   ],
   "dependency_edges": [
+    {
+      "prerequisite_task_id": "mirror-serialization-foundation",
+      "prerequisite_output": "TypeScript serialization source mirror and mapped tests.",
+      "dependent_task_id": "mirror-task-semantic-model",
+      "dependent_input": "TypeScript serialization source mirror and mapped tests.",
+      "rationale": "The TypeScript task document reuses the source-mirrored typed-record and canonical-JSON boundaries."
+    },
     {
       "prerequisite_task_id": "mirror-task-semantic-model",
       "prerequisite_output": "TypeScript task-domain semantic classes and strict validator.",
