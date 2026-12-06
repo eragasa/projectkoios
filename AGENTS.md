@@ -17,12 +17,14 @@
   [authoritative JSON](specs/json/tasks/),
   [generated Markdown](docs/tasks/).
   Current mothership Python and TypeScript task surfaces remain supported
-  compatibility authorities during migration. The planned complete Task-family
-  implementation owner is `projectkoios-bootstrap` under the
-  [exact replacement plan](https://github.com/eragasa/projectkoios-bootstrap/blob/a8db8406d16d29380f16151881edb2c7993d83e8/specs/json/tasks/pi-agent-console-mvp.json),
-  task `migrate-task-family-to-bootstrap`; transfer is not complete and no
-  retirement is authorized. The mothership owns the exact provider-surface and
-  direct self-consumer manifest only; Bootstrap coordinates the aggregate from
-  per-owner revision attestations. General serialization and document
-  foundations and product and cross-repository architecture remain
-  mothership-owned.
+  compatibility authorities until an explicit versioned cutover. Bootstrap is
+  the temporary incubation owner under the
+  [exact incubation plan](https://github.com/eragasa/projectkoios-bootstrap/blob/145d12b4c6e1d4b7d3793e78ea9b77baee40cbe9/specs/json/tasks/pi-agent-console-mvp.json),
+  task `migrate-task-family-to-bootstrap`; the standalone distribution is
+  `projectkoios-tasks`, while consumers import `projectkoios.tasks`, never
+  `projectkoios.bootstrap`. After stabilization and separate transfer
+  authorization, the complete vertical slice returns to the mothership and the
+  temporary distribution is retired without overlapping providers. An
+  exhaustive consumer inventory is not required. General serialization,
+  document foundations, product architecture, and final Task-family ownership
+  remain mothership-owned.
