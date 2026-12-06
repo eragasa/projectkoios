@@ -7,17 +7,17 @@
 > Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/projectkoios/tasks/index.json --write`; do not edit it independently.
 
 - Architecture ID: `projectkoios.architecture.tasks`
-- Architecture version: `0.1.0`
+- Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `95b22454f648d0b8db1c597e5a2aee0b3a908c248a05d44cb2e488002d560ed7`
+- Source SHA-256: `b1588a2b639383e9faee429cb0fdb6b7a2df72ec3ba0691bbad1cbc999d8a690`
 
 ## Current responsibility
 
-The subpackage owns the configured authoritative Tasks document family: immutable development-task records, explicit decomposition and dependency assertions, strict semantic validation, and deterministic Markdown rendering. Task records describe reviewed work structure without performing work, authorizing side effects, establishing readiness, or owning runtime persistence.
+The subpackage currently owns the configured authoritative Tasks document family: immutable combined DevelopmentTask records, explicit source-material, source-binding, decomposition, and dependency records, strict semantic validation, and deterministic Markdown rendering. Task records describe reviewed work structure without performing work, authorizing side effects, establishing readiness, or owning runtime persistence.
 
-The concrete projectkoios.tasks.docs family validates and renders non-executable development-task records without inferring identifiers, decomposition, dependencies, priority, or execution order. Coordination and future execution semantics remain outside this package.
+The concrete projectkoios.tasks.docs family currently validates and renders non-executable development-task records without inferring identifiers, decomposition, dependencies, priority, or execution order. This current ownership remains supported during the planned migration and does not mean the complete Task family transfer is already implemented.
 
-The private @projectkoios/tasks TypeScript package source-mirrors the bounded task record and validator modules. Its ./docs export is browser-safe, its ./docs/validator export is Node-only, and its narrow ./repository/base export exposes only the canonical browser-safe Repository and RepositoryWorktree identities, and ./repository/worktree exposes the immutable RepositoryWorktreeSnapshot association. No export includes serialization internals, rendering, workflow, Bootstrap transport, Git behavior, release, or publication behavior. Deterministically generated JavaScript and declarations are committed as non-authoritative derived files so exact Git-commit consumers do not execute dependency lifecycle scripts.
+The private @projectkoios/tasks TypeScript package remains a supported compatibility surface during transition. Its ./docs export is browser-safe, its ./docs/validator export is Node-only, and its narrow repository exports expose the current canonical repository records. No new independent Task, DevelopmentTask, ArchitectureTask, or ImplementationTask specialization semantics are added in TypeScript. Deterministically generated JavaScript and declarations remain committed so exact Git consumers do not execute dependency lifecycle scripts.
 
 ## Ownership boundary
 
@@ -35,6 +35,20 @@ authoritative Tasks JSON
   -/> scheduling or dispatch
   -/> CPN runtime semantics
 ```
+
+## Planned complete Task-family transfer
+
+The exact replacement plan is `projectkoios.tasks.pi-agent-console-mvp#migrate-task-family-to-bootstrap` at `https://github.com/eragasa/projectkoios-bootstrap.git`, revision `f8a0f126b20c9154fd57b500ac8309c9ede41d45`, authoritative path `specs/json/tasks/pi-agent-console-mvp.json`. It plans transfer of the complete Task-family vertical slice to one harness-independent Bootstrap-owned Python package so consumers do not coordinate imports from two task APIs.
+
+The transfer includes Task, DevelopmentTask, ArchitectureTask, ImplementationTask, source-material and source-binding records, decomposition and dependency records, task schemas, task-specific validators and renderers, shared fixtures, and the migration contract. The generic Task contract is derived from reviewed mothership compatibility evidence and implemented directly in the same Bootstrap-owned package as its specializations. No new mothership generic Task source or public export is introduced during transition.
+
+Project Koios continues to own general serialization, generic document models, generic document validation and rendering foundations, and product and cross-repository architecture authority. Bootstrap task-domain code must remain independent of FastAPI, Pi, browser, apartment, Git-mutation, and application-runtime modules even though those application behaviors are also owned by Bootstrap.
+
+## Compatibility and retirement gates
+
+Current mothership Python and TypeScript task surfaces, schemas, fixtures, declarations, package exports, and exact consumers remain supported until a reviewed schema revision, shared parity fixtures, deterministic source migration, one-way dependency proof, and consumer-by-consumer migration are complete. The transition adds no new independent TypeScript specialization semantics.
+
+The current specialization plan remains Draft during coordination. It may become Superseded only after structured external replacement references are supported by the task schema, models, validators, and renderers; the exact Bootstrap replacement is published; every known consumer is migrated or has an accepted compatibility treatment; and legacy retirement is separately reviewed and authorized. A planned transfer or passing parity test does not itself authorize source removal, export changes, package publication, or consumer migration.
 
 ## Navigation
 

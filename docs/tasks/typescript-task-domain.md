@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.typescript-task-domain`
 - Document version: `0.4.0`
 - Status: **Accepted**
-- Source SHA-256: `39eeb97e15d686b5012d89e5724b12f39754940df6e71b131aa4502c849ec0d3`
+- Source SHA-256: `fc834ff66a5da1a9f3688db933970075647184fab6ed5f4617f64005e4d16a33`
 
 ## Purpose
 
@@ -32,7 +32,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | `typescript-testing-policy` | specs/json/policy/typescript/testing.json | `30e9a336f53888157e201ac3336b2eefb2689136d68fb41001e36cfa123b0070` | 18534 |
 | `product-architecture` | specs/json/architecture/_system/product/index.json | `fef9f88f65d34e86d9c0d30597370e90563910c3af24d6213a846b47b8e11b2b` | 3808 |
 | `continuity-and-authorization-policy` | specs/json/policy/tasks/continuity-and-handoff.json | `20dd5223b59ca2fdde8a86ae2c9a87bef023069a6d5b568d386fde5bb90fb8a8` | 17104 |
-| `specialized-task-plan` | specs/json/tasks/development/task-specialization/index.json | `580585baa603acebe526bf69b79c30d8dc0feae808ddb3f8d39ffb0bb231d201` | 77997 |
+| `specialized-task-plan` | specs/json/tasks/development/task-specialization/index.json | `b4bf6fc2b18c3c82cd4e79dcd08282075f9a28a62dbd9628ea57db4400f55bae` | 50686 |
 | `serialization-contracts` | src/python/projectkoios/serialization/contracts.py | `f2e287950a2fdd94c1a54af16363ee0b43bcfa96777e3203ddf1be49eec4885b` | 1894 |
 | `serialization-enums` | src/python/projectkoios/serialization/enums.py | `e4b48f313449f69c26927c8504efc7d7883c855c99da0e6c975e2b970710188f` | 1486 |
 | `serialization-lists` | src/python/projectkoios/serialization/lists.py | `b4863069ef4a5bd1f60bf1e6026575374c9d264e8c931cdec8fa2429a2859b23` | 991 |

@@ -1,19 +1,19 @@
 <!-- Generated from specs/json/tasks/development/task-specialization/index.json. -->
 
-# Establish specialized, review-gated development tasks
+# Transition the complete Task family to Bootstrap
 
 > **GENERATED MARKDOWN.**
 > [`specs/json/tasks/development/task-specialization/index.json`](../../../../specs/json/tasks/development/task-specialization/index.json) is authoritative.
 > Render this file with `python3.14 -m tools.render_documents --family Tasks --source specs/json/tasks/development/task-specialization/index.json --write`; do not edit it independently.
 
 - Task document ID: `projectkoios.tasks.development-task-specialization`
-- Document version: `0.1.0`
+- Document version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `580585baa603acebe526bf69b79c30d8dc0feae808ddb3f8d39ffb0bb231d201`
+- Source SHA-256: `b4bf6fc2b18c3c82cd4e79dcd08282075f9a28a62dbd9628ea57db4400f55bae`
 
 ## Purpose
 
-Plan and review the generic Task foundation, DevelopmentTask specialization, ArchitectureTask and ImplementationTask specializations, hierarchical task documents, and exact-revision human-acceptance gates before publishing them as current architecture or implementation.
+Coordinate compatibility-preserving transfer of the complete Task-family vertical slice to the exact Bootstrap replacement plan at https://github.com/eragasa/projectkoios-bootstrap.git revision f8a0f126b20c9154fd57b500ac8309c9ede41d45, authoritative path specs/json/tasks/pi-agent-console-mvp.json, document projectkoios.tasks.pi-agent-console-mvp, task migrate-task-family-to-bootstrap, without marking this document Superseded or retiring current Python and TypeScript surfaces before structured replacement evidence and migration gates are complete.
 
 ## Identity and graph semantics
 
@@ -26,7 +26,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | Source ID | Repository path | SHA-256 | Bytes |
 | --- | --- | --- | --- |
 | `task-document-schema` | specs/json/tasks/schema/v0/schema.json | `395241e4dcf85f8d8fe1329d38046dddc8c1710991832f1a2f39652e1bf3c2a8` | 6891 |
-| `task-architecture` | specs/json/architecture/projectkoios/tasks/index.json | `95b22454f648d0b8db1c597e5a2aee0b3a908c248a05d44cb2e488002d560ed7` | 4214 |
+| `task-architecture` | specs/json/architecture/projectkoios/tasks/index.json | `b1588a2b639383e9faee429cb0fdb6b7a2df72ec3ba0691bbad1cbc999d8a690` | 7065 |
 | `task-semantics` | src/python/projectkoios/tasks/docs/index.py | `69a64055a5973613139a09945e1621f49ac4cf79b70aaa0a37b85d66bf2b4f00` | 46313 |
 | `task-validator` | src/python/projectkoios/tasks/docs/validator.py | `473d33e3df304eb1839a3f16c27dc4fea183afcbf7e14b1b9b84ff76ac4669e3` | 5117 |
 | `python-code-policy` | specs/json/policy/python/code.json | `1bc5ea7ea1196240b7734d37d1e99261d349ecf073592b6dbcc23cffc1158780` | 99087 |
@@ -36,998 +36,497 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 
 ## Tasks
 
-### `establish-specialized-development-tasks` — Establish specialized, review-gated development tasks
+### `coordinate-task-family-transition` — Coordinate the complete Task-family transition
 
-Provide reviewed generic and specialized task semantics in which DevelopmentTask reuses Task, ArchitectureTask and ImplementationTask reuse DevelopmentTask, substantial task documents decompose hierarchically, and every development phase requires exact-revision review and human acceptance evidence.
+Preserve current compatibility while coordinating transfer of the complete Task-family vertical slice to one Bootstrap-owned harness-independent Python API under the exact published replacement plan.
 
-- Value: `task-semantic-integrity`
+- Value: `task-family-transition-integrity`
 - Estimated size: `large`
-- Requirements bindings: `task-document-schema` (Current closed Tasks document contract), `task-architecture` (Current Tasks architecture boundary), `task-semantics` (Current DevelopmentTask and graph semantics), `task-validator` (Current configured validation boundary), `python-code-policy` (DataObject, inheritance, helper, and canonical replacement rules), `python-testing-policy` (Mapped test and reviewable evidence rules), `continuity-and-authorization-policy` (Review, human input, and explicit authorization boundaries), `product-architecture` (Product and repository ownership boundaries)
+- Requirements bindings: `task-document-schema` (Current closed Tasks document contract), `task-architecture` (Current Tasks ownership and planned-transfer architecture), `task-semantics` (Current combined DevelopmentTask and graph semantics), `task-validator` (Current configured validation and source-evidence boundary), `python-code-policy` (Python ownership, inheritance, helper, and canonical replacement rules), `python-testing-policy` (Mapped test and reviewable evidence rules), `continuity-and-authorization-policy` (Review, human input, handoff, and explicit authorization boundaries), `product-architecture` (Product and cross-repository architecture authority)
 
 #### Inputs
 
-- Current Tasks schema, semantics, validation, architecture, and generated-document behavior.
-- Current Python object, test, authority, and product-architecture rules.
+- Current mothership Tasks schema, combined DevelopmentTask semantics, validators, renderers, fixtures, Python and TypeScript package surfaces, and exact consumers.
+- Bootstrap replacement: repository https://github.com/eragasa/projectkoios-bootstrap.git, revision f8a0f126b20c9154fd57b500ac8309c9ede41d45, path specs/json/tasks/pi-agent-console-mvp.json, document_id projectkoios.tasks.pi-agent-console-mvp, task_id migrate-task-family-to-bootstrap.
 
 #### Outputs
 
-- Final human-acceptance evidence for the exact specialized task-system commit and artifact set.
+- Reviewed Task-family transition and compatibility evidence authorizing a later exact Superseded decision.
 
 #### Changes
 
-- Complete planning, architecture, implementation, verification, and overall-review phases.
-- Require iterative review and reconciliation followed by human acceptance of an exact revision in every phase.
-- Define and implement Task, DevelopmentTask, ArchitectureTask, and ImplementationTask with explicit ownership.
-- Define hierarchical task-document collections, cross-document references, and review-gate requirements.
-- Establish authoritative JSON contracts and canonical standalone Python packages before any TypeScript package is planned or implemented.
-- Keep task declarations non-executable and separate from workflow runtime state and external-action authority.
+- Review owner routing and repository instructions before implementation.
+- Inventory exact task sources, schemas, package exports, fixtures, declarations, pins, and consumers.
+- Prove one-way package dependency direction and absence of import cycles.
+- Define the generic Task contract and deterministic extraction mapping from current compatibility evidence, then implement it directly in Bootstrap alongside its specializations.
+- Add structured external replacement-reference support before using Superseded status.
+- Preserve current Python and TypeScript compatibility throughout shared-fixture, schema, source, and consumer migration.
+- Mark this plan Superseded and retire legacy surfaces only after all gates are reviewed and authorized.
 
 #### Acceptance
 
-- Planning, architecture, implementation, testing, and overall review each bind findings and human acceptance to exact revisions.
-- Task remains domain-neutral while DevelopmentTask, ArchitectureTask, and ImplementationTask add only true is-a semantics.
-- Authoritative JSON schemas remain language-independent while Python is the first canonical semantic implementation.
-- The Python packages run and remain testable without Node, TypeScript, Pi, or another programming harness.
-- A TypeScript package is deferred to a separate downstream task after final human acceptance of the Python implementation and must conform through authoritative schemas and shared fixtures.
-- The Tasks family remains declarative and grants no scheduling, execution, review, merge, release, or publication authority.
-- Architecture, implementation, tests, authoritative JSON, and generated Markdown remain one reviewed vertical slice.
-- No unresolved must-fix finding remains when final human acceptance is recorded externally.
+- The exact Bootstrap replacement route remains repository-, revision-, path-, document-, and task-specific.
+- The complete final Task family is consumed through one Bootstrap-owned Python API rather than coordinated imports from mothership base types and Bootstrap specializations.
+- No new mothership generic Task source, package, import surface, or public export is introduced during transition.
+- General mothership serialization, generic document foundations, and product architecture remain outside the transfer.
+- Current Python and TypeScript surfaces remain supported until deterministic migration and exact consumer evidence are complete.
+- This Draft document is not marked Superseded by the planning change itself.
 
 #### Non-goals
 
-- Implement a workflow engine or runtime review loop in Tasks code.
-- Require every Task specialization to use software-development phases.
-- Implement the deferred TypeScript package or a Pi-specific semantic core in this task.
-- Publish speculative class architecture before exact-revision human acceptance.
-- Create ADRs, numbered prototype generations, compatibility facades, or mutable progress records.
+- Change source code, schemas, fixtures, declarations, package exports, pins, or consumers in this planning revision.
+- Create duplicate active specialization implementation plans.
+- Add new independent TypeScript specialization semantics.
+- Treat a published replacement plan as completed migration or retirement authority.
+- Authorize commit, push, merge, release, publication, or deletion.
 
-### `complete-specialized-task-planning` — Complete specialized task-system planning
+### `review-task-family-owner-routing` — Review Task-family owner routing and instructions
 
-Produce, iteratively review, reconcile, and obtain exact-revision human acceptance for the bounded specialized task-system plan.
+Review and accept repository-map and owner-instruction changes that assign the complete reusable Task family to Bootstrap while retaining general mothership foundations and architecture authority.
 
-- Value: `task-planning-gate`
-- Estimated size: `large`
-- Requirements bindings: `task-document-schema` (Current Tasks document contract), `task-architecture` (Current Tasks architecture boundary), `task-semantics` (Current task semantic implementation), `task-validator` (Current task validation behavior), `continuity-and-authorization-policy` (Review, operator-input, human-decision, and authorization boundaries)
-
-#### Inputs
-
-- Current Tasks schema, semantics, validation, architecture, and generated-document behavior.
-- Current Python object, test, authority, and product-architecture rules.
-
-#### Outputs
-
-- Evidence of human acceptance for the exact reviewed specialized-task plan revision.
-
-#### Changes
-
-- Prepare the candidate plan.
-- Repeat technical review and reconciliation until no unresolved must-fix finding remains.
-- Record the human decision against the exact reviewed plan revision.
-
-#### Acceptance
-
-- The accepted plan distinguishes generic and specialized ownership, unresolved decisions, implementation boundaries, and verification evidence.
-- The accepted plan sequences authoritative JSON contracts and canonical Python packages before a separately tasked TypeScript package.
-- Technical outcome, finding disposition, operator input, and human decision remain separate.
-- Acceptance evidence identifies the exact plan revision.
-
-#### Non-goals
-
-- Publish candidate design as current architecture.
-- Begin architecture or implementation before plan acceptance.
-- Treat technical review as human authorization.
-
-### `plan-specialized-task-model` — Plan the specialized task model
-
-Produce a bounded candidate plan for generic Task semantics, development specializations, hierarchical documents, review gates, migration, and vertical-slice verification.
-
-- Value: `task-planning`
-- Estimated size: `medium`
-- Requirements bindings: `task-document-schema` (Current task record and graph shape), `task-semantics` (Current semantic field ownership), `continuity-and-authorization-policy` (Planning review and human decision separation)
-
-#### Inputs
-
-- Current Tasks schema, semantics, validation, architecture, and generated-document behavior.
-- Current Python object, test, authority, and product-architecture rules.
-
-#### Outputs
-
-- Specialized task-system planning candidate.
-
-#### Changes
-
-- Inventory current generic and development-specific fields and invariants.
-- Identify candidate package, class, schema, document-identity, collection, review, and migration boundaries.
-- Record unresolved decisions, alternatives, risks, required evidence, and explicit non-goals.
-
-#### Acceptance
-
-- The candidate distinguishes generic Task semantics from development, architecture, and implementation specializations.
-- The candidate identifies unresolved design decisions rather than silently choosing them.
-- The candidate defines the evidence required before architecture begins.
-
-#### Non-goals
-
-- Publish candidate design as current architecture.
-- Begin implementation before planning acceptance.
-- Treat reviewer agreement as operator authorization.
-
-### `review-and-reconcile-specialized-task-plan` — Review and reconcile the specialized task-system plan
-
-Review each exact planning candidate, disposition findings, reconcile required changes, and repeat review until the candidate is technically ready for a human decision.
-
-- Value: `task-planning-review`
-- Estimated size: `medium`
-- Requirements bindings: `continuity-and-authorization-policy` (Review, operator-input, human-decision, and authorization boundaries)
-
-#### Inputs
-
-- Specialized task-system planning candidate.
-
-#### Outputs
-
-- Reviewed specialized-task plan revision with no unresolved must-fix findings.
-
-#### Changes
-
-- Review scope, ownership, alternatives, dependencies, risks, non-goals, and evidence requirements.
-- Record finding disposition, technical outcome, and required operator input separately.
-- Revise the candidate when required and repeat review against the new exact revision.
-
-#### Acceptance
-
-- Every must-fix finding is resolved or the review remains not ready for acceptance.
-- No review outcome is reused after a material candidate revision.
-- The output identifies the exact reviewed plan revision.
-
-#### Non-goals
-
-- Record the human acceptance decision.
-- Authorize architecture or implementation work.
-- Encode the iteration as a cyclic task graph.
-
-### `record-specialized-task-plan-acceptance` — Record human acceptance of the specialized task-system plan
-
-Record the human decision for the exact technically reviewed plan revision without deriving or inferring acceptance.
-
-- Value: `task-planning-acceptance`
+- Value: `task-family-owner-routing`
 - Estimated size: `small`
-- Requirements bindings: `continuity-and-authorization-policy` (Review, operator-input, human-decision, and authorization boundaries)
+- Requirements bindings: `task-architecture` (Current Tasks ownership and planned-transfer architecture), `product-architecture` (Product and cross-repository architecture authority), `continuity-and-authorization-policy` (Review, human input, handoff, and explicit authorization boundaries)
 
 #### Inputs
 
-- Reviewed specialized-task plan revision with no unresolved must-fix findings.
+- Bootstrap replacement: repository https://github.com/eragasa/projectkoios-bootstrap.git, revision f8a0f126b20c9154fd57b500ac8309c9ede41d45, path specs/json/tasks/pi-agent-console-mvp.json, document_id projectkoios.tasks.pi-agent-console-mvp, task_id migrate-task-family-to-bootstrap.
+- Current product architecture, repository instructions, and task ownership architecture.
 
 #### Outputs
 
-- Evidence of human acceptance for the exact reviewed specialized-task plan revision.
+- Reviewed owner-map and instruction revision assigning the complete Task family to Bootstrap.
 
 #### Changes
 
-- Present the exact reviewed revision and unresolved non-blocking findings to the human authority.
-- Record acceptance, rejection, deferral, or required information separately from the technical outcome.
-- Bind any acceptance evidence to the exact reviewed plan revision.
+- Update owner routing before source migration begins.
+- Assign Task, DevelopmentTask, ArchitectureTask, ImplementationTask, bindings, graph primitives, schemas, task-specific validation and rendering, fixtures, and migration contracts to Bootstrap.
+- Retain general serialization, generic document foundations, and cross-repository architecture authority in the mothership.
+- Require the Bootstrap task package to remain independent of application-runtime modules.
 
 #### Acceptance
 
-- Acceptance evidence identifies the human authority, exact revision, scope, and decision.
-- A changed plan requires new review and new human acceptance.
-- Acceptance does not imply commit, push, merge, release, or publication authorization.
+- One explicit owner exists for the complete canonical Task family.
+- The routing avoids a permanent split base/specialization API.
+- Application ownership does not make FastAPI, Pi, Git, apartment, or browser modules dependencies of reusable task semantics.
 
 #### Non-goals
 
-- Automatically infer acceptance.
-- Permit an agent or technical reviewer to impersonate the human authority.
-- Record mutable execution progress.
+- Move source before routing is reviewed.
+- Transfer unrelated document families or product architecture.
+- Treat owner-map review as implementation or migration authorization.
 
-### `complete-specialized-task-architecture` — Complete specialized task-system architecture
+### `inventory-task-family-surfaces-and-consumers` — Inventory Task-family surfaces and exact consumers
 
-Produce, iteratively review, reconcile, and obtain exact-revision human acceptance for the specialized task-system architecture and development review policy.
+Produce an exact source, schema, package, fixture, declaration, pin, wire-format, and consumer inventory before migration design or retirement.
 
-- Value: `task-architecture-gate`
-- Estimated size: `large`
-- Requirements bindings: `task-document-schema` (Current Tasks document contract), `task-architecture` (Current Tasks architecture boundary), `task-semantics` (Current task semantic implementation), `task-validator` (Current task validation behavior), `continuity-and-authorization-policy` (Review, operator-input, human-decision, and authorization boundaries)
-
-#### Inputs
-
-- Evidence of human acceptance for the exact reviewed specialized-task plan revision.
-
-#### Outputs
-
-- Evidence of human acceptance for the exact reviewed specialized-task architecture and policy revision.
-
-#### Changes
-
-- Define the candidate class, package, schema, collection, reference, review, and policy boundaries.
-- Repeat architecture and policy review and reconciliation until no unresolved must-fix finding remains.
-- Record the human decision against the exact reviewed architecture and policy revision.
-
-#### Acceptance
-
-- The accepted architecture defines true is-a inheritance and has-a review composition.
-- The accepted policy separates review, human acceptance, and external-action authorization.
-- Acceptance evidence identifies the exact architecture and policy revision.
-
-#### Non-goals
-
-- Implement before architecture acceptance.
-- Publish speculative architecture as current.
-- Put workflow runtime state in Tasks code.
-
-### `define-specialized-task-architecture` — Define the specialized task architecture
-
-Define the accepted class, package, schema, document-collection, cross-document reference, and review-gate architecture before implementation.
-
-- Value: `task-architecture`
-- Estimated size: `large`
-- Requirements bindings: `task-architecture` (Current Tasks ownership and class inventory), `python-code-policy` (Inheritance, composition, naming, and vertical-slice rules), `product-architecture` (Cross-repository and product ownership)
-
-#### Inputs
-
-- Evidence of human acceptance for the exact reviewed specialized-task plan revision.
-
-#### Outputs
-
-- Specialized task-system architecture candidate.
-
-#### Changes
-
-- Define Task as the domain-neutral semantic boundary.
-- Define DevelopmentTask as a Task specialization under projectkoios.development.tasks.
-- Define ArchitectureTask and ImplementationTask as DevelopmentTask specializations under their owning namespaces.
-- Define generic review requirements separately from development-phase review and human-acceptance gates.
-- Define hierarchical task-document collections and qualified cross-document references.
-- Define authoritative language-independent JSON contracts, canonical standalone Python packages, and a deferred downstream TypeScript conformance boundary.
-
-#### Acceptance
-
-- Every inheritance edge is a candidate true is-a relationship and review requirements use composition for has-a semantics.
-- Generic Tasks code does not hardcode planning, architecture, implementation, or testing phases.
-- Tasks code declares review and acceptance requirements but does not execute iteration or grant authority.
-- Python owns the first canonical semantic implementation and exposes interfaces usable without Node, TypeScript, Pi, or another harness.
-- The future TypeScript package is a separately reviewed consumer of authoritative schemas and shared conformance fixtures and cannot add independent authority semantics.
-- The candidate identifies exact source, test, authoritative JSON, and generated-document paths.
-
-#### Non-goals
-
-- Create implementation files before architecture acceptance.
-- Implement the deferred TypeScript package in the Python vertical slice.
-- Place workflow runtime state in Tasks code.
-- Use filesystem nesting as implicit dependency or authority.
-
-### `define-development-review-policy` — Define review and human-acceptance policy for development tasks
-
-Define authoritative policy requiring planning, architecture, implementation, testing, and overall-review candidates to repeat review and reconciliation until exact-revision human acceptance exists.
-
-- Value: `review-governance`
-- Estimated size: `large`
-- Requirements bindings: `continuity-and-authorization-policy` (Existing review, decision, and authorization distinctions), `python-code-policy` (Policy and current-state architecture boundaries)
-
-#### Inputs
-
-- Evidence of human acceptance for the exact reviewed specialized-task plan revision.
-- Specialized task-system architecture candidate.
-
-#### Outputs
-
-- JSON-first development review-and-acceptance policy candidate.
-
-#### Changes
-
-- Define candidate, review, finding disposition, technical outcome, reconciliation, operator input, and human acceptance semantics.
-- Require acceptance evidence to bind an exact commit, artifact hash, or document revision.
-- Separate review success and human acceptance from implementation, merge, release, publication, and migration authorization.
-- Prepare authoritative Policy JSON and generated Markdown as one candidate revision.
-
-#### Acceptance
-
-- Finding disposition, technical outcome, operator input, and human decision remain separate concepts.
-- A new candidate revision invalidates review and acceptance evidence for an earlier revision.
-- Iteration is a required protocol but is not encoded as a cyclic Tasks graph or mutable progress log.
-- The policy candidate does not grant execution or external-action authority.
-
-#### Non-goals
-
-- Implement workflow execution or reviewer assignment.
-- Represent human acceptance as an automatically computed Boolean.
-- Permit technical review to authorize merge, release, or publication.
-
-### `review-and-reconcile-specialized-task-architecture` — Review and reconcile specialized task-system architecture
-
-Jointly review the architecture and policy candidates, reconcile findings, and repeat review until the exact combined revision is technically ready for a human decision.
-
-- Value: `task-architecture-review`
-- Estimated size: `large`
-- Requirements bindings: `continuity-and-authorization-policy` (Review, operator-input, human-decision, and authorization boundaries), `python-code-policy` (Python object ownership and vertical-slice rules), `python-testing-policy` (Mapped verification and review evidence rules)
-
-#### Inputs
-
-- Specialized task-system architecture candidate.
-- JSON-first development review-and-acceptance policy candidate.
-
-#### Outputs
-
-- Reviewed specialized-task architecture and policy revision with no unresolved must-fix findings.
-
-#### Changes
-
-- Review inheritance, composition, package ownership, schema specialization, collection semantics, review gates, authority, migration, and verification design.
-- Review Policy JSON and generated Markdown for consistency with the candidate architecture.
-- Reconcile findings and repeat joint review against every materially revised candidate set.
-
-#### Acceptance
-
-- No must-fix architecture or policy finding remains unresolved.
-- The reviewed architecture and policy identify one exact correlated revision.
-- Technical outcome and required operator input remain separate from human acceptance.
-
-#### Non-goals
-
-- Implement the candidate architecture.
-- Record human acceptance.
-- Permit policy to grant operational authority.
-
-### `record-specialized-task-architecture-acceptance` — Record human acceptance of specialized task-system architecture
-
-Record the human decision for the exact jointly reviewed architecture and policy revision.
-
-- Value: `task-architecture-acceptance`
-- Estimated size: `small`
-- Requirements bindings: `continuity-and-authorization-policy` (Review, operator-input, human-decision, and authorization boundaries)
-
-#### Inputs
-
-- Reviewed specialized-task architecture and policy revision with no unresolved must-fix findings.
-
-#### Outputs
-
-- Evidence of human acceptance for the exact reviewed specialized-task architecture and policy revision.
-
-#### Changes
-
-- Present the exact reviewed architecture, policy, residual findings, and implementation consequences.
-- Record the human decision and its exact scope.
-- Bind acceptance evidence to the correlated architecture and policy revision.
-
-#### Acceptance
-
-- Acceptance evidence identifies the exact architecture and policy revision.
-- Any material architecture or policy change requires renewed review and acceptance.
-- Acceptance authorizes neither Git actions nor implementation unless separately stated.
-
-#### Non-goals
-
-- Infer acceptance from technical review.
-- Allow partial evidence to represent the correlated revision.
-- Publish or implement automatically.
-
-### `complete-specialized-task-implementation` — Complete specialized task-system implementation
-
-Implement the accepted generic and specialized task boundaries, migrate the canonical Tasks family, and obtain exact-revision human acceptance after iterative implementation review.
-
-- Value: `task-implementation-gate`
-- Estimated size: `large`
-- Requirements bindings: `task-document-schema` (Current Tasks document contract), `task-architecture` (Current Tasks architecture boundary), `task-semantics` (Current task semantic implementation), `task-validator` (Current task validation behavior), `continuity-and-authorization-policy` (Review, operator-input, human-decision, and authorization boundaries)
-
-#### Inputs
-
-- Evidence of human acceptance for the exact reviewed specialized-task architecture and policy revision.
-
-#### Outputs
-
-- Evidence of human acceptance for the exact reviewed specialized task-system implementation revision.
-
-#### Changes
-
-- Implement generic Task, DevelopmentTask, ArchitectureTask, and ImplementationTask vertical slices.
-- Migrate the current Tasks family canonically.
-- Repeat implementation review and reconciliation until no unresolved must-fix finding remains.
-- Record the human decision against the exact reviewed implementation revision.
-
-#### Acceptance
-
-- Source, tests, authoritative Architecture and Policy JSON, schemas, and generated documents form one correlated revision.
-- No obsolete parallel implementation or unsupported compatibility alias remains.
-- Acceptance evidence identifies the exact implementation revision.
-
-#### Non-goals
-
-- Execute runtime workflows.
-- Change unrelated owner repositories.
-- Treat implementation review as merge or release authorization.
-
-### `implement-generic-task-foundation` — Implement the generic Task foundation
-
-Extract domain-neutral Task, reference, graph, collection, and generic review-requirement semantics from the current development-specific implementation.
-
-- Value: `generic-task-reuse`
-- Estimated size: `large`
-- Requirements bindings: `task-semantics` (Current combined task semantics to separate), `task-validator` (Current local graph validation to generalize), `python-testing-policy` (Required mapped test organization)
-
-#### Inputs
-
-- Evidence of human acceptance for the exact reviewed specialized-task architecture and policy revision.
-
-#### Outputs
-
-- Generic Task implementation candidate and mapped tests.
-
-#### Changes
-
-- Implement generic immutable Task semantics and qualified references.
-- Implement recursive task-document collections and explicit cross-document decomposition and dependency edges.
-- Implement generic review requirements without development-phase assumptions.
-- Update authoritative Architecture JSON and mapped tests in the same candidate vertical slice.
-
-#### Acceptance
-
-- Generic classes contain no planning, architecture, implementation, testing, or GitHub-specific assumptions.
-- Collection validation resolves qualified references and rejects duplicate identities and local or cross-document cycles.
-- Rendering remains deterministic and never derives execution state or authority.
-- The canonical Python package and standalone interface run and remain testable without Node, TypeScript, Pi, or another harness.
-- All touched tests follow class ownership, repository-root fixture, typing, and documentation policy.
-
-#### Non-goals
-
-- Implement DevelopmentTask specializations in the generic package.
-- Implement the separately planned TypeScript package or a harness-specific semantic implementation.
-- Execute review loops or external actions.
-- Retain obsolete parallel implementations or compatibility aliases without a durability requirement.
-
-### `implement-development-task-specialization` — Implement DevelopmentTask as a Task specialization
-
-Move development-only changes, non-goals, value, sizing, phase-gate, and review-acceptance requirements into projectkoios.development.tasks while reusing generic Task semantics.
-
-- Value: `development-task-reuse`
-- Estimated size: `large`
-- Requirements bindings: `task-semantics` (Current DevelopmentTask fields and mapping behavior), `python-code-policy` (Nominal inheritance and DataObject rules), `python-testing-policy` (Specialization test requirements)
-
-#### Inputs
-
-- Evidence of human acceptance for the exact reviewed specialized-task architecture and policy revision.
-- Generic Task implementation candidate and mapped tests.
-
-#### Outputs
-
-- DevelopmentTask implementation candidate and mapped tests.
-
-#### Changes
-
-- Implement DevelopmentTask as a true Task subtype.
-- Implement development task documents and review-gate declarations without runtime workflow state.
-- Update authoritative Architecture JSON and mapped tests in the same candidate vertical slice.
-
-#### Acceptance
-
-- DevelopmentTask reuses generic identities, inputs, outputs, evidence, and graph semantics.
-- Development-only fields are absent from generic Task.
-- Review gates require external human acceptance evidence but do not claim to produce or authorize it.
-
-#### Non-goals
-
-- Put ArchitectureTask or ImplementationTask owner-specific invariants directly on DevelopmentTask.
-- Implement runtime iteration or mutable task status.
-- Change unrelated task documents during specialization.
-
-### `implement-architecture-task-specialization` — Implement ArchitectureTask as a DevelopmentTask specialization
-
-Provide projectkoios.architecture.tasks semantics for architecture-owned sources, affected components, vertical slices, generated outputs, topology evidence, and architecture review requirements.
-
-- Value: `architecture-task-integrity`
+- Value: `task-family-consumer-inventory`
 - Estimated size: `medium`
-- Requirements bindings: `task-architecture` (Current Tasks architecture integration), `product-architecture` (Product and capability repository ownership), `python-code-policy` (Vertical-slice and source-authority rules)
+- Requirements bindings: `task-semantics` (Current combined DevelopmentTask and graph semantics), `task-validator` (Current configured validation and source-evidence boundary), `python-testing-policy` (Mapped test and reviewable evidence rules), `continuity-and-authorization-policy` (Review, human input, handoff, and explicit authorization boundaries)
 
 #### Inputs
 
-- Evidence of human acceptance for the exact reviewed specialized-task architecture and policy revision.
-- DevelopmentTask implementation candidate and mapped tests.
+- Current mothership Python and TypeScript task implementation and package surfaces.
+- Exact repository revisions for known owner and consumer repositories.
 
 #### Outputs
 
-- ArchitectureTask implementation candidate and mapped tests.
+- Exact Task-family source, package, schema, fixture, and consumer inventory.
 
 #### Changes
 
-- Implement ArchitectureTask as a true DevelopmentTask subtype.
-- Represent architecture source ownership and required vertical-slice evidence without embedding renderer or validator services.
-- Update authoritative Architecture JSON and mapped tests in the same candidate vertical slice.
+- Inventory Python modules, classes, schemas, validators, renderers, fixtures, generated Markdown, TypeScript source, declarations, package exports, wildcard fixtures, and schema access.
+- Inventory exact Git pins, lockfiles, browser consumers, Node consumers, Python consumers, import paths, wire bytes, and generated-type dependencies.
+- Record each consumer owner, revision, used contract, migration or retention treatment, and verification evidence.
 
 #### Acceptance
 
-- ArchitectureTask adds only architecture-specific invariants and reuses DevelopmentTask behavior.
-- Architecture tasks identify authoritative JSON sources and generated outputs without treating Markdown as authority.
-- Architecture review evidence is distinct from human acceptance and external-action authorization.
+- The inventory is revision-specific and not based only on package-name search.
+- Every current public package subpath and canonical Python import is accounted for.
+- Unknown, inaccessible, or ambiguous consumers remain explicit stop conditions.
 
 #### Non-goals
 
-- Make every DevelopmentTask an ArchitectureTask.
-- Publish speculative architecture before implementation and mapped tests exist.
-- Put capability-repository implementation ownership in the mothership repository.
+- Change imports, pins, lockfiles, or exports.
+- Assume private packages have no consumers.
+- Infer compatibility from class names alone.
 
-### `implement-implementation-task-specialization` — Implement ImplementationTask as a DevelopmentTask specialization
+### `prove-task-family-dependency-direction` — Prove one-way Task-family dependency direction
 
-Provide projectkoios.implementation.tasks semantics for intended source changes, owner repositories, mapped implementation evidence, and implementation review requirements.
+Define and verify a package topology in which the complete Bootstrap-owned Task API consumes only stable lower-level foundations and introduces no cycle or coordinated two-package task API.
 
-- Value: `implementation-task-integrity`
+- Value: `task-family-dependency-integrity`
 - Estimated size: `medium`
-- Requirements bindings: `product-architecture` (Owner repository routing boundary), `python-code-policy` (Implementation ownership and helper rules), `continuity-and-authorization-policy` (Implementation and authorization separation)
+- Requirements bindings: `task-architecture` (Current Tasks ownership and planned-transfer architecture), `task-semantics` (Current combined DevelopmentTask and graph semantics), `python-code-policy` (Python ownership, inheritance, helper, and canonical replacement rules), `product-architecture` (Product and cross-repository architecture authority)
 
 #### Inputs
 
-- Evidence of human acceptance for the exact reviewed specialized-task architecture and policy revision.
-- DevelopmentTask implementation candidate and mapped tests.
+- Reviewed owner-map and instruction revision assigning the complete Task family to Bootstrap.
+- Exact Task-family source, package, schema, fixture, and consumer inventory.
 
 #### Outputs
 
-- ImplementationTask implementation candidate and mapped tests.
+- Reviewed one-way dependency and no-cycle proof for the complete Task-family package.
 
 #### Changes
 
-- Implement ImplementationTask as a true DevelopmentTask subtype.
-- Represent implementation ownership, source boundaries, intended changes, and mapped evidence without granting execution authority.
-- Update authoritative Architecture JSON and mapped tests in the same candidate vertical slice.
+- Map Python and TypeScript imports, package dependencies, schema ownership, renderer dependencies, and consumer directions.
+- Prove that mothership runtime packages do not import Bootstrap task code and that Bootstrap task semantics do not import application-runtime modules.
+- Define how required stable serialization and generic document foundations are consumed without exposing a second task API.
 
 #### Acceptance
 
-- ImplementationTask adds only implementation-specific invariants and reuses DevelopmentTask behavior.
-- Owner repository and source boundaries remain explicit and repository-relative.
-- Implementation review evidence is distinct from testing, human acceptance, and merge or release authorization.
+- No Python or package dependency cycle exists.
+- Consumers import the complete Task family from one canonical API after migration.
+- Generic mothership foundations do not re-export or shadow Bootstrap task specializations.
 
 #### Non-goals
 
-- Execute commands, schedule work, or mutate repositories.
-- Duplicate ArchitectureTask or testing semantics.
-- Create a generic Utils or Helpers boundary for implementation behavior.
+- Implement package moves.
+- Permit a permanent mothership Task base plus Bootstrap specialization split.
+- Treat diagram review alone as import proof.
 
-### `migrate-existing-task-family` — Migrate the existing Tasks family canonically
+### `define-generic-task-contract` — Define the generic Task contract
 
-Move current combined task semantics, Architecture, tests, and task documents to the accepted generic and specialized boundaries without parallel implementations or unsupported compatibility aliases.
+Define the harness-independent generic Task fields, invariants, graph semantics, and deterministic extraction mapping from the current combined DevelopmentTask compatibility baseline without adding a new mothership public implementation.
 
-- Value: `canonical-task-migration`
-- Estimated size: `large`
-- Requirements bindings: `task-document-schema` (Current schema and document identity boundary), `task-semantics` (Current implementation migration source), `task-architecture` (Current Architecture migration source)
-
-#### Inputs
-
-- Generic Task implementation candidate and mapped tests.
-- DevelopmentTask implementation candidate and mapped tests.
-- ArchitectureTask implementation candidate and mapped tests.
-- ImplementationTask implementation candidate and mapped tests.
-
-#### Outputs
-
-- Canonical Tasks-family migration candidate.
-
-#### Changes
-
-- Update the Tasks schema and identifiers for generic and specialized documents.
-- Move classes, Architecture JSON, tests, and generated documentation to their accepted owners.
-- Migrate current authoritative Tasks documents without reconstructing JSON from Markdown.
-- Remove superseded prototype paths in the same candidate slice.
-
-#### Acceptance
-
-- One canonical implementation and document identity remains for each accepted semantic boundary.
-- Every authoritative source renders deterministically to its configured output.
-- No current document or test imports superseded paths.
-- Git history carries prototype history without tombstones or numbered migration documents.
-
-#### Non-goals
-
-- Maintain compatibility solely for unreleased prototype paths.
-- Change unrelated Architecture, Policy, or Tasks documents.
-- Treat migration completion as release or publication authorization.
-
-### `review-and-reconcile-specialized-task-implementation` — Review and reconcile the specialized task-system implementation
-
-Review the complete migrated implementation candidate, reconcile findings across every correlated source and generated artifact, and repeat review until technically ready for a human decision.
-
-- Value: `task-implementation-review`
-- Estimated size: `large`
-- Requirements bindings: `continuity-and-authorization-policy` (Review, operator-input, human-decision, and authorization boundaries), `python-code-policy` (Python object ownership and vertical-slice rules), `python-testing-policy` (Mapped verification and review evidence rules)
-
-#### Inputs
-
-- Canonical Tasks-family migration candidate.
-
-#### Outputs
-
-- Reviewed specialized task-system implementation revision with no unresolved must-fix findings.
-
-#### Changes
-
-- Review generic and specialized ownership, inheritance, composition, schemas, migrations, tests, rendering, and authority boundaries.
-- Reconcile findings across source, tests, authoritative JSON, and generated documents.
-- Repeat review after every material implementation or generated-artifact revision.
-
-#### Acceptance
-
-- No must-fix implementation finding remains unresolved.
-- The reviewed output identifies one exact correlated implementation revision.
-- Technical outcome and operator input remain separate from human acceptance and Git authorization.
-
-#### Non-goals
-
-- Run the later complete verification phase.
-- Record human acceptance.
-- Commit, push, merge, or release.
-
-### `record-specialized-task-implementation-acceptance` — Record human acceptance of the specialized task-system implementation
-
-Record the human decision for the exact reviewed implementation revision before complete verification begins.
-
-- Value: `task-implementation-acceptance`
-- Estimated size: `small`
-- Requirements bindings: `continuity-and-authorization-policy` (Review, operator-input, human-decision, and authorization boundaries)
-
-#### Inputs
-
-- Reviewed specialized task-system implementation revision with no unresolved must-fix findings.
-
-#### Outputs
-
-- Evidence of human acceptance for the exact reviewed specialized task-system implementation revision.
-
-#### Changes
-
-- Present the exact reviewed implementation revision and residual findings.
-- Record the human decision and exact accepted scope.
-- Invalidate acceptance after any material implementation change.
-
-#### Acceptance
-
-- Acceptance evidence identifies the exact correlated implementation revision.
-- The decision remains separate from verification outcome and Git authorization.
-- A changed implementation requires renewed review and acceptance.
-
-#### Non-goals
-
-- Infer acceptance from passing focused tests.
-- Authorize commit or release.
-- Skip complete verification.
-
-### `complete-specialized-task-verification` — Complete specialized task-system verification
-
-Produce complete verification evidence, iteratively review and reconcile it, and obtain exact-revision human acceptance.
-
-- Value: `task-verification-gate`
-- Estimated size: `large`
-- Requirements bindings: `python-code-policy` (Python object ownership and vertical-slice rules), `python-testing-policy` (Mapped verification and review evidence rules), `continuity-and-authorization-policy` (Review, operator-input, human-decision, and authorization boundaries)
-
-#### Inputs
-
-- Evidence of human acceptance for the exact reviewed specialized task-system implementation revision.
-
-#### Outputs
-
-- Evidence of human acceptance for the exact reviewed specialized task-system verification revision.
-
-#### Changes
-
-- Run focused and complete validation against the exact accepted implementation revision.
-- Repeat verification review and reconciliation until no unresolved must-fix finding remains.
-- Record the human decision against the exact reviewed verification revision.
-
-#### Acceptance
-
-- Verification covers positive and negative schema, graph, collection, rendering, migration, and authority cases.
-- The exact implementation and verification revisions remain correlated.
-- Acceptance evidence identifies the exact reviewed verification revision.
-
-#### Non-goals
-
-- Treat test success as automatic human acceptance.
-- Perform external actions.
-- Expand into unrelated owner repositories.
-
-### `verify-specialized-task-system` — Verify the specialized task system
-
-Provide mapped schema, semantic, collection, rendering, migration, and specialization evidence for the complete accepted task-system slice.
-
-- Value: `task-system-assurance`
-- Estimated size: `large`
-- Requirements bindings: `python-testing-policy` (Test ownership, documentation, and validation requirements), `task-validator` (Current validator behavior and negative cases), `continuity-and-authorization-policy` (Verification, review, and acceptance separation)
-
-#### Inputs
-
-- Evidence of human acceptance for the exact reviewed specialized task-system implementation revision.
-
-#### Outputs
-
-- Specialized task-system verification candidate.
-
-#### Changes
-
-- Verify generic and specialized schema reconstruction and canonical serialization.
-- Verify local and cross-document graph resolution, hierarchy, cycle rejection, and deterministic rendering.
-- Verify review-gate evidence requirements without executing or authorizing a workflow.
-- Run complete repository checks against the exact implementation revision.
-
-#### Acceptance
-
-- Focused and complete tests pass for the exact implementation revision.
-- Architecture, Policy, and Tasks rendering and topology checks pass.
-- Negative cases cover unresolved references, duplicate identities, graph cycles, stale acceptance evidence, and authority confusion.
-- Verification does not claim scientific, publication, migration, or release acceptance.
-
-#### Non-goals
-
-- Use passing tests as human acceptance automatically.
-- Exercise real external actions or workflow execution.
-- Expand testing into unrelated owner repositories without accepted boundaries.
-
-### `review-and-reconcile-specialized-task-verification` — Review and reconcile specialized task-system verification
-
-Review the complete verification candidate, reconcile implementation or evidence findings, rerun affected checks, and repeat review until technically ready for a human decision.
-
-- Value: `task-verification-review`
+- Value: `generic-task-contract`
 - Estimated size: `medium`
-- Requirements bindings: `python-code-policy` (Python object ownership and vertical-slice rules), `python-testing-policy` (Mapped verification and review evidence rules), `continuity-and-authorization-policy` (Review, operator-input, human-decision, and authorization boundaries)
+- Requirements bindings: `task-document-schema` (Current closed Tasks document contract), `task-semantics` (Current combined DevelopmentTask and graph semantics), `task-validator` (Current configured validation and source-evidence boundary), `python-code-policy` (Python ownership, inheritance, helper, and canonical replacement rules), `python-testing-policy` (Mapped test and reviewable evidence rules)
 
 #### Inputs
 
-- Specialized task-system verification candidate.
+- Reviewed owner-map and instruction revision assigning the complete Task family to Bootstrap.
+- Reviewed one-way dependency and no-cycle proof for the complete Task-family package.
+- Current combined DevelopmentTask semantics and accepted specialization requirements.
 
 #### Outputs
 
-- Reviewed specialized task-system verification revision with no unresolved must-fix findings.
+- Reviewed generic Task contract, invariants, and deterministic extraction mapping.
 
 #### Changes
 
-- Review command coverage, negative cases, exact-revision binding, deterministic outputs, and residual risks.
-- Return material implementation findings to the affected implementation artifacts and invalidate stale evidence.
-- Repeat affected checks and review against the new exact revision.
+- Identify domain-neutral Task identity, inputs, outputs, source bindings, decomposition, dependency, and collection semantics in the current combined model.
+- Define exact invariants, schema intent, fixture cases, and deterministic mapping from combined DevelopmentTask records to the future generic Task representation.
+- Keep development-phase, review-gate, ArchitectureTask, and ImplementationTask semantics outside the generic contract.
+- Bind the contract and mapping to exact compatibility evidence without creating source modules, packages, imports, or exports.
 
 #### Acceptance
 
-- No must-fix verification or implementation finding remains unresolved.
-- All reported commands and evidence refer to the exact reviewed revision.
-- The output separates technical outcome, finding disposition, operator input, and human decision.
+- The contract is harness-independent and contains no FastAPI, Pi, Git, browser, apartment, or development-phase assumptions.
+- Generic Task is implemented directly in the Bootstrap-owned complete Task family alongside its specializations.
+- No new mothership generic Task source, package, import surface, or public export is created.
+- No current compatibility export is removed or redirected by contract definition alone.
 
 #### Non-goals
 
-- Record human acceptance.
-- Hide failing or stale evidence.
-- Authorize external actions.
+- Implement generic Task in the mothership.
+- Publish a temporary or permanent split Task API.
+- Implement Bootstrap source in this contract task.
+- Retire the current combined DevelopmentTask.
 
-### `record-specialized-task-verification-acceptance` — Record human acceptance of specialized task-system verification
+### `add-structured-external-replacement-references` — Add structured external replacement references
 
-Record the human decision for the exact reviewed verification and implementation revision.
+Define a reviewed Tasks schema, model, validator, and renderer revision that can validate an exact external replacement before a document becomes Superseded.
 
-- Value: `task-verification-acceptance`
-- Estimated size: `small`
-- Requirements bindings: `continuity-and-authorization-policy` (Review, operator-input, human-decision, and authorization boundaries)
-
-#### Inputs
-
-- Reviewed specialized task-system verification revision with no unresolved must-fix findings.
-
-#### Outputs
-
-- Evidence of human acceptance for the exact reviewed specialized task-system verification revision.
-
-#### Changes
-
-- Present the exact reviewed verification set, correlated implementation revision, residual risks, and non-blocking findings.
-- Record the human decision and scope.
-- Invalidate acceptance after a material implementation or verification change.
-
-#### Acceptance
-
-- Acceptance evidence identifies the exact implementation and verification revision.
-- Acceptance remains separate from overall review and Git authorization.
-- Any material change requires renewed verification review and acceptance.
-
-#### Non-goals
-
-- Infer acceptance from command exit codes.
-- Skip overall review.
-- Authorize release or publication.
-
-### `complete-specialized-task-overall-review` — Complete the overall specialized task-system review
-
-Review all accepted phase evidence as one correlated artifact set, reconcile cross-cutting findings, repeat overall review, and obtain final exact-revision human acceptance.
-
-- Value: `task-overall-review-gate`
+- Value: `task-replacement-reference-integrity`
 - Estimated size: `large`
-- Requirements bindings: `continuity-and-authorization-policy` (Review, operator-input, human-decision, and authorization boundaries)
+- Requirements bindings: `task-document-schema` (Current closed Tasks document contract), `task-semantics` (Current combined DevelopmentTask and graph semantics), `task-validator` (Current configured validation and source-evidence boundary), `python-code-policy` (Python ownership, inheritance, helper, and canonical replacement rules), `python-testing-policy` (Mapped test and reviewable evidence rules)
 
 #### Inputs
 
-- Evidence of human acceptance for the exact reviewed specialized-task plan revision.
-- Evidence of human acceptance for the exact reviewed specialized-task architecture and policy revision.
-- Evidence of human acceptance for the exact reviewed specialized task-system implementation revision.
-- Evidence of human acceptance for the exact reviewed specialized task-system verification revision.
+- Bootstrap replacement: repository https://github.com/eragasa/projectkoios-bootstrap.git, revision f8a0f126b20c9154fd57b500ac8309c9ede41d45, path specs/json/tasks/pi-agent-console-mvp.json, document_id projectkoios.tasks.pi-agent-console-mvp, task_id migrate-task-family-to-bootstrap.
+- Current closed Tasks schema and Python and TypeScript task models.
 
 #### Outputs
 
-- Final human-acceptance evidence for the exact specialized task-system commit and artifact set.
+- Reviewed structured external replacement-reference schema, model, validation, and rendering candidate.
 
 #### Changes
 
-- Conduct cross-phase review.
-- Reconcile findings and reopen invalidated phase evidence.
-- Repeat overall review until the exact correlated set has no unresolved must-fix finding.
-- Record the final human decision for the exact artifact set.
+- Define exact repository, full revision, document path, document ID, and optional replacement task ID fields.
+- Require the reference when status is Superseded and reject incomplete, malformed, or ambiguous replacements.
+- Implement equivalent Python and current TypeScript compatibility behavior while that mirror remains supported.
+- Render the replacement route deterministically from authoritative JSON.
 
 #### Acceptance
 
-- Every phase acceptance remains valid for artifacts in the exact final set.
-- No stale evidence survives a material revision.
-- The final decision remains separate from Git, release, and publication authorization.
+- Superseded status cannot validate without a complete exact replacement reference.
+- The exact Bootstrap replacement route reconstructs and renders without relying on Markdown as authority.
+- Existing Draft and Accepted documents remain compatible under the reviewed schema migration.
 
 #### Non-goals
 
-- Aggregate mutable progress.
-- Bypass owner review.
-- Authorize downstream work automatically.
+- Mark this document Superseded in the same candidate merely because support exists.
+- Copy the external Bootstrap task document into the mothership.
+- Use an unvalidated free-text route as replacement evidence.
 
-### `conduct-overall-task-system-review` — Conduct the overall specialized task-system review
+### `preserve-current-task-family-compatibility` — Preserve current Python and TypeScript compatibility
 
-Review the accepted planning, architecture, policy, implementation, migration, and verification evidence as one coherent exact artifact set and reconcile cross-cutting findings before final human acceptance.
+Define and verify continued support for current mothership task surfaces throughout the staged transition.
 
-- Value: `task-system-acceptance`
+- Value: `task-family-compatibility`
 - Estimated size: `medium`
-- Requirements bindings: `continuity-and-authorization-policy` (Overall review, human decision, and authorization boundaries), `product-architecture` (Cross-component ownership consistency)
+- Requirements bindings: `task-document-schema` (Current closed Tasks document contract), `task-semantics` (Current combined DevelopmentTask and graph semantics), `task-validator` (Current configured validation and source-evidence boundary), `python-testing-policy` (Mapped test and reviewable evidence rules), `continuity-and-authorization-policy` (Review, human input, handoff, and explicit authorization boundaries)
 
 #### Inputs
 
-- Evidence of human acceptance for the exact reviewed specialized-task plan revision.
-- Evidence of human acceptance for the exact reviewed specialized-task architecture and policy revision.
-- Evidence of human acceptance for the exact reviewed specialized task-system implementation revision.
-- Evidence of human acceptance for the exact reviewed specialized task-system verification revision.
+- Exact Task-family source, package, schema, fixture, and consumer inventory.
 
 #### Outputs
 
-- Overall specialized task-system review findings and technical outcome.
+- Reviewed compatibility support plan for current Python and TypeScript task surfaces.
 
 #### Changes
 
-- Review cross-boundary class ownership, inheritance, composition, schema, rendering, migration, verification, and authority semantics.
-- Confirm each phase acceptance refers to artifacts present in the exact overall candidate set.
-- Record cross-cutting findings, technical outcome, and required operator input separately.
+- Freeze the current Python combined DevelopmentTask and TypeScript package surfaces as migration inputs.
+- Define compatibility windows, consumer treatments, fixture expectations, exact Git pin handling, and stop conditions.
+- Prohibit new independent TypeScript specialization semantics while preserving current exports, declarations, fixtures, schemas, and validators.
 
 #### Acceptance
 
-- Every finding identifies affected phase evidence and exact artifacts.
-- The technical outcome does not impersonate the human decision.
-- Material findings identify which phase acceptances are invalidated and must be renewed.
+- Existing authoritative JSON continues to validate and render identically before explicit schema migration.
+- No current Python or TypeScript consumer is silently broken.
+- Compatibility retirement requires exact consumer evidence and separate authorization.
 
 #### Non-goals
 
-- Aggregate mutable progress or reviewer chronology into the Tasks document.
-- Bypass owner review because individual tests pass.
-- Authorize downstream version-management implementation automatically.
+- Add new TypeScript Task-family design.
+- Remove or rename exports.
+- Change published wire bytes without a reviewed migration.
 
-### `reconcile-and-rereview-overall-task-system` — Reconcile and re-review the overall specialized task system
+### `establish-task-family-fixture-parity` — Establish shared Task-family fixture parity
 
-Resolve cross-cutting findings, reopen and renew affected phase evidence, and repeat overall review until the exact correlated artifact set is technically ready for a final human decision.
+Prove schema, semantic, graph, rendering, and compatibility behavior across the reviewed generic Task contract, current surfaces, and Bootstrap migration candidate.
 
-- Value: `task-overall-reconciliation`
+- Value: `task-family-parity`
 - Estimated size: `large`
-- Requirements bindings: `continuity-and-authorization-policy` (Review, operator-input, human-decision, and authorization boundaries)
+- Requirements bindings: `task-document-schema` (Current closed Tasks document contract), `task-semantics` (Current combined DevelopmentTask and graph semantics), `task-validator` (Current configured validation and source-evidence boundary), `python-testing-policy` (Mapped test and reviewable evidence rules)
 
 #### Inputs
 
-- Overall specialized task-system review findings and technical outcome.
+- Reviewed generic Task contract, invariants, and deterministic extraction mapping.
+- Reviewed compatibility support plan for current Python and TypeScript task surfaces.
 
 #### Outputs
 
-- Final reviewed specialized task-system artifact set with no unresolved must-fix findings.
+- Reviewed shared fixture and parity evidence for current and replacement Task-family behavior.
 
 #### Changes
 
-- Reconcile every must-fix overall finding in its owning phase.
-- Repeat affected phase review and human-acceptance gates after material revisions.
-- Repeat overall review against the exact renewed artifact and evidence set.
+- Define language-independent fixtures for generic and specialized records, bindings, graph relations, validation failures, deterministic rendering, and migration cases.
+- Compare canonical mappings, schema outcomes, graph invariants, rendered output, and compatibility wire behavior.
+- Bind parity results to exact mothership, Bootstrap, fixture, and schema revisions.
 
 #### Acceptance
 
-- No stale phase acceptance remains after material changes.
-- No must-fix overall finding remains unresolved.
-- The output identifies the exact final commit and correlated artifact set.
+- Shared fixtures prove required semantics rather than only type shape.
+- Negative fixtures cover duplicate identities, unresolved references, cycles, malformed replacement routes, and stale migration evidence.
+- Parity gaps remain stop conditions for source or consumer migration.
 
 #### Non-goals
 
-- Record the final human decision.
-- Suppress findings to preserve earlier acceptance.
-- Create cyclic graph edges for operational iteration.
+- Treat fixture parity as human acceptance or retirement authorization.
+- Require new TypeScript specialization semantics.
+- Reconstruct authoritative JSON from Markdown.
 
-### `record-final-task-system-acceptance` — Record final human acceptance of the specialized task system
+### `define-deterministic-task-family-migration` — Define deterministic Task-family source and schema migration
 
-Record the final human decision for the exact overall-reviewed commit and artifact set.
+Define the one-way deterministic migration from current combined mothership documents and source boundaries to the complete Bootstrap-owned Task API.
 
-- Value: `task-system-final-acceptance`
-- Estimated size: `small`
-- Requirements bindings: `continuity-and-authorization-policy` (Review, operator-input, human-decision, and authorization boundaries)
+- Value: `task-family-deterministic-migration`
+- Estimated size: `large`
+- Requirements bindings: `task-document-schema` (Current closed Tasks document contract), `task-architecture` (Current Tasks ownership and planned-transfer architecture), `task-semantics` (Current combined DevelopmentTask and graph semantics), `task-validator` (Current configured validation and source-evidence boundary), `python-code-policy` (Python ownership, inheritance, helper, and canonical replacement rules), `python-testing-policy` (Mapped test and reviewable evidence rules)
 
 #### Inputs
 
-- Final reviewed specialized task-system artifact set with no unresolved must-fix findings.
+- Exact Task-family source, package, schema, fixture, and consumer inventory.
+- Reviewed one-way dependency and no-cycle proof for the complete Task-family package.
+- Reviewed generic Task contract, invariants, and deterministic extraction mapping.
+- Reviewed structured external replacement-reference schema, model, validation, and rendering candidate.
+- Reviewed shared fixture and parity evidence for current and replacement Task-family behavior.
 
 #### Outputs
 
-- Final human-acceptance evidence for the exact specialized task-system commit and artifact set.
+- Reviewed deterministic Task-family source, schema, and document migration contract.
 
 #### Changes
 
-- Present the exact final artifact set, phase evidence, residual risks, and non-blocking findings.
-- Record acceptance, rejection, deferral, or required information against the exact set.
-- Keep any external-action authorization separate and explicit.
+- Define field ownership and deterministic conversion from combined DevelopmentTask documents to generic and specialized records.
+- Preserve authoritative JSON source identity, source order, exact evidence, graph meaning, and generated-output derivation.
+- Define rollback, idempotence, version, compatibility, and failure behavior without numbered prototype duplication.
+- Map the generic Task contract and complete source transfer directly into one Bootstrap-owned package.
 
 #### Acceptance
 
-- The decision identifies the human authority, exact commit, artifact set, scope, and disposition.
-- A material change invalidates final acceptance and requires renewed affected gates and overall review.
-- Acceptance alone does not authorize commit, push, merge, release, publication, or deployment.
+- Migration never reconstructs JSON from generated Markdown.
+- Equivalent inputs produce deterministic outputs and repeated migration is controlled explicitly.
+- No source is retired before replacement validation, parity, and consumer treatment pass.
+- The contract produces one complete Bootstrap consumer API, not coordinated imports from both repositories.
 
 #### Non-goals
 
-- Infer acceptance automatically.
-- Combine acceptance with external-action authorization.
-- Claim completion after a material unreviewed change.
+- Execute migration in this planning task.
+- Discard source evidence or graph semantics.
+- Retain parallel canonical models after migration completion.
+
+### `implement-bootstrap-task-family` — Implement the complete Bootstrap Task family
+
+Implement the exact published Bootstrap replacement task so generic and specialized semantics, schemas, validators, renderers, fixtures, and migration contracts form one harness-independent Python package.
+
+- Value: `bootstrap-task-family-implementation`
+- Estimated size: `large`
+- Requirements bindings: `task-architecture` (Current Tasks ownership and planned-transfer architecture), `task-semantics` (Current combined DevelopmentTask and graph semantics), `python-code-policy` (Python ownership, inheritance, helper, and canonical replacement rules), `python-testing-policy` (Mapped test and reviewable evidence rules), `product-architecture` (Product and cross-repository architecture authority)
+
+#### Inputs
+
+- Reviewed owner-map and instruction revision assigning the complete Task family to Bootstrap.
+- Reviewed generic Task contract, invariants, and deterministic extraction mapping.
+- Reviewed shared fixture and parity evidence for current and replacement Task-family behavior.
+- Reviewed deterministic Task-family source, schema, and document migration contract.
+- Bootstrap replacement: repository https://github.com/eragasa/projectkoios-bootstrap.git, revision f8a0f126b20c9154fd57b500ac8309c9ede41d45, path specs/json/tasks/pi-agent-console-mvp.json, document_id projectkoios.tasks.pi-agent-console-mvp, task_id migrate-task-family-to-bootstrap.
+
+#### Outputs
+
+- Reviewed Bootstrap-owned complete Task-family candidate with one canonical consumer API.
+
+#### Changes
+
+- Implement generic Task directly from the reviewed contract in the Bootstrap-owned package boundary.
+- Implement DevelopmentTask, ArchitectureTask, and ImplementationTask as specializations in Bootstrap Python.
+- Co-locate bindings, graph primitives, schemas, task-specific validation and rendering, fixtures, and migration support.
+- Keep the package independent of Bootstrap application-runtime modules and add no new independent TypeScript specialization semantics.
+
+#### Acceptance
+
+- The complete family is imported through one Bootstrap-owned API.
+- Package imports follow the reviewed one-way dependency proof.
+- Shared fixtures and migration tests pass at exact revisions.
+- Current mothership surfaces remain available until consumer migration and retirement gates complete.
+
+#### Non-goals
+
+- Make FastAPI, Pi, Git, apartment, or browser code part of reusable Task semantics.
+- Retire mothership compatibility surfaces immediately.
+- Create a second active canonical implementation.
+
+### `migrate-task-family-consumers` — Migrate exact Task-family consumers
+
+Migrate every inventoried consumer to the complete Bootstrap-owned Task API or an explicitly accepted compatibility treatment.
+
+- Value: `task-family-consumer-migration`
+- Estimated size: `large`
+- Requirements bindings: `task-architecture` (Current Tasks ownership and planned-transfer architecture), `python-testing-policy` (Mapped test and reviewable evidence rules), `continuity-and-authorization-policy` (Review, human input, handoff, and explicit authorization boundaries), `product-architecture` (Product and cross-repository architecture authority)
+
+#### Inputs
+
+- Reviewed Bootstrap-owned complete Task-family candidate with one canonical consumer API.
+- Exact Task-family source, package, schema, fixture, and consumer inventory.
+- Reviewed compatibility support plan for current Python and TypeScript task surfaces.
+
+#### Outputs
+
+- Reviewed exact consumer migration and compatibility evidence.
+
+#### Changes
+
+- Update consumer imports, exact pins, lockfiles, schemas, generated types, fixtures, and wire assumptions under each owner repository.
+- Run consumer-specific tests, package checks, browser or Node checks, and exact-Git installation evidence as applicable.
+- Record retained compatibility obligations and unresolved consumers as stop conditions.
+
+#### Acceptance
+
+- Every exact consumer has migrated or has an explicitly accepted compatibility treatment.
+- No consumer combines mothership Task base types with Bootstrap specializations.
+- Unknown, inaccessible, failing, or stale consumers block retirement.
+
+#### Non-goals
+
+- Bulk-edit consumers without owner authorization.
+- Assume package-private means consumer-free.
+- Treat a single smoke test as complete compatibility proof.
+
+### `supersede-plan-and-retire-legacy-surfaces` — Supersede the mothership plan and retire legacy surfaces
+
+Mark this transition plan Superseded with the exact structured Bootstrap replacement and retire legacy mothership surfaces only after all compatibility evidence and authorizations are complete.
+
+- Value: `task-family-legacy-retirement`
+- Estimated size: `large`
+- Requirements bindings: `task-document-schema` (Current closed Tasks document contract), `task-architecture` (Current Tasks ownership and planned-transfer architecture), `task-validator` (Current configured validation and source-evidence boundary), `python-testing-policy` (Mapped test and reviewable evidence rules), `continuity-and-authorization-policy` (Review, human input, handoff, and explicit authorization boundaries), `product-architecture` (Product and cross-repository architecture authority)
+
+#### Inputs
+
+- Reviewed structured external replacement-reference schema, model, validation, and rendering candidate.
+- Reviewed Bootstrap-owned complete Task-family candidate with one canonical consumer API.
+- Reviewed exact consumer migration and compatibility evidence.
+- Reviewed shared fixture and parity evidence for current and replacement Task-family behavior.
+
+#### Outputs
+
+- Superseded mothership transition plan with exact replacement evidence and separately authorized legacy retirement.
+
+#### Changes
+
+- Populate the structured replacement reference with the exact Bootstrap repository, full revision, path, document ID, and task ID.
+- Change status from Draft to Superseded only in the correlated reviewed revision.
+- Retire obsolete Python and TypeScript surfaces, schemas, fixtures, declarations, exports, and compatibility code only when no accepted consumer treatment requires them.
+- Regenerate Markdown from authoritative JSON and preserve history through Git rather than tombstones.
+
+#### Acceptance
+
+- Superseded status validates only with exact replacement evidence.
+- The exact replacement is published, complete, and independently consumable.
+- All known consumers are migrated or covered by accepted compatibility treatment.
+- Parity, migration, package, rendering, and consumer checks pass before retirement.
+- Retirement has separate owner authorization and does not follow automatically from status change.
+
+#### Non-goals
+
+- Mark the plan Superseded during this planning revision.
+- Delete current surfaces before migration evidence is complete.
+- Use generated Markdown as replacement authority.
+- Infer release or publication authorization from technical review.
 
 ## Decomposition
 
 | Parent task | Child task | Contribution |
 | --- | --- | --- |
-| `establish-specialized-development-tasks` | `complete-specialized-task-planning` | Produces the exact human-accepted plan required before architecture. |
-| `establish-specialized-development-tasks` | `complete-specialized-task-architecture` | Produces the exact human-accepted architecture and review policy required before implementation. |
-| `establish-specialized-development-tasks` | `complete-specialized-task-implementation` | Produces the exact human-accepted generic and specialized implementation revision. |
-| `establish-specialized-development-tasks` | `complete-specialized-task-verification` | Produces exact reviewed and human-accepted verification evidence. |
-| `establish-specialized-development-tasks` | `complete-specialized-task-overall-review` | Produces final human acceptance for the complete correlated artifact set. |
-| `complete-specialized-task-planning` | `plan-specialized-task-model` | Prepares the bounded planning candidate. |
-| `complete-specialized-task-planning` | `review-and-reconcile-specialized-task-plan` | Iteratively reviews and reconciles the planning candidate. |
-| `complete-specialized-task-planning` | `record-specialized-task-plan-acceptance` | Records the human decision for the exact reviewed plan. |
-| `complete-specialized-task-architecture` | `define-specialized-task-architecture` | Prepares the class, package, schema, collection, and reference architecture candidate. |
-| `complete-specialized-task-architecture` | `define-development-review-policy` | Prepares the correlated review-and-acceptance policy candidate. |
-| `complete-specialized-task-architecture` | `review-and-reconcile-specialized-task-architecture` | Iteratively reviews and reconciles the architecture and policy candidates. |
-| `complete-specialized-task-architecture` | `record-specialized-task-architecture-acceptance` | Records the human decision for the exact reviewed architecture and policy. |
-| `complete-specialized-task-implementation` | `implement-generic-task-foundation` | Implements the reusable Task foundation and collection semantics. |
-| `complete-specialized-task-implementation` | `implement-development-task-specialization` | Implements DevelopmentTask as a Task specialization. |
-| `complete-specialized-task-implementation` | `implement-architecture-task-specialization` | Implements ArchitectureTask as a DevelopmentTask specialization. |
-| `complete-specialized-task-implementation` | `implement-implementation-task-specialization` | Implements ImplementationTask as a DevelopmentTask specialization. |
-| `complete-specialized-task-implementation` | `migrate-existing-task-family` | Migrates existing Tasks code and documents to the canonical accepted boundaries. |
-| `complete-specialized-task-implementation` | `review-and-reconcile-specialized-task-implementation` | Iteratively reviews and reconciles the complete implementation candidate. |
-| `complete-specialized-task-implementation` | `record-specialized-task-implementation-acceptance` | Records the human decision for the exact reviewed implementation. |
-| `complete-specialized-task-verification` | `verify-specialized-task-system` | Produces complete mapped verification evidence. |
-| `complete-specialized-task-verification` | `review-and-reconcile-specialized-task-verification` | Iteratively reviews and reconciles verification and affected implementation evidence. |
-| `complete-specialized-task-verification` | `record-specialized-task-verification-acceptance` | Records the human decision for the exact reviewed verification set. |
-| `complete-specialized-task-overall-review` | `conduct-overall-task-system-review` | Reviews all accepted phase evidence as one exact correlated set. |
-| `complete-specialized-task-overall-review` | `reconcile-and-rereview-overall-task-system` | Reconciles cross-cutting findings and renews invalidated phase evidence. |
-| `complete-specialized-task-overall-review` | `record-final-task-system-acceptance` | Records the final human decision for the exact complete artifact set. |
+| `coordinate-task-family-transition` | `review-task-family-owner-routing` | Establishes reviewed ownership before implementation. |
+| `coordinate-task-family-transition` | `inventory-task-family-surfaces-and-consumers` | Provides the exact migration and compatibility inventory. |
+| `coordinate-task-family-transition` | `prove-task-family-dependency-direction` | Proves one-way package topology and no cycles. |
+| `coordinate-task-family-transition` | `define-generic-task-contract` | Defines generic Task semantics and extraction mapping without creating a temporary mothership API. |
+| `coordinate-task-family-transition` | `add-structured-external-replacement-references` | Makes eventual Superseded status validator-visible and exact. |
+| `coordinate-task-family-transition` | `preserve-current-task-family-compatibility` | Keeps current Python and TypeScript surfaces supported during transition. |
+| `coordinate-task-family-transition` | `establish-task-family-fixture-parity` | Provides cross-revision semantic and compatibility evidence. |
+| `coordinate-task-family-transition` | `define-deterministic-task-family-migration` | Defines deterministic source and schema migration. |
+| `coordinate-task-family-transition` | `implement-bootstrap-task-family` | Implements the complete replacement family under one API. |
+| `coordinate-task-family-transition` | `migrate-task-family-consumers` | Moves every exact consumer or records accepted compatibility treatment. |
+| `coordinate-task-family-transition` | `supersede-plan-and-retire-legacy-surfaces` | Performs final exact supersession and separately authorized retirement. |
 
 ## Dependencies
 
 | Prerequisite task | Required output | Dependent task | Consumed input | Rationale |
 | --- | --- | --- | --- | --- |
-| `plan-specialized-task-model` | Specialized task-system planning candidate. | `review-and-reconcile-specialized-task-plan` | Specialized task-system planning candidate. | Planning review evaluates the exact candidate revision. |
-| `review-and-reconcile-specialized-task-plan` | Reviewed specialized-task plan revision with no unresolved must-fix findings. | `record-specialized-task-plan-acceptance` | Reviewed specialized-task plan revision with no unresolved must-fix findings. | The human decision is requested only for a technically reviewed exact plan revision. |
-| `record-specialized-task-plan-acceptance` | Evidence of human acceptance for the exact reviewed specialized-task plan revision. | `define-specialized-task-architecture` | Evidence of human acceptance for the exact reviewed specialized-task plan revision. | Architecture begins only after exact-revision human acceptance of the plan. |
-| `record-specialized-task-plan-acceptance` | Evidence of human acceptance for the exact reviewed specialized-task plan revision. | `define-development-review-policy` | Evidence of human acceptance for the exact reviewed specialized-task plan revision. | Policy design remains within the exact accepted plan. |
-| `define-specialized-task-architecture` | Specialized task-system architecture candidate. | `define-development-review-policy` | Specialized task-system architecture candidate. | Review policy uses the candidate architecture responsibility boundaries. |
-| `define-specialized-task-architecture` | Specialized task-system architecture candidate. | `review-and-reconcile-specialized-task-architecture` | Specialized task-system architecture candidate. | Joint review evaluates the exact architecture candidate. |
-| `define-development-review-policy` | JSON-first development review-and-acceptance policy candidate. | `review-and-reconcile-specialized-task-architecture` | JSON-first development review-and-acceptance policy candidate. | Joint review evaluates the correlated policy candidate. |
-| `review-and-reconcile-specialized-task-architecture` | Reviewed specialized-task architecture and policy revision with no unresolved must-fix findings. | `record-specialized-task-architecture-acceptance` | Reviewed specialized-task architecture and policy revision with no unresolved must-fix findings. | The human decision is requested only for the jointly reviewed architecture and policy revision. |
-| `record-specialized-task-architecture-acceptance` | Evidence of human acceptance for the exact reviewed specialized-task architecture and policy revision. | `implement-generic-task-foundation` | Evidence of human acceptance for the exact reviewed specialized-task architecture and policy revision. | Generic implementation begins only after exact-revision architecture and policy acceptance. |
-| `record-specialized-task-architecture-acceptance` | Evidence of human acceptance for the exact reviewed specialized-task architecture and policy revision. | `implement-development-task-specialization` | Evidence of human acceptance for the exact reviewed specialized-task architecture and policy revision. | Development specialization remains bound to the accepted architecture and policy. |
-| `implement-generic-task-foundation` | Generic Task implementation candidate and mapped tests. | `implement-development-task-specialization` | Generic Task implementation candidate and mapped tests. | DevelopmentTask reuses the generic Task candidate. |
-| `record-specialized-task-architecture-acceptance` | Evidence of human acceptance for the exact reviewed specialized-task architecture and policy revision. | `implement-architecture-task-specialization` | Evidence of human acceptance for the exact reviewed specialized-task architecture and policy revision. | ArchitectureTask implementation remains bound to accepted architecture and policy. |
-| `implement-development-task-specialization` | DevelopmentTask implementation candidate and mapped tests. | `implement-architecture-task-specialization` | DevelopmentTask implementation candidate and mapped tests. | ArchitectureTask reuses the DevelopmentTask candidate. |
-| `record-specialized-task-architecture-acceptance` | Evidence of human acceptance for the exact reviewed specialized-task architecture and policy revision. | `implement-implementation-task-specialization` | Evidence of human acceptance for the exact reviewed specialized-task architecture and policy revision. | ImplementationTask implementation remains bound to accepted architecture and policy. |
-| `implement-development-task-specialization` | DevelopmentTask implementation candidate and mapped tests. | `implement-implementation-task-specialization` | DevelopmentTask implementation candidate and mapped tests. | ImplementationTask reuses the DevelopmentTask candidate. |
-| `implement-generic-task-foundation` | Generic Task implementation candidate and mapped tests. | `migrate-existing-task-family` | Generic Task implementation candidate and mapped tests. | Migration requires the generic destination candidate. |
-| `implement-development-task-specialization` | DevelopmentTask implementation candidate and mapped tests. | `migrate-existing-task-family` | DevelopmentTask implementation candidate and mapped tests. | Migration requires the development destination candidate. |
-| `implement-architecture-task-specialization` | ArchitectureTask implementation candidate and mapped tests. | `migrate-existing-task-family` | ArchitectureTask implementation candidate and mapped tests. | Migration requires the ArchitectureTask candidate. |
-| `implement-implementation-task-specialization` | ImplementationTask implementation candidate and mapped tests. | `migrate-existing-task-family` | ImplementationTask implementation candidate and mapped tests. | Migration requires the ImplementationTask candidate. |
-| `migrate-existing-task-family` | Canonical Tasks-family migration candidate. | `review-and-reconcile-specialized-task-implementation` | Canonical Tasks-family migration candidate. | Implementation review evaluates the complete canonical migrated candidate. |
-| `review-and-reconcile-specialized-task-implementation` | Reviewed specialized task-system implementation revision with no unresolved must-fix findings. | `record-specialized-task-implementation-acceptance` | Reviewed specialized task-system implementation revision with no unresolved must-fix findings. | The human decision is requested only for the exact technically reviewed implementation. |
-| `record-specialized-task-implementation-acceptance` | Evidence of human acceptance for the exact reviewed specialized task-system implementation revision. | `verify-specialized-task-system` | Evidence of human acceptance for the exact reviewed specialized task-system implementation revision. | Complete verification begins against the exact accepted implementation revision. |
-| `verify-specialized-task-system` | Specialized task-system verification candidate. | `review-and-reconcile-specialized-task-verification` | Specialized task-system verification candidate. | Verification review evaluates the exact evidence candidate. |
-| `review-and-reconcile-specialized-task-verification` | Reviewed specialized task-system verification revision with no unresolved must-fix findings. | `record-specialized-task-verification-acceptance` | Reviewed specialized task-system verification revision with no unresolved must-fix findings. | The human decision is requested only for the exact reviewed verification set. |
-| `record-specialized-task-plan-acceptance` | Evidence of human acceptance for the exact reviewed specialized-task plan revision. | `conduct-overall-task-system-review` | Evidence of human acceptance for the exact reviewed specialized-task plan revision. | Overall review confirms final artifacts still satisfy the accepted plan. |
-| `record-specialized-task-architecture-acceptance` | Evidence of human acceptance for the exact reviewed specialized-task architecture and policy revision. | `conduct-overall-task-system-review` | Evidence of human acceptance for the exact reviewed specialized-task architecture and policy revision. | Overall review confirms final artifacts still satisfy accepted architecture and policy. |
-| `record-specialized-task-implementation-acceptance` | Evidence of human acceptance for the exact reviewed specialized task-system implementation revision. | `conduct-overall-task-system-review` | Evidence of human acceptance for the exact reviewed specialized task-system implementation revision. | Overall review consumes exact implementation acceptance evidence. |
-| `record-specialized-task-verification-acceptance` | Evidence of human acceptance for the exact reviewed specialized task-system verification revision. | `conduct-overall-task-system-review` | Evidence of human acceptance for the exact reviewed specialized task-system verification revision. | Overall review consumes exact verification acceptance evidence. |
-| `conduct-overall-task-system-review` | Overall specialized task-system review findings and technical outcome. | `reconcile-and-rereview-overall-task-system` | Overall specialized task-system review findings and technical outcome. | Cross-cutting findings must be reconciled and the exact set re-reviewed. |
-| `reconcile-and-rereview-overall-task-system` | Final reviewed specialized task-system artifact set with no unresolved must-fix findings. | `record-final-task-system-acceptance` | Final reviewed specialized task-system artifact set with no unresolved must-fix findings. | The final human decision is requested only for the exact overall-reviewed artifact set. |
+| `review-task-family-owner-routing` | Reviewed owner-map and instruction revision assigning the complete Task family to Bootstrap. | `prove-task-family-dependency-direction` | Reviewed owner-map and instruction revision assigning the complete Task family to Bootstrap. | Dependency proof must follow accepted ownership. |
+| `inventory-task-family-surfaces-and-consumers` | Exact Task-family source, package, schema, fixture, and consumer inventory. | `prove-task-family-dependency-direction` | Exact Task-family source, package, schema, fixture, and consumer inventory. | Dependency proof requires exact current surfaces and consumers. |
+| `review-task-family-owner-routing` | Reviewed owner-map and instruction revision assigning the complete Task family to Bootstrap. | `define-generic-task-contract` | Reviewed owner-map and instruction revision assigning the complete Task family to Bootstrap. | Generic contract definition must follow accepted ownership and must not create a mothership implementation API. |
+| `prove-task-family-dependency-direction` | Reviewed one-way dependency and no-cycle proof for the complete Task-family package. | `define-generic-task-contract` | Reviewed one-way dependency and no-cycle proof for the complete Task-family package. | The generic contract and mapping must fit the final one-package no-cycle topology. |
+| `inventory-task-family-surfaces-and-consumers` | Exact Task-family source, package, schema, fixture, and consumer inventory. | `preserve-current-task-family-compatibility` | Exact Task-family source, package, schema, fixture, and consumer inventory. | Compatibility support must account for every exact surface and consumer. |
+| `define-generic-task-contract` | Reviewed generic Task contract, invariants, and deterministic extraction mapping. | `establish-task-family-fixture-parity` | Reviewed generic Task contract, invariants, and deterministic extraction mapping. | Parity fixtures exercise the reviewed generic contract and extraction mapping. |
+| `preserve-current-task-family-compatibility` | Reviewed compatibility support plan for current Python and TypeScript task surfaces. | `establish-task-family-fixture-parity` | Reviewed compatibility support plan for current Python and TypeScript task surfaces. | Parity must preserve current compatibility obligations. |
+| `inventory-task-family-surfaces-and-consumers` | Exact Task-family source, package, schema, fixture, and consumer inventory. | `define-deterministic-task-family-migration` | Exact Task-family source, package, schema, fixture, and consumer inventory. | Migration design must cover exact sources and consumers. |
+| `prove-task-family-dependency-direction` | Reviewed one-way dependency and no-cycle proof for the complete Task-family package. | `define-deterministic-task-family-migration` | Reviewed one-way dependency and no-cycle proof for the complete Task-family package. | Migration must produce the reviewed package topology. |
+| `define-generic-task-contract` | Reviewed generic Task contract, invariants, and deterministic extraction mapping. | `define-deterministic-task-family-migration` | Reviewed generic Task contract, invariants, and deterministic extraction mapping. | Migration derives generic semantics from the reviewed contract without a temporary mothership API. |
+| `add-structured-external-replacement-references` | Reviewed structured external replacement-reference schema, model, validation, and rendering candidate. | `define-deterministic-task-family-migration` | Reviewed structured external replacement-reference schema, model, validation, and rendering candidate. | Migration must carry exact replacement evidence. |
+| `establish-task-family-fixture-parity` | Reviewed shared fixture and parity evidence for current and replacement Task-family behavior. | `define-deterministic-task-family-migration` | Reviewed shared fixture and parity evidence for current and replacement Task-family behavior. | Migration proceeds only with correlated semantic evidence. |
+| `review-task-family-owner-routing` | Reviewed owner-map and instruction revision assigning the complete Task family to Bootstrap. | `implement-bootstrap-task-family` | Reviewed owner-map and instruction revision assigning the complete Task family to Bootstrap. | Bootstrap implementation requires reviewed ownership. |
+| `define-deterministic-task-family-migration` | Reviewed deterministic Task-family source, schema, and document migration contract. | `implement-bootstrap-task-family` | Reviewed deterministic Task-family source, schema, and document migration contract. | The replacement implementation follows the reviewed migration contract. |
+| `implement-bootstrap-task-family` | Reviewed Bootstrap-owned complete Task-family candidate with one canonical consumer API. | `migrate-task-family-consumers` | Reviewed Bootstrap-owned complete Task-family candidate with one canonical consumer API. | Consumers need the complete replacement API before migration. |
+| `inventory-task-family-surfaces-and-consumers` | Exact Task-family source, package, schema, fixture, and consumer inventory. | `migrate-task-family-consumers` | Exact Task-family source, package, schema, fixture, and consumer inventory. | Consumer migration must cover the exact inventory. |
+| `preserve-current-task-family-compatibility` | Reviewed compatibility support plan for current Python and TypeScript task surfaces. | `migrate-task-family-consumers` | Reviewed compatibility support plan for current Python and TypeScript task surfaces. | Migration must honor accepted compatibility windows. |
+| `add-structured-external-replacement-references` | Reviewed structured external replacement-reference schema, model, validation, and rendering candidate. | `supersede-plan-and-retire-legacy-surfaces` | Reviewed structured external replacement-reference schema, model, validation, and rendering candidate. | Final Superseded status requires structured exact replacement evidence. |
+| `implement-bootstrap-task-family` | Reviewed Bootstrap-owned complete Task-family candidate with one canonical consumer API. | `supersede-plan-and-retire-legacy-surfaces` | Reviewed Bootstrap-owned complete Task-family candidate with one canonical consumer API. | The replacement must exist before supersession. |
+| `migrate-task-family-consumers` | Reviewed exact consumer migration and compatibility evidence. | `supersede-plan-and-retire-legacy-surfaces` | Reviewed exact consumer migration and compatibility evidence. | Legacy retirement requires complete consumer treatment. |
+| `establish-task-family-fixture-parity` | Reviewed shared fixture and parity evidence for current and replacement Task-family behavior. | `supersede-plan-and-retire-legacy-surfaces` | Reviewed shared fixture and parity evidence for current and replacement Task-family behavior. | Final supersession requires semantic and compatibility parity. |
+| `define-generic-task-contract` | Reviewed generic Task contract, invariants, and deterministic extraction mapping. | `implement-bootstrap-task-family` | Reviewed generic Task contract, invariants, and deterministic extraction mapping. | Bootstrap implements generic Task directly from the reviewed contract without introducing a mothership API. |
+| `establish-task-family-fixture-parity` | Reviewed shared fixture and parity evidence for current and replacement Task-family behavior. | `implement-bootstrap-task-family` | Reviewed shared fixture and parity evidence for current and replacement Task-family behavior. | Bootstrap implementation is gated by reviewed semantic and compatibility fixtures. |
