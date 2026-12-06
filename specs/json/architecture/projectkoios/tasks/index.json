@@ -2,7 +2,7 @@
   "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
   "schema_version": 1,
   "architecture_id": "projectkoios.architecture.tasks",
-  "architecture_version": "0.6.0",
+  "architecture_version": "0.7.0",
   "status": "Draft",
   "title": "Subpackage projectkoios.tasks",
   "sections": [
@@ -15,7 +15,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The generic `projectkoios.tasks.Task` record now owns only semantic identity, title, objective, inputs, outputs, acceptance, and non-goals. DevelopmentTask specializes it while retaining current development planning and provenance fields. Source provenance is intentionally not part of generic Task."
+          "text": "The canonical Python family now exports Task, DevelopmentTask, ArchitectureTask, and ImplementationTask. Task owns only semantic identity, title, objective, inputs, outputs, acceptance, and non-goals. DevelopmentTask adds its current development planning and provenance fields; ArchitectureTask and ImplementationTask are zero-additional-field DevelopmentTask specializations."
         },
         {
           "type": "paragraph",
@@ -86,6 +86,7 @@
           "type": "bullet_list",
           "items": [
             "[Generic Task foundation](base/index.md)",
+            "[Task specializations](specializations/index.md)",
             "[Tasks documents](docs/index.md)",
             "[Parent package](../index.md)"
           ]
@@ -99,6 +100,8 @@
         {
           "type": "bullet_list",
           "items": [
+            "`tests/projectkoios/tasks/specializations/test__TaskSpecializations.py`",
+            "`src/python/projectkoios/tasks/specializations.py`",
             "`tests/projectkoios/tasks/base/test__Task.py`",
             "`src/python/projectkoios/tasks/base.py`",
             "`src/python/projectkoios/tasks/docs/`",

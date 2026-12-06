@@ -2,7 +2,7 @@
   "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
   "schema_version": 1,
   "architecture_id": "projectkoios.architecture.tasks.base.task",
-  "architecture_version": "0.1.0",
+  "architecture_version": "0.2.0",
   "status": "Draft",
   "title": "Class Task",
   "sections": [
@@ -39,7 +39,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "DevelopmentTask specializes Task while preserving its existing development-specific changes, value, estimate, source bindings, and canonical wire mapping. Future specializations must add only reviewed domain fields and reuse generic validation."
+          "text": "DevelopmentTask specializes Task while preserving its existing development-specific changes, value, estimate, source bindings, and canonical wire mapping. ArchitectureTask and ImplementationTask are zero-additional-field DevelopmentTask specializations whose class identity communicates the reviewed deliverable kind."
         }
       ],
       "sections": []

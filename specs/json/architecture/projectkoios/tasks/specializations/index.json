@@ -1,0 +1,84 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.tasks.specializations",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.tasks.specializations",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The module owns zero-additional-field DevelopmentTask specializations that communicate the kind of reviewed deliverable without creating new state, mapping keys, or validation rules."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Public symbols",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Public symbol",
+            "Responsibility"
+          ],
+          "rows": [
+            [
+              "`ArchitectureTask`",
+              "A DevelopmentTask whose deliverable writes or revises architecture."
+            ],
+            [
+              "`ImplementationTask`",
+              "A DevelopmentTask whose deliverable implements reviewed architecture or source behavior."
+            ]
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "YAGNI boundary",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Both classes inherit every field, invariant, constructor, and exact mapping from DevelopmentTask.",
+            "Neither class adds architecture content, implementation content, phases, reviews, repositories, source lists, discriminators, provenance, or wire fields.",
+            "Class identity communicates the reviewed deliverable kind; instance state remains the DevelopmentTask contract."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[`ArchitectureTask`](ArchitectureTask/index.md)",
+            "[`ImplementationTask`](ImplementationTask/index.md)",
+            "[Tasks package](../index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source and test mapping",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`src/python/projectkoios/tasks/specializations.py`",
+            "`tests/projectkoios/tasks/specializations/test__TaskSpecializations.py`"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

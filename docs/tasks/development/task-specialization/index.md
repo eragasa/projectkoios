@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.development-task-specialization`
 - Document version: `0.5.0`
 - Status: **Draft**
-- Source SHA-256: `e16fd9e3bddbc6c40ce34b1cc915216ff8cbb1774ce9783bb8316a9241b9bac4`
+- Source SHA-256: `395ed955189e23f18675e419424f42e75b9f348e8d032c3f5b4ae1e12e08d1a8`
 
 ## Purpose
 
@@ -26,7 +26,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | Source ID | Repository path | SHA-256 | Bytes |
 | --- | --- | --- | --- |
 | `task-document-schema` | specs/json/tasks/schema/v0/schema.json | `395241e4dcf85f8d8fe1329d38046dddc8c1710991832f1a2f39652e1bf3c2a8` | 6891 |
-| `task-architecture` | specs/json/architecture/projectkoios/tasks/index.json | `8bdc64349fe133312aabb9b4b41e5392e88a8bcc035196ae029eeac54d1f26af` | 7586 |
+| `task-architecture` | specs/json/architecture/projectkoios/tasks/index.json | `0e2b548a436cad4be27cbbc8a7d15408be11055b66b39b3c5e7c533586e1c245` | 7880 |
 | `task-semantics` | src/python/projectkoios/tasks/docs/index.py | `a8a98537bb516a3c9bbe37eae71109c5b2e44b77b074527a0050aac400a02900` | 43809 |
 | `task-validator` | src/python/projectkoios/tasks/docs/validator.py | `473d33e3df304eb1839a3f16c27dc4fea183afcbf7e14b1b9b84ff76ac4669e3` | 5117 |
 | `python-code-policy` | specs/json/policy/python/code.json | `1bc5ea7ea1196240b7734d37d1e99261d349ecf073592b6dbcc23cffc1158780` | 99087 |

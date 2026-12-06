@@ -1,0 +1,61 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.tasks.specializations.implementation-task",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class ImplementationTask",
+  "sections": [
+    {
+      "title": "Current contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ImplementationTask is exactly a DevelopmentTask whose deliverable implements reviewed architecture or source behavior. It is a frozen, slotted, zero-additional-field specialization and inherits the complete DevelopmentTask constructor, validation, mapping reconstruction, and canonical mapping."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Boundary",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Implementation meaning is expressed through the inherited objective, inputs, outputs, changes, acceptance, and non-goals.",
+            "The class adds no implementation-content field, phase, review record, repository identity, discriminator, provenance, or wire key.",
+            "Class identity does not execute work or authorize side effects."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[Parent module](../index.md)",
+            "[Generic Task](../../base/Task/index.md)",
+            "[DevelopmentTask](../../docs/index/DevelopmentTask/index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source and test mapping",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`src/python/projectkoios/tasks/specializations.py`",
+            "`tests/projectkoios/tasks/specializations/test__TaskSpecializations.py`"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

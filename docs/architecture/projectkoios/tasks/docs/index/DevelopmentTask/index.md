@@ -7,9 +7,9 @@
 > Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/projectkoios/tasks/docs/index/DevelopmentTask/index.json --write`; do not edit it independently.
 
 - Architecture ID: `projectkoios.architecture.tasks.docs.index.development-task`
-- Architecture version: `0.2.0`
+- Architecture version: `0.3.0`
 - Status: **Draft**
-- Source SHA-256: `01b819d807fb51fbf32b1211578661efb483abd197bcb92a8534f490922c2552`
+- Source SHA-256: `5f818bee3af868d0a203f8716b1b31e80c24c0b9481136aae30967155d272de3`
 
 ## Current contract
 
@@ -23,6 +23,12 @@ Its manually chosen task_id remains a stable lowercase semantic slug scoped to o
 - DevelopmentTask adds changes, value, estimate, and source bindings for the current development-document use case.
 - A task record does not schedule work or grant authorization.
 - Human review decides whether the identifier and scope are meaningful.
+
+## Zero-field specializations
+
+- ArchitectureTask means exactly a DevelopmentTask whose deliverable writes or revises architecture.
+- ImplementationTask means exactly a DevelopmentTask whose deliverable implements reviewed architecture or source behavior.
+- Both inherit the exact DevelopmentTask state, validation, from_mapping(), and to_mapping() without new keys.
 
 ## TypeScript source mirror
 

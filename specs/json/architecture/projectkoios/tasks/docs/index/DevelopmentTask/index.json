@@ -2,7 +2,7 @@
   "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
   "schema_version": 1,
   "architecture_id": "projectkoios.architecture.tasks.docs.index.development-task",
-  "architecture_version": "0.2.0",
+  "architecture_version": "0.3.0",
   "status": "Draft",
   "title": "Class DevelopmentTask",
   "sections": [
@@ -30,6 +30,20 @@
             "DevelopmentTask adds changes, value, estimate, and source bindings for the current development-document use case.",
             "A task record does not schedule work or grant authorization.",
             "Human review decides whether the identifier and scope are meaningful."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Zero-field specializations",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "ArchitectureTask means exactly a DevelopmentTask whose deliverable writes or revises architecture.",
+            "ImplementationTask means exactly a DevelopmentTask whose deliverable implements reviewed architecture or source behavior.",
+            "Both inherit the exact DevelopmentTask state, validation, from_mapping(), and to_mapping() without new keys."
           ]
         }
       ],

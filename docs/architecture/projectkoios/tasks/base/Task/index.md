@@ -7,9 +7,9 @@
 > Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/projectkoios/tasks/base/Task/index.json --write`; do not edit it independently.
 
 - Architecture ID: `projectkoios.architecture.tasks.base.task`
-- Architecture version: `0.1.0`
+- Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `effd50445d9c659056334585d245a9f59abdba6c49196ee1fd09c1ff211f992d`
+- Source SHA-256: `8a09a362e680c14f45f568a8ffc2bc06ef8bd3721d153f7d1cc6bd252ed89567`
 
 ## Current contract
 
@@ -25,7 +25,7 @@ The task_id is a manually chosen lowercase semantic slug. Statement inventories 
 
 ## Specialization
 
-DevelopmentTask specializes Task while preserving its existing development-specific changes, value, estimate, source bindings, and canonical wire mapping. Future specializations must add only reviewed domain fields and reuse generic validation.
+DevelopmentTask specializes Task while preserving its existing development-specific changes, value, estimate, source bindings, and canonical wire mapping. ArchitectureTask and ImplementationTask are zero-additional-field DevelopmentTask specializations whose class identity communicates the reviewed deliverable kind.
 
 ## Navigation
 

@@ -7,15 +7,15 @@
 > Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/projectkoios/tasks/index.json --write`; do not edit it independently.
 
 - Architecture ID: `projectkoios.architecture.tasks`
-- Architecture version: `0.6.0`
+- Architecture version: `0.7.0`
 - Status: **Draft**
-- Source SHA-256: `8bdc64349fe133312aabb9b4b41e5392e88a8bcc035196ae029eeac54d1f26af`
+- Source SHA-256: `0e2b548a436cad4be27cbbc8a7d15408be11055b66b39b3c5e7c533586e1c245`
 
 ## Current responsibility
 
 The mothership directly and permanently owns the complete `projectkoios.tasks` vertical slice. The current implementation provides the configured authoritative Tasks document family: immutable combined DevelopmentTask records, explicit source-material, source-binding, decomposition, and dependency records, strict semantic validation, and deterministic Markdown rendering.
 
-The generic `projectkoios.tasks.Task` record now owns only semantic identity, title, objective, inputs, outputs, acceptance, and non-goals. DevelopmentTask specializes it while retaining current development planning and provenance fields. Source provenance is intentionally not part of generic Task.
+The canonical Python family now exports Task, DevelopmentTask, ArchitectureTask, and ImplementationTask. Task owns only semantic identity, title, objective, inputs, outputs, acceptance, and non-goals. DevelopmentTask adds its current development planning and provenance fields; ArchitectureTask and ImplementationTask are zero-additional-field DevelopmentTask specializations.
 
 Completion occurs in the existing mothership source, test, specification, fixture, and generated-document layout. It adds the generic Task contract and the DevelopmentTask, ArchitectureTask, and ImplementationTask specializations without creating another distribution, copied authority, or parallel provider.
 
@@ -59,11 +59,14 @@ Completion requires stable API and schema contracts, deterministic rendering and
 ## Navigation
 
 - [Generic Task foundation](base/index.md)
+- [Task specializations](specializations/index.md)
 - [Tasks documents](docs/index.md)
 - [Parent package](../index.md)
 
 ## Source and test mapping
 
+- `tests/projectkoios/tasks/specializations/test__TaskSpecializations.py`
+- `src/python/projectkoios/tasks/specializations.py`
 - `tests/projectkoios/tasks/base/test__Task.py`
 - `src/python/projectkoios/tasks/base.py`
 - `src/python/projectkoios/tasks/docs/`

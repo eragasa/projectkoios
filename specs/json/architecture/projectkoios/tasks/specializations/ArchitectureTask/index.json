@@ -1,0 +1,61 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.tasks.specializations.architecture-task",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class ArchitectureTask",
+  "sections": [
+    {
+      "title": "Current contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ArchitectureTask is exactly a DevelopmentTask whose deliverable writes or revises architecture. It is a frozen, slotted, zero-additional-field specialization and inherits the complete DevelopmentTask constructor, validation, mapping reconstruction, and canonical mapping."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Boundary",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Architecture meaning is expressed through the inherited objective, inputs, outputs, changes, acceptance, and non-goals.",
+            "The class adds no architecture-content field, phase, review record, repository identity, discriminator, provenance, or wire key.",
+            "Class identity does not authorize architecture acceptance or implementation."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[Parent module](../index.md)",
+            "[Generic Task](../../base/Task/index.md)",
+            "[DevelopmentTask](../../docs/index/DevelopmentTask/index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source and test mapping",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`src/python/projectkoios/tasks/specializations.py`",
+            "`tests/projectkoios/tasks/specializations/test__TaskSpecializations.py`"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

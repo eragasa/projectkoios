@@ -18,8 +18,8 @@
       "source_id": "task-architecture",
       "role": "requirements_source",
       "repository_path": "specs/json/architecture/projectkoios/tasks/index.json",
-      "sha256": "8bdc64349fe133312aabb9b4b41e5392e88a8bcc035196ae029eeac54d1f26af",
-      "byte_count": 7586
+      "sha256": "0e2b548a436cad4be27cbbc8a7d15408be11055b66b39b3c5e7c533586e1c245",
+      "byte_count": 7880
     },
     {
       "source_id": "task-semantics",
