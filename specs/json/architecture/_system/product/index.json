@@ -2,7 +2,7 @@
   "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
   "schema_version": 1,
   "architecture_id": "projectkoios.system.product",
-  "architecture_version": "0.1.0",
+  "architecture_version": "0.2.0",
   "status": "Draft",
   "title": "Project Koios product architecture",
   "sections": [
@@ -21,15 +21,19 @@
       "sections": []
     },
     {
-      "title": "Ingestion and Search",
+      "title": "References, Ingestion, and Search",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "`projectkoios-ingestion` owns source ingestion, canonical evidence, and exact page projection. `projectkoios-search` owns deterministic chunk derivation, indexing, ranking, and retrieval. Search may consume an exact owner-defined Ingestion leaf contract through a narrow dependency; Ingestion does not import Search."
+          "text": "References, Ingestion, and Search share the source repository `github.com/eragasa/projectkoios-references` on its default `main` branch. References occupies the repository root, Ingestion is implemented under `packages/ingestion`, and Search is implemented under `packages/search`. They share one repository lock while retaining separate distributions and capability ownership. The core Python foundation remains outside that capability repository."
         },
         {
           "type": "paragraph",
-          "text": "Chunking is not a standalone package in this repository. The current page-projection chunking implementation belongs to `projectkoios.search.page_projection_chunking` in `projectkoios-search`."
+          "text": "References owns source and citation identity. Ingestion owns source ingestion, canonical evidence, and exact page projection. Search owns deterministic chunk derivation, indexing, ranking, and retrieval. Search may consume an exact owner-defined Ingestion leaf contract through a narrow dependency; Ingestion does not import Search."
+        },
+        {
+          "type": "paragraph",
+          "text": "Chunking is not a standalone package in this repository. The current page-projection chunking implementation belongs to `projectkoios.search.page_projection_chunking` under `packages/search` in the shared capability repository."
         }
       ],
       "sections": []

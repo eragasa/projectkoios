@@ -2,7 +2,7 @@
   "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
   "schema_version": 1,
   "architecture_id": "projectkoios.architecture",
-  "architecture_version": "0.1.0",
+  "architecture_version": "0.2.0",
   "status": "Draft",
   "title": "Package projectkoios",
   "sections": [
@@ -93,15 +93,19 @@
       "sections": []
     },
     {
-      "title": "Chunking ownership boundary",
+      "title": "External References, Ingestion, and Search boundary",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Chunking is a Search capability rather than a standalone `projectkoios.chunking` package in this repository. Deterministic page-projection chunking is implemented by `projectkoios.search.page_projection_chunking` in the `projectkoios-search` owner repository. The obsolete local line-chunking prototype, its tests, and its manual Architecture pages are removed."
+          "text": "References at the root, Ingestion under `packages/ingestion`, and Search under `packages/search` share `github.com/eragasa/projectkoios-references` and one repository lock while retaining separate distributions. That capability workspace remains outside this core Python foundation."
         },
         {
           "type": "paragraph",
-          "text": "The repository-local `dev/rag_mvp` spike and its focused tests are also removed. Search and Ingestion behavior belongs in their owner repositories rather than in a parallel mothership MVP."
+          "text": "References owns source and citation identity. Ingestion supplies canonical source evidence and exact page projection. Search owns chunks, including deterministic page-projection chunk derivation, indexing, ranking, and retrieval. Search may depend narrowly on an exact Ingestion leaf contract; Ingestion does not import Search."
+        },
+        {
+          "type": "paragraph",
+          "text": "Chunking is not a standalone `projectkoios.chunking` package in this repository. `projectkoios.search.page_projection_chunking` is implemented under `packages/search` in the shared capability repository. The obsolete local line-chunking prototype and `dev/rag_mvp` spike, their tests, and their manual Architecture pages remain removed rather than becoming parallel core implementations."
         }
       ],
       "sections": []

@@ -7,9 +7,9 @@
 > Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/projectkoios/index.json --write`; do not edit it independently.
 
 - Architecture ID: `projectkoios.architecture`
-- Architecture version: `0.1.0`
+- Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `2c2a7bfb00aca6f8ef71b3c3abdbc97937a4b17b2af69b9587e29185170f33a8`
+- Source SHA-256: `c5c28a0ff6350d44255906645f4f9fd40d3b94b30cbf6f1258d973c84f1af636`
 
 ## Current responsibility
 
@@ -62,11 +62,13 @@ Arrows mean imports or depends on. The thin BaseObject hierarchy is the shared s
 
 Tasks tooling does not infer execution order, schedule or dispatch work, authorize side effects, or implement CPN runtime semantics. Architecture sources render beneath `docs/architecture`; task instances render separately beneath `docs/tasks`.
 
-## Chunking ownership boundary
+## External References, Ingestion, and Search boundary
 
-Chunking is a Search capability rather than a standalone `projectkoios.chunking` package in this repository. Deterministic page-projection chunking is implemented by `projectkoios.search.page_projection_chunking` in the `projectkoios-search` owner repository. The obsolete local line-chunking prototype, its tests, and its manual Architecture pages are removed.
+References at the root, Ingestion under `packages/ingestion`, and Search under `packages/search` share `github.com/eragasa/projectkoios-references` and one repository lock while retaining separate distributions. That capability workspace remains outside this core Python foundation.
 
-The repository-local `dev/rag_mvp` spike and its focused tests are also removed. Search and Ingestion behavior belongs in their owner repositories rather than in a parallel mothership MVP.
+References owns source and citation identity. Ingestion supplies canonical source evidence and exact page projection. Search owns chunks, including deterministic page-projection chunk derivation, indexing, ranking, and retrieval. Search may depend narrowly on an exact Ingestion leaf contract; Ingestion does not import Search.
+
+Chunking is not a standalone `projectkoios.chunking` package in this repository. `projectkoios.search.page_projection_chunking` is implemented under `packages/search` in the shared capability repository. The obsolete local line-chunking prototype and `dev/rag_mvp` spike, their tests, and their manual Architecture pages remain removed rather than becoming parallel core implementations.
 
 ## Navigation
 

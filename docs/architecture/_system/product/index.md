@@ -7,9 +7,9 @@
 > Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/_system/product/index.json --write`; do not edit it independently.
 
 - Architecture ID: `projectkoios.system.product`
-- Architecture version: `0.1.0`
+- Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `fef9f88f65d34e86d9c0d30597370e90563910c3af24d6213a846b47b8e11b2b`
+- Source SHA-256: `fecf9143525adb476b929c1c6c08a44cffc299482416ec1bea7817cf80dfab91`
 
 ## Current product architecture
 
@@ -17,11 +17,13 @@ Project Koios is a multi-repository system. This repository owns product and cro
 
 The local Python package is limited to shared foundations and JSON-authoritative Architecture, Policy, and Tasks document tooling. It does not contain Search, chunking, Ingestion, API, References, Workflow, or application implementations.
 
-## Ingestion and Search
+## References, Ingestion, and Search
 
-`projectkoios-ingestion` owns source ingestion, canonical evidence, and exact page projection. `projectkoios-search` owns deterministic chunk derivation, indexing, ranking, and retrieval. Search may consume an exact owner-defined Ingestion leaf contract through a narrow dependency; Ingestion does not import Search.
+References, Ingestion, and Search share the source repository `github.com/eragasa/projectkoios-references` on its default `main` branch. References occupies the repository root, Ingestion is implemented under `packages/ingestion`, and Search is implemented under `packages/search`. They share one repository lock while retaining separate distributions and capability ownership. The core Python foundation remains outside that capability repository.
 
-Chunking is not a standalone package in this repository. The current page-projection chunking implementation belongs to `projectkoios.search.page_projection_chunking` in `projectkoios-search`.
+References owns source and citation identity. Ingestion owns source ingestion, canonical evidence, and exact page projection. Search owns deterministic chunk derivation, indexing, ranking, and retrieval. Search may consume an exact owner-defined Ingestion leaf contract through a narrow dependency; Ingestion does not import Search.
+
+Chunking is not a standalone package in this repository. The current page-projection chunking implementation belongs to `projectkoios.search.page_projection_chunking` under `packages/search` in the shared capability repository.
 
 ## Evidence-grounded long-form authoring
 
