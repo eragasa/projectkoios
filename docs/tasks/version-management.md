@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.version-management`
 - Document version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `86557e57d180d109cb622d509df7f845492923fcd89f2b38aed094d1a316f851`
+- Source SHA-256: `ae26cd1c616b88974fe1a340ff388be4440d27e49de8b8fee88defa04c342941`
 
 ## Purpose
 
@@ -33,7 +33,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | `document-family-configuration` | specs/json/document-families/configuration.json | `a1d5e266dacd267ff26cb641635c32cf2c6f30f9399bd6fd54d317b5e2454055` | 796 |
 | `policy-family-root` | specs/json/policy/policy.json | `40ef3e7c27ed9f908b0479a4e40c8d078e024b592af9bbaa1eb9579b3096c386` | 2060 |
 | `continuity-and-authorization-policy` | specs/json/policy/tasks/continuity-and-handoff.json | `20dd5223b59ca2fdde8a86ae2c9a87bef023069a6d5b568d386fde5bb90fb8a8` | 17104 |
-| `development-task-specialization-plan` | specs/json/tasks/development/task-specialization/index.json | `b4bf6fc2b18c3c82cd4e79dcd08282075f9a28a62dbd9628ea57db4400f55bae` | 50686 |
+| `development-task-specialization-plan` | specs/json/tasks/development/task-specialization/index.json | `f91e74dee51b334ea5dd97b99a5a7b3e6f4f4b29508ffca8adb24b0eff9d2f29` | 57605 |
 
 ## Tasks
 

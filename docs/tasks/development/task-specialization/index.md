@@ -7,13 +7,13 @@
 > Render this file with `python3.14 -m tools.render_documents --family Tasks --source specs/json/tasks/development/task-specialization/index.json --write`; do not edit it independently.
 
 - Task document ID: `projectkoios.tasks.development-task-specialization`
-- Document version: `0.2.0`
+- Document version: `0.3.0`
 - Status: **Draft**
-- Source SHA-256: `b4bf6fc2b18c3c82cd4e79dcd08282075f9a28a62dbd9628ea57db4400f55bae`
+- Source SHA-256: `f91e74dee51b334ea5dd97b99a5a7b3e6f4f4b29508ffca8adb24b0eff9d2f29`
 
 ## Purpose
 
-Coordinate compatibility-preserving transfer of the complete Task-family vertical slice to the exact Bootstrap replacement plan at https://github.com/eragasa/projectkoios-bootstrap.git revision f8a0f126b20c9154fd57b500ac8309c9ede41d45, authoritative path specs/json/tasks/pi-agent-console-mvp.json, document projectkoios.tasks.pi-agent-console-mvp, task migrate-task-family-to-bootstrap, without marking this document Superseded or retiring current Python and TypeScript surfaces before structured replacement evidence and migration gates are complete.
+Coordinate compatibility-preserving transfer of the complete Task-family vertical slice to the exact Bootstrap replacement plan at https://github.com/eragasa/projectkoios-bootstrap.git revision a8db8406d16d29380f16151881edb2c7993d83e8, authoritative path specs/json/tasks/pi-agent-console-mvp.json, document projectkoios.tasks.pi-agent-console-mvp, task migrate-task-family-to-bootstrap, without marking this document Superseded or retiring current Python and TypeScript surfaces before structured replacement evidence and migration gates are complete.
 
 ## Identity and graph semantics
 
@@ -26,7 +26,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | Source ID | Repository path | SHA-256 | Bytes |
 | --- | --- | --- | --- |
 | `task-document-schema` | specs/json/tasks/schema/v0/schema.json | `395241e4dcf85f8d8fe1329d38046dddc8c1710991832f1a2f39652e1bf3c2a8` | 6891 |
-| `task-architecture` | specs/json/architecture/projectkoios/tasks/index.json | `b1588a2b639383e9faee429cb0fdb6b7a2df72ec3ba0691bbad1cbc999d8a690` | 7065 |
+| `task-architecture` | specs/json/architecture/projectkoios/tasks/index.json | `e6b38c27ee0da894a2ae38524b2f549e25232b3821f95afdbc9630b0f2ac657b` | 8146 |
 | `task-semantics` | src/python/projectkoios/tasks/docs/index.py | `69a64055a5973613139a09945e1621f49ac4cf79b70aaa0a37b85d66bf2b4f00` | 46313 |
 | `task-validator` | src/python/projectkoios/tasks/docs/validator.py | `473d33e3df304eb1839a3f16c27dc4fea183afcbf7e14b1b9b84ff76ac4669e3` | 5117 |
 | `python-code-policy` | specs/json/policy/python/code.json | `1bc5ea7ea1196240b7734d37d1e99261d349ecf073592b6dbcc23cffc1158780` | 99087 |
@@ -46,8 +46,8 @@ Preserve current compatibility while coordinating transfer of the complete Task-
 
 #### Inputs
 
-- Current mothership Tasks schema, combined DevelopmentTask semantics, validators, renderers, fixtures, Python and TypeScript package surfaces, and exact consumers.
-- Bootstrap replacement: repository https://github.com/eragasa/projectkoios-bootstrap.git, revision f8a0f126b20c9154fd57b500ac8309c9ede41d45, path specs/json/tasks/pi-agent-console-mvp.json, document_id projectkoios.tasks.pi-agent-console-mvp, task_id migrate-task-family-to-bootstrap.
+- Current mothership Tasks schema, combined DevelopmentTask semantics, validators, renderers, fixtures, Python and TypeScript package surfaces, and direct projectkoios consumers.
+- Bootstrap replacement: repository https://github.com/eragasa/projectkoios-bootstrap.git, revision a8db8406d16d29380f16151881edb2c7993d83e8, path specs/json/tasks/pi-agent-console-mvp.json, document_id projectkoios.tasks.pi-agent-console-mvp, task_id migrate-task-family-to-bootstrap.
 
 #### Outputs
 
@@ -56,20 +56,23 @@ Preserve current compatibility while coordinating transfer of the complete Task-
 #### Changes
 
 - Review owner routing and repository instructions before implementation.
-- Inventory exact task sources, schemas, package exports, fixtures, declarations, pins, and consumers.
+- Publish an exact revision-specific mothership provider-surface and direct self-consumer manifest without claiming external consumer knowledge or absence.
+- Review Bootstrap-coordinated aggregate inventory evidence supplied and verified by each consumer owner at an exact revision.
 - Prove one-way package dependency direction and absence of import cycles.
 - Define the generic Task contract and deterministic extraction mapping from current compatibility evidence, then implement it directly in Bootstrap alongside its specializations.
 - Add structured external replacement-reference support before using Superseded status.
-- Preserve current Python and TypeScript compatibility throughout shared-fixture, schema, source, and consumer migration.
+- Preserve current Python and TypeScript compatibility throughout shared-fixture, schema, source, and owner-verified consumer migration.
 - Mark this plan Superseded and retire legacy surfaces only after all gates are reviewed and authorized.
 
 #### Acceptance
 
 - The exact Bootstrap replacement route remains repository-, revision-, path-, document-, and task-specific.
+- The mothership provider manifest is limited to mothership-owned surfaces and direct projectkoios consumers; Bootstrap coordinates aggregate consumer attestations.
+- Each external repository owner verifies consumer, non-consumer, unknown, or inaccessible disposition at an exact revision, and unresolved evidence remains a retirement stop condition.
 - The complete final Task family is consumed through one Bootstrap-owned Python API rather than coordinated imports from mothership base types and Bootstrap specializations.
 - No new mothership generic Task source, package, import surface, or public export is introduced during transition.
 - General mothership serialization, generic document foundations, and product architecture remain outside the transfer.
-- Current Python and TypeScript surfaces remain supported until deterministic migration and exact consumer evidence are complete.
+- Current Python and TypeScript surfaces remain supported until deterministic migration and reviewed exact producer-and-consumer evidence are complete.
 - This Draft document is not marked Superseded by the planning change itself.
 
 #### Non-goals
@@ -90,7 +93,7 @@ Review and accept repository-map and owner-instruction changes that assign the c
 
 #### Inputs
 
-- Bootstrap replacement: repository https://github.com/eragasa/projectkoios-bootstrap.git, revision f8a0f126b20c9154fd57b500ac8309c9ede41d45, path specs/json/tasks/pi-agent-console-mvp.json, document_id projectkoios.tasks.pi-agent-console-mvp, task_id migrate-task-family-to-bootstrap.
+- Bootstrap replacement: repository https://github.com/eragasa/projectkoios-bootstrap.git, revision a8db8406d16d29380f16151881edb2c7993d83e8, path specs/json/tasks/pi-agent-console-mvp.json, document_id projectkoios.tasks.pi-agent-console-mvp, task_id migrate-task-family-to-bootstrap.
 - Current product architecture, repository instructions, and task ownership architecture.
 
 #### Outputs
@@ -116,40 +119,82 @@ Review and accept repository-map and owner-instruction changes that assign the c
 - Transfer unrelated document families or product architecture.
 - Treat owner-map review as implementation or migration authorization.
 
-### `inventory-task-family-surfaces-and-consumers` — Inventory Task-family surfaces and exact consumers
+### `inventory-mothership-task-family-provider-surfaces` — Inventory mothership Task-family provider surfaces
 
-Produce an exact source, schema, package, fixture, declaration, pin, wire-format, and consumer inventory before migration design or retirement.
+Produce an exact revision-specific manifest of mothership-owned Task-family provider surfaces and direct projectkoios consumers without asserting external repository consumer state or absence.
 
-- Value: `task-family-consumer-inventory`
+- Value: `task-family-provider-manifest`
 - Estimated size: `medium`
 - Requirements bindings: `task-semantics` (Current combined DevelopmentTask and graph semantics), `task-validator` (Current configured validation and source-evidence boundary), `python-testing-policy` (Mapped test and reviewable evidence rules), `continuity-and-authorization-policy` (Review, human input, handoff, and explicit authorization boundaries)
 
 #### Inputs
 
-- Current mothership Python and TypeScript task implementation and package surfaces.
-- Exact repository revisions for known owner and consumer repositories.
+- Current mothership Python and TypeScript task implementation, package surfaces, and exact projectkoios revision.
 
 #### Outputs
 
-- Exact Task-family source, package, schema, fixture, and consumer inventory.
+- Exact revision-specific mothership Task-family provider-surface and direct self-consumer manifest.
 
 #### Changes
 
-- Inventory Python modules, classes, schemas, validators, renderers, fixtures, generated Markdown, TypeScript source, declarations, package exports, wildcard fixtures, and schema access.
-- Inventory exact Git pins, lockfiles, browser consumers, Node consumers, Python consumers, import paths, wire bytes, and generated-type dependencies.
-- Record each consumer owner, revision, used contract, migration or retention treatment, and verification evidence.
+- Inventory Python and TypeScript source, canonical and public imports, package subpaths, schema paths and URLs, validators, renderers, fixtures, generated Markdown, declarations, committed distributions, wire formats, and exact pins owned by projectkoios.
+- Inventory direct projectkoios consumers and internal generation, validation, test, package, and documentation dependencies at the exact manifest revision.
+- Record exact paths, names, representations, compatibility obligations, and migration or retention treatment for each producer surface.
+- Identify external-consumer discovery candidates only as non-authoritative handoff evidence for Bootstrap coordination; do not record consumer, non-consumer, or absence disposition for another repository.
 
 #### Acceptance
 
-- The inventory is revision-specific and not based only on package-name search.
-- Every current public package subpath and canonical Python import is accounted for.
-- Unknown, inaccessible, or ambiguous consumers remain explicit stop conditions.
+- The provider manifest is bound to an exact forty-character mothership revision and accounts for every current canonical Python import and public TypeScript package subpath.
+- Schema URLs and paths, source and declaration names, fixture and generated-artifact contracts, canonical wire representations, and direct projectkoios consumers are explicit.
+- The manifest makes no claim that an external repository is a consumer, non-consumer, inaccessible, or absent.
+- No source, schema, fixture, declaration, package export, pin, consumer, or generated document changes as a side effect of inventory.
 
 #### Non-goals
 
-- Change imports, pins, lockfiles, or exports.
-- Assume private packages have no consumers.
-- Infer compatibility from class names alone.
+- Create or publish an aggregate cross-repository consumer inventory from the provider repository.
+- Declare another repository a non-consumer because central search found no match.
+- Change imports, pins, lockfiles, schemas, fixtures, declarations, exports, or consumers.
+- Assume private, dirty, inaccessible, ambiguous, or dynamic consumers do not exist.
+
+### `review-owner-verified-task-family-consumer-inventory` — Review the owner-verified Task-family consumer inventory
+
+Review the exact mothership provider manifest together with the Bootstrap-coordinated, per-owner revision-specific consumer attestations so downstream topology, compatibility, and migration work uses authoritative producer evidence without making the provider authoritative for external consumers.
+
+- Value: `owner-verified-consumer-evidence`
+- Estimated size: `medium`
+- Requirements bindings: `task-architecture` (Provider, coordinator, and consumer-owner inventory authority boundaries), `continuity-and-authorization-policy` (Owner verification, explicit unknowns, and retirement stop conditions), `product-architecture` (Cross-repository coordination authority and repository ownership)
+
+#### Inputs
+
+- Exact revision-specific mothership Task-family provider-surface and direct self-consumer manifest.
+- Bootstrap output: An owner-verified revision-specific Task-family consumer inventory with explicit unknowns and stop conditions. Exact coordinator: repository https://github.com/eragasa/projectkoios-bootstrap.git, revision a8db8406d16d29380f16151881edb2c7993d83e8, path specs/json/tasks/pi-agent-console-mvp.json, document_id projectkoios.tasks.pi-agent-console-mvp, task_id coordinate-task-family-consumer-inventory.
+- External evidence supplied by consumer owners at exact revisions, including consumer, non-consumer, unknown, and inaccessible attestations.
+
+#### Outputs
+
+- Reviewed exact Task-family producer-and-consumer inventory with explicit unknowns and retirement stop conditions.
+
+#### Changes
+
+- Verify that the provider manifest and Bootstrap aggregate identify exact repository identities, forty-character revisions, surfaces, representations, evidence locators, and migration or retention treatment.
+- Treat provider or coordinator search as discovery only and accept external consumer disposition only from the responsible repository owner at the exact attested revision.
+- Differentiate duplicate worktree evidence from distinct revision consumers and preserve dirty, private, inaccessible, ambiguous, dynamic, or owner-unverified evidence as explicit stop conditions.
+- Produce the reviewed exact producer-and-consumer input used by dependency, compatibility, source-migration, and consumer-migration tasks.
+
+#### Acceptance
+
+- Every producer surface has a provider-owned exact manifest record and an owner-verified external disposition or explicit unresolved stop condition in the Bootstrap aggregate.
+- No external repository is declared a consumer or non-consumer solely from mothership or coordinator search.
+- Every accepted consumer or non-consumer disposition names the consumer owner, canonical repository identity, exact revision, evidence, and migration or retention treatment.
+- Unknown, inaccessible, private, dirty, ambiguous, or owner-unverified evidence remains visible and blocks retirement claims.
+- The reviewed inventory does not claim migration, compatibility, or retirement is complete.
+
+#### Non-goals
+
+- Make projectkoios authoritative for external consumer state.
+- Create an internal dependency edge to the external Bootstrap coordination task.
+- Infer absence from package-name search, primary-checkout-only inspection, generated-file omission, or lack of local access.
+- Change consumer repositories, task status, package exports, schemas, source, pins, or lockfiles.
 
 ### `prove-task-family-dependency-direction` — Prove one-way Task-family dependency direction
 
@@ -162,7 +207,7 @@ Define and verify a package topology in which the complete Bootstrap-owned Task 
 #### Inputs
 
 - Reviewed owner-map and instruction revision assigning the complete Task family to Bootstrap.
-- Exact Task-family source, package, schema, fixture, and consumer inventory.
+- Reviewed exact Task-family producer-and-consumer inventory with explicit unknowns and retirement stop conditions.
 
 #### Outputs
 
@@ -235,7 +280,7 @@ Define a reviewed Tasks schema, model, validator, and renderer revision that can
 
 #### Inputs
 
-- Bootstrap replacement: repository https://github.com/eragasa/projectkoios-bootstrap.git, revision f8a0f126b20c9154fd57b500ac8309c9ede41d45, path specs/json/tasks/pi-agent-console-mvp.json, document_id projectkoios.tasks.pi-agent-console-mvp, task_id migrate-task-family-to-bootstrap.
+- Bootstrap replacement: repository https://github.com/eragasa/projectkoios-bootstrap.git, revision a8db8406d16d29380f16151881edb2c7993d83e8, path specs/json/tasks/pi-agent-console-mvp.json, document_id projectkoios.tasks.pi-agent-console-mvp, task_id migrate-task-family-to-bootstrap.
 - Current closed Tasks schema and Python and TypeScript task models.
 
 #### Outputs
@@ -271,7 +316,7 @@ Define and verify continued support for current mothership task surfaces through
 
 #### Inputs
 
-- Exact Task-family source, package, schema, fixture, and consumer inventory.
+- Reviewed exact Task-family producer-and-consumer inventory with explicit unknowns and retirement stop conditions.
 
 #### Outputs
 
@@ -340,7 +385,7 @@ Define the one-way deterministic migration from current combined mothership docu
 
 #### Inputs
 
-- Exact Task-family source, package, schema, fixture, and consumer inventory.
+- Reviewed exact Task-family producer-and-consumer inventory with explicit unknowns and retirement stop conditions.
 - Reviewed one-way dependency and no-cycle proof for the complete Task-family package.
 - Reviewed generic Task contract, invariants, and deterministic extraction mapping.
 - Reviewed structured external replacement-reference schema, model, validation, and rendering candidate.
@@ -384,7 +429,7 @@ Implement the exact published Bootstrap replacement task so generic and speciali
 - Reviewed generic Task contract, invariants, and deterministic extraction mapping.
 - Reviewed shared fixture and parity evidence for current and replacement Task-family behavior.
 - Reviewed deterministic Task-family source, schema, and document migration contract.
-- Bootstrap replacement: repository https://github.com/eragasa/projectkoios-bootstrap.git, revision f8a0f126b20c9154fd57b500ac8309c9ede41d45, path specs/json/tasks/pi-agent-console-mvp.json, document_id projectkoios.tasks.pi-agent-console-mvp, task_id migrate-task-family-to-bootstrap.
+- Bootstrap replacement: repository https://github.com/eragasa/projectkoios-bootstrap.git, revision a8db8406d16d29380f16151881edb2c7993d83e8, path specs/json/tasks/pi-agent-console-mvp.json, document_id projectkoios.tasks.pi-agent-console-mvp, task_id migrate-task-family-to-bootstrap.
 
 #### Outputs
 
@@ -421,7 +466,7 @@ Migrate every inventoried consumer to the complete Bootstrap-owned Task API or a
 #### Inputs
 
 - Reviewed Bootstrap-owned complete Task-family candidate with one canonical consumer API.
-- Exact Task-family source, package, schema, fixture, and consumer inventory.
+- Reviewed exact Task-family producer-and-consumer inventory with explicit unknowns and retirement stop conditions.
 - Reviewed compatibility support plan for current Python and TypeScript task surfaces.
 
 #### Outputs
@@ -492,7 +537,8 @@ Mark this transition plan Superseded with the exact structured Bootstrap replace
 | Parent task | Child task | Contribution |
 | --- | --- | --- |
 | `coordinate-task-family-transition` | `review-task-family-owner-routing` | Establishes reviewed ownership before implementation. |
-| `coordinate-task-family-transition` | `inventory-task-family-surfaces-and-consumers` | Provides the exact migration and compatibility inventory. |
+| `coordinate-task-family-transition` | `inventory-mothership-task-family-provider-surfaces` | Provides the exact mothership provider-surface and direct self-consumer manifest. |
+| `coordinate-task-family-transition` | `review-owner-verified-task-family-consumer-inventory` | Reviews the provider manifest with Bootstrap-coordinated, per-owner consumer attestations and explicit stop conditions. |
 | `coordinate-task-family-transition` | `prove-task-family-dependency-direction` | Proves one-way package topology and no cycles. |
 | `coordinate-task-family-transition` | `define-generic-task-contract` | Defines generic Task semantics and extraction mapping without creating a temporary mothership API. |
 | `coordinate-task-family-transition` | `add-structured-external-replacement-references` | Makes eventual Superseded status validator-visible and exact. |
@@ -508,13 +554,14 @@ Mark this transition plan Superseded with the exact structured Bootstrap replace
 | Prerequisite task | Required output | Dependent task | Consumed input | Rationale |
 | --- | --- | --- | --- | --- |
 | `review-task-family-owner-routing` | Reviewed owner-map and instruction revision assigning the complete Task family to Bootstrap. | `prove-task-family-dependency-direction` | Reviewed owner-map and instruction revision assigning the complete Task family to Bootstrap. | Dependency proof must follow accepted ownership. |
-| `inventory-task-family-surfaces-and-consumers` | Exact Task-family source, package, schema, fixture, and consumer inventory. | `prove-task-family-dependency-direction` | Exact Task-family source, package, schema, fixture, and consumer inventory. | Dependency proof requires exact current surfaces and consumers. |
+| `inventory-mothership-task-family-provider-surfaces` | Exact revision-specific mothership Task-family provider-surface and direct self-consumer manifest. | `review-owner-verified-task-family-consumer-inventory` | Exact revision-specific mothership Task-family provider-surface and direct self-consumer manifest. | The reviewed aggregate must start from the provider-owned exact surface and direct self-consumer manifest before accepting per-owner external attestations. |
+| `review-owner-verified-task-family-consumer-inventory` | Reviewed exact Task-family producer-and-consumer inventory with explicit unknowns and retirement stop conditions. | `prove-task-family-dependency-direction` | Reviewed exact Task-family producer-and-consumer inventory with explicit unknowns and retirement stop conditions. | Dependency proof requires exact current surfaces and consumers. |
 | `review-task-family-owner-routing` | Reviewed owner-map and instruction revision assigning the complete Task family to Bootstrap. | `define-generic-task-contract` | Reviewed owner-map and instruction revision assigning the complete Task family to Bootstrap. | Generic contract definition must follow accepted ownership and must not create a mothership implementation API. |
 | `prove-task-family-dependency-direction` | Reviewed one-way dependency and no-cycle proof for the complete Task-family package. | `define-generic-task-contract` | Reviewed one-way dependency and no-cycle proof for the complete Task-family package. | The generic contract and mapping must fit the final one-package no-cycle topology. |
-| `inventory-task-family-surfaces-and-consumers` | Exact Task-family source, package, schema, fixture, and consumer inventory. | `preserve-current-task-family-compatibility` | Exact Task-family source, package, schema, fixture, and consumer inventory. | Compatibility support must account for every exact surface and consumer. |
+| `review-owner-verified-task-family-consumer-inventory` | Reviewed exact Task-family producer-and-consumer inventory with explicit unknowns and retirement stop conditions. | `preserve-current-task-family-compatibility` | Reviewed exact Task-family producer-and-consumer inventory with explicit unknowns and retirement stop conditions. | Compatibility support must account for every exact surface and consumer. |
 | `define-generic-task-contract` | Reviewed generic Task contract, invariants, and deterministic extraction mapping. | `establish-task-family-fixture-parity` | Reviewed generic Task contract, invariants, and deterministic extraction mapping. | Parity fixtures exercise the reviewed generic contract and extraction mapping. |
 | `preserve-current-task-family-compatibility` | Reviewed compatibility support plan for current Python and TypeScript task surfaces. | `establish-task-family-fixture-parity` | Reviewed compatibility support plan for current Python and TypeScript task surfaces. | Parity must preserve current compatibility obligations. |
-| `inventory-task-family-surfaces-and-consumers` | Exact Task-family source, package, schema, fixture, and consumer inventory. | `define-deterministic-task-family-migration` | Exact Task-family source, package, schema, fixture, and consumer inventory. | Migration design must cover exact sources and consumers. |
+| `review-owner-verified-task-family-consumer-inventory` | Reviewed exact Task-family producer-and-consumer inventory with explicit unknowns and retirement stop conditions. | `define-deterministic-task-family-migration` | Reviewed exact Task-family producer-and-consumer inventory with explicit unknowns and retirement stop conditions. | Migration design must cover exact sources and consumers. |
 | `prove-task-family-dependency-direction` | Reviewed one-way dependency and no-cycle proof for the complete Task-family package. | `define-deterministic-task-family-migration` | Reviewed one-way dependency and no-cycle proof for the complete Task-family package. | Migration must produce the reviewed package topology. |
 | `define-generic-task-contract` | Reviewed generic Task contract, invariants, and deterministic extraction mapping. | `define-deterministic-task-family-migration` | Reviewed generic Task contract, invariants, and deterministic extraction mapping. | Migration derives generic semantics from the reviewed contract without a temporary mothership API. |
 | `add-structured-external-replacement-references` | Reviewed structured external replacement-reference schema, model, validation, and rendering candidate. | `define-deterministic-task-family-migration` | Reviewed structured external replacement-reference schema, model, validation, and rendering candidate. | Migration must carry exact replacement evidence. |
@@ -522,7 +569,7 @@ Mark this transition plan Superseded with the exact structured Bootstrap replace
 | `review-task-family-owner-routing` | Reviewed owner-map and instruction revision assigning the complete Task family to Bootstrap. | `implement-bootstrap-task-family` | Reviewed owner-map and instruction revision assigning the complete Task family to Bootstrap. | Bootstrap implementation requires reviewed ownership. |
 | `define-deterministic-task-family-migration` | Reviewed deterministic Task-family source, schema, and document migration contract. | `implement-bootstrap-task-family` | Reviewed deterministic Task-family source, schema, and document migration contract. | The replacement implementation follows the reviewed migration contract. |
 | `implement-bootstrap-task-family` | Reviewed Bootstrap-owned complete Task-family candidate with one canonical consumer API. | `migrate-task-family-consumers` | Reviewed Bootstrap-owned complete Task-family candidate with one canonical consumer API. | Consumers need the complete replacement API before migration. |
-| `inventory-task-family-surfaces-and-consumers` | Exact Task-family source, package, schema, fixture, and consumer inventory. | `migrate-task-family-consumers` | Exact Task-family source, package, schema, fixture, and consumer inventory. | Consumer migration must cover the exact inventory. |
+| `review-owner-verified-task-family-consumer-inventory` | Reviewed exact Task-family producer-and-consumer inventory with explicit unknowns and retirement stop conditions. | `migrate-task-family-consumers` | Reviewed exact Task-family producer-and-consumer inventory with explicit unknowns and retirement stop conditions. | Consumer migration must cover the exact inventory. |
 | `preserve-current-task-family-compatibility` | Reviewed compatibility support plan for current Python and TypeScript task surfaces. | `migrate-task-family-consumers` | Reviewed compatibility support plan for current Python and TypeScript task surfaces. | Migration must honor accepted compatibility windows. |
 | `add-structured-external-replacement-references` | Reviewed structured external replacement-reference schema, model, validation, and rendering candidate. | `supersede-plan-and-retire-legacy-surfaces` | Reviewed structured external replacement-reference schema, model, validation, and rendering candidate. | Final Superseded status requires structured exact replacement evidence. |
 | `implement-bootstrap-task-family` | Reviewed Bootstrap-owned complete Task-family candidate with one canonical consumer API. | `supersede-plan-and-retire-legacy-surfaces` | Reviewed Bootstrap-owned complete Task-family candidate with one canonical consumer API. | The replacement must exist before supersession. |

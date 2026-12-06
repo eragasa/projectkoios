@@ -2,7 +2,7 @@
   "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
   "schema_version": 1,
   "architecture_id": "projectkoios.architecture.tasks",
-  "architecture_version": "0.2.0",
+  "architecture_version": "0.3.0",
   "status": "Draft",
   "title": "Subpackage projectkoios.tasks",
   "sections": [
@@ -20,6 +20,10 @@
         {
           "type": "paragraph",
           "text": "The private @projectkoios/tasks TypeScript package remains a supported compatibility surface during transition. Its ./docs export is browser-safe, its ./docs/validator export is Node-only, and its narrow repository exports expose the current canonical repository records. No new independent Task, DevelopmentTask, ArchitectureTask, or ImplementationTask specialization semantics are added in TypeScript. Deterministically generated JavaScript and declarations remain committed so exact Git consumers do not execute dependency lifecycle scripts."
+        },
+        {
+          "type": "paragraph",
+          "text": "The mothership is authoritative for a revision-specific manifest of its Task-family provider surfaces and direct projectkoios consumers only. It does not assert aggregate external consumer state. Bootstrap coordinates the cross-repository inventory from exact per-owner attestations, and each consumer repository owner verifies consumer, non-consumer, unknown, or inaccessible disposition at the attested revision."
         }
       ],
       "sections": []
@@ -40,7 +44,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The exact replacement plan is `projectkoios.tasks.pi-agent-console-mvp#migrate-task-family-to-bootstrap` at `https://github.com/eragasa/projectkoios-bootstrap.git`, revision `f8a0f126b20c9154fd57b500ac8309c9ede41d45`, authoritative path `specs/json/tasks/pi-agent-console-mvp.json`. It plans transfer of the complete Task-family vertical slice to one harness-independent Bootstrap-owned Python package so consumers do not coordinate imports from two task APIs."
+          "text": "The exact replacement plan is `projectkoios.tasks.pi-agent-console-mvp#migrate-task-family-to-bootstrap` at `https://github.com/eragasa/projectkoios-bootstrap.git`, revision `a8db8406d16d29380f16151881edb2c7993d83e8`, authoritative path `specs/json/tasks/pi-agent-console-mvp.json`. It plans transfer of the complete Task-family vertical slice to one harness-independent Bootstrap-owned Python package so consumers do not coordinate imports from two task APIs."
         },
         {
           "type": "paragraph",
@@ -49,6 +53,10 @@
         {
           "type": "paragraph",
           "text": "Project Koios continues to own general serialization, generic document models, generic document validation and rendering foundations, and product and cross-repository architecture authority. Bootstrap task-domain code must remain independent of FastAPI, Pi, browser, apartment, Git-mutation, and application-runtime modules even though those application behaviors are also owned by Bootstrap."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bootstrap coordinates the aggregate owner-verified consumer inventory through `projectkoios.tasks.pi-agent-console-mvp#coordinate-task-family-consumer-inventory` at revision `a8db8406d16d29380f16151881edb2c7993d83e8`. Provider or coordinator search is discovery evidence only: unknown, inaccessible, private, dirty, ambiguous, or owner-unverified consumer evidence remains an explicit retirement stop condition rather than supporting an absence claim."
         }
       ],
       "sections": []
@@ -62,7 +70,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The current specialization plan remains Draft during coordination. It may become Superseded only after structured external replacement references are supported by the task schema, models, validators, and renderers; the exact Bootstrap replacement is published; every known consumer is migrated or has an accepted compatibility treatment; and legacy retirement is separately reviewed and authorized. A planned transfer or passing parity test does not itself authorize source removal, export changes, package publication, or consumer migration."
+          "text": "The current specialization plan remains Draft during coordination. It may become Superseded only after structured external replacement references are supported by the task schema, models, validators, and renderers; the exact Bootstrap replacement is published; every owner-verified consumer is migrated or has an accepted compatibility treatment and all unknown or inaccessible stop conditions are resolved; and legacy retirement is separately reviewed and authorized. A planned transfer or passing parity test does not itself authorize source removal, export changes, package publication, or consumer migration."
         }
       ],
       "sections": []
