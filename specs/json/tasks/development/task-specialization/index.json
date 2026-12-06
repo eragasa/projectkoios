@@ -18,15 +18,15 @@
       "source_id": "task-architecture",
       "role": "requirements_source",
       "repository_path": "specs/json/architecture/projectkoios/tasks/index.json",
-      "sha256": "8587c30bdaa09dd4f6214f7a3e3b26973f2c3c94ce54a6257bcf5d010940c0ae",
-      "byte_count": 7042
+      "sha256": "8bdc64349fe133312aabb9b4b41e5392e88a8bcc035196ae029eeac54d1f26af",
+      "byte_count": 7586
     },
     {
       "source_id": "task-semantics",
       "role": "requirements_source",
       "repository_path": "src/python/projectkoios/tasks/docs/index.py",
-      "sha256": "69a64055a5973613139a09945e1621f49ac4cf79b70aaa0a37b85d66bf2b4f00",
-      "byte_count": 46313
+      "sha256": "a8a98537bb516a3c9bbe37eae71109c5b2e44b77b074527a0050aac400a02900",
+      "byte_count": 43809
     },
     {
       "source_id": "task-validator",

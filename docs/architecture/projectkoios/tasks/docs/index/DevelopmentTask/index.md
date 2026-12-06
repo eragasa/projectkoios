@@ -7,17 +7,20 @@
 > Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/projectkoios/tasks/docs/index/DevelopmentTask/index.json --write`; do not edit it independently.
 
 - Architecture ID: `projectkoios.architecture.tasks.docs.index.development-task`
-- Architecture version: `0.1.0`
+- Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `6cf5587075bc33c5adc6cdcbbe538a94e2a28a6268b57ab4a0dc9517a57fd6e5`
+- Source SHA-256: `01b819d807fb51fbf32b1211578661efb483abd197bcb92a8534f490922c2552`
 
 ## Current contract
 
-DevelopmentTask is a frozen, slotted non-executable task node. Its manually chosen task_id is a stable lowercase semantic slug scoped to one task document and does not encode sequence, status, repository, depth, or execution order.
+DevelopmentTask is a frozen, slotted specialization of the generic Task record. It reuses generic identity, objective, input, output, acceptance, and non-goal validation while adding development changes, value, estimated size, and compatibility source bindings.
+
+Its manually chosen task_id remains a stable lowercase semantic slug scoped to one task document and does not encode sequence, status, repository, depth, or execution order. Its canonical mapping remains byte-compatible with the current Tasks schema.
 
 ## Boundary
 
-- Tasks represent objective, bounded inputs and outputs, changes, acceptance, non-goals, value, estimate, and evidence bindings.
+- Generic Task owns only fields demonstrated across task specializations.
+- DevelopmentTask adds changes, value, estimate, and source bindings for the current development-document use case.
 - A task record does not schedule work or grant authorization.
 - Human review decides whether the identifier and scope are meaningful.
 

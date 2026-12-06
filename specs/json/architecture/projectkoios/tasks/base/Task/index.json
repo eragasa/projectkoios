@@ -1,0 +1,76 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.tasks.base.task",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class Task",
+  "sections": [
+    {
+      "title": "Current contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Task is a frozen, slotted DataObjectModel for one bounded non-executable task. It owns task_id, title, objective, ordered inputs, ordered outputs, ordered acceptance statements, and ordered non-goals."
+        },
+        {
+          "type": "paragraph",
+          "text": "The task_id is a manually chosen lowercase semantic slug. Statement inventories are immutable tuples of unique nonempty strings, and non_goals is nonempty. Exact mapping reconstruction rejects missing or additional fields and performs no coercion."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "YAGNI boundary",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Source provenance is not a generic Task field; document or specialized records may own it when required.",
+            "Changes, value, estimate, development phase, review gates, and specialization-specific fields remain outside Task.",
+            "Task does not execute, schedule, authorize, persist, prioritize, or infer readiness."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Specialization",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "DevelopmentTask specializes Task while preserving its existing development-specific changes, value, estimate, source bindings, and canonical wire mapping. Future specializations must add only reviewed domain fields and reuse generic validation."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[Parent module](../index.md)",
+            "[Tasks package](../../index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source and test mapping",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`src/python/projectkoios/tasks/base.py`",
+            "`src/python/projectkoios/tasks/docs/index.py`",
+            "`tests/projectkoios/tasks/base/test__Task.py`",
+            "`tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py`"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

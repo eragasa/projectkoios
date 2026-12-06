@@ -1,0 +1,65 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.tasks.base",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.tasks.base",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The module owns the smallest demonstrated generic non-executable Task record. It validates semantic identity and immutable bounded statements without adding source provenance, development phases, scheduling, authorization, readiness, or runtime persistence."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Public symbols",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Public symbol",
+            "Responsibility"
+          ],
+          "rows": [
+            [
+              "`Task`",
+              "Generic immutable task identity, objective, inputs, outputs, acceptance, and non-goals."
+            ]
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[`Task`](Task/index.md)",
+            "[Parent package](../index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source and test mapping",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`src/python/projectkoios/tasks/base.py`",
+            "`tests/projectkoios/tasks/base/test__Task.py`"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

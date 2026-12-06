@@ -17,20 +17,11 @@ from projectkoios.docs.section import DocumentSection
 from projectkoios.docs.tables import Table, TableCell, TableColumn, TableRow
 from projectkoios.serialization.lists import DataList
 from projectkoios.serialization.typed_values import SerializableValue
+from projectkoios.tasks.base import Task, _TaskIdentifierValidator
 
 _TASK_SCHEMA_ID = (
     "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json"
 )
-_DOCUMENT_ID_PATTERN = re.compile(
-    r"^projectkoios\.tasks\.[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
-)
-_LOCAL_ID_PATTERN = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
-_GENERIC_COUNTER_PATTERN = re.compile(r"^.*-[0-9]+$")
-_UUID_PATTERN = re.compile(
-    r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-"
-    r"[0-9a-f]{4}-[0-9a-f]{12}$"
-)
-_HASH_IDENTIFIER_PATTERN = re.compile(r"^[0-9a-f]{32,80}$")
 _SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
 _MAX_SAFE_BYTE_COUNT = 9_007_199_254_740_991
 
@@ -210,46 +201,6 @@ class _TaskMappingReader:
         return tuple(result)
 
 
-class _TaskIdentifierValidator:
-    """Validate readable task-document identifiers without generating them."""
-
-    __slots__ = ()
-
-    @classmethod
-    def document_id(cls, *, value: str) -> None:
-        """Validate one document-scoped semantic identifier.
-
-        Parameters
-        ----------
-        value
-            Candidate ``projectkoios.tasks`` document identifier.
-        """
-
-        if _DOCUMENT_ID_PATTERN.fullmatch(value) is None:
-            raise ValueError("task document_id must be a semantic Tasks ID")
-
-    @classmethod
-    def local_id(cls, *, value: str, label: str) -> None:
-        """Validate one stable human-readable document-local identifier.
-
-        Parameters
-        ----------
-        value
-            Candidate lowercase kebab-case semantic slug.
-        label
-            Human-readable identifier kind for failures.
-        """
-
-        if _LOCAL_ID_PATTERN.fullmatch(value) is None:
-            raise ValueError(f"{label} must be a lowercase semantic slug")
-        if _GENERIC_COUNTER_PATTERN.fullmatch(value) is not None:
-            raise ValueError(f"{label} must not be an opaque sequence counter")
-        if _UUID_PATTERN.fullmatch(value) is not None:
-            raise ValueError(f"{label} must not be a UUID")
-        if _HASH_IDENTIFIER_PATTERN.fullmatch(value) is not None:
-            raise ValueError(f"{label} must not be a hash")
-
-
 @dataclass(frozen=True, slots=True)
 class TaskSourceMaterial(DataObjectModel):
     """Represent one exact repository requirements source."""
@@ -409,49 +360,19 @@ class TaskSourceBinding(DataObjectModel):
 
 
 @dataclass(frozen=True, slots=True)
-class DevelopmentTask(DataObjectModel):
-    """Represent one bounded non-executable development task."""
+class DevelopmentTask(Task):
+    """Specialize a generic task with development planning fields."""
 
-    task_id: str
-    title: str
-    objective: str
-    inputs: tuple[str, ...]
-    outputs: tuple[str, ...]
     changes: tuple[str, ...]
-    acceptance: tuple[str, ...]
-    non_goals: tuple[str, ...]
     value: str | None
     estimated_size: str | None
     source_bindings: tuple[TaskSourceBinding, ...]
 
     def __post_init__(self) -> None:
-        """Validate task identity, evidence, and bounded text fields."""
+        """Validate generic and development-specific task fields."""
 
-        _TaskIdentifierValidator.local_id(
-            value=self.task_id,
-            label="task_id",
-        )
-        for label, value in (
-            ("title", self.title),
-            ("objective", self.objective),
-        ):
-            if type(value) is not str or not value:
-                raise TypeError(f"task {label} must be a nonempty string")
-        for label, values in (
-            ("inputs", self.inputs),
-            ("outputs", self.outputs),
-            ("changes", self.changes),
-            ("acceptance", self.acceptance),
-            ("non_goals", self.non_goals),
-        ):
-            if not isinstance(values, tuple):
-                raise TypeError(f"task {label} must be a tuple")
-            if not all(type(value) is str and value for value in values):
-                raise TypeError(f"task {label} values must be nonempty strings")
-            if len(set(values)) != len(values):
-                raise ValueError(f"task {label} values must be unique")
-        if not self.non_goals:
-            raise ValueError("task non_goals must be nonempty")
+        Task.__post_init__(self)
+        self._validate_statements(label="changes", values=self.changes)
         if self.value is not None:
             _TaskIdentifierValidator.local_id(
                 value=self.value,
@@ -459,8 +380,17 @@ class DevelopmentTask(DataObjectModel):
             )
         if self.estimated_size not in {None, "small", "medium", "large"}:
             raise ValueError("estimated_size is invalid")
+        if not isinstance(self.source_bindings, tuple):
+            raise TypeError("task source_bindings must be a tuple")
         if not self.source_bindings:
             raise ValueError("task source_bindings must be nonempty")
+        if not all(
+            isinstance(binding, TaskSourceBinding)
+            for binding in self.source_bindings
+        ):
+            raise TypeError(
+                "task source_bindings values must be TaskSourceBinding"
+            )
         if len(set(self.source_bindings)) != len(self.source_bindings):
             raise ValueError("task source_bindings must be unique")
 

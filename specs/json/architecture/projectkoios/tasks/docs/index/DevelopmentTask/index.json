@@ -2,7 +2,7 @@
   "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
   "schema_version": 1,
   "architecture_id": "projectkoios.architecture.tasks.docs.index.development-task",
-  "architecture_version": "0.1.0",
+  "architecture_version": "0.2.0",
   "status": "Draft",
   "title": "Class DevelopmentTask",
   "sections": [
@@ -11,7 +11,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "DevelopmentTask is a frozen, slotted non-executable task node. Its manually chosen task_id is a stable lowercase semantic slug scoped to one task document and does not encode sequence, status, repository, depth, or execution order."
+          "text": "DevelopmentTask is a frozen, slotted specialization of the generic Task record. It reuses generic identity, objective, input, output, acceptance, and non-goal validation while adding development changes, value, estimated size, and compatibility source bindings."
+        },
+        {
+          "type": "paragraph",
+          "text": "Its manually chosen task_id remains a stable lowercase semantic slug scoped to one task document and does not encode sequence, status, repository, depth, or execution order. Its canonical mapping remains byte-compatible with the current Tasks schema."
         }
       ],
       "sections": []
@@ -22,7 +26,8 @@
         {
           "type": "bullet_list",
           "items": [
-            "Tasks represent objective, bounded inputs and outputs, changes, acceptance, non-goals, value, estimate, and evidence bindings.",
+            "Generic Task owns only fields demonstrated across task specializations.",
+            "DevelopmentTask adds changes, value, estimate, and source bindings for the current development-document use case.",
             "A task record does not schedule work or grant authorization.",
             "Human review decides whether the identifier and scope are meaningful."
           ]

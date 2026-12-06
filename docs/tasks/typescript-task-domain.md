@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.typescript-task-domain`
 - Document version: `0.4.0`
 - Status: **Accepted**
-- Source SHA-256: `449d0be16f9ef640361c8eaca28b9b18434a52dcf301b5e11f5f43db88a73e31`
+- Source SHA-256: `6dd7bd6fb302c8ef987860130eb88b0d43a409e14185000045e554335b06899f`
 
 ## Purpose
 
@@ -26,13 +26,13 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | Source ID | Repository path | SHA-256 | Bytes |
 | --- | --- | --- | --- |
 | `task-document-schema` | specs/json/tasks/schema/v0/schema.json | `395241e4dcf85f8d8fe1329d38046dddc8c1710991832f1a2f39652e1bf3c2a8` | 6891 |
-| `task-semantics` | src/python/projectkoios/tasks/docs/index.py | `69a64055a5973613139a09945e1621f49ac4cf79b70aaa0a37b85d66bf2b4f00` | 46313 |
+| `task-semantics` | src/python/projectkoios/tasks/docs/index.py | `a8a98537bb516a3c9bbe37eae71109c5b2e44b77b074527a0050aac400a02900` | 43809 |
 | `task-validator` | src/python/projectkoios/tasks/docs/validator.py | `473d33e3df304eb1839a3f16c27dc4fea183afcbf7e14b1b9b84ff76ac4669e3` | 5117 |
 | `typescript-code-policy` | specs/json/policy/typescript/code.json | `df6745ae5fe74440640a82a375cb6a91f90d78347b0bca62ffa016e4a9611f37` | 24090 |
 | `typescript-testing-policy` | specs/json/policy/typescript/testing.json | `30e9a336f53888157e201ac3336b2eefb2689136d68fb41001e36cfa123b0070` | 18534 |
 | `product-architecture` | specs/json/architecture/_system/product/index.json | `fecf9143525adb476b929c1c6c08a44cffc299482416ec1bea7817cf80dfab91` | 4393 |
 | `continuity-and-authorization-policy` | specs/json/policy/tasks/continuity-and-handoff.json | `20dd5223b59ca2fdde8a86ae2c9a87bef023069a6d5b568d386fde5bb90fb8a8` | 17104 |
-| `specialized-task-plan` | specs/json/tasks/development/task-specialization/index.json | `18b51f381073fe701d16b3f4cd98174a15f20537c97dcb5f7642a6ff2b594af7` | 37830 |
+| `specialized-task-plan` | specs/json/tasks/development/task-specialization/index.json | `e16fd9e3bddbc6c40ce34b1cc915216ff8cbb1774ce9783bb8316a9241b9bac4` | 37830 |
 | `serialization-contracts` | src/python/projectkoios/serialization/contracts.py | `f2e287950a2fdd94c1a54af16363ee0b43bcfa96777e3203ddf1be49eec4885b` | 1894 |
 | `serialization-enums` | src/python/projectkoios/serialization/enums.py | `e4b48f313449f69c26927c8504efc7d7883c855c99da0e6c975e2b970710188f` | 1486 |
 | `serialization-lists` | src/python/projectkoios/serialization/lists.py | `b4863069ef4a5bd1f60bf1e6026575374c9d264e8c931cdec8fa2429a2859b23` | 991 |
