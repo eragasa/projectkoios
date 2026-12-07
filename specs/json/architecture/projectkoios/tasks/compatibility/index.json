@@ -2,20 +2,55 @@
   "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
   "schema_version": 1,
   "architecture_id": "projectkoios.architecture.tasks.compatibility",
-  "architecture_version": "0.1.0",
+  "architecture_version": "0.2.0",
   "status": "Draft",
-  "title": "Task-family compatibility baseline",
+  "title": "Task-family API and compatibility contract",
   "sections": [
     {
       "title": "Versioned baseline",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The compatibility contract `projectkoios.tasks.development-task-wire@0` freezes the combined DevelopmentTask behavior that existed at mothership revision `47985138029deab550a91868487af3efbf24b04f` before Task, ArchitectureTask, and ImplementationTask were introduced. It is the migration baseline for current Python and TypeScript consumers; it does not create another schema, package, provider, or historical implementation."
+          "text": "The compatibility contract `projectkoios.tasks.development-task-wire@0` freezes the combined DevelopmentTask behavior that existed at mothership revision `47985138029deab550a91868487af3efbf24b04f` before Task, ArchitectureTask, and ImplementationTask were introduced. It is the continuing wire baseline for current Python and TypeScript consumers; it does not create another schema, package, provider, historical implementation, or migration requirement."
         },
         {
           "type": "paragraph",
-          "text": "The baseline continues to use Tasks schema identity `https://projectkoios.com/specs/json/tasks/schema/v0/schema.json` with `schema_version` 1. The private TypeScript package remains version `0.0.0` and exact-Git-consumable; that package version is not a release or publication claim."
+          "text": "The contract continues to use Tasks schema identity `https://projectkoios.com/specs/json/tasks/schema/v0/schema.json` with `schema_version` 1. The private TypeScript package remains version `0.0.0` and exact-Git-consumable; that package version is not a release or publication claim."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Canonical public contract",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Surface",
+            "Supported contract"
+          ],
+          "rows": [
+            [
+              "Python Task family",
+              "`projectkoios.tasks.Task`, `projectkoios.tasks.DevelopmentTask`, `projectkoios.tasks.ArchitectureTask`, and `projectkoios.tasks.ImplementationTask` are the canonical public class imports."
+            ],
+            [
+              "Historical Python import",
+              "`projectkoios.tasks.docs.index.DevelopmentTask` remains the canonical defining-module import and is identical to `projectkoios.tasks.DevelopmentTask`."
+            ],
+            [
+              "Schema",
+              "`https://projectkoios.com/specs/json/tasks/schema/v0/schema.json`, `schema_version` 1, remains the only current Task document wire schema."
+            ],
+            [
+              "Python specialization semantics",
+              "Task owns the generic semantic fields. DevelopmentTask retains the combined wire fields. ArchitectureTask and ImplementationTask add canonical semantic class identities but no fields, mapping keys, discriminators, validation rules, or wire shape."
+            ],
+            [
+              "TypeScript",
+              "`@projectkoios/tasks/docs` and `@projectkoios/tasks/docs/validator` remain the DevelopmentTask document compatibility mirror. TypeScript exports no independent Task, ArchitectureTask, or ImplementationTask semantics."
+            ]
+          ]
         }
       ],
       "sections": []
@@ -32,7 +67,7 @@
           "rows": [
             [
               "Authoritative Tasks JSON",
-              "This compatibility slice does not rewrite maintained Task JSON. The closed schema, required fields, snake_case names, field meanings, schema identity, schema_version 1, and canonical bytes for an unchanged mapping remain stable until an explicit versioned migration."
+              "Maintained Task JSON remains on the closed schema with required fields, snake_case names, current meanings, schema identity, and schema_version 1. Canonical serialization remains stable for unchanged mappings; plan-content revisions remain ordinary authoritative document edits, not wire migration."
             ],
             [
               "Python DevelopmentTask",
@@ -44,7 +79,7 @@
             ],
             [
               "Python Task family",
-              "Task supplies inherited implementation structure only. ArchitectureTask and ImplementationTask add no fields, mapping keys, discriminators, validation rules, or wire semantics to DevelopmentTask."
+              "Task, ArchitectureTask, and ImplementationTask are canonical semantic class identities. They do not change the combined DevelopmentTask document wire shape; the two specializations add no fields, mapping keys, discriminators, or validation rules."
             ],
             [
               "TypeScript mirror",
@@ -67,7 +102,7 @@
           "items": [
             "TypeScript remains a compatibility mirror of the combined DevelopmentTask document surface rather than an independent Task-specialization authority.",
             "The TypeScript runtime does not add Task, ArchitectureTask, ImplementationTask, specialization discriminators, or specialization-only validation.",
-            "A future TypeScript specialization surface requires an explicit owner contract and versioned migration; Python class additions alone do not silently expand the TypeScript wire contract."
+            "A future TypeScript specialization surface requires an explicit owner contract and separately authorized compatibility change; Python class additions alone do not silently expand the TypeScript wire contract."
           ]
         }
       ],
@@ -129,16 +164,32 @@
       "sections": []
     },
     {
-      "title": "Migration boundary",
+      "title": "Compatibility change boundary",
       "blocks": [
         {
           "type": "bullet_list",
           "items": [
-            "No current consumer must migrate merely because the Python inheritance hierarchy now includes Task, ArchitectureTask, and ImplementationTask.",
-            "Known first-party consumers encountered during later implementation work must pin a reviewed mothership revision and receive explicit migration treatment when a compatibility surface changes.",
-            "Unknown external consumers are an accepted risk for a future versioned breaking change; exhaustive discovery is not a prerequisite for the current baseline.",
-            "Changing schema identity, schema_version, DevelopmentTask fields, mapping keys, canonical serialization of unchanged mappings, same-input renderer behavior, validators, compatibility fixtures, declarations, or package exports requires a separately reviewed migration contract.",
-            "This baseline does not authorize schema or document migration, package publication, release, Bootstrap integration, or cross-repository mutation."
+            "No current consumer must migrate merely because the Python class hierarchy includes Task, ArchitectureTask, and ImplementationTask.",
+            "Known first-party consumers pin a reviewed exact mothership revision and adapt only application boundaries when required.",
+            "Unknown external consumers continue under the current compatibility baseline; exhaustive discovery is not a prerequisite for the current contract.",
+            "Changing schema identity, schema_version, DevelopmentTask fields, mapping keys, canonical serialization of unchanged mappings, same-input renderer behavior, validators, compatibility fixtures, declarations, or package exports requires a separately reviewed compatibility contract and explicit authorization.",
+            "No Task-family schema or authoritative document migration is planned. This contract does not authorize package publication, release, Bootstrap mutation, or other cross-repository changes."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Exact-revision consumer contract",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "An exact consumer pin is a full reviewed mothership Git commit containing the canonical Python API, schema, fixtures, conformance evidence, and committed TypeScript artifacts required by that consumer.",
+            "The completion report records the exact commit after validation; the contract document does not contain a self-referential commit hash.",
+            "Consumers import canonical mothership behavior and do not copy Task classes, schemas, validators, renderers, fixtures, or compatibility logic into another authority.",
+            "Bootstrap integration remains blocked until Bootstrap separately revises its authoritative plan to remove the superseded migration prerequisite. That cross-repository mutation is outside this contract task.",
+            "An exact Git pin is a reproducibility and compatibility identity, not a package release, publication, deployment, or human-acceptance claim."
           ]
         }
       ],
@@ -151,6 +202,9 @@
           "type": "bullet_list",
           "items": [
             "`specs/json/tasks/schema/v0/schema.json`",
+            "`src/python/projectkoios/tasks/base.py`",
+            "`tests/projectkoios/tasks/base/test__Task.py`",
+            "`tests/projectkoios/tasks/specializations/test__TaskSpecializations.py`",
             "`src/python/projectkoios/tasks/docs/index.py`",
             "`src/python/projectkoios/tasks/docs/validator.py`",
             "`src/python/projectkoios/tasks/docs/renderer.py`",
@@ -162,7 +216,10 @@
             "`tests/projectkoios/tasks/docs/test__task_compatibility.py`",
             "`tests/typescript/projectkoios/tasks/docs/task_compatibility.test.ts`",
             "`package.json`",
-            "`dist/typescript/projectkoios/tasks/docs/`"
+            "`dist/typescript/projectkoios/tasks/docs/`",
+            "`specs/json/tasks/development/task-specialization/index.json`",
+            "`specs/json/architecture/projectkoios/tasks/conformance/index.json`",
+            "`tests/projectkoios/tasks/test__task_family_conformance.py`"
           ]
         }
       ],

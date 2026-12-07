@@ -12,12 +12,18 @@ from collections.abc import Mapping
 from pathlib import Path
 
 import jsonschema  # type: ignore[import-untyped]
+import projectkoios.tasks as task_api
 from projectkoios.serialization.mapping_json import (
     TypedJsonMappingDeserializer,
 )
 from projectkoios.serialization.typed_values import SerializableValue
 from projectkoios.tasks import DevelopmentTask as PublicDevelopmentTask
+from projectkoios.tasks.base import Task
 from projectkoios.tasks.docs.index import DevelopmentTask, TasksDocumentIndex
+from projectkoios.tasks.specializations import (
+    ArchitectureTask,
+    ImplementationTask,
+)
 
 
 class TestTaskCompatibility:
@@ -29,6 +35,28 @@ class TestTaskCompatibility:
     recorded baseline fingerprints without making test prose authoritative or
     granting migration, release, publication, or consumer-acceptance status.
     """
+
+    def test__package_facade__exports_canonical_task_family(
+        self,
+    ) -> None:
+        """Expose exactly the reviewed canonical Python Task-family classes.
+
+        The defining-module classes and explicit ``__all__`` inventory are the
+        independent package-facade oracle. Exact identity proves that the root
+        facade neither wraps nor duplicates domain semantics. Passing does not
+        create TypeScript specialization exports or package-release authority.
+        """
+
+        assert task_api.__all__ == [
+            "ArchitectureTask",
+            "DevelopmentTask",
+            "ImplementationTask",
+            "Task",
+        ]
+        assert task_api.Task is Task
+        assert task_api.DevelopmentTask is DevelopmentTask
+        assert task_api.ArchitectureTask is ArchitectureTask
+        assert task_api.ImplementationTask is ImplementationTask
 
     def test__development_task__preserves_combined_mapping_and_imports(
         self,
