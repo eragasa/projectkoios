@@ -159,4 +159,73 @@ describe("TasksDocumentIndex", () => {
       "dependency endpoint pairs must be unique",
     );
   });
+
+  it("rejects duplicate source identities", async () => {
+    const values = await fixture("valid-rooted-decomposition.json");
+    const sources = array(values.source_materials, "source_materials");
+    sources.push(structuredClone(mapping(sources[0], "source")));
+
+    expect(() => TasksDocumentIndex.fromDict(values)).toThrow(
+      "task source_ids must be unique",
+    );
+  });
+
+  it("rejects duplicate task identities", async () => {
+    const values = await fixture("valid-rooted-decomposition.json");
+    const tasks = array(values.tasks, "tasks");
+    mapping(tasks[2], "task").task_id = "define-contract";
+
+    expect(() => TasksDocumentIndex.fromDict(values)).toThrow(
+      "task_ids must be unique",
+    );
+  });
+
+  it("rejects unresolved decomposition endpoints", async () => {
+    const values = await fixture("valid-rooted-decomposition.json");
+    const edges = array(values.decomposition_edges, "decomposition_edges");
+    mapping(edges[0], "decomposition edge").child_task_id = "missing-reference";
+
+    expect(() => TasksDocumentIndex.fromDict(values)).toThrow(
+      "decomposition endpoints must resolve to tasks",
+    );
+  });
+
+  it("rejects unresolved dependency endpoints", async () => {
+    const values = await fixture("valid-direct-dependency.json");
+    const edges = array(values.dependency_edges, "dependency_edges");
+    mapping(edges[0], "dependency edge").dependent_task_id = "missing-reference";
+
+    expect(() => TasksDocumentIndex.fromDict(values)).toThrow(
+      "dependency endpoints must resolve to tasks",
+    );
+  });
+
+  it("rejects dependencies without an exact dependent input", async () => {
+    const values = await fixture("valid-direct-dependency.json");
+    const edges = array(values.dependency_edges, "dependency_edges");
+    mapping(edges[0], "dependency edge").dependent_input = "An undeclared input.";
+
+    expect(() => TasksDocumentIndex.fromDict(values)).toThrow(
+      "dependent_input must match task inputs",
+    );
+  });
+
+  it("rejects dependency cycles", async () => {
+    const values = await fixture("valid-direct-dependency.json");
+    const tasks = array(values.tasks, "tasks");
+    const edges = array(values.dependency_edges, "dependency_edges");
+    mapping(tasks[1], "prerequisite task").inputs = ["One implementation."];
+    mapping(tasks[2], "dependent task").outputs = ["One implementation."];
+    edges.push({
+      prerequisite_task_id: "implement-contract",
+      prerequisite_output: "One implementation.",
+      dependent_task_id: "define-contract",
+      dependent_input: "One implementation.",
+      rationale: "A prohibited reverse prerequisite.",
+    });
+
+    expect(() => TasksDocumentIndex.fromDict(values)).toThrow(
+      "dependency graph must be acyclic",
+    );
+  });
 });

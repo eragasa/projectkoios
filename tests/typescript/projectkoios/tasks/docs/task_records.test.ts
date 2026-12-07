@@ -82,4 +82,91 @@ describe("task semantic records", () => {
       "source_bindings must be unique",
     );
   });
+
+  it("rejects duplicate task statements", async () => {
+    const document = await fixture("valid-rooted-decomposition.json");
+    const tasks = array(document.tasks, "tasks");
+    const task = structuredClone(mapping(tasks[0], "task"));
+    task.acceptance = ["same", "same"];
+
+    expect(() => DevelopmentTask.fromMapping(task)).toThrow(
+      "task acceptance values must be unique",
+    );
+  });
+
+  it("rejects empty task non-goals", async () => {
+    const document = await fixture("valid-rooted-decomposition.json");
+    const tasks = array(document.tasks, "tasks");
+    const task = structuredClone(mapping(tasks[0], "task"));
+    task.non_goals = [];
+
+    expect(() => DevelopmentTask.fromMapping(task)).toThrow(
+      "task non_goals must be nonempty",
+    );
+  });
+
+  it("rejects an opaque task value identifier", async () => {
+    const document = await fixture("valid-rooted-decomposition.json");
+    const tasks = array(document.tasks, "tasks");
+    const task = structuredClone(mapping(tasks[0], "task"));
+    task.value = "value-1";
+
+    expect(() => DevelopmentTask.fromMapping(task)).toThrow(
+      "task value must be a semantic local identifier",
+    );
+  });
+
+  it("rejects an unsupported task estimate", async () => {
+    const document = await fixture("valid-rooted-decomposition.json");
+    const tasks = array(document.tasks, "tasks");
+    const task = structuredClone(mapping(tasks[0], "task"));
+    task.estimated_size = "tiny";
+
+    expect(() => DevelopmentTask.fromMapping(task)).toThrow(
+      "estimated_size is invalid",
+    );
+  });
+
+  it("rejects an unsupported source role", () => {
+    expect(
+      () => new TaskSourceMaterial({
+        sourceId: "requirements",
+        role: "reference",
+        repositoryPath: "requirements.txt",
+        sha256: "0".repeat(64),
+        byteCount: 0,
+      }),
+    ).toThrow("requirements_source");
+  });
+
+  it("rejects an empty source-binding label", () => {
+    expect(
+      () => new TaskSourceBinding({
+        sourceId: "requirements",
+        sourceLabel: "",
+      }),
+    ).toThrow("source_label");
+  });
+
+  it("rejects a reflexive decomposition edge", () => {
+    expect(
+      () => new TaskDecompositionEdge({
+        parentTaskId: "same-task",
+        childTaskId: "same-task",
+        contribution: "Self contribution.",
+      }),
+    ).toThrow("decomposition edge must not be a self-edge");
+  });
+
+  it("rejects a reflexive dependency edge", () => {
+    expect(
+      () => new TaskDependencyEdge({
+        prerequisiteTaskId: "same-task",
+        prerequisiteOutput: "One output.",
+        dependentTaskId: "same-task",
+        dependentInput: "One output.",
+        rationale: "Self dependency.",
+      }),
+    ).toThrow("dependency edge must not be a self-edge");
+  });
 });

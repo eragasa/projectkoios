@@ -584,6 +584,227 @@ class TestTasksDocumentIndex:
         with pytest.raises(ValueError, match="endpoint pairs must be unique"):
             TasksDocumentIndex.from_dict(values)
 
+    @pytest.mark.parametrize(
+        "reference_kind",
+        [
+            pytest.param("source-binding", id="source-binding"),
+            pytest.param("decomposition-endpoint", id="decomposition-endpoint"),
+            pytest.param("dependency-endpoint", id="dependency-endpoint"),
+        ],
+    )
+    def test__from_dict__rejects_unresolved_references(
+        self,
+        *,
+        task_document: TasksDocumentIndex,
+        reference_kind: str,
+    ) -> None:
+        """Reject every document-local reference that does not resolve.
+
+        Parameters
+        ----------
+        task_document
+            Representative valid Tasks document copied for one mutation.
+        reference_kind
+            Source, decomposition, or dependency reference partition.
+
+        Notes
+        -----
+        Each case changes one local identity to ``missing-reference``. The
+        relation-specific public error is the independent oracle; passing does
+        not infer any external repository or workflow relationship.
+        """
+
+        values: dict[str, SerializableValue] = copy.deepcopy(
+            dict(task_document.to_dict())
+        )
+        expected_message: str
+        if reference_kind == "source-binding":
+            tasks_value: SerializableValue = values["tasks"]
+            if type(tasks_value) is not list:
+                raise AssertionError("test task inventory must be a list")
+            task_value: SerializableValue = tasks_value[0]
+            if type(task_value) is not dict:
+                raise AssertionError("test task must be a mapping")
+            bindings_value: SerializableValue = task_value["source_bindings"]
+            if type(bindings_value) is not list:
+                raise AssertionError("test bindings must be a list")
+            binding_value: SerializableValue = bindings_value[0]
+            if type(binding_value) is not dict:
+                raise AssertionError("test binding must be a mapping")
+            binding_value["source_id"] = "missing-reference"
+            expected_message = "must resolve to source_materials"
+        elif reference_kind == "decomposition-endpoint":
+            edges_value: SerializableValue = values["decomposition_edges"]
+            if type(edges_value) is not list:
+                raise AssertionError("test edge inventory must be a list")
+            edge_value: SerializableValue = edges_value[0]
+            if type(edge_value) is not dict:
+                raise AssertionError("test edge must be a mapping")
+            edge_value["child_task_id"] = "missing-reference"
+            expected_message = "decomposition endpoints must resolve"
+        else:
+            values["dependency_edges"] = [
+                {
+                    "prerequisite_task_id": "define-contract",
+                    "prerequisite_output": "One contract.",
+                    "dependent_task_id": "missing-reference",
+                    "dependent_input": "Requirements.",
+                    "rationale": "The dependent endpoint is missing.",
+                }
+            ]
+            expected_message = "dependency endpoints must resolve"
+
+        with pytest.raises(ValueError, match=expected_message):
+            TasksDocumentIndex.from_dict(values)
+
+    @pytest.mark.parametrize(
+        "identity_kind",
+        [
+            pytest.param("source-id", id="source-id"),
+            pytest.param("task-id", id="task-id"),
+        ],
+    )
+    def test__from_dict__rejects_duplicate_document_identities(
+        self,
+        *,
+        task_document: TasksDocumentIndex,
+        identity_kind: str,
+    ) -> None:
+        """Reject duplicate source and task identities within one document.
+
+        Parameters
+        ----------
+        task_document
+            Representative valid Tasks document copied for one mutation.
+        identity_kind
+            Source or task identity inventory selected for duplication.
+
+        Notes
+        -----
+        Exact repeated IDs are the independent negative oracle. The test does
+        not prohibit repeated human-readable prose in distinct records.
+        """
+
+        values: dict[str, SerializableValue] = copy.deepcopy(
+            dict(task_document.to_dict())
+        )
+        if identity_kind == "source-id":
+            sources_value: SerializableValue = values["source_materials"]
+            if type(sources_value) is not list:
+                raise AssertionError("test source inventory must be a list")
+            sources_value.append(copy.deepcopy(sources_value[0]))
+            expected_message: str = "task source_ids must be unique"
+        else:
+            tasks_value: SerializableValue = values["tasks"]
+            if type(tasks_value) is not list:
+                raise AssertionError("test task inventory must be a list")
+            task_value: SerializableValue = tasks_value[2]
+            if type(task_value) is not dict:
+                raise AssertionError("test task must be a mapping")
+            task_value["task_id"] = "define-contract"
+            expected_message = "task_ids must be unique"
+
+        with pytest.raises(ValueError, match=expected_message):
+            TasksDocumentIndex.from_dict(values)
+
+    def test__from_dict__rejects_dependency_without_declared_input(
+        self,
+        *,
+        repository_root: Path,
+    ) -> None:
+        """Reject a dependency whose consumed input is absent downstream.
+
+        Parameters
+        ----------
+        repository_root
+            Canonical active-checkout root supplying the shared dependency
+            fixture.
+
+        Notes
+        -----
+        The maintained prerequisite output remains valid while only the
+        dependent input is changed. Rejection independently proves the second
+        half of the direct output-to-input contract.
+        """
+
+        document_path: Path = (
+            repository_root / "fixtures/tasks/valid-direct-dependency.json"
+        )
+        document: TasksDocumentIndex = TasksDocumentIndex.from_json(
+            document_path.read_bytes()
+        )
+        values: dict[str, SerializableValue] = copy.deepcopy(
+            dict(document.to_dict())
+        )
+        edges_value: SerializableValue = values["dependency_edges"]
+        if type(edges_value) is not list:
+            raise AssertionError("test dependency inventory must be a list")
+        edge_value: SerializableValue = edges_value[0]
+        if type(edge_value) is not dict:
+            raise AssertionError("test dependency must be a mapping")
+        edge_value["dependent_input"] = "An undeclared input."
+
+        with pytest.raises(ValueError, match="must match task inputs"):
+            TasksDocumentIndex.from_dict(values)
+
+    def test__from_dict__rejects_dependency_cycle(
+        self,
+        *,
+        repository_root: Path,
+    ) -> None:
+        """Reject a cyclic direct prerequisite graph.
+
+        Parameters
+        ----------
+        repository_root
+            Canonical active-checkout root supplying the shared dependency
+            fixture.
+
+        Notes
+        -----
+        The reverse edge uses already declared output and input statements so
+        acyclicity is the only violated dependency invariant. The relation
+        remains non-executable and non-temporal.
+        """
+
+        document_path: Path = (
+            repository_root / "fixtures/tasks/valid-direct-dependency.json"
+        )
+        document: TasksDocumentIndex = TasksDocumentIndex.from_json(
+            document_path.read_bytes()
+        )
+        values: dict[str, SerializableValue] = copy.deepcopy(
+            dict(document.to_dict())
+        )
+        tasks_value: SerializableValue = values["tasks"]
+        edges_value: SerializableValue = values["dependency_edges"]
+        if type(tasks_value) is not list or type(edges_value) is not list:
+            raise AssertionError("test inventories must be lists")
+        prerequisite_value: SerializableValue = tasks_value[1]
+        dependent_value: SerializableValue = tasks_value[2]
+        if (
+            type(prerequisite_value) is not dict
+            or type(dependent_value) is not dict
+        ):
+            raise AssertionError("test tasks must be mappings")
+        prerequisite_value["inputs"] = ["One implementation."]
+        dependent_value["outputs"] = ["One implementation."]
+        edges_value.append(
+            {
+                "prerequisite_task_id": "implement-contract",
+                "prerequisite_output": "One implementation.",
+                "dependent_task_id": "define-contract",
+                "dependent_input": "One implementation.",
+                "rationale": "A prohibited reverse prerequisite.",
+            }
+        )
+
+        with pytest.raises(
+            ValueError,
+            match="dependency graph must be acyclic",
+        ):
+            TasksDocumentIndex.from_dict(values)
+
     def test__TaskSourceMaterial__rejects_byte_count_above_safe_integer(
         self,
     ) -> None:

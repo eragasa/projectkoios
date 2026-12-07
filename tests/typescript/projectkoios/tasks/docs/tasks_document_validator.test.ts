@@ -136,6 +136,51 @@ describe("TasksDocumentValidator", () => {
     );
   });
 
+  it("rejects source evidence through an escaping parent link", async () => {
+    const root = await mkdtemp(path.join(tmpdir(), "projectkoios-tasks-"));
+    const checkoutRoot = path.join(root, "repository");
+    const outsideRoot = path.join(root, "outside");
+    const schemaTarget = path.join(checkoutRoot, schemaPath);
+    const sourceTarget = path.join(
+      checkoutRoot,
+      "fixtures/tasks/source-evidence/valid.json",
+    );
+    await mkdir(path.dirname(schemaTarget), { recursive: true });
+    await mkdir(path.dirname(sourceTarget), { recursive: true });
+    await mkdir(outsideRoot);
+    await writeFile(
+      schemaTarget,
+      await readFile(path.join(repositoryRoot, schemaPath)),
+    );
+    const source = await readFile(
+      path.join(repositoryRoot, "fixtures/tasks/source-evidence/valid.json"),
+      "utf8",
+    );
+    await writeFile(
+      sourceTarget,
+      source.replace(
+        "fixtures/tasks/source-evidence/requirements.txt",
+        "linked-source/requirements.txt",
+      ),
+    );
+    await writeFile(
+      path.join(outsideRoot, "requirements.txt"),
+      await readFile(
+        path.join(repositoryRoot, "fixtures/tasks/source-evidence/requirements.txt"),
+      ),
+    );
+    await symlink(outsideRoot, path.join(checkoutRoot, "linked-source"), "dir");
+    const validator = new TasksDocumentValidator({
+      repositoryRoot: checkoutRoot,
+      schemaPath,
+      sourcePath: "fixtures/tasks/source-evidence/valid.json",
+    });
+
+    await expect(validator.validate()).rejects.toThrow(
+      "task source material must remain inside the repository",
+    );
+  });
+
   it("rejects source evidence whose digest changed at equal length", async () => {
     const root = await mkdtemp(path.join(tmpdir(), "projectkoios-tasks-"));
     const schemaTarget = path.join(root, schemaPath);
