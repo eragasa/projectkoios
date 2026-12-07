@@ -60,8 +60,8 @@
       "source_id": "specialized-task-plan",
       "role": "requirements_source",
       "repository_path": "specs/json/tasks/development/task-specialization/index.json",
-      "sha256": "395ed955189e23f18675e419424f42e75b9f348e8d032c3f5b4ae1e12e08d1a8",
-      "byte_count": 37830
+      "sha256": "12988f97cbf2e5d2b377ad755994f2fe8929cdece12b24e878deeed97bc7fd70",
+      "byte_count": 30836
     },
     {
       "source_id": "serialization-contracts",

@@ -7,9 +7,9 @@
 > Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/projectkoios/tasks/index.json --write`; do not edit it independently.
 
 - Architecture ID: `projectkoios.architecture.tasks`
-- Architecture version: `0.7.0`
+- Architecture version: `0.8.0`
 - Status: **Draft**
-- Source SHA-256: `0e2b548a436cad4be27cbbc8a7d15408be11055b66b39b3c5e7c533586e1c245`
+- Source SHA-256: `5bb57ba7ebe1022336405e593c87c3d32e475aaed20f7ac735048ad62aed7e2b`
 
 ## Current responsibility
 
@@ -40,21 +40,21 @@ authoritative Tasks JSON
 
 ## Direct mothership completion
 
-The exact Bootstrap integration plan is `projectkoios.tasks.pi-agent-console-mvp#integrate-mothership-task-family` at `https://github.com/eragasa/projectkoios-bootstrap.git`, revision `34d5f54f61f9b09e973e93a6304c3bb52f8bb2fb`, authoritative path `specs/json/tasks/pi-agent-console-mvp.json`. Bootstrap owns FastAPI task-management, Pi harness, and application-adapter behavior only. It pins and consumes a reviewed mothership revision and does not copy Task semantics, schemas, validators, renderers, fixtures, or provider code.
+The Bootstrap coordination source is `projectkoios.tasks.pi-agent-console-mvp#integrate-mothership-task-family` at `https://github.com/eragasa/projectkoios-bootstrap.git`, revision `34d5f54f61f9b09e973e93a6304c3bb52f8bb2fb`, authoritative path `specs/json/tasks/pi-agent-console-mvp.json`. That pinned revision still requires migration behavior and must receive a separately authorized no-migration plan correction before integration. Bootstrap continues to own FastAPI task-management, Pi harness, and application-adapter behavior only; it pins and consumes a reviewed mothership revision and does not copy Task semantics, schemas, validators, renderers, fixtures, or provider code.
 
-The mothership implements Task, DevelopmentTask, ArchitectureTask, ImplementationTask, source and graph records, task schemas, validators, renderers, fixtures, conformance tests, and deterministic migration directly under the existing canonical Python source, test, specification, and fixture layout. No standalone `projectkoios-tasks` distribution or permanent `packages/tasks` subproject is created.
+The mothership implements Task, DevelopmentTask, ArchitectureTask, ImplementationTask, source and graph records, task schemas, validators, renderers, fixtures, and conformance tests directly under the existing canonical Python source, test, specification, and fixture layout. Authoritative Task documents remain on the existing schema and combined DevelopmentTask wire shape; no Task-family schema or document migration is planned. No standalone `projectkoios-tasks` distribution or permanent `packages/tasks` subproject is created.
 
 The generic Task record remains YAGNI-bounded to identity, objective, inputs, outputs, acceptance, and non-goals. Source provenance remains a document or specialization concern and is not part of the generic Task contract until a demonstrated use case requires it.
 
 General serialization, generic document foundations, product architecture, and the complete Task-family implementation remain mothership-owned. Services and application adapters consume the canonical `projectkoios.tasks` API without importing task semantics from Bootstrap.
 
-## Compatibility and migration
+## Compatibility and integration
 
-Current mothership Python and TypeScript Task surfaces remain compatibility authorities while generic and specialized contracts, schemas, and migrations are introduced through explicit versions. No second distribution or provider is created, so supported environments continue to obtain `projectkoios.tasks` from the mothership.
+Current mothership Python and TypeScript Task surfaces remain compatibility authorities while the generic and specialized Python classes retain the existing combined DevelopmentTask wire contract. No schema or authoritative Task-document migration is planned. No second distribution or provider is created, so supported environments continue to obtain `projectkoios.tasks` from the mothership.
 
-Known first-party consumers migrate as implementation reaches them. An exhaustive consumer inventory and owner-attestation gate are not required. Unknown external consumers are an accepted breaking-change risk addressed by versioned contracts and migration documentation.
+Known first-party consumers pin a reviewed exact mothership revision and adapt only their application boundaries when required. An exhaustive consumer inventory and owner-attestation gate are not required. Unknown external consumers continue under the current compatibility baseline unless a separately authorized future contract change is reviewed.
 
-Completion requires stable API and schema contracts, deterministic rendering and document migration, complete fixtures and conformance coverage, preserved canonical imports, and exact Bootstrap integration against a reviewed mothership revision. The planning revision does not itself change source, schemas, exports, imports, fixtures, packages, or consumers.
+Completion requires stable API and schema contracts, deterministic rendering, complete fixtures and conformance coverage, preserved canonical imports and serialization for unchanged mappings, and exact Bootstrap integration against a reviewed mothership revision. Task-family completion does not require schema or authoritative document migration.
 
 ## Navigation
 

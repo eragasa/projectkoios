@@ -19,12 +19,17 @@
   The mothership directly and permanently owns the complete `projectkoios.tasks`
   vertical slice: Task, DevelopmentTask, ArchitectureTask, ImplementationTask,
   graph records, schemas, validators, renderers, fixtures, conformance, and
-  deterministic migration. Implement it in the existing canonical source, test,
-  specification, and fixture layout; do not create another distribution or a
-  permanent Task subproject. Bootstrap consumes an exact mothership revision
-  under the
+  compatibility-preserving evolution. Implement it in the existing canonical
+  source, test, specification, and fixture layout; do not create another
+  distribution or a permanent Task subproject. Bootstrap consumes an exact
+  mothership revision under the
   [integration plan](https://github.com/eragasa/projectkoios-bootstrap/blob/34d5f54f61f9b09e973e93a6304c3bb52f8bb2fb/specs/json/tasks/pi-agent-console-mvp.json),
   task `integrate-mothership-task-family`, and owns only FastAPI task-management,
-  Pi harness, and application-adapter behavior. Current Python and TypeScript
-  surfaces remain compatibility authorities through explicit versioning. An
-  exhaustive consumer inventory is not required.
+  Pi harness, and application-adapter behavior. The linked Bootstrap revision
+  still names migration behavior and requires a separately authorized no-migration
+  plan correction before integration. Current Python and TypeScript surfaces
+  remain compatibility authorities through explicit versioning. The
+  current plan preserves the existing schema, combined DevelopmentTask wire
+  contract, and canonical serialization for unchanged mappings; no Task-family
+  schema or document migration is planned. An exhaustive
+  consumer inventory is not required.

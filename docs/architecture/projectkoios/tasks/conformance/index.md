@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.conformance`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `98f1bea3e50c0d35c7b735bdd57d16c3a2dfaeb6a7c5e20c008e4d5b1631847d`
+- Source SHA-256: `c6839f0794764ef110c637ab02a573f74236655ebc377dcc646a447a5d16f0fa`
 
 ## Scope and authority
 
@@ -81,7 +81,7 @@ No new fixture file is justified. `valid-rooted-decomposition.json`, `valid-dire
 | F-04 Validator family ownership, terminal symlink rejection, linked-parent canonical containment, and renderer output containment lacked complete explicit parity. | NO_ACTION_REQUIRED | Closed through public Python and TypeScript validator boundaries plus the Python renderer boundary. |
 | F-05 A new generic or specialization wire fixture might appear to improve parity. | NO_ACTION_REQUIRED | Rejected as contrary to the compatibility boundary: generic Task and the two zero-field specializations are Python-owned, while shared fixtures remain DevelopmentTask documents. |
 | F-06 Additional invalid fixture files might duplicate current valid documents solely to carry one mutation. | NO_ACTION_REQUIRED | Not justified. Existing fixtures plus one test-local mutation provide smaller independently reviewable evidence and preserve canonical bytes. |
-| F-07 The task plan names malformed-migration coverage before a migration contract or implementation exists. | SAFE_TO_DEFER | No current migration invariant is enforceable in this slice. Revisit when `define-deterministic-task-family-migration` supplies the reviewed migration contract; do not invent migration fixtures here. |
+| F-07 Migration conformance might appear required by the superseded completion plan. | NO_ACTION_REQUIRED | The revised task plan preserves the current schema and authoritative Task documents and removes the migration tasks. Any future migration requires a separately authorized contract and new evidence; no migration fixture belongs in this slice. |
 
 Review outcome: `NO_BLOCKING_FINDINGS`. Operator request: `NONE`. This technical outcome is bounded to the audited fixture and conformance slice and does not authorize schema migration, release, publication, Bootstrap integration, or human acceptance.
 

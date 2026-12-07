@@ -2,10 +2,10 @@
   "$schema": "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json",
   "schema_version": 1,
   "document_id": "projectkoios.tasks.development-task-specialization",
-  "document_version": "0.5.0",
+  "document_version": "0.6.0",
   "status": "Draft",
   "title": "Complete the Task family in the mothership",
-  "purpose": "Complete the canonical projectkoios.tasks vertical slice directly and permanently in the mothership under the exact Bootstrap consumer-integration plan at https://github.com/eragasa/projectkoios-bootstrap.git revision 34d5f54f61f9b09e973e93a6304c3bb52f8bb2fb, authoritative path specs/json/tasks/pi-agent-console-mvp.json, document projectkoios.tasks.pi-agent-console-mvp, task integrate-mothership-task-family, without creating a second distribution, copied semantics, or an exhaustive consumer-inventory gate.",
+  "purpose": "Complete the canonical projectkoios.tasks vertical slice directly and permanently in the mothership while preserving the current schema, combined DevelopmentTask wire contract, and canonical serialization for unchanged mappings. Coordinate Bootstrap through https://github.com/eragasa/projectkoios-bootstrap.git revision 34d5f54f61f9b09e973e93a6304c3bb52f8bb2fb, authoritative path specs/json/tasks/pi-agent-console-mvp.json, document projectkoios.tasks.pi-agent-console-mvp, task integrate-mothership-task-family, while requiring a separately authorized no-migration correction to that Bootstrap plan before integration. Do not create a second distribution, copied semantics, a Task-family schema or document migration, or an exhaustive consumer-inventory gate.",
   "source_materials": [
     {
       "source_id": "task-document-schema",
@@ -18,8 +18,8 @@
       "source_id": "task-architecture",
       "role": "requirements_source",
       "repository_path": "specs/json/architecture/projectkoios/tasks/index.json",
-      "sha256": "0e2b548a436cad4be27cbbc8a7d15408be11055b66b39b3c5e7c533586e1c245",
-      "byte_count": 7880
+      "sha256": "5bb57ba7ebe1022336405e593c87c3d32e475aaed20f7ac735048ad62aed7e2b",
+      "byte_count": 8298
     },
     {
       "source_id": "task-semantics",
@@ -71,7 +71,7 @@
       "objective": "Complete the generic and specialized Task-family vertical slice directly in the mothership while preserving versioned compatibility and integrating Bootstrap only as an exact API consumer.",
       "inputs": [
         "Current mothership Tasks models, schemas, validators, renderers, fixtures, Python and TypeScript compatibility surfaces, and generated documents.",
-        "Bootstrap integration: repository https://github.com/eragasa/projectkoios-bootstrap.git, revision 34d5f54f61f9b09e973e93a6304c3bb52f8bb2fb, path specs/json/tasks/pi-agent-console-mvp.json, document_id projectkoios.tasks.pi-agent-console-mvp, task_id integrate-mothership-task-family."
+        "Bootstrap coordination source: repository https://github.com/eragasa/projectkoios-bootstrap.git, revision 34d5f54f61f9b09e973e93a6304c3bb52f8bb2fb, path specs/json/tasks/pi-agent-console-mvp.json, document_id projectkoios.tasks.pi-agent-console-mvp, task_id integrate-mothership-task-family; that revision requires a separately authorized no-migration plan correction before integration."
       ],
       "outputs": [
         "Reviewed direct mothership Task-family completion and integration plan."
@@ -80,22 +80,24 @@
         "Define a YAGNI-bounded generic Task contract from current DevelopmentTask evidence.",
         "Implement Task, DevelopmentTask, ArchitectureTask, and ImplementationTask directly under the existing `projectkoios.tasks` source and test layout.",
         "Keep provenance out of generic Task until a demonstrated use case requires it; retain it only where document or specialized compatibility requires it.",
-        "Establish fixtures, conformance, graph invariants, deterministic rendering, and schema/document migration.",
-        "Version current Python and TypeScript compatibility changes and document migrations for known and unknown consumers.",
-        "Integrate Bootstrap through application adapters that pin and consume an exact mothership revision without copying task semantics."
+        "Establish fixtures, conformance, graph invariants, deterministic rendering, and exact compatibility evidence without changing the current schema or combined DevelopmentTask wire shape.",
+        "Keep current Python and TypeScript compatibility surfaces and canonical serialization for unchanged mappings as the continuing contract.",
+        "Integrate Bootstrap through application adapters only after its authoritative plan is separately aligned to the no-migration compatibility contract."
       ],
       "acceptance": [
         "The mothership is the sole implementation and distribution owner for `projectkoios.tasks`.",
         "No standalone Task distribution, permanent Task subproject, or Bootstrap Task implementation exists.",
         "Generic Task remains independent of provenance, development phases, FastAPI, Pi, Git, browser, apartment, and application-runtime concerns.",
-        "All four Task classes, schemas, validation, rendering, fixtures, conformance, and migration live in canonical mothership locations.",
-        "Unknown external consumers do not block implementation and follow versioned migration documentation.",
-        "Bootstrap imports the exact mothership API through application adapters and owns no copied semantics."
+        "All four Task classes, validation, rendering, fixtures, and conformance live in canonical mothership locations while authoritative Task documents retain the existing schema and combined DevelopmentTask wire shape.",
+        "Current consumers retain the combined DevelopmentTask compatibility contract and require no Task-family schema or document migration.",
+        "The Bootstrap authoritative integration plan is separately revised to remove its migration prerequisite before integration begins.",
+        "After that correction, Bootstrap imports the exact mothership API through application adapters and owns no copied semantics."
       ],
       "non_goals": [
         "Create a second package or provider.",
         "Build an exhaustive consumer inventory or owner-attestation registry.",
         "Move general serialization or generic document foundations out of the mothership.",
+        "Migrate the current Task schema or authoritative Task documents.",
         "Add unrelated runtime, scheduling, authorization, or mutable task-state behavior."
       ],
       "value": "task-family-mothership-ownership",
@@ -208,7 +210,7 @@
       ],
       "acceptance": [
         "All four classes are imported from canonical mothership `projectkoios.tasks` paths.",
-        "Current DevelopmentTask authoritative JSON continues to reconstruct and render before explicit migration.",
+        "Current DevelopmentTask authoritative JSON continues to reconstruct and render unchanged.",
         "No class imports Bootstrap or application-runtime code.",
         "Inheritance reflects is-a semantics and does not duplicate generic validation."
       ],
@@ -245,30 +247,30 @@
     },
     {
       "task_id": "preserve-current-task-family-compatibility",
-      "title": "Preserve and version current Task compatibility",
-      "objective": "Keep current Python and TypeScript surfaces supported while direct mothership implementation and explicit schema versions are introduced.",
+      "title": "Preserve current Task-family compatibility",
+      "objective": "Keep the current Python and TypeScript DevelopmentTask surfaces, schema, combined document wire shape, and canonical serialization for unchanged mappings as the continuing contract while the Python Task class family adds canonical semantic class identities without changing that wire shape.",
       "inputs": [
         "Current mothership Python and TypeScript Task surfaces and known first-party compatibility evidence."
       ],
       "outputs": [
-        "Reviewed versioned compatibility plan for current Python and TypeScript Task surfaces."
+        "Reviewed current compatibility baseline for Python and TypeScript Task surfaces."
       ],
       "changes": [
-        "Freeze current combined DevelopmentTask behavior as the migration baseline.",
-        "Preserve schemas, validators, renderers, fixtures, declarations, exports, and canonical wire bytes until an explicit versioned migration.",
+        "Freeze current combined DevelopmentTask behavior as the continuing compatibility baseline.",
+        "Preserve schemas, validators, renderers, fixtures, declarations, exports, the combined document wire shape, and canonical serialization for unchanged mappings.",
         "Prohibit independent TypeScript specialization semantics while maintaining current mirror behavior.",
-        "Publish migration documentation for unknown external consumers without requiring exhaustive discovery."
+        "Document that the Python inheritance additions require no schema, authoritative document, or consumer data migration."
       ],
       "acceptance": [
-        "Current authoritative JSON validates and renders identically before explicit migration.",
-        "Compatibility changes are versioned and documented.",
-        "Known first-party consumers encountered during implementation receive migration treatment.",
-        "Unknown external consumers are an accepted versioned breaking-change risk."
+        "Unchanged authoritative mappings validate, serialize, and render identically.",
+        "Current Python and TypeScript compatibility boundaries are explicit and tested.",
+        "No current consumer must migrate merely because the Python class hierarchy includes Task, ArchitectureTask, and ImplementationTask.",
+        "Any future compatibility change requires a separately authorized reviewed contract."
       ],
       "non_goals": [
         "Build a consumer registry.",
-        "Preserve every historical behavior indefinitely.",
-        "Change canonical bytes without a migration contract.",
+        "Change the current Task schema or authoritative documents.",
+        "Add independent TypeScript Task specializations.",
         "Create a second provider."
       ],
       "value": "task-family-compatibility",
@@ -302,22 +304,22 @@
       "objective": "Prove generic and specialized record semantics, graphs, rendering, validation, and compatibility with language-neutral fixtures and mapped tests.",
       "inputs": [
         "Reviewed complete mothership Task-family implementation candidate under canonical projectkoios.tasks imports.",
-        "Reviewed versioned compatibility plan for current Python and TypeScript Task surfaces."
+        "Reviewed current compatibility baseline for Python and TypeScript Task surfaces."
       ],
       "outputs": [
         "Reviewed Task-family fixture, conformance, rendering, and graph evidence."
       ],
       "changes": [
-        "Add fixtures for generic and specialized records, mappings, graph relations, and validation failures.",
+        "Audit existing fixtures and tests before adding any new conformance evidence.",
         "Verify canonical mappings, schema outcomes, graph invariants, deterministic rendering, and current wire compatibility.",
-        "Cover duplicate identities, unresolved references, cycles, malformed migrations, stale source evidence, and unsupported specialization shapes.",
+        "Cover duplicate identities, unresolved references, cycles, stale source evidence, and unsupported specialization shapes.",
         "Keep fixtures canonical and shared where Python and TypeScript behavior overlaps."
       ],
       "acceptance": [
         "Fixtures prove behavior rather than only type shape.",
-        "Negative cases cover every enforced invariant.",
+        "Negative cases cover every currently enforced invariant.",
         "Rendering and mapping outputs are deterministic.",
-        "Conformance gaps block schema or document migration."
+        "Conformance gaps block Bootstrap integration and any future compatibility change."
       ],
       "non_goals": [
         "Treat passing fixtures as release authorization.",
@@ -346,148 +348,33 @@
       ]
     },
     {
-      "task_id": "define-deterministic-task-family-migration",
-      "title": "Define deterministic Task-family schema and document migration",
-      "objective": "Define versioned deterministic migration from current combined DevelopmentTask documents to the complete direct mothership Task family.",
+      "task_id": "version-task-family-contract",
+      "title": "Confirm the Task-family contract and compatibility boundary",
+      "objective": "Declare the reviewed canonical mothership Python API, existing schema identity, and Python/TypeScript compatibility boundary without changing the combined DevelopmentTask wire shape or requiring migration.",
       "inputs": [
-        "Reviewed YAGNI-bounded generic Task contract and deterministic mapping from current DevelopmentTask evidence.",
         "Reviewed complete mothership Task-family implementation candidate under canonical projectkoios.tasks imports.",
-        "Reviewed versioned compatibility plan for current Python and TypeScript Task surfaces.",
+        "Reviewed current compatibility baseline for Python and TypeScript Task surfaces.",
         "Reviewed Task-family fixture, conformance, rendering, and graph evidence."
       ],
       "outputs": [
-        "Reviewed deterministic Task-family schema and document migration contract."
+        "Reviewed Task-family API, schema, compatibility, and exact-revision consumer contract."
       ],
       "changes": [
-        "Define field ownership and conversion between generic and specialized records.",
-        "Preserve authoritative JSON identity, source order, exact evidence, graph meaning, and generated-output derivation.",
-        "Define schema versions, idempotence, failure behavior, and rollback boundaries.",
-        "Keep generated Markdown derived and never reconstruct authoritative JSON from it."
+        "Declare the supported canonical Python imports and existing schema identity.",
+        "Retain the TypeScript DevelopmentTask compatibility mirror without adding independent specialization semantics.",
+        "Document exact-Git consumer pinning against the current schema, combined document wire shape, and canonical serialization contract.",
+        "Require a separate reviewed authorization for any future schema, document, or compatibility change."
       ],
       "acceptance": [
-        "Equivalent inputs produce deterministic outputs.",
-        "Repeated migration behavior is explicit.",
-        "Current compatibility fields are preserved or intentionally versioned.",
-        "No parallel canonical model remains after migration."
-      ],
-      "non_goals": [
-        "Execute every document migration in the contract task.",
-        "Discard source evidence.",
-        "Create migration state outside reviewed artifacts."
-      ],
-      "value": "task-family-deterministic-migration",
-      "estimated_size": "large",
-      "source_bindings": [
-        {
-          "source_id": "task-document-schema",
-          "source_label": "Current closed Tasks document contract"
-        },
-        {
-          "source_id": "task-architecture",
-          "source_label": "Direct mothership Task-family ownership and completion architecture"
-        },
-        {
-          "source_id": "task-semantics",
-          "source_label": "Current combined DevelopmentTask and graph semantics"
-        },
-        {
-          "source_id": "task-validator",
-          "source_label": "Current configured validation and source-evidence boundary"
-        },
-        {
-          "source_id": "python-code-policy",
-          "source_label": "Python ownership, inheritance, helper, and canonical replacement rules"
-        },
-        {
-          "source_id": "python-testing-policy",
-          "source_label": "Mapped test and reviewable evidence rules"
-        }
-      ]
-    },
-    {
-      "task_id": "migrate-current-task-documents",
-      "title": "Migrate current authoritative Task documents",
-      "objective": "Apply the reviewed schema and source migration to current mothership Task JSON and regenerate all derived documentation deterministically.",
-      "inputs": [
-        "Reviewed complete mothership Task-family implementation candidate under canonical projectkoios.tasks imports.",
-        "Reviewed Task-family fixture, conformance, rendering, and graph evidence.",
-        "Reviewed deterministic Task-family schema and document migration contract."
-      ],
-      "outputs": [
-        "Reviewed migrated authoritative Task documents and deterministic generated output."
-      ],
-      "changes": [
-        "Migrate authoritative JSON in place under the reviewed schema version.",
-        "Preserve source evidence, task identities, graph semantics, and source order.",
-        "Regenerate Markdown from authoritative JSON and refresh exact dependent hashes and provenance.",
-        "Run schema, semantic, rendering, and topology checks across the full document family."
-      ],
-      "acceptance": [
-        "Every maintained Task JSON validates under the intended schema version.",
-        "Generated Markdown is current and deterministic.",
-        "No authoritative data is reconstructed from Markdown.",
-        "Dependent source hashes and byte counts are exact."
-      ],
-      "non_goals": [
-        "Create numbered prototype copies before a durability boundary.",
-        "Change task meaning solely to simplify migration.",
-        "Treat generated output as authority."
-      ],
-      "value": "task-family-document-migration",
-      "estimated_size": "large",
-      "source_bindings": [
-        {
-          "source_id": "task-document-schema",
-          "source_label": "Current closed Tasks document contract"
-        },
-        {
-          "source_id": "task-architecture",
-          "source_label": "Direct mothership Task-family ownership and completion architecture"
-        },
-        {
-          "source_id": "task-semantics",
-          "source_label": "Current combined DevelopmentTask and graph semantics"
-        },
-        {
-          "source_id": "task-validator",
-          "source_label": "Current configured validation and source-evidence boundary"
-        },
-        {
-          "source_id": "python-code-policy",
-          "source_label": "Python ownership, inheritance, helper, and canonical replacement rules"
-        },
-        {
-          "source_id": "python-testing-policy",
-          "source_label": "Mapped test and reviewable evidence rules"
-        }
-      ]
-    },
-    {
-      "task_id": "version-task-family-contract",
-      "title": "Version the Task-family contract and compatibility migration",
-      "objective": "Publish one reviewed mothership API and schema version with explicit Python, TypeScript, document, and consumer migration guidance.",
-      "inputs": [
-        "Reviewed complete mothership Task-family implementation candidate under canonical projectkoios.tasks imports.",
-        "Reviewed deterministic Task-family schema and document migration contract.",
-        "Reviewed migrated authoritative Task documents and deterministic generated output."
-      ],
-      "outputs": [
-        "Reviewed versioned Task-family API, schema, compatibility, and migration release contract."
-      ],
-      "changes": [
-        "Declare the supported canonical Python imports and schema identity.",
-        "Version TypeScript compatibility changes without adding independent specialization semantics.",
-        "Document migration from current combined documents and known first-party pins.",
-        "Describe breaking changes for unknown external consumers without blocking implementation."
-      ],
-      "acceptance": [
-        "One canonical mothership API and schema version are explicit.",
+        "One canonical mothership Python API and existing schema identity are explicit.",
         "Python and TypeScript compatibility boundaries are documented.",
-        "Migration guidance covers authoritative documents and package pins.",
+        "Authoritative Task documents retain the existing schema and combined DevelopmentTask wire shape, and unchanged mappings retain canonical bytes.",
+        "Bootstrap can pin the reviewed mothership revision without a Task-family data migration after its authoritative integration plan is separately corrected.",
         "No duplicate provider or copied authority is introduced."
       ],
       "non_goals": [
-        "Guarantee undiscovered consumer compatibility.",
+        "Migrate the Task schema or authoritative Task documents.",
+        "Guarantee undiscovered consumer compatibility after a future breaking change.",
         "Publish another distribution.",
         "Move application adapters into the Task domain."
       ],
@@ -519,26 +406,30 @@
     {
       "task_id": "integrate-bootstrap-task-family",
       "title": "Integrate Bootstrap with the mothership Task family",
-      "objective": "Use the exact published Bootstrap integration task to pin and consume the reviewed mothership Task API through application adapters only.",
+      "objective": "After a separately authorized no-migration correction to the Bootstrap integration plan, pin and consume the reviewed current mothership Task API and compatibility contract through application adapters only.",
       "inputs": [
         "Reviewed complete mothership Task-family implementation candidate under canonical projectkoios.tasks imports.",
         "Reviewed Task-family fixture, conformance, rendering, and graph evidence.",
-        "Reviewed versioned Task-family API, schema, compatibility, and migration release contract.",
-        "Bootstrap integration: repository https://github.com/eragasa/projectkoios-bootstrap.git, revision 34d5f54f61f9b09e973e93a6304c3bb52f8bb2fb, path specs/json/tasks/pi-agent-console-mvp.json, document_id projectkoios.tasks.pi-agent-console-mvp, task_id integrate-mothership-task-family."
+        "Reviewed Task-family API, schema, compatibility, and exact-revision consumer contract.",
+        "Bootstrap coordination source requiring correction before execution: repository https://github.com/eragasa/projectkoios-bootstrap.git, revision 34d5f54f61f9b09e973e93a6304c3bb52f8bb2fb, path specs/json/tasks/pi-agent-console-mvp.json, document_id projectkoios.tasks.pi-agent-console-mvp, task_id integrate-mothership-task-family."
       ],
       "outputs": [
         "Reviewed Bootstrap application integration against an exact mothership Task-family revision."
       ],
       "changes": [
-        "Pin an exact reviewed mothership revision in Bootstrap.",
+        "Require a separately reviewed Bootstrap plan revision that removes the migration prerequisite and preserves Bootstrap as an application-only consumer.",
+        "Pin an exact reviewed mothership revision in Bootstrap after that plan correction.",
         "Adapt FastAPI task-management, Pi harness, and control-console behavior to canonical mothership Task contracts.",
+        "Preserve the current schema and combined DevelopmentTask wire contract; Bootstrap performs no Task-family data migration.",
         "Remove copied Task semantics, schemas, validators, renderers, fixtures, or provider code if any remain.",
         "Run Bootstrap application, package, and exact-Git integration checks."
       ],
       "acceptance": [
+        "Bootstrap authoritative planning no longer requires Task-family schema, document, or migration behavior.",
         "Bootstrap imports canonical `projectkoios.tasks` semantics from the exact mothership revision.",
         "Bootstrap owns application adapters, not Task-domain semantics.",
         "No copied Task schema or implementation becomes independent authority.",
+        "No Task-family schema or authoritative document migration is required for integration.",
         "Applicable integration checks pass at exact revisions."
       ],
       "non_goals": [
@@ -591,18 +482,8 @@
     },
     {
       "parent_task_id": "coordinate-mothership-task-family-completion",
-      "child_task_id": "define-deterministic-task-family-migration",
-      "contribution": "Defines deterministic schema and document migration."
-    },
-    {
-      "parent_task_id": "coordinate-mothership-task-family-completion",
-      "child_task_id": "migrate-current-task-documents",
-      "contribution": "Applies migration to authoritative Task documents."
-    },
-    {
-      "parent_task_id": "coordinate-mothership-task-family-completion",
       "child_task_id": "version-task-family-contract",
-      "contribution": "Publishes the canonical versioned compatibility contract."
+      "contribution": "Confirms the canonical API and unchanged compatibility boundary."
     },
     {
       "parent_task_id": "coordinate-mothership-task-family-completion",
@@ -627,80 +508,31 @@
     },
     {
       "prerequisite_task_id": "preserve-current-task-family-compatibility",
-      "prerequisite_output": "Reviewed versioned compatibility plan for current Python and TypeScript Task surfaces.",
+      "prerequisite_output": "Reviewed current compatibility baseline for Python and TypeScript Task surfaces.",
       "dependent_task_id": "establish-task-family-fixture-parity",
-      "dependent_input": "Reviewed versioned compatibility plan for current Python and TypeScript Task surfaces.",
-      "rationale": "Fixtures preserve current versioned compatibility obligations."
-    },
-    {
-      "prerequisite_task_id": "define-generic-task-contract",
-      "prerequisite_output": "Reviewed YAGNI-bounded generic Task contract and deterministic mapping from current DevelopmentTask evidence.",
-      "dependent_task_id": "define-deterministic-task-family-migration",
-      "dependent_input": "Reviewed YAGNI-bounded generic Task contract and deterministic mapping from current DevelopmentTask evidence.",
-      "rationale": "Migration derives common fields from the reviewed generic contract."
+      "dependent_input": "Reviewed current compatibility baseline for Python and TypeScript Task surfaces.",
+      "rationale": "Fixtures preserve the current compatibility obligations."
     },
     {
       "prerequisite_task_id": "implement-complete-mothership-task-family",
       "prerequisite_output": "Reviewed complete mothership Task-family implementation candidate under canonical projectkoios.tasks imports.",
-      "dependent_task_id": "define-deterministic-task-family-migration",
+      "dependent_task_id": "version-task-family-contract",
       "dependent_input": "Reviewed complete mothership Task-family implementation candidate under canonical projectkoios.tasks imports.",
-      "rationale": "Migration targets the implemented canonical classes."
+      "rationale": "The contract declaration describes the implemented canonical API."
     },
     {
       "prerequisite_task_id": "preserve-current-task-family-compatibility",
-      "prerequisite_output": "Reviewed versioned compatibility plan for current Python and TypeScript Task surfaces.",
-      "dependent_task_id": "define-deterministic-task-family-migration",
-      "dependent_input": "Reviewed versioned compatibility plan for current Python and TypeScript Task surfaces.",
-      "rationale": "Migration must account for current compatibility surfaces."
+      "prerequisite_output": "Reviewed current compatibility baseline for Python and TypeScript Task surfaces.",
+      "dependent_task_id": "version-task-family-contract",
+      "dependent_input": "Reviewed current compatibility baseline for Python and TypeScript Task surfaces.",
+      "rationale": "The contract declaration preserves the current compatibility baseline."
     },
     {
       "prerequisite_task_id": "establish-task-family-fixture-parity",
       "prerequisite_output": "Reviewed Task-family fixture, conformance, rendering, and graph evidence.",
-      "dependent_task_id": "define-deterministic-task-family-migration",
+      "dependent_task_id": "version-task-family-contract",
       "dependent_input": "Reviewed Task-family fixture, conformance, rendering, and graph evidence.",
-      "rationale": "Migration behavior is constrained by conformance evidence."
-    },
-    {
-      "prerequisite_task_id": "implement-complete-mothership-task-family",
-      "prerequisite_output": "Reviewed complete mothership Task-family implementation candidate under canonical projectkoios.tasks imports.",
-      "dependent_task_id": "migrate-current-task-documents",
-      "dependent_input": "Reviewed complete mothership Task-family implementation candidate under canonical projectkoios.tasks imports.",
-      "rationale": "Documents migrate only after the canonical implementation exists."
-    },
-    {
-      "prerequisite_task_id": "establish-task-family-fixture-parity",
-      "prerequisite_output": "Reviewed Task-family fixture, conformance, rendering, and graph evidence.",
-      "dependent_task_id": "migrate-current-task-documents",
-      "dependent_input": "Reviewed Task-family fixture, conformance, rendering, and graph evidence.",
-      "rationale": "Document migration is checked by shared conformance fixtures."
-    },
-    {
-      "prerequisite_task_id": "define-deterministic-task-family-migration",
-      "prerequisite_output": "Reviewed deterministic Task-family schema and document migration contract.",
-      "dependent_task_id": "migrate-current-task-documents",
-      "dependent_input": "Reviewed deterministic Task-family schema and document migration contract.",
-      "rationale": "Authoritative JSON follows the reviewed deterministic migration."
-    },
-    {
-      "prerequisite_task_id": "implement-complete-mothership-task-family",
-      "prerequisite_output": "Reviewed complete mothership Task-family implementation candidate under canonical projectkoios.tasks imports.",
-      "dependent_task_id": "version-task-family-contract",
-      "dependent_input": "Reviewed complete mothership Task-family implementation candidate under canonical projectkoios.tasks imports.",
-      "rationale": "The versioned contract describes the implemented canonical API."
-    },
-    {
-      "prerequisite_task_id": "define-deterministic-task-family-migration",
-      "prerequisite_output": "Reviewed deterministic Task-family schema and document migration contract.",
-      "dependent_task_id": "version-task-family-contract",
-      "dependent_input": "Reviewed deterministic Task-family schema and document migration contract.",
-      "rationale": "Version guidance includes the deterministic migration contract."
-    },
-    {
-      "prerequisite_task_id": "migrate-current-task-documents",
-      "prerequisite_output": "Reviewed migrated authoritative Task documents and deterministic generated output.",
-      "dependent_task_id": "version-task-family-contract",
-      "dependent_input": "Reviewed migrated authoritative Task documents and deterministic generated output.",
-      "rationale": "The release contract includes validated migrated documents."
+      "rationale": "The contract declaration is bounded by reviewed conformance evidence."
     },
     {
       "prerequisite_task_id": "implement-complete-mothership-task-family",
@@ -718,10 +550,10 @@
     },
     {
       "prerequisite_task_id": "version-task-family-contract",
-      "prerequisite_output": "Reviewed versioned Task-family API, schema, compatibility, and migration release contract.",
+      "prerequisite_output": "Reviewed Task-family API, schema, compatibility, and exact-revision consumer contract.",
       "dependent_task_id": "integrate-bootstrap-task-family",
-      "dependent_input": "Reviewed versioned Task-family API, schema, compatibility, and migration release contract.",
-      "rationale": "Bootstrap pins the reviewed API and schema version."
+      "dependent_input": "Reviewed Task-family API, schema, compatibility, and exact-revision consumer contract.",
+      "rationale": "Bootstrap pins the reviewed current API, schema, and compatibility contract."
     }
   ]
 }

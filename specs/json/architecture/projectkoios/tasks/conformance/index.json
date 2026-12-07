@@ -266,9 +266,9 @@
               "Not justified. Existing fixtures plus one test-local mutation provide smaller independently reviewable evidence and preserve canonical bytes."
             ],
             [
-              "F-07 The task plan names malformed-migration coverage before a migration contract or implementation exists.",
-              "SAFE_TO_DEFER",
-              "No current migration invariant is enforceable in this slice. Revisit when `define-deterministic-task-family-migration` supplies the reviewed migration contract; do not invent migration fixtures here."
+              "F-07 Migration conformance might appear required by the superseded completion plan.",
+              "NO_ACTION_REQUIRED",
+              "The revised task plan preserves the current schema and authoritative Task documents and removes the migration tasks. Any future migration requires a separately authorized contract and new evidence; no migration fixture belongs in this slice."
             ]
           ]
         },
