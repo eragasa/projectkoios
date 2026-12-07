@@ -1,0 +1,22 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.link-roots.schematics",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Named document links — schematics",
+  "sections": [
+    {
+      "title": "From named destination to a portable link",
+      "blocks": [
+        {
+          "type": "diagram",
+          "notation": "mermaid",
+          "source": "flowchart LR\n    Config[Document-family configuration] --> Roots[DocumentLinkRoots]\n    Authored[Document Markdown] --> Renderer[Architecture, Policy, or Tasks renderer]\n    Roots --> Renderer\n    Renderer --> Validate[Check named destination and containment]\n    Validate --> Out[Markdown with relative file link]"
+        },
+        {"type": "paragraph", "text": "See the [module index](../index.md) and [implementation](../implementation/index.md)."}
+      ],
+      "sections": []
+    }
+  ]
+}

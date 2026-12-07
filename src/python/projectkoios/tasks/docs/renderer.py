@@ -126,7 +126,11 @@ class TasksDocumentRenderer:
         source_sha256: str = hashlib.sha256(
             validated.source_bytes
         ).hexdigest()
-        semantic_markdown: str = document.to_md().removesuffix("\n")
+        semantic_markdown = validated.context.link_roots.rewrite(
+            markdown=document.to_md(),
+            repository_root=self._repository_root,
+            output_path=output_path,
+        ).removesuffix("\n")
         title: str
         body: str
         title, separator, body = semantic_markdown.partition("\n\n")

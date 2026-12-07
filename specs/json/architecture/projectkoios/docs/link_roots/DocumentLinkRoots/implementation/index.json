@@ -1,0 +1,25 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.link-roots.document-link-roots.implementation",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "DocumentLinkRoots — implementation",
+  "sections": [
+    {
+      "title": "Input limits and literal text",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use lowercase names and slash-separated path segments containing ASCII letters, digits, dots, underscores, or hyphens. Empty, dot, and parent segments are invalid. A symlink that leaves the configured directory is rejected."
+        },
+        {
+          "type": "paragraph",
+          "text": "The prose pass recognizes only the supported inline link form. It does not parse general Markdown. It leaves inline code, fenced blocks, and comments intact."
+        },
+        {"type": "paragraph", "text": "See the [class index](../index.md) and [schematics](../schematics/index.md)."}
+      ],
+      "sections": []
+    }
+  ]
+}

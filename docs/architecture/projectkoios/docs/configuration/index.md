@@ -9,11 +9,11 @@
 - Architecture ID: `projectkoios.architecture.docs.configuration`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `8eee0dbf92da46651863970895157df17b7adaa27f21c2b82d61d91da9d67b38`
+- Source SHA-256: `ef85c070e0e15277142ede6eb1e94b4cc6e56ab8afdbdbed19412f25656a22e2`
 
 ## Current responsibility
 
-The module owns the closed Architecture, Policy, and Tasks family inventory and repository-relative routing from authoritative JSON sources to generated Markdown outputs. It derives deterministic source discovery, output mirroring, pinned schemas, and canonical rendering commands from validated configuration.
+The module owns the closed Architecture, Policy, and Tasks family inventory and repository-relative routing from authoritative JSON sources to generated Markdown outputs. It derives deterministic source discovery, output mirroring, pinned schemas, and rendering commands from validated configuration. Optional named link roots are shared by the configured families.
 
 ## Public symbols
 
@@ -32,6 +32,7 @@ The module owns the closed Architecture, Policy, and Tasks family inventory and 
 - [`DocumentRenderingContext`](DocumentRenderingContext/index.md)
 - [`DocumentFamily`](DocumentFamily/index.md)
 - [`DocumentFamilyConfiguration`](DocumentFamilyConfiguration/index.md)
+- [Named link roots](../link_roots/index.md)
 - [Parent package](../index.md)
 
 ## Source mapping

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.link-roots.implementation",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Named document links — implementation",
+  "sections": [
+    {
+      "title": "Who resolves the links",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The family configuration supplies the same named roots to all three renderers. Each renderer passes the document's semantic Markdown and generated output path to [DocumentLinkRoots](../DocumentLinkRoots/index.md) before writing the generated header. With no named links, existing renders do not change."
+        },
+        {
+          "type": "paragraph",
+          "text": "See the [module index](../index.md) and [schematics](../schematics/index.md)."
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

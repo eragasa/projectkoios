@@ -39,15 +39,15 @@
       "source_id": "schema-catalog",
       "role": "requirements_source",
       "repository_path": "schemas/catalog.json",
-      "sha256": "d79c5e7b8bd715a38fe850cab04dd99c39caead7574e22603d73cde2ac8c0cac",
+      "sha256": "a9fa73bd07295113a9543575d46e3689f8465370c0f5138bad1a2ff71899b16f",
       "byte_count": 2171
     },
     {
       "source_id": "document-family-configuration",
       "role": "requirements_source",
       "repository_path": "specs/json/document-families/configuration.json",
-      "sha256": "a1d5e266dacd267ff26cb641635c32cf2c6f30f9399bd6fd54d317b5e2454055",
-      "byte_count": 796
+      "sha256": "6d0954d39dd9b2b6628d6da1cf4ba0592849c0c92bdebef923509d3a224e116f",
+      "byte_count": 863
     },
     {
       "source_id": "policy-family-root",

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.link-roots.document-link-roots.schematics",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "DocumentLinkRoots — schematics",
+  "sections": [
+    {
+      "title": "Resolve one destination",
+      "blocks": [
+        {
+          "type": "diagram",
+          "notation": "mermaid",
+          "source": "flowchart LR\n    Named[Named target] --> Root[Find configured directory]\n    Root --> Check[Check path and file containment]\n    Check --> Output[Relative link with original fragment]\n    Check --> Fail[Reject invalid or missing file]"
+        },
+        {"type": "paragraph", "text": "See the [class index](../index.md) and [implementation](../implementation/index.md)."}
+      ],
+      "sections": []
+    }
+  ]
+}

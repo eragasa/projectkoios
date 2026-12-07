@@ -161,7 +161,11 @@ class PolicyDocumentRenderer:
             Semantic Markdown does not contain a separated title block.
         """
 
-        semantic_text = semantic_markdown.removesuffix("\n")
+        semantic_text = context.link_roots.rewrite(
+            markdown=semantic_markdown,
+            repository_root=self._repository_root,
+            output_path=context.output_path,
+        ).removesuffix("\n")
         title, separator, body = semantic_text.partition("\n\n")
         if not separator:
             raise ValueError("policy semantic Markdown requires a title body")
