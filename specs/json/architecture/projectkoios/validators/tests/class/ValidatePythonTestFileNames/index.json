@@ -1,0 +1,34 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.validators.tests.class.validate-python-test-file-names",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class ValidatePythonTestFileNames",
+  "sections": [
+    {
+      "title": "Current contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ValidatePythonTestFileNames is a stateless DataObjectActionizer over an explicit immutable path inventory. Each regular non-symlink UTF-8 Python file is parsed with the standard AST. The validator checks the class-owned and artifact-owned filename forms, exact sole Test owner class implied by the filename, absence of module-level collected test functions, and deterministic sorted diagnostics."
+        },
+        {
+          "type": "paragraph",
+          "text": "The validator does not discover an entire repository, rename files, inspect source-package mirroring, validate test method semantics, or migrate legacy tests. Callers select the files whose naming contract is being admitted or changed."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Evidence",
+      "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/validators/tests/test__ValidatePythonTestFileNames.py` covers all three class-owned filename lengths, artifact ownership, owner mismatch, and prohibited module-level test functions."]}],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Tests package](../../index.md)"]}],
+      "sections": []
+    }
+  ]
+}

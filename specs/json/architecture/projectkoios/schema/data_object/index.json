@@ -1,0 +1,67 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.schema.data-object",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.schema.data_object",
+  "sections": [
+    {
+      "title": "Public contract map",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": ["Symbol", "Responsibility"],
+          "rows": [
+            ["`DataObjectSchemaGenerationRequest`", "Exact root model, canonical schema identity, semantic contract version, title, and optional description."],
+            ["`DataObjectSchemaGenerationResult`", "Immutable request and canonical generated UTF-8 schema bytes."],
+            ["`DataObjectSchemaGenerator`", "Stateless actionizer that reflects only the supported dataclass and annotation contract."],
+            ["`JSON_SCHEMA_CONSTRAINTS`", "Public dataclass field-metadata key for field-level JSON Schema constraints."],
+            ["`JSON_SCHEMA_ITEM_CONSTRAINTS`", "Public dataclass field-metadata key for homogeneous array item constraints."]
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Generation flow",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "text",
+          "source": "DataObjectSchemaGenerationRequest\n  -> DataObjectSchemaGenerator.action()\n  -> closed dataclass definition graph\n  -> sorted schema definitions\n  -> canonical Draft 2020-12 UTF-8 bytes\n  -> DataObjectSchemaGenerationResult"
+        },
+        {
+          "type": "paragraph",
+          "text": "The result includes the exact request so identity and version remain correlated with the bytes. A custom `x-projectkoios-contract-version` annotation records the exact semantic version while the standard identity keyword carries the canonical versioned schema identity."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[Generation request](DataObjectSchemaGenerationRequest/index.md)",
+            "[Generation result](DataObjectSchemaGenerationResult/index.md)",
+            "[Generator](DataObjectSchemaGenerator/index.md)",
+            "[Package](../index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": ["`src/python/projectkoios/schema/data_object.py`"]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

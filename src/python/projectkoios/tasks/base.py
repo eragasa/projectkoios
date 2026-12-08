@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Self
 
 from projectkoios.base import DataObjectModel
@@ -70,13 +70,61 @@ class Task(DataObjectModel):
     or a specialized task may add provenance when its use case requires it.
     """
 
-    task_id: str
-    title: str
-    objective: str
-    inputs: tuple[str, ...]
-    outputs: tuple[str, ...]
-    acceptance: tuple[str, ...]
-    non_goals: tuple[str, ...]
+    task_id: str = field(
+        metadata={
+            "json_schema": {
+                "minLength": 3,
+                "maxLength": 80,
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                "not": {
+                    "anyOf": [
+                        {"pattern": "^.*-[0-9]+$"},
+                        {
+                            "pattern": (
+                                "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-"
+                                "[0-9a-f]{4}-[0-9a-f]{12}$"
+                            )
+                        },
+                        {"pattern": "^[0-9a-f]{32,80}$"},
+                    ]
+                },
+            }
+        }
+    )
+    title: str = field(
+        metadata={"json_schema": {"minLength": 1, "maxLength": 65536}}
+    )
+    objective: str = field(
+        metadata={"json_schema": {"minLength": 1, "maxLength": 65536}}
+    )
+    inputs: tuple[str, ...] = field(
+        metadata={
+            "json_schema": {"maxItems": 4096, "uniqueItems": True},
+            "json_schema_items": {"minLength": 1, "maxLength": 65536},
+        }
+    )
+    outputs: tuple[str, ...] = field(
+        metadata={
+            "json_schema": {"maxItems": 4096, "uniqueItems": True},
+            "json_schema_items": {"minLength": 1, "maxLength": 65536},
+        }
+    )
+    acceptance: tuple[str, ...] = field(
+        metadata={
+            "json_schema": {"maxItems": 4096, "uniqueItems": True},
+            "json_schema_items": {"minLength": 1, "maxLength": 65536},
+        }
+    )
+    non_goals: tuple[str, ...] = field(
+        metadata={
+            "json_schema": {
+                "minItems": 1,
+                "maxItems": 4096,
+                "uniqueItems": True,
+            },
+            "json_schema_items": {"minLength": 1, "maxLength": 65536},
+        }
+    )
 
     def __post_init__(self) -> None:
         """Validate generic task identity and bounded statements."""

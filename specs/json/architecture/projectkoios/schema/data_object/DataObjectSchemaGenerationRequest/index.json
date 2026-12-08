@@ -1,0 +1,30 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.schema.data-object.generation-request",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class DataObjectSchemaGenerationRequest",
+  "sections": [
+    {
+      "title": "Current contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "DataObjectSchemaGenerationRequest is a frozen, slotted DataObjectActionRequest identifying one concrete DataObjectModel dataclass, exact Project Koios HTTPS schema identity, semantic major.minor.patch version, nonempty title, and optional nonempty description. The schema identity must live beneath `/specs/json/`, end in `/schema.json`, contain a version directory matching the declared major version, and contain no query or fragment."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}],
+      "sections": []
+    },
+    {
+      "title": "Evidence",
+      "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/schema/test__DataObjectSchemaGenerator.py` exercises valid exact identities through the public generator and generated schema assertions."]}],
+      "sections": []
+    }
+  ]
+}

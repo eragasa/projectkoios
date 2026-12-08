@@ -299,8 +299,30 @@ class TaskSourceMaterial(DataObjectModel):
 class TaskSourceBinding(DataObjectModel):
     """Bind one task statement to a declared requirements source."""
 
-    source_id: str
-    source_label: str
+    source_id: str = field(
+        metadata={
+            "json_schema": {
+                "minLength": 3,
+                "maxLength": 80,
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                "not": {
+                    "anyOf": [
+                        {"pattern": "^.*-[0-9]+$"},
+                        {
+                            "pattern": (
+                                "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-"
+                                "[0-9a-f]{4}-[0-9a-f]{12}$"
+                            )
+                        },
+                        {"pattern": "^[0-9a-f]{32,80}$"},
+                    ]
+                },
+            }
+        }
+    )
+    source_label: str = field(
+        metadata={"json_schema": {"minLength": 1, "maxLength": 65536}}
+    )
 
     def __post_init__(self) -> None:
         """Validate the local source reference and review label."""
@@ -363,10 +385,45 @@ class TaskSourceBinding(DataObjectModel):
 class DevelopmentTask(Task):
     """Specialize a generic task with development planning fields."""
 
-    changes: tuple[str, ...]
-    value: str | None
-    estimated_size: str | None
-    source_bindings: tuple[TaskSourceBinding, ...]
+    changes: tuple[str, ...] = field(
+        metadata={
+            "json_schema": {"maxItems": 4096, "uniqueItems": True},
+            "json_schema_items": {"minLength": 1, "maxLength": 65536},
+        }
+    )
+    value: str | None = field(
+        metadata={
+            "json_schema": {
+                "minLength": 3,
+                "maxLength": 80,
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                "not": {
+                    "anyOf": [
+                        {"pattern": "^.*-[0-9]+$"},
+                        {
+                            "pattern": (
+                                "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-"
+                                "[0-9a-f]{4}-[0-9a-f]{12}$"
+                            )
+                        },
+                        {"pattern": "^[0-9a-f]{32,80}$"},
+                    ]
+                },
+            }
+        }
+    )
+    estimated_size: str | None = field(
+        metadata={"json_schema": {"enum": ["small", "medium", "large", None]}}
+    )
+    source_bindings: tuple[TaskSourceBinding, ...] = field(
+        metadata={
+            "json_schema": {
+                "minItems": 1,
+                "maxItems": 256,
+                "uniqueItems": True,
+            }
+        }
+    )
 
     def __post_init__(self) -> None:
         """Validate generic and development-specific task fields."""

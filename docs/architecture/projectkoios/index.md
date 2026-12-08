@@ -9,13 +9,13 @@
 - Architecture ID: `projectkoios.architecture`
 - Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `c5c28a0ff6350d44255906645f4f9fd40d3b94b30cbf6f1258d973c84f1af636`
+- Source SHA-256: `a07514610a32bee6ab49258ebb9d1e4fe791637912e508945f5a889ecb061719`
 
 ## Current responsibility
 
-The package currently owns the thin struct-like DataObject and function-like Actionizer hierarchy, generic repository and worktree identity records, and the Python foundation used by the configured Architecture, Policy, and Tasks document families: strict reversible serialization; shared family configuration, bounded JSON validation, code blocks, and diagrams; and family-specific validation and deterministic one-way Markdown rendering. These records and tools retain exact supplied identity or authoritative source evidence.
+The package currently owns the thin struct-like DataObject and function-like Actionizer hierarchy, deterministic model-first JSON Schema generation for DataObjectModel dataclasses, explicit repository validators for Python test ownership names, generic repository and worktree identity records, and the Python foundation used by the configured Architecture, Policy, and Tasks document families: strict reversible serialization; shared family configuration, bounded JSON validation, code blocks, and diagrams; and family-specific validation and deterministic one-way Markdown rendering. These records and tools retain exact supplied identity or authoritative source evidence.
 
-The package does not grant document acceptance, publication, task authorization, scheduling, dispatch, or execution authority. The current root architecture is limited to the JSON-authoritative `projectkoios.base`, `projectkoios.repository`, `projectkoios.serialization`, `projectkoios.docs`, `projectkoios.architecture`, `projectkoios.policy`, and `projectkoios.tasks` subtrees.
+The package does not grant document acceptance, publication, task authorization, scheduling, dispatch, or execution authority. The current root architecture is limited to the JSON-authoritative `projectkoios.base`, `projectkoios.schema`, `projectkoios.validators`, `projectkoios.repository`, `projectkoios.serialization`, `projectkoios.docs`, `projectkoios.architecture`, `projectkoios.policy`, and `projectkoios.tasks` subtrees.
 
 ## Dependency direction
 
@@ -23,6 +23,8 @@ The package does not grant document acceptance, publication, task authorization,
 flowchart TD
     REPO[projectkoios.repository identity]
     BASE[projectkoios.base.DataObjectModel]
+    SCHEMA[projectkoios.schema]
+    VALIDATORS[projectkoios.validators]
     SER[projectkoios.serialization]
     DOCS[projectkoios.docs shared infrastructure]
     ARCH[projectkoios.architecture.docs tooling]
@@ -30,6 +32,8 @@ flowchart TD
     TASKS[projectkoios.tasks.docs tooling]
 
     REPO --> BASE
+    SCHEMA --> BASE
+    VALIDATORS --> BASE
     SER --> BASE
     DOCS --> BASE
     DOCS --> SER
@@ -42,13 +46,15 @@ flowchart TD
     TASKS --> SER
 ```
 
-Arrows mean imports or depends on. The thin BaseObject hierarchy is the shared structural and functional classification boundary. Repository identities depend only on `DataObjectModel` and remain independent of document tooling. Serialization is the generic representation base. Shared document infrastructure owns the universal BaseDocument and DocumentSection hierarchy, semantic document components, Markdown and LaTeX specializations, family routing, strict JSON validation, and reusable code and Mermaid diagram values. Architecture, Policy, and Tasks tooling are sibling consumers; no family-specific package depends on another family-specific package.
+Arrows mean imports or depends on. The thin BaseObject hierarchy is the shared structural and functional classification boundary. Model-first schema generation depends only on that boundary and standard dataclass/type metadata; it does not add schema behavior to DataObjectModel. Repository validators use explicit requests and immutable diagnostics rather than ambient test discovery. Repository identities depend only on `DataObjectModel` and remain independent of document tooling. Serialization is the generic representation base. Shared document infrastructure owns the universal BaseDocument and DocumentSection hierarchy, semantic document components, Markdown and LaTeX specializations, family routing, strict JSON validation, and reusable code and Mermaid diagram values. Architecture, Policy, and Tasks tooling are sibling consumers; no family-specific package depends on another family-specific package.
 
 ## Authoritative architecture boundaries
 
 | Boundary | Current ownership |
 | --- | --- |
 | `projectkoios.base` | Exact thin DataObject, immutable model, action request/result, and generic function-like Actionizer hierarchy; BaseObject remains an architecture classification rather than a Python class. |
+| `projectkoios.schema` | Deterministic Draft 2020-12 generation requests, results, and actionizer for closed DataObjectModel dataclass schemas; checked-in artifacts remain domain-owned. |
+| `projectkoios.validators` | Explicit deterministic repository checks, currently including Python test filename and sole-owner-class validation for caller-supplied paths. |
 | `projectkoios.repository` | Canonical generic repository identity and composed local-worktree records, including compatibility exports consumed by Bootstrap specializations. |
 | `projectkoios.serialization` | Canonical typed JSON, typed records, exact string-wire enums, immutable lists, and immutable tables. |
 | `projectkoios.docs` | Universal document and section boundaries, optional semantic components, Markdown and LaTeX specializations, configured family routing, bounded strict JSON validation, code blocks, and diagram values. |
@@ -73,6 +79,8 @@ Chunking is not a standalone `projectkoios.chunking` package in this repository.
 ## Navigation
 
 - [Base-object hierarchy](base/index.md)
+- [Model-first JSON Schema generation](schema/index.md)
+- [Repository validators](validators/index.md)
 - [Repository identity](repository/index.md)
 - [Serialization](serialization/index.md)
 - [Shared structured-document infrastructure](docs/index.md)
@@ -83,6 +91,8 @@ Chunking is not a standalone `projectkoios.chunking` package in this repository.
 ## Source mapping
 
 - `src/python/projectkoios/base.py`
+- `src/python/projectkoios/schema/`
+- `src/python/projectkoios/validators/`
 - `src/python/projectkoios/repository/`
 - `src/python/projectkoios/repositories/models.py` compatibility exports
 - `src/python/projectkoios/serialization/`
@@ -101,6 +111,8 @@ Chunking is not a standalone `projectkoios.chunking` package in this repository.
 ## Evidence mapping
 
 - `tests/projectkoios/base/`
+- `tests/projectkoios/schema/`
+- `tests/projectkoios/validators/`
 - `tests/projectkoios/repository/base/`
 - `tests/projectkoios/serialization/`
 - `tests/projectkoios/docs/test__BaseDocument.py`

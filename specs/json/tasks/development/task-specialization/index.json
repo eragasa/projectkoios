@@ -25,8 +25,8 @@
       "source_id": "task-semantics",
       "role": "requirements_source",
       "repository_path": "src/python/projectkoios/tasks/docs/index.py",
-      "sha256": "a8a98537bb516a3c9bbe37eae71109c5b2e44b77b074527a0050aac400a02900",
-      "byte_count": 43809
+      "sha256": "23a63c1974bdd894d83074b2f71b6a94b4c84c524e362649e709d9bbd6f2351a",
+      "byte_count": 45714
     },
     {
       "source_id": "task-validator",

@@ -25,8 +25,8 @@
       "source_id": "projectkoios-architecture",
       "role": "requirements_source",
       "repository_path": "specs/json/architecture/projectkoios/index.json",
-      "sha256": "c5c28a0ff6350d44255906645f4f9fd40d3b94b30cbf6f1258d973c84f1af636",
-      "byte_count": 9561
+      "sha256": "a07514610a32bee6ab49258ebb9d1e4fe791637912e508945f5a889ecb061719",
+      "byte_count": 10931
     },
     {
       "source_id": "document-family-configuration",

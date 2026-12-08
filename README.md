@@ -87,6 +87,15 @@ URL-shaped identities and exact local content identities. Those URLs are not
 claimed to resolve over HTTP until separately published, and validators resolve
 schemas locally without implicit network access.
 
+DataObject record schemas are generated from authoritative Python dataclasses,
+type annotations, and field metadata. Regenerate or verify their exact bytes
+with:
+
+```bash
+python3.14 -m tools.generate_data_object_schemas --write
+python3.14 -m tools.generate_data_object_schemas --check
+```
+
 ## Public presentation
 
 The product-owned sources for public presentation are
