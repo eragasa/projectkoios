@@ -36,9 +36,7 @@ class TestDataObjectSchemaGenerationCommand:
             DataObjectSchemaGenerationCommand(repository_root=tmp_path)
         )
         artifact_path: Path = (
-            tmp_path
-            / "specs/json/data-objects/tasks/development-task/schema/v1/"
-            "schema.json"
+            tmp_path / "specs/json/tasks/schema/development-task/v1/schema.json"
         )
 
         assert command.action(argv=["--write"]) == 0

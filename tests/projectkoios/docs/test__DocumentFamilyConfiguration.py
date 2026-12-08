@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 from projectkoios.docs.configuration import (
     DocumentFamily,
     DocumentFamilyConfiguration,
@@ -95,8 +96,9 @@ class TestDocumentFamilyConfiguration:
             "--source specs/json/policy/python/code.json --write"
         )
 
-    def test__source_paths__exclude_the_family_schema(
+    def test__source_paths__exclude_the_family_schema_tree(
         self,
+        *,
         repository_root: Path,
         document_family_configuration: DocumentFamilyConfiguration,
     ) -> None:
@@ -111,18 +113,62 @@ class TestDocumentFamilyConfiguration:
 
         Notes
         -----
-        The configured schema path is the exclusion oracle. Passing establishes
-        deterministic source discovery for the current checkout only.
+        The configured Tasks schema and generated DevelopmentTask schema are
+        independent exclusion oracles within one schema subtree. Passing
+        establishes deterministic source discovery for the current checkout;
+        it does not validate either schema's contents.
         """
 
         family: DocumentFamily = document_family_configuration.require(
-            name=DocumentFamilyName.ARCHITECTURE
+            name=DocumentFamilyName.TASKS
         )
         source_paths: tuple[Path, ...] = family.source_paths(
             repository_root=repository_root
         )
         schema_path: Path = repository_root / str(family.schema_path)
+        generated_schema_path: Path = (
+            repository_root
+            / "specs/json/tasks/schema/development-task/v1/schema.json"
+        )
 
         assert source_paths
         assert schema_path not in source_paths
+        assert generated_schema_path not in source_paths
         assert all(path.suffix == ".json" for path in source_paths)
+
+    def test__rendering_context__rejects_family_schema_tree(
+        self,
+        *,
+        repository_root: Path,
+        document_family_configuration: DocumentFamilyConfiguration,
+    ) -> None:
+        """Reject direct rendering of any schema-tree artifact.
+
+        Parameters
+        ----------
+        repository_root
+            Canonical active-checkout root supplied by pytest configuration.
+        document_family_configuration
+            Validated repository configuration supplying family path roots.
+
+        The generated DevelopmentTask schema is a real nested schema artifact.
+        ValueError is the public containment boundary. Passing does not prove
+        schema generation or Draft 2020-12 validity.
+        """
+
+        family: DocumentFamily = document_family_configuration.require(
+            name=DocumentFamilyName.TASKS
+        )
+        generated_schema_path: Path = (
+            repository_root
+            / "specs/json/tasks/schema/development-task/v1/schema.json"
+        )
+
+        with pytest.raises(
+            ValueError,
+            match="document source must not be in the family schema tree",
+        ):
+            family.rendering_context(
+                repository_root=repository_root,
+                source_path=generated_schema_path,
+            )

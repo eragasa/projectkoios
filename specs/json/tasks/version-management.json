@@ -39,8 +39,8 @@
       "source_id": "schema-catalog",
       "role": "requirements_source",
       "repository_path": "schemas/catalog.json",
-      "sha256": "c2fd4c62139fb24fc156f1453866649b7b667443370d892bc4710b3e9cd80130",
-      "byte_count": 2621
+      "sha256": "6e7fd6f33098313a2c3b710504feeb67ccc7b3d34c700fd6d6b887b63542804f",
+      "byte_count": 2595
     },
     {
       "source_id": "document-family-configuration",

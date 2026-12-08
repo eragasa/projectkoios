@@ -43,13 +43,13 @@ class DataObjectSchemaGenerationCommand:
         self._artifacts: tuple[_SchemaArtifact, ...] = (
             _SchemaArtifact(
                 path=Path(
-                    "specs/json/data-objects/tasks/development-task/schema/v1/schema.json"
+                    "specs/json/tasks/schema/development-task/v1/schema.json"
                 ),
                 request=DataObjectSchemaGenerationRequest(
                     model_type=DevelopmentTask,
                     schema_id=(
-                        "https://projectkoios.com/specs/json/data-objects/tasks/"
-                        "development-task/schema/v1/schema.json"
+                        "https://projectkoios.com/specs/json/tasks/schema/"
+                        "development-task/v1/schema.json"
                     ),
                     schema_version="1.0.0",
                     title="Project Koios DevelopmentTask DataObject",

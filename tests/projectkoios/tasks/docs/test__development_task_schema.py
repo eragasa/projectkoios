@@ -48,8 +48,8 @@ class TestDevelopmentTaskSchema:
             DataObjectSchemaGenerationRequest(
                 model_type=DevelopmentTask,
                 schema_id=(
-                    "https://projectkoios.com/specs/json/data-objects/tasks/"
-                    "development-task/schema/v1/schema.json"
+                    "https://projectkoios.com/specs/json/tasks/schema/"
+                    "development-task/v1/schema.json"
                 ),
                 schema_version="1.0.0",
                 title="Project Koios DevelopmentTask DataObject",
@@ -65,8 +65,7 @@ class TestDevelopmentTaskSchema:
         )
         schema_path: Path = (
             repository_root
-            / "specs/json/data-objects/tasks/development-task/schema/v1/"
-            "schema.json"
+            / "specs/json/tasks/schema/development-task/v1/schema.json"
         )
         task: DevelopmentTask = DevelopmentTask(
             task_id="generate-schema",
@@ -115,8 +114,7 @@ class TestDevelopmentTaskSchema:
 
         schema_path: Path = (
             repository_root
-            / "specs/json/data-objects/tasks/development-task/schema/v1/"
-            "schema.json"
+            / "specs/json/tasks/schema/development-task/v1/schema.json"
         )
         schema: dict[str, object] = cast(
             dict[str, object], json.loads(schema_path.read_bytes())

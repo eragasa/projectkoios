@@ -11,7 +11,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "DataObjectSchemaGenerationResult is a frozen, slotted DataObjectActionResult containing the exact DataObjectSchemaGenerationRequest and nonempty canonical schema bytes. Bytes use UTF-8 JSON, sorted object keys, two-space indentation, finite numbers, and one terminal newline. The result performs no filesystem write or schema validation."
+          "text": "DataObjectSchemaGenerationResult is a frozen, slotted DataObjectActionResult containing the exact DataObjectSchemaGenerationRequest and canonical schema bytes. Construction rejects invalid UTF-8 JSON, non-object roots, noncanonical bytes, request identity or annotation mismatches, invalid Draft 2020-12 schemas, and bytes that do not exactly match the authoritative DataObject model. Valid bytes use sorted object keys, two-space indentation, finite numbers, and one terminal newline. The result performs no filesystem write."
         }
       ],
       "sections": []

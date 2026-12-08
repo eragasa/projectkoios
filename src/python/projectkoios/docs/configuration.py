@@ -95,15 +95,17 @@ class DocumentFamily:
         Returns
         -------
         tuple[Path, ...]
-            Sorted JSON document paths excluding the configured schema.
+            Sorted JSON document paths excluding the family schema tree.
         """
 
         source_directory: Path = repository_root / str(self.source_root)
-        schema_path: Path = (repository_root / str(self.schema_path)).resolve()
+        schema_root: Path = (
+            repository_root / str(self.schema_path.parent.parent)
+        ).resolve()
         return tuple(
             path
             for path in sorted(source_directory.rglob("*.json"))
-            if path.resolve() != schema_path
+            if not path.resolve().is_relative_to(schema_root)
         )
 
     def rendering_context(
@@ -129,17 +131,21 @@ class DocumentFamily:
         Raises
         ------
         ValueError
-            The source is outside the configured source root, is the family
-            schema, or does not use the ``.json`` suffix.
+            The source is outside the configured source root, is inside the
+            family schema tree, or does not use the ``.json`` suffix.
         """
 
         source_root: Path = (repository_root / str(self.source_root)).resolve()
         selected_source: Path = source_path.resolve()
         if not selected_source.is_relative_to(source_root):
             raise ValueError("document source must remain under source_root")
-        schema_path: Path = (repository_root / str(self.schema_path)).resolve()
-        if selected_source == schema_path:
-            raise ValueError("document source must not be the family schema")
+        schema_root: Path = (
+            repository_root / str(self.schema_path.parent.parent)
+        ).resolve()
+        if selected_source.is_relative_to(schema_root):
+            raise ValueError(
+                "document source must not be in the family schema tree"
+            )
         relative_source: Path = selected_source.relative_to(source_root)
         if relative_source.suffix != ".json":
             raise ValueError("document source must use the .json suffix")

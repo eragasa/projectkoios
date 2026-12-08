@@ -9,11 +9,11 @@
 - Architecture ID: `projectkoios.architecture.schema.data-object.generation-request`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `5429881f70a147a72891ae3bcb83bf47181b597148ecbdb0d31d5e16ae63fb66`
+- Source SHA-256: `f8ce745967026be955e351adf24277d13391b34d9a9c81e69392afd4fd6f269c`
 
 ## Current contract
 
-DataObjectSchemaGenerationRequest is a frozen, slotted DataObjectActionRequest identifying one concrete DataObjectModel dataclass, exact Project Koios HTTPS schema identity, semantic major.minor.patch version, nonempty title, and optional nonempty description. The schema identity must live beneath `/specs/json/`, end in `/schema.json`, contain a version directory matching the declared major version, and contain no query or fragment.
+DataObjectSchemaGenerationRequest is a frozen, slotted DataObjectActionRequest identifying one concrete DataObjectModel dataclass, exact Project Koios HTTPS schema identity, canonical semantic major.minor.patch version without leading zeroes, nonempty title, and optional nonempty description. The schema identity must live beneath `/specs/json/`, end in `/schema.json`, contain a version directory matching the declared major version, and contain no query or fragment.
 
 ## Navigation
 

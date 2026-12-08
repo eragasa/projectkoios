@@ -185,7 +185,7 @@
       "type": "object"
     }
   },
-  "$id": "https://projectkoios.com/specs/json/data-objects/tasks/development-task/schema/v1/schema.json",
+  "$id": "https://projectkoios.com/specs/json/tasks/schema/development-task/v1/schema.json",
   "$ref": "#/$defs/DevelopmentTask",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Closed generated contract for one canonical DevelopmentTask record. Task document graph and source-evidence invariants remain outside this schema.",

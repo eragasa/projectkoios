@@ -4,13 +4,15 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import types
 from collections.abc import Mapping
 from dataclasses import Field, dataclass, fields, is_dataclass
 from enum import Enum
-from typing import Literal, Union, get_args, get_origin, get_type_hints
+from typing import Literal, Union, cast, get_args, get_origin, get_type_hints
 from urllib.parse import SplitResult, urlsplit
 
+import jsonschema  # type: ignore[import-untyped]
 from projectkoios.base import (
     DataObjectActionizer,
     DataObjectActionRequest,
@@ -30,6 +32,9 @@ JSON_SCHEMA_CONSTRAINTS: str = "json_schema"
 JSON_SCHEMA_ITEM_CONSTRAINTS: str = "json_schema_items"
 _DRAFT_2020_12_ID = "https://json-schema.org/draft/2020-12/schema"
 _CONTRACT_VERSION_KEY = "x-projectkoios-contract-version"
+_SEMANTIC_VERSION_PATTERN = re.compile(
+    r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$"
+)
 _FORBIDDEN_CONSTRAINT_KEYS = frozenset(
     {
         "$defs",
@@ -98,14 +103,14 @@ class DataObjectSchemaGenerationRequest(DataObjectActionRequest):
             )
         if type(self.schema_version) is not str:
             raise TypeError("schema_version must be a string")
-        version_parts: list[str] = self.schema_version.split(".")
-        if len(version_parts) != 3 or not all(
-            part.isdigit() for part in version_parts
-        ):
+        version_match: re.Match[str] | None = (
+            _SEMANTIC_VERSION_PATTERN.fullmatch(self.schema_version)
+        )
+        if version_match is None:
             raise ValueError(
-                "schema_version must be semantic major.minor.patch"
+                "schema_version must be canonical semantic major.minor.patch"
             )
-        if f"/v{version_parts[0]}/" not in identity.path:
+        if f"/v{version_match.group(1)}/" not in identity.path:
             raise ValueError(
                 "schema_id major version must match schema_version"
             )
@@ -125,12 +130,79 @@ class DataObjectSchemaGenerationResult(DataObjectActionResult):
     schema_bytes: bytes
 
     def __post_init__(self) -> None:
-        """Validate the immutable request and canonical UTF-8 payload."""
+        """Validate the request, schema identity, and canonical UTF-8 bytes."""
 
         if not isinstance(self.request, DataObjectSchemaGenerationRequest):
             raise TypeError("request must be DataObjectSchemaGenerationRequest")
         if type(self.schema_bytes) is not bytes or not self.schema_bytes:
             raise TypeError("schema_bytes must be nonempty bytes")
+        try:
+            decoded: object = json.loads(self.schema_bytes)
+        except (UnicodeDecodeError, json.JSONDecodeError) as error:
+            raise ValueError("schema_bytes must contain UTF-8 JSON") from error
+        if not isinstance(decoded, dict):
+            raise ValueError("schema_bytes must contain a JSON object")
+        schema: dict[str, object] = cast(dict[str, object], decoded)
+        try:
+            canonical_bytes: bytes = (
+                json.dumps(
+                    schema,
+                    allow_nan=False,
+                    indent=2,
+                    sort_keys=True,
+                )
+                + "\n"
+            ).encode("utf-8")
+        except (TypeError, ValueError) as error:
+            raise ValueError(
+                "schema_bytes must contain canonical JSON values"
+            ) from error
+        if canonical_bytes != self.schema_bytes:
+            raise ValueError("schema_bytes must use canonical JSON bytes")
+        expected_values: dict[str, object] = {
+            "$schema": _DRAFT_2020_12_ID,
+            "$id": self.request.schema_id,
+            _CONTRACT_VERSION_KEY: self.request.schema_version,
+            "title": self.request.title,
+        }
+        key: str
+        expected: object
+        for key, expected in expected_values.items():
+            if schema.get(key) != expected:
+                raise ValueError(
+                    f"schema_bytes {key} must match the generation request"
+                )
+        if self.request.description is None:
+            if "description" in schema:
+                raise ValueError(
+                    "schema_bytes description must match the generation request"
+                )
+        elif schema.get("description") != self.request.description:
+            raise ValueError(
+                "schema_bytes description must match the generation request"
+            )
+        try:
+            jsonschema.Draft202012Validator.check_schema(schema)
+        except jsonschema.SchemaError as error:
+            raise ValueError(
+                "schema_bytes must contain a valid Draft 2020-12 schema"
+            ) from error
+        expected_schema: dict[str, object] = _DataObjectSchemaBuilder().build(
+            request=self.request
+        )
+        expected_schema_bytes: bytes = (
+            json.dumps(
+                expected_schema,
+                allow_nan=False,
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n"
+        ).encode("utf-8")
+        if self.schema_bytes != expected_schema_bytes:
+            raise ValueError(
+                "schema_bytes must match the authoritative DataObject model"
+            )
 
 
 class DataObjectSchemaGenerator(

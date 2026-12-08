@@ -49,13 +49,13 @@
       "byte_count": 6891
     },
     {
-      "schema_id": "https://projectkoios.com/specs/json/data-objects/tasks/development-task/schema/v1/schema.json",
+      "schema_id": "https://projectkoios.com/specs/json/tasks/schema/development-task/v1/schema.json",
       "contract_id": "projectkoios.tasks.development-task",
       "version": "1.0.0",
       "semantic_owner": "Tasks",
-      "source_path": "specs/json/data-objects/tasks/development-task/schema/v1/schema.json",
-      "sha256": "f7cf68dbfc6df7db1343f7776144b87de1fc774da0a1092d476129ea3a284e0e",
-      "byte_count": 4846
+      "source_path": "specs/json/tasks/schema/development-task/v1/schema.json",
+      "sha256": "61a10fa316d82390c6144796b207e4021b01549b8c3c6a34b1f5d5c9be5a2e8b",
+      "byte_count": 4833
     }
   ]
 }

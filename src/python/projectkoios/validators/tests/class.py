@@ -173,7 +173,7 @@ class ValidatePythonTestFileNames(
             node.name
             for node in tree.body
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
-            and node.name.startswith("test__")
+            and node.name.startswith("test")
         )
         if module_tests:
             issues.append("test functions must be methods on the owner class")

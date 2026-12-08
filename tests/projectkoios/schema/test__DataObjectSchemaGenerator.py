@@ -230,6 +230,64 @@ class TestDataObjectSchemaGenerator:
                 schema_version="2.0.0",
                 title="Envelope",
             )
+        with pytest.raises(
+            ValueError,
+            match="schema_version must be canonical semantic",
+        ):
+            DataObjectSchemaGenerationRequest(
+                model_type=_Envelope,
+                schema_id=(
+                    "https://projectkoios.com/specs/json/examples/"
+                    "envelope/schema/v01/schema.json"
+                ),
+                schema_version="01.0.0",
+                title="Envelope",
+            )
+
+    def test__result__rejects_noncanonical_or_model_drift_bytes(self) -> None:
+        """Reject bytes that do not exactly represent the requested model.
+
+        Invalid JSON and a separately canonical but unrelated Draft 2020-12
+        schema exercise distinct result-construction failures. The request and
+        model are the independent identity and shape oracle. Passing does not
+        validate schemas created outside this generator contract.
+        """
+
+        request: DataObjectSchemaGenerationRequest = (
+            DataObjectSchemaGenerationRequest(
+                model_type=_Envelope,
+                schema_id=(
+                    "https://projectkoios.com/specs/json/examples/"
+                    "envelope/schema/v1/schema.json"
+                ),
+                schema_version="1.0.0",
+                title="Envelope",
+            )
+        )
+        unrelated_schema: dict[str, object] = {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": request.schema_id,
+            "title": request.title,
+            "type": "object",
+            "x-projectkoios-contract-version": request.schema_version,
+        }
+        unrelated_bytes: bytes = (
+            json.dumps(unrelated_schema, indent=2, sort_keys=True) + "\n"
+        ).encode("utf-8")
+
+        with pytest.raises(ValueError, match="must contain UTF-8 JSON"):
+            DataObjectSchemaGenerationResult(
+                request=request,
+                schema_bytes=b"x",
+            )
+        with pytest.raises(
+            ValueError,
+            match="must match the authoritative DataObject model",
+        ):
+            DataObjectSchemaGenerationResult(
+                request=request,
+                schema_bytes=unrelated_bytes,
+            )
 
     def test__action__rejects_unsupported_or_shape_overriding_models(
         self,

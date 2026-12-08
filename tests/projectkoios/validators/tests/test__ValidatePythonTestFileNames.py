@@ -75,16 +75,18 @@ class TestValidatePythonTestFileNames:
             Isolated temporary directory supplied by pytest.
 
         The filename requires TestExample while the syntax tree declares
-        TestOther and one module-level collected test. Exact diagnostics prove
-        both independent naming requirements. Passing does not inspect methods
-        nested inside the owner class.
+        TestOther plus synchronous and asynchronous module-level collected
+        tests. Exact diagnostics prove both independent naming requirements.
+        Passing does not inspect methods nested inside the owner class.
         """
 
         path: Path = tmp_path / "test__Example__action__failure_case.py"
         path.write_text(
             "class TestOther:\n"
             "    pass\n\n"
-            "def test__action__fails():\n"
+            "def test_free():\n"
+            "    pass\n\n"
+            "async def test_async_free():\n"
             "    pass\n",
             encoding="utf-8",
         )

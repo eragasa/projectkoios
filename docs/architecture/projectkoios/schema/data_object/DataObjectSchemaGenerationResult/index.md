@@ -9,11 +9,11 @@
 - Architecture ID: `projectkoios.architecture.schema.data-object.generation-result`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `992ae0ea5120c68b37b89e73a76a251851e74a459e8d3883ca2df7c82d9812f6`
+- Source SHA-256: `43a23c1051cda3336a05e4020bc60bb6886154935c9400e6f96bcc81c76a1df1`
 
 ## Current contract
 
-DataObjectSchemaGenerationResult is a frozen, slotted DataObjectActionResult containing the exact DataObjectSchemaGenerationRequest and nonempty canonical schema bytes. Bytes use UTF-8 JSON, sorted object keys, two-space indentation, finite numbers, and one terminal newline. The result performs no filesystem write or schema validation.
+DataObjectSchemaGenerationResult is a frozen, slotted DataObjectActionResult containing the exact DataObjectSchemaGenerationRequest and canonical schema bytes. Construction rejects invalid UTF-8 JSON, non-object roots, noncanonical bytes, request identity or annotation mismatches, invalid Draft 2020-12 schemas, and bytes that do not exactly match the authoritative DataObject model. Valid bytes use sorted object keys, two-space indentation, finite numbers, and one terminal newline. The result performs no filesystem write.
 
 ## Navigation
 
