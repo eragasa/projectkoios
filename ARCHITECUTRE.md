@@ -186,7 +186,7 @@ Its initial MVP is:
 
 `projectkoios-core` should not be created yet.
 
-The current code under `/src/python/projectkoios` may eventually become core, but the boundaries are not stable enough.
+The current code under `/python/src/projectkoios` may eventually become core, but the boundaries are not stable enough.
 
 A concept should move into core only after it is reused by multiple components.
 

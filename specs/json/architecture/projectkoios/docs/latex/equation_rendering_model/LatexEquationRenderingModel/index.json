@@ -7,8 +7,8 @@
   "title": "Class LatexEquationRenderingModel",
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`LatexEquationRenderingModel` implements `EquationRenderingModel` using dollar-delimited inline mathematics and equation environments with optional tags and labels."}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/equations/test__Equation.py` and `test__EquationRenderingModel.py` cover display and inline output."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/equations/test__Equation.py` and `test__EquationRenderingModel.py` cover display and inline output."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Parent package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/latex/equation_rendering_model.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/latex/equation_rendering_model.py`"]}], "sections": []}
   ]
 }

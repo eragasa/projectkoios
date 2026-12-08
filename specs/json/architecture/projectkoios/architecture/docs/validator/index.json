@@ -9,6 +9,6 @@
     {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module owns the Architecture-family adapter around shared configuration and strict JSON validation. It rejects non-Architecture families, derives one rendering context, and returns validated mapping values with exact authoritative bytes."}], "sections": []},
     {"title": "Public symbols", "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`ValidatedArchitectureDocument`", "Correlated Architecture mapping, exact source bytes, and rendering context."], ["`ArchitectureDocumentValidator`", "Validate one configured Architecture source through the pinned local schema."]]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`ValidatedArchitectureDocument`](ValidatedArchitectureDocument/index.md)", "[`ArchitectureDocumentValidator`](ArchitectureDocumentValidator/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/architecture/docs/validator.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/architecture/docs/validator.py`"]}], "sections": []}
   ]
 }

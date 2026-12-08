@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.serialization.records`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `06f7ff88f38d3acef0032b80402ae33713a20ff7c85bd6a094b7f8c6aef1273d`
+- Source SHA-256: `57a68f6adfe9843c0aea63990d0039fbf177c1305b1a55cb54ced2772a24f845`
 
 ## Current responsibility
 
@@ -28,5 +28,5 @@ The module owns the typed-mapping and canonical-JSON operations shared by immuta
 
 ## Source mapping
 
-- `src/python/projectkoios/serialization/records.py`
+- `python/src/projectkoios/serialization/records.py`
 - `src/typescript/projectkoios/serialization/records.ts`

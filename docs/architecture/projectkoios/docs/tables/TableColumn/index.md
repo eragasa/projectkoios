@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.tables.table-column`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `bb038b4b2abfecba7ce3370f56ab481def5fcbf403c7ac68ad94376d7fee2afe`
+- Source SHA-256: `323d8a2baf09aa06215eae0a00a82396ba054c9f8beecf486ba05f5a78f2624f`
 
 ## Current contract
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__Table.py` covers valid column order, duplicate names, empty tables, and multiline-name rejection.
+- `python/test/projectkoios/docs/test__Table.py` covers valid column order, duplicate names, empty tables, and multiline-name rejection.
 
 ## Navigation
 
@@ -26,4 +26,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/tables.py`
+- `python/src/projectkoios/docs/tables.py`

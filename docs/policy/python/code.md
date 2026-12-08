@@ -9,7 +9,7 @@
 - Policy ID: `projectkoios.code.python`
 - Policy version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `1bc5ea7ea1196240b7734d37d1e99261d349ecf073592b6dbcc23cffc1158780`
+- Source SHA-256: `e30698a44dac1593cff843e2fcd56657f23f9a815a8453a27f15293d1f792e84`
 
 ## Purpose
 
@@ -1179,7 +1179,7 @@ class OperatorAnalyzer(DataObjectActionizer[AnalysisRequest, AnalysisResult]):
 Minimum commands:
 
 - `ruff check .`
-- `mypy src/python`
+- `mypy python/src`
 - `pytest`
 
 Rules:

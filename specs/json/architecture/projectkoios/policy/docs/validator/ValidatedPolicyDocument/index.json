@@ -36,7 +36,7 @@
         {
           "type": "bullet_list",
           "items": [
-            "tests/projectkoios/policy/docs/test__PolicyDocumentValidator.py covers construction through the strict validator boundary."
+            "python/test/projectkoios/policy/docs/test__PolicyDocumentValidator.py covers construction through the strict validator boundary."
           ]
         }
       ],
@@ -48,7 +48,7 @@
         {
           "type": "bullet_list",
           "items": [
-            "src/python/projectkoios/policy/docs/validator.py"
+            "python/src/projectkoios/policy/docs/validator.py"
           ]
         }
       ],

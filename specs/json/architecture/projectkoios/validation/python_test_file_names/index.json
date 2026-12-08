@@ -1,0 +1,34 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.validation.python-test-file-names",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.validation.python_test_file_names",
+  "sections": [
+    {
+      "title": "Public contract map",
+      "blocks": [{
+        "type": "table",
+        "columns": ["Symbol", "Responsibility"],
+        "rows": [
+          ["`PythonTestFileNameViolation`", "One path and deterministic naming diagnostic."],
+          ["`PythonTestFileNameValidationRequest`", "Explicit unique tuple of caller-selected Path values."],
+          ["`PythonTestFileNameValidationResult`", "Correlated sorted violations and derived valid property."],
+          ["`PythonTestFileNameValidator`", "AST-backed filename and sole owner-class Actionizer."]
+        ]
+      }],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [{"type": "bullet_list", "items": ["[Validator](PythonTestFileNameValidator/index.md)", "[Validation package](../index.md)"]}],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/validation/python_test_file_names.py`"]}],
+      "sections": []
+    }
+  ]
+}

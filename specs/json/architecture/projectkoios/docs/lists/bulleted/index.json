@@ -8,6 +8,6 @@
   "sections": [
     {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module specializes `DocumentList` for grouped items whose positions do not assert ordinal rank or sequence."}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`BulletedList`](BulletedList/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/lists/bulleted.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/lists/bulleted.py`"]}], "sections": []}
   ]
 }

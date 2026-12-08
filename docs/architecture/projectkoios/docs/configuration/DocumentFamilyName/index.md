@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.configuration.document-family-name`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `07de09246a04bd66a23f1191e22a085f6063a88ed311800dbdc786df0b7ce89c`
+- Source SHA-256: `899c1a64332f00b9fbbb089b4d6992a00f8b9997ac4d0740e032ed0400078436`
 
 ## Current contract
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__DocumentFamilyConfiguration.py` verifies the complete ordered family inventory and exact lookup.
+- `python/test/projectkoios/docs/test__DocumentFamilyConfiguration.py` verifies the complete ordered family inventory and exact lookup.
 
 ## Navigation
 
@@ -26,4 +26,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/configuration.py`
+- `python/src/projectkoios/docs/configuration.py`

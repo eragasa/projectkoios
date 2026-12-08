@@ -1,0 +1,84 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.json-schema",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Subpackage projectkoios.json_schema",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The subpackage owns deterministic Draft 2020-12 JSON Schema generation from concrete frozen DataObjectModel dataclasses. Python annotations define structural shape; dataclass field metadata narrows fields through the public `json_schema` and `json_schema_items` keys. Generated schemas are artifacts owned by their domain beneath `specs/json`, not hand-maintained parallel models."
+        },
+        {
+          "type": "paragraph",
+          "text": "The package does not add schema, serialization, persistence, registry, or validation behavior to DataObjectModel. It does not resolve remote references, infer arbitrary custom encodings, or perform cross-record semantic validation."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Supported model contract",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Concrete DataObjectModel dataclasses become closed object definitions with all initialized fields required.",
+            "Supported annotations are nested DataObjectModel records, string, integer, number, Boolean, null, homogeneous lists and tuples, fixed tuples, unions, Literal values, and scalar-valued Enum classes.",
+            "Definitions use class names, reject collisions, and are emitted in deterministic sorted order.",
+            "Field metadata may add JSON-compatible validation annotations and constraints but may not replace annotation-owned structural keywords.",
+            "Unsupported annotations and invalid metadata fail closed."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Artifact commands",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "bash",
+          "source": "python3.14 -m tools.generate_data_object_schemas --write\npython3.14 -m tools.generate_data_object_schemas --check"
+        },
+        {
+          "type": "paragraph",
+          "text": "The command owns the bounded repository artifact inventory. Write mode emits canonical UTF-8 JSON with sorted keys, two-space indentation, finite numbers, and one terminal newline. Check mode regenerates in memory and returns a nonzero exit code for missing or stale bytes."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[DataObject schema generation module](data_object/index.md)",
+            "[Parent package](../index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source and evidence mapping",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`python/src/projectkoios/json_schema/__init__.py`",
+            "`python/src/projectkoios/json_schema/data_object.py`",
+            "`tools/generate_data_object_schemas.py`",
+            "`python/test/projectkoios/json_schema/`",
+            "`python/test/tools/test__DataObjectSchemaGenerationCommand.py`"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

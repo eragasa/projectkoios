@@ -10,7 +10,7 @@
     {"title": "Public symbols", "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`RepositoryWorktreeSnapshot`", "Associate one exact `RepositoryWorktree` with an immutable source-ordered Tasks document inventory."]]}], "sections": []},
     {"title": "Package boundary", "blocks": [{"type": "bullet_list", "items": ["Python exports `RepositoryWorktreeSnapshot` from `projectkoios.repository` and `projectkoios.repository.worktree`.", "TypeScript exports `RepositoryWorktreeSnapshot` from `@projectkoios/tasks/repository/worktree`.", "The package subpath exposes no serialization internals or repository discovery behavior."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`RepositoryWorktreeSnapshot`](RepositoryWorktreeSnapshot/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/repository/worktree.py`", "`src/typescript/projectkoios/repository/worktree.ts`"]}], "sections": []},
-    {"title": "Evidence mapping", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/repository/worktree/test__RepositoryWorktreeSnapshot.py`", "`tests/typescript/projectkoios/repository/worktree.test.ts`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/repository/worktree.py`", "`src/typescript/projectkoios/repository/worktree.ts`"]}], "sections": []},
+    {"title": "Evidence mapping", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/repository/worktree/test__RepositoryWorktreeSnapshot.py`", "`tests/typescript/projectkoios/repository/worktree.test.ts`"]}], "sections": []}
   ]
 }

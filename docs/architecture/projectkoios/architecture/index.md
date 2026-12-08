@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.architecture`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `9a0894e4f90e0d8eee60d1039e33ec29c242a5d2005729294e7992c75884b636`
+- Source SHA-256: `e6a01091a3223df7f1c8fdee13a96bb22b0a5e29a23d2a00fff184eac2826079`
 
 ## Current responsibility
 
@@ -37,5 +37,5 @@ flowchart TD
 
 ## Source mapping
 
-- `src/python/projectkoios/architecture/__init__.py`
-- `src/python/projectkoios/architecture/docs/`
+- `python/src/projectkoios/architecture/__init__.py`
+- `python/src/projectkoios/architecture/docs/`

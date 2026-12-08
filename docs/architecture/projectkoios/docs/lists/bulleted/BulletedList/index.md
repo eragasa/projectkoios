@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.lists.bulleted.bulleted-list`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `4768a813ad45a41e2592fe00a9d8e97cab4c1660b6b7aea3cfcf95bd20ef2fd9`
+- Source SHA-256: `59f834085467974ab7babaaed611aaec3ce1d0c45d6d68340c0517aad5deee5e`
 
 ## Current contract
 
@@ -17,8 +17,8 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__BulletedList.py` covers inheritance, validation, Markdown, LaTeX, multiline indentation, and citation-style rejection.
+- `python/test/projectkoios/docs/test__BulletedList.py` covers inheritance, validation, Markdown, LaTeX, multiline indentation, and citation-style rejection.
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/lists/bulleted.py`
+- `python/src/projectkoios/docs/lists/bulleted.py`

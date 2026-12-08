@@ -18,8 +18,8 @@
 
 ## Local mapping
 
-- Code: `src/python/example_package/example_module.py::ExampleClass`
-- Test: `tests/test__ExampleClass.py::test__example_class__calculates`
+- Code: `python/src/example_package/example_module.py::ExampleClass`
+- Test: `python/test/test__ExampleClass.py::test__example_class__calculates`
 
 ## Evidence
 

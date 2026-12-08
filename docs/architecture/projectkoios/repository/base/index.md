@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.repository.base`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `dda1f4bf9686229b60b700fc27c0e290b81ee58b32e7fcfb521af5de7ed12671`
+- Source SHA-256: `0357d62aeeaaaf1f0138084bec6f9480840cb518145f237519e7e1ed82200e04`
 
 ## Current responsibility
 
@@ -32,11 +32,11 @@ A repository is path-free logical identity. A worktree composes that identity wi
 
 ## Source mapping
 
-- `src/python/projectkoios/repository/base.py`
+- `python/src/projectkoios/repository/base.py`
 - `src/typescript/projectkoios/repository/base.ts`
 
 ## Evidence mapping
 
-- `tests/projectkoios/repository/base/test__Repository.py`
-- `tests/projectkoios/repository/base/test__RepositoryWorktree.py`
+- `python/test/projectkoios/repository/base/test__Repository.py`
+- `python/test/projectkoios/repository/base/test__RepositoryWorktree.py`
 - `tests/typescript/projectkoios/repository/base.test.ts`

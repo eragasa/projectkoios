@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.latex.equation-rendering-model.latex-equation-rendering-model`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `9ed219e3a3520b7602808bd83d9d283efa6c12a6b88caab900de56b3077ff176`
+- Source SHA-256: `101048bea3a6014f67b637e346c6107b345dc0c845330fce68ff5b116c35363a`
 
 ## Current contract
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/equations/test__Equation.py` and `test__EquationRenderingModel.py` cover display and inline output.
+- `python/test/projectkoios/docs/equations/test__Equation.py` and `test__EquationRenderingModel.py` cover display and inline output.
 
 ## Navigation
 
@@ -26,4 +26,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/latex/equation_rendering_model.py`
+- `python/src/projectkoios/docs/latex/equation_rendering_model.py`

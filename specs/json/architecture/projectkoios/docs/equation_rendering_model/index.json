@@ -8,6 +8,6 @@
   "sections": [
     {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module defines the semantic `EquationRenderingModel` abstraction for inline expressions and complete display equations. Markdown and LaTeX implementations specialize the semantic role."}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`EquationRenderingModel`](EquationRenderingModel/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/equation_rendering_model.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/equation_rendering_model.py`"]}], "sections": []}
   ]
 }

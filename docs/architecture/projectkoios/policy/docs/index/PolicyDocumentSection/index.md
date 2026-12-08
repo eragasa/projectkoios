@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.policy.docs.index.policy-document-section`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `6043360bb78cf88f1148307823dcba13b88accb6f4fea9e3631a8d7583ea3e9d`
+- Source SHA-256: `9127cfebaaef05737fb9f8ffa487b0ee2ca2617391205b4e8e8cc195a9b853c8`
 
 ## Current contract
 
@@ -27,7 +27,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/policy/docs/test__PolicyDocumentIndex.py` covers all semantic component shapes, recursion, mapping reconstruction, Markdown, and LaTeX.
+- `python/test/projectkoios/policy/docs/test__PolicyDocumentIndex.py` covers all semantic component shapes, recursion, mapping reconstruction, Markdown, and LaTeX.
 
 ## Navigation
 
@@ -36,4 +36,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/policy/docs/index.py`
+- `python/src/projectkoios/policy/docs/index.py`

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.policy.docs.collection.policy-collection`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `e878fe81b880f4f093017032ebf003d2c136d674180cc7039232c2327d2b056c`
+- Source SHA-256: `8856ec7cb1070d279c7156df98f511d9f408e102fb69509e2c5764ed56c36ecb`
 
 ## Current contract
 
@@ -24,8 +24,8 @@
 
 ## Evidence
 
-- `tests/projectkoios/policy/docs/test__PolicyDocumentCollection.py` covers homogeneous structure, traversal, nested lookup, and rejection of invalid nodes.
+- `python/test/projectkoios/policy/docs/test__PolicyDocumentCollection.py` covers homogeneous structure, traversal, nested lookup, and rejection of invalid nodes.
 
 ## Source mapping
 
-- `src/python/projectkoios/policy/docs/collection.py`
+- `python/src/projectkoios/policy/docs/collection.py`

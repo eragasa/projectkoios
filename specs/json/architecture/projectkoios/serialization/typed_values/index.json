@@ -28,7 +28,7 @@
     },
     {
       "title": "Source mapping",
-      "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/typed_values.py`", "`src/typescript/projectkoios/serialization/typed_values.ts`"]}],
+      "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/serialization/typed_values.py`", "`src/typescript/projectkoios/serialization/typed_values.ts`"]}],
       "sections": []
     }
   ]

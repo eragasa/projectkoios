@@ -10,6 +10,6 @@
     {"title": "Public symbols", "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`MAX_INPUT_BYTES`", "One-million-byte maximum for every loaded source or schema input."], ["`JsonObject`", "String-keyed parsed JSON object alias used by family validators."], ["`ValidatedJsonDocument`", "Correlated validated object and exact authoritative bytes."], ["`JsonDocumentValidator`", "Pinned-schema validation action for one source path."]]}], "sections": []},
     {"title": "Family consumption", "blocks": [{"type": "paragraph", "text": "Architecture, Policy, and Tasks validators compose this shared action and then apply their own semantic reconstruction or rendering boundaries. The shared validator does not infer a family type or mutate parsed values."}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`ValidatedJsonDocument`](ValidatedJsonDocument/index.md)", "[`JsonDocumentValidator`](JsonDocumentValidator/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/validator.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/validator.py`"]}], "sections": []}
   ]
 }

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.section.document-section`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `b972bb092b6db3887b10758d262150d8a69918470f200cfe9f28aa086ed7df9d`
+- Source SHA-256: `085be5b80516228cfdbaf128bff74068232861d2dba7f59eb7fe91a5815cf49e`
 
 ## Current contract
 
@@ -19,7 +19,7 @@ Every component type is optional. Empty content represents absence directly. `to
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__DocumentSection.py` covers recursion, optional component presence, every universal content type, and deterministic Markdown and LaTeX rendering.
+- `python/test/projectkoios/docs/test__DocumentSection.py` covers recursion, optional component presence, every universal content type, and deterministic Markdown and LaTeX rendering.
 
 ## Navigation
 
@@ -28,4 +28,4 @@ Every component type is optional. Empty content represents absence directly. `to
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/section.py`
+- `python/src/projectkoios/docs/section.py`

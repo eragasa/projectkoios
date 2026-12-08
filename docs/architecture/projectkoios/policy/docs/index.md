@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.policy.docs`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `938ea9b9d35e6f4772633072484b23fa95865f72ac82b25bae9400b38eaf7548`
+- Source SHA-256: `9d3f3fad8228b2a5428486889480f9c6ddc0ce24eaab1817ff766507e6598eab`
 
 ## Current responsibility
 
@@ -34,8 +34,8 @@ The subpackage owns inherited semantic Policy leaf and collection-root documents
 
 ## Source mapping
 
-- `src/python/projectkoios/policy/docs/__init__.py`
-- `src/python/projectkoios/policy/docs/index.py`
-- `src/python/projectkoios/policy/docs/collection.py`
-- `src/python/projectkoios/policy/docs/validator.py`
-- `src/python/projectkoios/policy/docs/renderer.py`
+- `python/src/projectkoios/policy/docs/__init__.py`
+- `python/src/projectkoios/policy/docs/index.py`
+- `python/src/projectkoios/policy/docs/collection.py`
+- `python/src/projectkoios/policy/docs/validator.py`
+- `python/src/projectkoios/policy/docs/renderer.py`

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.index`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `31ca8d41952afca2f58abeee6723bdda29f632202a1d573677770f385a2f5c34`
+- Source SHA-256: `3b7dae8cd09b0fa851a81fdde422d74280f251550a51ddb59ad84cca4fa88aad`
 
 ## Current responsibility
 
@@ -59,5 +59,5 @@ flowchart TD
 
 ## Source mapping
 
-- `src/python/projectkoios/tasks/docs/index.py`
+- `python/src/projectkoios/tasks/docs/index.py`
 - `src/typescript/projectkoios/tasks/docs/index.ts`

@@ -8,6 +8,6 @@
   "sections": [
     {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module implements Markdown and MathJax syntax for `EquationRenderingModel`."}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`MarkdownEquationRenderingModel`](MarkdownEquationRenderingModel/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/md/equation_rendering_model.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/md/equation_rendering_model.py`"]}], "sections": []}
   ]
 }

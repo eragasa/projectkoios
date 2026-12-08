@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.serialization.typed-values.dictionary-record`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `b5d4e6f7faabe74e7d4d9f692565bd3f526515fddcdde67050e5ea6dd69e21be`
+- Source SHA-256: `5e4975ebb05190ffa1735dbea577a3d628d5e83a35197af88bef71957ef0e570`
 
 ## Current contract
 
@@ -19,7 +19,7 @@ The protocol supplies no identity, mutation, schema, or reconstruction behavior.
 
 ## Evidence
 
-- `tests/projectkoios/serialization/test__TypedJsonValueCodec.py` covers nested record normalization through the protocol.
+- `python/test/projectkoios/serialization/test__TypedJsonValueCodec.py` covers nested record normalization through the protocol.
 - `BaseTypedRecord` and document records provide production structural implementations.
 
 ## Navigation
@@ -29,5 +29,5 @@ The protocol supplies no identity, mutation, schema, or reconstruction behavior.
 
 ## Source mapping
 
-- `src/python/projectkoios/serialization/typed_values.py`
+- `python/src/projectkoios/serialization/typed_values.py`
 - `src/typescript/projectkoios/serialization/typed_values.ts`

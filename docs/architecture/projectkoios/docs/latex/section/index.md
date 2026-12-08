@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.latex.section`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `8a953975dc7df1d047eb26a2091a0561fb8f008ceec09de9da57648d1f48e7a1`
+- Source SHA-256: `76b34a0f7f37cbcd6b10c11c1907bea7a32324c1ed3c652d6516158f15fb2ea3`
 
 ## Current responsibility
 
@@ -22,4 +22,4 @@ The module specializes `DocumentSection` with a LaTeX section level and recursiv
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/latex/section.py`
+- `python/src/projectkoios/docs/latex/section.py`

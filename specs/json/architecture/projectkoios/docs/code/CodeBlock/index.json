@@ -8,8 +8,8 @@
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`CodeBlock` is a frozen, slotted `DataObjectModel` representing nonempty source text and an optional syntax-language name. A language begins with an alphanumeric character and then uses only alphanumerics, `_`, `+`, `.`, or `-`. The value does not execute, parse, format, or validate the represented program."}], "sections": []},
     {"title": "Rendering behavior", "blocks": [{"type": "bullet_list", "items": ["`to_md()` selects a backtick fence longer than every source backtick run, preserves source text, includes the optional language, and ends with one newline.", "`to_tex()` emits a deterministic `verbatim` environment and rejects source containing the literal terminator rather than rewriting it."]}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__CodeBlock.py` covers validation, source preservation, collision-safe fences, LaTeX rendering, and terminator rejection.", "Architecture and Policy renderer tests cover structured block composition."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/test__CodeBlock.py` covers validation, source preservation, collision-safe fences, LaTeX rendering, and terminator rejection.", "Architecture and Policy renderer tests cover structured block composition."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/code.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/code.py`"]}], "sections": []}
   ]
 }

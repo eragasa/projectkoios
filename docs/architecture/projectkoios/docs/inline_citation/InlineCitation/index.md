@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.inline-citation.inline-citation`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `b25bc10ce5d60635ad47f51c5fec6c07aa4f1b42b2735b6aa3a774c1e0f01222`
+- Source SHA-256: `68960bc972d6c6f690a81339697922c39d038916f24793b2dd11d00f36f02989`
 
 ## Current contract
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__InlineCitation.py` covers ordered identities, optional locators, and duplicate-key rejection.
+- `python/test/projectkoios/docs/test__InlineCitation.py` covers ordered identities, optional locators, and duplicate-key rejection.
 
 ## Navigation
 
@@ -26,4 +26,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/inline_citation.py`
+- `python/src/projectkoios/docs/inline_citation.py`

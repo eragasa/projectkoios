@@ -8,6 +8,6 @@
   "sections": [
     {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module defines the universal recursive `DocumentSection` component used and specialized by concrete document families."}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`DocumentSection`](DocumentSection/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/section.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/section.py`"]}], "sections": []}
   ]
 }

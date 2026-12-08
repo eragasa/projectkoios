@@ -9,7 +9,7 @@
 - Policy ID: `projectkoios.code.python-test`
 - Policy version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `f88b31f7bc32a01f58621137b78b1127008cd469d3c9470d1ed8946af2e429ed`
+- Source SHA-256: `99723e838be45de62cffd243c239699322fa3ecafd73c67cf3e1d13f4d2cc96b`
 
 ## Purpose
 
@@ -222,7 +222,7 @@ Module patterns:
 Minimum commands:
 
 - `ruff check .`
-- `mypy src/python tools tests`
+- `mypy python/src tools python/test`
 - `pytest`
 
 Rules:

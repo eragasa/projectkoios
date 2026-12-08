@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.serialization.records.base-typed-record`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `d762a69e0481063f653194bd59bc83a1c3db8510c1b5210f22f154017192c9ba`
+- Source SHA-256: `15f95486c2c7f51aebb5de0f34cd24679bc4baf2e4d186b7e5ff130b966f0237`
 
 ## Current contract
 
@@ -19,9 +19,9 @@ The base validates only the mapping root and composes `TypedJsonMappingSerialize
 
 ## Evidence
 
-- `tests/projectkoios/serialization/test__StrWireEnum.py` covers dictionary and JSON round trips with explicit enum conversion.
+- `python/test/projectkoios/serialization/test__StrWireEnum.py` covers dictionary and JSON round trips with explicit enum conversion.
 - `tests/typescript/projectkoios/serialization/test__StrWireEnum.test.ts` covers the source-mirrored TypeScript record pipeline.
-- `tests/projectkoios/policy/docs/test__PolicyDocumentIndex.py` and `tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py` cover production record compositions and reconstruction failures.
+- `python/test/projectkoios/policy/docs/test__PolicyDocumentIndex.py` and `python/test/projectkoios/tasks/docs/test__TasksDocumentIndex.py` cover production record compositions and reconstruction failures.
 
 ## Navigation
 
@@ -30,5 +30,5 @@ The base validates only the mapping root and composes `TypedJsonMappingSerialize
 
 ## Source mapping
 
-- `src/python/projectkoios/serialization/records.py`
+- `python/src/projectkoios/serialization/records.py`
 - `src/typescript/projectkoios/serialization/records.ts`

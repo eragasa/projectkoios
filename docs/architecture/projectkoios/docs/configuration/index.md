@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.configuration`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `f9ea1270becee8ed8e6ab91047f0634591f27d874e4f3b1ac6f3e36ddb45876d`
+- Source SHA-256: `f40489842730f4276fce35880a5727f94116324342f2c9bd476ca91e5c1db2a2`
 
 ## Current responsibility
 
@@ -36,6 +36,6 @@ The module owns the closed Architecture, Policy, and Tasks family inventory and 
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/configuration.py`
+- `python/src/projectkoios/docs/configuration.py`
 - `specs/json/document-families/configuration.json`
 - `specs/json/document-families/schema/v0/schema.json`

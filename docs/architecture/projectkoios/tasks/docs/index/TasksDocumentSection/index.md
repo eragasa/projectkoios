@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.index.tasks-document-section`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `64ab571255a0ae3d74890b9292a89f57ea6977d0ab1b27a38f5e298e8947c7d8`
+- Source SHA-256: `7d8d7d5918b6691abe925777ae8581b667ecbb6bdb8a2a065cf95261795385a4`
 
 ## Current contract
 
@@ -24,8 +24,8 @@
 
 ## Evidence
 
-- `tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py` covers inherited section construction, nested task fields, tables, Markdown, and LaTeX.
-- `tests/projectkoios/tasks/docs/test__TasksDocumentRenderer.py` verifies the derived semantic view preserves current generated Markdown bytes.
+- `python/test/projectkoios/tasks/docs/test__TasksDocumentIndex.py` covers inherited section construction, nested task fields, tables, Markdown, and LaTeX.
+- `python/test/projectkoios/tasks/docs/test__TasksDocumentRenderer.py` verifies the derived semantic view preserves current generated Markdown bytes.
 
 ## Navigation
 
@@ -35,4 +35,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/tasks/docs/index.py`
+- `python/src/projectkoios/tasks/docs/index.py`

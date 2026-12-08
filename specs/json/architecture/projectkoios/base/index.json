@@ -71,8 +71,8 @@
         {
           "type": "bullet_list",
           "items": [
-            "`src/python/projectkoios/base.py`",
-            "`tests/projectkoios/base/`",
+            "`python/src/projectkoios/base.py`",
+            "`python/test/projectkoios/base/`",
             "`specs/json/policy/python/code.json` governs the BaseObject classification and exact hierarchy."
           ]
         }

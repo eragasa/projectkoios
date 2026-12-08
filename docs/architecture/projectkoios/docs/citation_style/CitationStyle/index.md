@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.citation-style.citation-style`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `28e69d3a1a81f8ac4755eec39e2654483bc34045aeb6bf1bb99fd415bf236720`
+- Source SHA-256: `fff1fa3c2502a9ba72f57a98cf5fe53accbd70bd3700995d55c722e090e59088`
 
 ## Current contract
 
@@ -26,4 +26,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/citation_style.py`
+- `python/src/projectkoios/docs/citation_style.py`

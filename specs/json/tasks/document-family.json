@@ -11,22 +11,22 @@
       "source_id": "python-code-policy",
       "role": "requirements_source",
       "repository_path": "specs/json/policy/python/code.json",
-      "sha256": "1bc5ea7ea1196240b7734d37d1e99261d349ecf073592b6dbcc23cffc1158780",
+      "sha256": "e30698a44dac1593cff843e2fcd56657f23f9a815a8453a27f15293d1f792e84",
       "byte_count": 99087
     },
     {
       "source_id": "python-testing-policy",
       "role": "requirements_source",
       "repository_path": "specs/json/policy/python/testing.json",
-      "sha256": "f88b31f7bc32a01f58621137b78b1127008cd469d3c9470d1ed8946af2e429ed",
-      "byte_count": 28059
+      "sha256": "99723e838be45de62cffd243c239699322fa3ecafd73c67cf3e1d13f4d2cc96b",
+      "byte_count": 28065
     },
     {
       "source_id": "projectkoios-architecture",
       "role": "requirements_source",
       "repository_path": "specs/json/architecture/projectkoios/index.json",
-      "sha256": "a07514610a32bee6ab49258ebb9d1e4fe791637912e508945f5a889ecb061719",
-      "byte_count": 10931
+      "sha256": "5ae519a94590dd56624b5a45ddcf7458159d22e40e6a032a1a7adbcc6730c12e",
+      "byte_count": 11051
     },
     {
       "source_id": "document-family-configuration",

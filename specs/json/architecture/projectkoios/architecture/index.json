@@ -9,6 +9,6 @@
     {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The subpackage owns family-specific tooling for validating authoritative Architecture JSON sources and producing deterministic one-way Markdown mirrors. It composes shared family configuration, strict JSON validation, code blocks, and Mermaid diagrams without accepting architecture or parsing command-line arguments."}], "sections": []},
     {"title": "Dependency flow", "blocks": [{"type": "diagram", "notation": "mermaid", "source": "flowchart TD\n    CLI[DocumentRenderingCommand] --> AV[ArchitectureDocumentValidator]\n    AV --> JV[JsonDocumentValidator]\n    JV --> SRC[Authoritative Architecture JSON]\n    JV --> SCHEMA[Architecture schema]\n    AV --> VAD[ValidatedArchitectureDocument]\n    VAD --> AR[ArchitectureDocumentRenderer]\n    AR --> CB[CodeBlock]\n    AR --> MD[MermaidDiagram]\n    AR --> OUT[Generated Architecture Markdown]"}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Architecture documents](docs/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/architecture/__init__.py`", "`src/python/projectkoios/architecture/docs/`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/architecture/__init__.py`", "`python/src/projectkoios/architecture/docs/`"]}], "sections": []}
   ]
 }

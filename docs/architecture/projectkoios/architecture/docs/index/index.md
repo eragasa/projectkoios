@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.architecture.docs.index`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `313c28d1c576250396767c2a44e09aa4181131eeaf5c04a489f8f6360a00939e`
+- Source SHA-256: `d58063744eff3a74ee256c06afcf3e40067e891e8b32573ddc0203831576902b`
 
 ## Current responsibility
 
@@ -30,4 +30,4 @@ The module reconstructs authoritative Architecture mappings as a typed `BaseDocu
 
 ## Source mapping
 
-- `src/python/projectkoios/architecture/docs/index.py`
+- `python/src/projectkoios/architecture/docs/index.py`

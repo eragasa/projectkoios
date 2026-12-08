@@ -35,8 +35,8 @@
         {
           "type": "bullet_list",
           "items": [
-            "`src/python/projectkoios/policy/__init__.py`",
-            "`src/python/projectkoios/policy/docs/`"
+            "`python/src/projectkoios/policy/__init__.py`",
+            "`python/src/projectkoios/policy/docs/`"
           ]
         }
       ],

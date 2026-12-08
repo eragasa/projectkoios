@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.lists.base`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `b254c5cfe0e9b4ff8e9597c28b79e07b44c8465dc49cfcac58577b6d60118a59`
+- Source SHA-256: `4564833ba956ae1b3a480bab70f838661e51d193d7b5d6ff4dd675259186f797`
 
 ## Current responsibility
 
@@ -22,4 +22,4 @@ The module owns the shared nonempty immutable paragraph inventory for semantic d
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/lists/base.py`
+- `python/src/projectkoios/docs/lists/base.py`

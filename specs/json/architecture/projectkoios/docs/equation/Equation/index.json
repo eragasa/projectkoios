@@ -7,8 +7,8 @@
   "title": "Class Equation",
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`Equation` is the complete frozen universal display-equation value; no separate base class exists. It owns a nonempty expression and optional single-line label and visible tag. Markdown and LaTeX output use supplied or default `EquationRenderingModel` implementations."}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/equations/test__Equation.py` covers complete state retention and distinct Markdown and LaTeX display outputs."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/equations/test__Equation.py` covers complete state retention and distinct Markdown and LaTeX display outputs."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Parent package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/equation.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/equation.py`"]}], "sections": []}
   ]
 }

@@ -54,8 +54,8 @@
         {
           "type": "bullet_list",
           "items": [
-            "`src/python/projectkoios/tasks/base.py`",
-            "`tests/projectkoios/tasks/base/test__Task.py`"
+            "`python/src/projectkoios/tasks/base.py`",
+            "`python/test/projectkoios/tasks/base/test__Task.py`"
           ]
         }
       ],

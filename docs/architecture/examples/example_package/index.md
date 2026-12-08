@@ -15,8 +15,8 @@ The package exports `ExampleClass` from `example_module`.
 
 ## Local mapping
 
-- Code: `src/python/example_package/__init__.py`
-- Test: `tests/test__ExampleClass.py::test__example_class__calculates`
+- Code: `python/src/example_package/__init__.py`
+- Test: `python/test/test__ExampleClass.py::test__example_class__calculates`
 
 ## Evidence
 

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.policy.docs.index.policy-document-index`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `96c7581226b36e3fe88a311acd42c8706264e557bc0f6cf9a7a3c46b6e75fa24`
+- Source SHA-256: `5e8b209231a884f3f4cac1e9f711d9cd0fbc3ef5b35baac4e16d59eff02b615b`
 
 ## Current contract
 
@@ -30,8 +30,8 @@ DocumentSection
 
 ## Evidence
 
-- `tests/projectkoios/policy/docs/test__PolicyDocumentIndex.py` covers inheritance, every supported block type, recursion, exact mapping and JSON round trips, Markdown, and LaTeX.
-- `tests/projectkoios/policy/docs/test__PolicyDocumentRenderer.py` covers byte-current generated mirrors for every configured Policy source.
+- `python/test/projectkoios/policy/docs/test__PolicyDocumentIndex.py` covers inheritance, every supported block type, recursion, exact mapping and JSON round trips, Markdown, and LaTeX.
+- `python/test/projectkoios/policy/docs/test__PolicyDocumentRenderer.py` covers byte-current generated mirrors for every configured Policy source.
 
 ## Navigation
 
@@ -40,4 +40,4 @@ DocumentSection
 
 ## Source mapping
 
-- `src/python/projectkoios/policy/docs/index.py`
+- `python/src/projectkoios/policy/docs/index.py`

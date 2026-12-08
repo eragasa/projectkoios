@@ -8,8 +8,8 @@
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`PolicyDocumentSection` is a frozen specialization of universal `DocumentSection`. Its ordered immutable content contains `Paragraph`, `BulletedList`, `NumberedList`, string-valued `Table`, `CodeBlock`, `MermaidDiagram`, and recursive `PolicyDocumentSection` values."}, {"type": "paragraph", "text": "`from_mapping()` and `to_mapping()` delegate the shared exact Policy/Architecture block wire shape to `StructuredDocumentSectionCodec`; raw source bytes remain validator evidence."}], "sections": []},
     {"title": "Boundary", "blocks": [{"type": "bullet_list", "items": ["Policy paragraphs and list items contain text-only `Paragraph` values.", "Policy tables contain string cells.", "Policy code blocks require a language.", "Policy diagrams currently require Mermaid notation.", "A Policy section contains at least one block or child section."]}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/policy/docs/test__PolicyDocumentIndex.py` covers all semantic component shapes, recursion, mapping reconstruction, Markdown, and LaTeX."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/policy/docs/test__PolicyDocumentIndex.py` covers all semantic component shapes, recursion, mapping reconstruction, Markdown, and LaTeX."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/policy/docs/index.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/policy/docs/index.py`"]}], "sections": []}
   ]
 }

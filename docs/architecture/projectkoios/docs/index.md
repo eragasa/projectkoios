@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `0f3976289b28c6ed501f89243f7d849925c865b62a5f64bba20503e96c22029a`
+- Source SHA-256: `7da0f7a9252205826563a184a72ac75c2e29cdb1dd606fd1b4bbb03ced319058`
 
 ## Current responsibility
 
@@ -84,31 +84,31 @@ flowchart TD
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__BaseDocument.py` and `test__DocumentCollection.py` cover the complete-document boundary and identity collections.
-- `tests/projectkoios/docs/test__DocumentSection.py` covers recursion and every universal component in Markdown and LaTeX.
-- `tests/projectkoios/docs/test__Bibliography.py`, `test__InlineCitation.py`, and `test__Paragraph.py` cover citation semantics.
-- `tests/projectkoios/docs/equations/` covers equations and rendering models.
-- `tests/projectkoios/docs/test__BulletedList.py`, `test__NumberedList.py`, `test__Table.py`, `test__CodeBlock.py`, and `test__Diagram.py` cover universal block values.
+- `python/test/projectkoios/docs/test__BaseDocument.py` and `test__DocumentCollection.py` cover the complete-document boundary and identity collections.
+- `python/test/projectkoios/docs/test__DocumentSection.py` covers recursion and every universal component in Markdown and LaTeX.
+- `python/test/projectkoios/docs/test__Bibliography.py`, `test__InlineCitation.py`, and `test__Paragraph.py` cover citation semantics.
+- `python/test/projectkoios/docs/equations/` covers equations and rendering models.
+- `python/test/projectkoios/docs/test__BulletedList.py`, `test__NumberedList.py`, `test__Table.py`, `test__CodeBlock.py`, and `test__Diagram.py` cover universal block values.
 - Configuration and validator tests cover repository routing and strict authoritative JSON validation.
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/base/document.py`
-- `src/python/projectkoios/docs/section.py`
-- `src/python/projectkoios/docs/collections.py`
-- `src/python/projectkoios/docs/paragraph.py`
-- `src/python/projectkoios/docs/equation.py`
-- `src/python/projectkoios/docs/equation_rendering_model.py`
-- `src/python/projectkoios/docs/inline_citation.py`
-- `src/python/projectkoios/docs/citation_style.py`
-- `src/python/projectkoios/docs/bibliography.py`
-- `src/python/projectkoios/docs/bibliography_entry.py`
-- `src/python/projectkoios/docs/lists/`
-- `src/python/projectkoios/docs/structured_section.py`
-- `src/python/projectkoios/docs/tables.py`
-- `src/python/projectkoios/docs/code.py`
-- `src/python/projectkoios/docs/diagrams.py`
-- `src/python/projectkoios/docs/md/`
-- `src/python/projectkoios/docs/latex/`
-- `src/python/projectkoios/docs/configuration.py`
-- `src/python/projectkoios/docs/validator.py`
+- `python/src/projectkoios/docs/base/document.py`
+- `python/src/projectkoios/docs/section.py`
+- `python/src/projectkoios/docs/collections.py`
+- `python/src/projectkoios/docs/paragraph.py`
+- `python/src/projectkoios/docs/equation.py`
+- `python/src/projectkoios/docs/equation_rendering_model.py`
+- `python/src/projectkoios/docs/inline_citation.py`
+- `python/src/projectkoios/docs/citation_style.py`
+- `python/src/projectkoios/docs/bibliography.py`
+- `python/src/projectkoios/docs/bibliography_entry.py`
+- `python/src/projectkoios/docs/lists/`
+- `python/src/projectkoios/docs/structured_section.py`
+- `python/src/projectkoios/docs/tables.py`
+- `python/src/projectkoios/docs/code.py`
+- `python/src/projectkoios/docs/diagrams.py`
+- `python/src/projectkoios/docs/md/`
+- `python/src/projectkoios/docs/latex/`
+- `python/src/projectkoios/docs/configuration.py`
+- `python/src/projectkoios/docs/validator.py`

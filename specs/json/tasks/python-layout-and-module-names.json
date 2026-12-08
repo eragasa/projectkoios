@@ -1,0 +1,187 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json",
+  "schema_version": 1,
+  "document_id": "projectkoios.tasks.python-layout-and-module-names",
+  "document_version": "0.1.0",
+  "status": "Draft",
+  "title": "Align Python roots and semantic module names",
+  "purpose": "Move the complete Python package and Python-owned tests into explicit python/src and python/test roots while replacing ambiguous schema and test-validator module names before downstream adoption.",
+  "source_materials": [
+    {
+      "source_id": "architecture-topology",
+      "role": "requirements_source",
+      "repository_path": "docs/architecture/README.md",
+      "sha256": "e229f0ca9ae1334c06b33ab098c1c823fa0a526c0493bbc126bc35f9670680e2",
+      "byte_count": 4316
+    },
+    {
+      "source_id": "python-code-policy",
+      "role": "requirements_source",
+      "repository_path": "specs/json/policy/python/code.json",
+      "sha256": "e30698a44dac1593cff843e2fcd56657f23f9a815a8453a27f15293d1f792e84",
+      "byte_count": 99087
+    },
+    {
+      "source_id": "python-testing-policy",
+      "role": "requirements_source",
+      "repository_path": "specs/json/policy/python/testing.json",
+      "sha256": "99723e838be45de62cffd243c239699322fa3ecafd73c67cf3e1d13f4d2cc96b",
+      "byte_count": 28065
+    },
+    {
+      "source_id": "projectkoios-architecture",
+      "role": "requirements_source",
+      "repository_path": "specs/json/architecture/projectkoios/index.json",
+      "sha256": "5ae519a94590dd56624b5a45ddcf7458159d22e40e6a032a1a7adbcc6730c12e",
+      "byte_count": 11051
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "align-python-layout-and-module-names",
+      "title": "Align Python layout and semantic module names",
+      "objective": "Establish one coherent language-owned Python source and test topology with precise importable module names.",
+      "inputs": [
+        "Current Python package, tests, build configuration, architecture mappings, and downstream schema API."
+      ],
+      "outputs": [
+        "A reviewed atomic Python layout and module-name migration with current generated evidence."
+      ],
+      "changes": [
+        "Move Python source and Python-owned tests atomically.",
+        "Rename ambiguous schema and validation modules before wider adoption.",
+        "Update configuration, documentation, task evidence, and downstream migration guidance."
+      ],
+      "acceptance": [
+        "The installed package resolves only from python/src.",
+        "Pytest resolves Python tests only from python/test.",
+        "No public module uses a Python keyword or semantically reversed package path.",
+        "All maintained validation and drift checks pass."
+      ],
+      "non_goals": [
+        "Move TypeScript source or tests.",
+        "Change domain behavior or Task wire compatibility.",
+        "Create another Python distribution."
+      ],
+      "value": "semantic-layout-clarity",
+      "estimated_size": "large",
+      "source_bindings": [
+        {
+          "source_id": "architecture-topology",
+          "source_label": "Architecture source-mirroring topology"
+        },
+        {
+          "source_id": "python-code-policy",
+          "source_label": "Module, package, and Actionizer naming rules"
+        },
+        {
+          "source_id": "python-testing-policy",
+          "source_label": "Python test ownership and path rules"
+        },
+        {
+          "source_id": "projectkoios-architecture",
+          "source_label": "Current package boundaries and mappings"
+        }
+      ]
+    },
+    {
+      "task_id": "move-python-source-and-tests",
+      "title": "Move Python source and tests atomically",
+      "objective": "Relocate the complete Python package to python/src and Python-owned tests to python/test without splitting package authority.",
+      "inputs": [
+        "Current Python source, Python tests, fixtures, configuration, and path references."
+      ],
+      "outputs": [
+        "One coherent python/src package root and python/test evidence root."
+      ],
+      "changes": [
+        "Move the complete projectkoios package into python/src/projectkoios.",
+        "Move Python test packages, fixtures, and conformance tests beneath python/test while retaining TypeScript tests in their existing owner root.",
+        "Update build, pytest, MyPy, tools, architecture mappings, and repository-relative fixture paths."
+      ],
+      "acceptance": [
+        "Wheel and editable discovery use python/src.",
+        "Pytest discovery uses python/test.",
+        "TypeScript paths and package behavior remain unchanged.",
+        "No stale python/src or Python tests path remains in maintained authority."
+      ],
+      "non_goals": [
+        "Move src/typescript or tests/typescript.",
+        "Rename unrelated domain packages.",
+        "Change generated schema identities."
+      ],
+      "value": "language-owned-python-roots",
+      "estimated_size": "large",
+      "source_bindings": [
+        {
+          "source_id": "architecture-topology",
+          "source_label": "Source-mirroring and current-document rule"
+        },
+        {
+          "source_id": "python-testing-policy",
+          "source_label": "Mirrored package test ownership and fixtures"
+        }
+      ]
+    },
+    {
+      "task_id": "rename-schema-and-validation-modules",
+      "title": "Rename schema and validation modules semantically",
+      "objective": "Replace broad or syntactically awkward module names with precise JSON Schema and Python test filename ownership names.",
+      "inputs": [
+        "One coherent python/src package root and python/test evidence root."
+      ],
+      "outputs": [
+        "Precise projectkoios.json_schema and projectkoios.validation public APIs with migrated consumers."
+      ],
+      "changes": [
+        "Rename projectkoios.json_schema to projectkoios.json_schema.",
+        "Replace projectkoios.validation.class with projectkoios.validation.python_test_file_names.",
+        "Rename the filename validation Actionizer and paired request and result to noun-based validation names.",
+        "Update imports, tests, architecture, commands, and downstream migration guidance without compatibility aliases."
+      ],
+      "acceptance": [
+        "Every public module is importable through ordinary Python syntax.",
+        "Module paths state the owned domain rather than implementation history or reversed relationships.",
+        "The generated JSON Schema API and filename validator retain verified behavior."
+      ],
+      "non_goals": [
+        "Retain aliases for unreleased branch-only import paths.",
+        "Create a general validator registry.",
+        "Broaden JSON Schema generation beyond the reviewed annotation contract."
+      ],
+      "value": "semantic-module-identity",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "python-code-policy",
+          "source_label": "Meaningful noun-based Actionizer and package ownership rules"
+        },
+        {
+          "source_id": "projectkoios-architecture",
+          "source_label": "Current schema and validation boundaries to migrate"
+        }
+      ]
+    }
+  ],
+  "decomposition_edges": [
+    {
+      "parent_task_id": "align-python-layout-and-module-names",
+      "child_task_id": "move-python-source-and-tests",
+      "contribution": "Provides the atomic language-owned filesystem and configuration topology."
+    },
+    {
+      "parent_task_id": "align-python-layout-and-module-names",
+      "child_task_id": "rename-schema-and-validation-modules",
+      "contribution": "Provides precise importable module and Actionizer identities within the new root."
+    }
+  ],
+  "dependency_edges": [
+    {
+      "prerequisite_task_id": "move-python-source-and-tests",
+      "prerequisite_output": "One coherent python/src package root and python/test evidence root.",
+      "dependent_task_id": "rename-schema-and-validation-modules",
+      "dependent_input": "One coherent python/src package root and python/test evidence root.",
+      "rationale": "Module renames are applied once within the final language-owned source and test roots."
+    }
+  ]
+}

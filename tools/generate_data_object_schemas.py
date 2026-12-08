@@ -7,7 +7,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from projectkoios.schema import (
+from projectkoios.json_schema import (
     DataObjectSchemaGenerationRequest,
     DataObjectSchemaGenerationResult,
     DataObjectSchemaGenerator,

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.policy.docs.collection.policy-document-collection`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `7bfbf8226f55a7a67b7ff6837e01bfddf5bfcb8256a94ab40eb583ab47901af7`
+- Source SHA-256: `1ebc594f1354d9bb6d60954fd69ece4d6dba2df0223cfd2557235756b9b3a312`
 
 ## Current contract
 
@@ -40,10 +40,10 @@ Resolved members derive `PolicyDocumentSection`, `BulletedList`, and `Table` com
 
 ## Evidence
 
-- `tests/projectkoios/policy/docs/test__PolicyDocumentCollection.py` covers inheritance, traversal, lookup, uniqueness, and exact JSON behavior.
-- `tests/projectkoios/policy/docs/test__PolicyDocumentRenderer.py` verifies byte-current collection Markdown.
+- `python/test/projectkoios/policy/docs/test__PolicyDocumentCollection.py` covers inheritance, traversal, lookup, uniqueness, and exact JSON behavior.
+- `python/test/projectkoios/policy/docs/test__PolicyDocumentRenderer.py` verifies byte-current collection Markdown.
 
 ## Source mapping
 
-- `src/python/projectkoios/policy/docs/collection.py`
+- `python/src/projectkoios/policy/docs/collection.py`
 - `specs/json/policy/policy.json`

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.serialization`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `d9f28656931689c241435ac1e7c67df522a4e02c62a4a91e6c1ee60fcbb0f89a`
+- Source SHA-256: `569a7ec7d870ba4fcab0686daf08aa1707ae8ec2750598410c346aa55b8b4071`
 
 ## Current responsibility
 
@@ -93,9 +93,9 @@ The four public `BaseTypedRecord` operations are final. Concrete records own exa
 
 ## Evidence
 
-- `tests/projectkoios/serialization/test__TypedJsonValueCodec.py` covers typed round trips, canonical bytes, closed metadata, duplicate keys, and nonstandard numbers.
-- `tests/projectkoios/serialization/test__StrWireEnum.py` covers ordinary-enum behavior, exact wire labels, explicit record conversion, and failure cases.
-- `tests/projectkoios/serialization/test__DataList.py` covers immutable tuple-backed sequence behavior.
+- `python/test/projectkoios/serialization/test__TypedJsonValueCodec.py` covers typed round trips, canonical bytes, closed metadata, duplicate keys, and nonstandard numbers.
+- `python/test/projectkoios/serialization/test__StrWireEnum.py` covers ordinary-enum behavior, exact wire labels, explicit record conversion, and failure cases.
+- `python/test/projectkoios/serialization/test__DataList.py` covers immutable tuple-backed sequence behavior.
 - `tests/typescript/projectkoios/serialization/test__TypedJsonValueCodec.test.ts` mirrors typed-value codec evidence.
 - `tests/typescript/projectkoios/serialization/test__StrWireEnum.test.ts` mirrors enum and typed-record evidence.
 - `tests/typescript/projectkoios/serialization/test__DataList.test.ts` mirrors immutable-list evidence.
@@ -113,15 +113,15 @@ The four public `BaseTypedRecord` operations are final. Concrete records own exa
 
 ## Source mapping
 
-- `src/python/projectkoios/serialization/contracts.py`
+- `python/src/projectkoios/serialization/contracts.py`
 - `src/typescript/projectkoios/serialization/contracts.ts`
-- `src/python/projectkoios/serialization/enums.py`
+- `python/src/projectkoios/serialization/enums.py`
 - `src/typescript/projectkoios/serialization/enums.ts`
-- `src/python/projectkoios/serialization/lists.py`
+- `python/src/projectkoios/serialization/lists.py`
 - `src/typescript/projectkoios/serialization/lists.ts`
-- `src/python/projectkoios/serialization/typed_values.py`
+- `python/src/projectkoios/serialization/typed_values.py`
 - `src/typescript/projectkoios/serialization/typed_values.ts`
-- `src/python/projectkoios/serialization/mapping_json.py`
+- `python/src/projectkoios/serialization/mapping_json.py`
 - `src/typescript/projectkoios/serialization/mapping_json.ts`
-- `src/python/projectkoios/serialization/records.py`
+- `python/src/projectkoios/serialization/records.py`
 - `src/typescript/projectkoios/serialization/records.ts`

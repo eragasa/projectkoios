@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.policy.docs.validator`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `e007a652bee44c82d8192020ffe8e36f8132eb1999e018e9fcdbcab18d0b36c4`
+- Source SHA-256: `e3f23d48e31470d6f9a9707e3e22d6254ce4092752f897d375eeb4fa07d5166c`
 
 ## Current responsibility
 
@@ -30,4 +30,4 @@ The module owns strict loading and validation of one authoritative structured-po
 
 ## Source mapping
 
-- src/python/projectkoios/policy/docs/validator.py
+- python/src/projectkoios/policy/docs/validator.py

@@ -16,8 +16,8 @@ for an input in the documented validity domain.
 
 ## Local mapping
 
-- Code: `src/python/example_package/example_module.py`
-- Test: `tests/test__ExampleClass.py::test__example_class__calculates`
+- Code: `python/src/example_package/example_module.py`
+- Test: `python/test/test__ExampleClass.py::test__example_class__calculates`
 
 ## Evidence
 

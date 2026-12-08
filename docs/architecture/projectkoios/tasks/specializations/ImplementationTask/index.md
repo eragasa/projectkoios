@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.specializations.implementation-task`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `ab25b4fe864101b66829dd93c1c2adec850c63b928f69a887339d7dc3c2ad6c9`
+- Source SHA-256: `744650bcaf2fe03c2e329e85539c6a80c10d73898a7a968340eb92896496f4f6`
 
 ## Current contract
 
@@ -29,5 +29,5 @@ ImplementationTask is exactly a DevelopmentTask whose deliverable implements rev
 
 ## Source and test mapping
 
-- `src/python/projectkoios/tasks/specializations.py`
-- `tests/projectkoios/tasks/specializations/test__TaskSpecializations.py`
+- `python/src/projectkoios/tasks/specializations.py`
+- `python/test/projectkoios/tasks/specializations/test__TaskSpecializations.py`

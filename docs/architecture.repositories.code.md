@@ -26,7 +26,7 @@ The package does not decide how files are chunked, indexed, searched, ranked, ci
 ## Package Layout
 
 ```text
-src/python/projectkoios/repositories/
+python/src/projectkoios/repositories/
 ├── __init__.py
 └── code/
     ├── __init__.py
@@ -84,13 +84,13 @@ The relative path is the stable user-facing file identifier.
 Use:
 
 ```text
-src/python/projectkoios/api/app.py
+python/src/projectkoios/api/app.py
 ```
 
 not:
 
 ```text
-/Users/eugene/repos/projectkoios/src/python/projectkoios/api/app.py
+/Users/eugene/repos/projectkoios/python/src/projectkoios/api/app.py
 ```
 
 ## Loader Interface
@@ -167,13 +167,13 @@ This package does not:
 Tests belong under:
 
 ```text
-tests/projectkoios/repositories/code/
+python/test/projectkoios/repositories/code/
 ```
 
 Current test file:
 
 ```text
-tests/projectkoios/repositories/code/test__CodeRepositoryLoader.py
+python/test/projectkoios/repositories/code/test__CodeRepositoryLoader.py
 ```
 
 Current test behaviors:

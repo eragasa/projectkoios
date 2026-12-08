@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.md.equation-rendering-model.markdown-equation-rendering-model`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `6b5341be9e3d5041f768c33afdc6247f0c6930b24a5412245f6fbe7791bc5369`
+- Source SHA-256: `2a66ad2d618f08f0bef70f1025d46202ef7c7a9ffb1f84f9825859351bfbec2a`
 
 ## Current contract
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/equations/test__Equation.py` and `test__EquationRenderingModel.py` cover display and inline output.
+- `python/test/projectkoios/docs/equations/test__Equation.py` and `test__EquationRenderingModel.py` cover display and inline output.
 
 ## Navigation
 
@@ -26,4 +26,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/md/equation_rendering_model.py`
+- `python/src/projectkoios/docs/md/equation_rendering_model.py`

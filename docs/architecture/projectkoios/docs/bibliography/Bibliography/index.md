@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.bibliography.bibliography`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `62edcbeecd38208a1541899ce94cbc9b1e9c5d7fe8dabb1020769e40127ce9a6`
+- Source SHA-256: `4611e14e0ad8dd95eb0a8f6d3ab7ea0d99d0208f51c8a35d3bb952d97060e56d`
 
 ## Current contract
 
@@ -19,8 +19,8 @@ The abstraction uses no `Base` prefix because bibliography is the semantic role 
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__Bibliography.py` covers entry composition and deterministic BibTeX, IEEE, and MLA outputs.
-- `tests/projectkoios/docs/test__Paragraph.py` covers inline and LaTeX citation resolution through a bibliography implementation.
+- `python/test/projectkoios/docs/test__Bibliography.py` covers entry composition and deterministic BibTeX, IEEE, and MLA outputs.
+- `python/test/projectkoios/docs/test__Paragraph.py` covers inline and LaTeX citation resolution through a bibliography implementation.
 
 ## Navigation
 
@@ -29,4 +29,4 @@ The abstraction uses no `Base` prefix because bibliography is the semantic role 
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/bibliography.py`
+- `python/src/projectkoios/docs/bibliography.py`

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.base.document.base-document`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `54468e75cb38f3b4d39bd588253fece235f274d36c94b4473a1f7fc300aa9cdc`
+- Source SHA-256: `9a3bb4441ab39099e35988b05d7feaa9c8eb7d0a93e278402a7ee9a737310975`
 
 ## Current contract
 
@@ -19,8 +19,8 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__BaseDocument.py` verifies generic section specialization, complete reconstruction, both text outputs, and direct optional-component absence.
-- `tests/projectkoios/docs/test__DocumentCollection.py` verifies stable document identities through the base boundary.
+- `python/test/projectkoios/docs/test__BaseDocument.py` verifies generic section specialization, complete reconstruction, both text outputs, and direct optional-component absence.
+- `python/test/projectkoios/docs/test__DocumentCollection.py` verifies stable document identities through the base boundary.
 
 ## Navigation
 
@@ -29,4 +29,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/base/document.py`
+- `python/src/projectkoios/docs/base/document.py`

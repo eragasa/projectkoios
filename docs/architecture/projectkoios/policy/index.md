@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.policy`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `f1a50c5fd2964192f0fd49ce054d21eba538d186fc650466d0687318098886c8`
+- Source SHA-256: `9323d133d145020a348e6d953b01f784aa96367c8cf78547530907f6f8d02062`
 
 ## Current responsibility
 
@@ -22,5 +22,5 @@ The subpackage owns policy-specific semantic documents, source/rendered-output i
 
 ## Source mapping
 
-- `src/python/projectkoios/policy/__init__.py`
-- `src/python/projectkoios/policy/docs/`
+- `python/src/projectkoios/policy/__init__.py`
+- `python/src/projectkoios/policy/docs/`

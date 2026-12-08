@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.equation.equation`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `7a7e243006927491b52800daa6f95fa045c5c5345fd4526cd1bfcd6070ddf5b1`
+- Source SHA-256: `f474a8ea6fdfd78f4d935864c16d73c503c12185cc91583d278dd6a3e6086d50`
 
 ## Current contract
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/equations/test__Equation.py` covers complete state retention and distinct Markdown and LaTeX display outputs.
+- `python/test/projectkoios/docs/equations/test__Equation.py` covers complete state retention and distinct Markdown and LaTeX display outputs.
 
 ## Navigation
 
@@ -26,4 +26,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/equation.py`
+- `python/src/projectkoios/docs/equation.py`

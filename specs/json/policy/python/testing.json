@@ -545,7 +545,7 @@
           "type": "bullet_list",
           "items": [
             "`ruff check .`",
-            "`mypy src/python tools tests`",
+            "`mypy python/src tools python/test`",
             "`pytest`"
           ]
         },

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.validator.validated-json-document`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `3c0eb3e4d4cc2f2086b41356aabfc6ece02a81e0687222cadb49b18f955f0193`
+- Source SHA-256: `4b95d0cbdfdb223d4f09412bd97a78d08bc22f37236796945dff26c767ce53ce`
 
 ## Current contract
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__JsonDocumentValidator.py` verifies exact source-byte retention and parsed object identity.
+- `python/test/projectkoios/docs/test__JsonDocumentValidator.py` verifies exact source-byte retention and parsed object identity.
 - Family validators preserve this correlation while constructing Architecture, Policy, or Tasks results.
 
 ## Navigation
@@ -27,4 +27,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/validator.py`
+- `python/src/projectkoios/docs/validator.py`

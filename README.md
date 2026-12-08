@@ -79,6 +79,15 @@ import { TasksDocumentValidator } from "@projectkoios/tasks/docs/validator";
 The package also exposes `@projectkoios/tasks/schema` and maintained shared
 fixtures under `@projectkoios/tasks/fixtures/*`.
 
+## Python package layout
+
+The Python distribution is rooted at `python/src`, with repository-owned Python
+evidence under `python/test`. Model-first JSON Schema generation is imported from
+`projectkoios.json_schema`; Python test filename validation is imported from
+`projectkoios.validation`. Downstream exact-pin consumers must update the former
+branch-only `projectkoios.schema` import when adopting this revision. No legacy
+module alias is retained.
+
 ## Schema registry
 
 Published and cross-repository JSON Schemas are discoverable through the

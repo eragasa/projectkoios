@@ -8,8 +8,8 @@
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`DataObjectActionResult` is the abstract immutable result classification for one data-object action. It inherits `DataObjectModel`; a concrete result record represents the complete typed value returned by its paired operation."}], "sections": []},
     {"title": "Boundary", "blocks": [{"type": "bullet_list", "items": ["Results are explicit represented values rather than mutation status hidden on an actionizer.", "The classification does not itself prescribe success/error encoding, persistence, transport, or workflow semantics.", "A workflow-specific result remains a separate semantic type unless it is also exactly the result of a data-object action."]}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/base/test__DataObjectActionResult.py` verifies the exact inheritance from `DataObjectModel` and one concrete frozen result."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/base/test__DataObjectActionResult.py` verifies the exact inheritance from `DataObjectModel` and one concrete frozen result."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Parent package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/base.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/base.py`"]}], "sections": []}
   ]
 }

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.repository.worktree.repository-worktree-snapshot`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `599e63c8604001715405f60a25bc6e7376a929c953de574171d8587c2a08388b`
+- Source SHA-256: `5ed75970ef24b873bed472781b51f9d9bcb883d9731cb6c53414201e77dd8194`
 
 ## Current contract
 
@@ -31,7 +31,7 @@ The snapshot requires exact represented classes, preserves source order, allows 
 
 ## Evidence
 
-- `tests/projectkoios/repository/worktree/test__RepositoryWorktreeSnapshot.py` verifies exact types, emptiness, order, uniqueness, immutability, and canonical Python export.
+- `python/test/projectkoios/repository/worktree/test__RepositoryWorktreeSnapshot.py` verifies exact types, emptiness, order, uniqueness, immutability, and canonical Python export.
 - `tests/typescript/projectkoios/repository/worktree.test.ts` verifies the same represented invariants, runtime freezing, and exact package export.
 
 ## Navigation
@@ -41,5 +41,5 @@ The snapshot requires exact represented classes, preserves source order, allows 
 
 ## Source mapping
 
-- `src/python/projectkoios/repository/worktree.py`
+- `python/src/projectkoios/repository/worktree.py`
 - `src/typescript/projectkoios/repository/worktree.ts`

@@ -10,6 +10,6 @@
     {"title": "Public symbols", "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`CodeBlock`", "Immutable nonempty source text with an optional syntax-language name and deterministic Markdown/LaTeX rendering."]]}], "sections": []},
     {"title": "Family consumption", "blocks": [{"type": "paragraph", "text": "Architecture and Policy rendering compose `CodeBlock` for structured code blocks. `MermaidDiagram` also delegates its Markdown fence construction to this primitive. Tasks uses its own task-specific renderer and does not consume it."}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`CodeBlock`](CodeBlock/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/code.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/code.py`"]}], "sections": []}
   ]
 }

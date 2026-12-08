@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.specializations`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `e9e8a162f113389c4314865f8b1d657543aa304612f7065a66a78111a30a3974`
+- Source SHA-256: `1ec5182780a4b4f910dee59b526896cdd5bc04c0ce934ab380411e359b0f3bbb`
 
 ## Current responsibility
 
@@ -36,5 +36,5 @@ The module owns zero-additional-field DevelopmentTask specializations that commu
 
 ## Source and test mapping
 
-- `src/python/projectkoios/tasks/specializations.py`
-- `tests/projectkoios/tasks/specializations/test__TaskSpecializations.py`
+- `python/src/projectkoios/tasks/specializations.py`
+- `python/test/projectkoios/tasks/specializations/test__TaskSpecializations.py`

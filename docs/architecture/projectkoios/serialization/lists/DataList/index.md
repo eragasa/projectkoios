@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.serialization.lists.data-list`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `2ab209bef96f4118590a61d590522c283b05136a46339b5582a1b7f5ac15dadd`
+- Source SHA-256: `0c53099a6a04bedd1a46042db8a4c20ac5944148a0930b91a45be2545ec9ffe0`
 
 ## Current contract
 
@@ -19,9 +19,9 @@ Iteration and length preserve source order. Python supports integer and slice in
 
 ## Evidence
 
-- `tests/projectkoios/serialization/test__DataList.py` covers tuple validation, order, iteration, indexing, slicing, and length.
+- `python/test/projectkoios/serialization/test__DataList.py` covers tuple validation, order, iteration, indexing, slicing, and length.
 - `tests/typescript/projectkoios/serialization/test__DataList.test.ts` covers the corresponding frozen-array sequence behavior.
-- `tests/projectkoios/docs/test__BulletedList.py` covers composition by a document structure with domain-owned nonempty constraints.
+- `python/test/projectkoios/docs/test__BulletedList.py` covers composition by a document structure with domain-owned nonempty constraints.
 
 ## Navigation
 
@@ -30,5 +30,5 @@ Iteration and length preserve source order. Python supports integer and slice in
 
 ## Source mapping
 
-- `src/python/projectkoios/serialization/lists.py`
+- `python/src/projectkoios/serialization/lists.py`
 - `src/typescript/projectkoios/serialization/lists.ts`

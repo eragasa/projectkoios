@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.index.tasks-document-index`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `701bb5a35a31b6261388a6a0b29b0d94f4d67bce0065982f0bfdcd5339033e28`
+- Source SHA-256: `62c1c6b873a609435e9d5d93687ebce17229bf692488b4967083c79f52fa05e1`
 
 ## Current contract
 
@@ -38,8 +38,8 @@ DocumentSection
 
 ## Evidence
 
-- `tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py` covers inheritance, exact mapping and JSON round trips, semantic sections, Markdown, LaTeX, identity, decomposition, dependency, and fixture invariants.
-- `tests/projectkoios/tasks/docs/test__TasksDocumentRenderer.py` covers byte-current generated mirrors for every configured Tasks source.
+- `python/test/projectkoios/tasks/docs/test__TasksDocumentIndex.py` covers inheritance, exact mapping and JSON round trips, semantic sections, Markdown, LaTeX, identity, decomposition, dependency, and fixture invariants.
+- `python/test/projectkoios/tasks/docs/test__TasksDocumentRenderer.py` covers byte-current generated mirrors for every configured Tasks source.
 
 ## Navigation
 
@@ -49,7 +49,7 @@ DocumentSection
 
 ## Source mapping
 
-- `src/python/projectkoios/tasks/docs/index.py`
+- `python/src/projectkoios/tasks/docs/index.py`
 - `src/typescript/projectkoios/tasks/docs/index.ts`
 
 ## TypeScript source mirror

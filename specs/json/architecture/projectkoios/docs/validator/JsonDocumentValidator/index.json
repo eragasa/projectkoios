@@ -7,8 +7,8 @@
   "title": "Class JsonDocumentValidator",
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`JsonDocumentValidator` validates one bounded regular non-symlinked JSON source against one bounded regular non-symlinked pinned local schema. Both inputs are limited to `MAX_INPUT_BYTES`. Parsing rejects duplicate object members, `NaN`, `Infinity`, `-Infinity`, and non-object roots."}, {"type": "paragraph", "text": "Validation checks the schema itself with the Draft 2020-12 metaschema, validates the source object, and returns exact source bytes with parsed values. The action does not infer document family semantics or rewrite source data."}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__JsonDocumentValidator.py` covers exact bytes, duplicate members, non-object roots, nonfinite constants, symlinks, the byte limit, invalid schemas, and nonconforming sources.", "Architecture, Policy, and Tasks validator tests cover family-specific composition."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/test__JsonDocumentValidator.py` covers exact bytes, duplicate members, non-object roots, nonfinite constants, symlinks, the byte limit, invalid schemas, and nonconforming sources.", "Architecture, Policy, and Tasks validator tests cover family-specific composition."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/validator.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/validator.py`"]}], "sections": []}
   ]
 }

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.latex.section.tex-section`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `1d3c60d20e36f6db5fa4c0c60a076efdd513cb6560a48a7066cfafafeef03270`
+- Source SHA-256: `bbb01e39b6c4fa2b9465436d9c722aed57d97e0362dcb7aef5b69afb932e7db3`
 
 ## Current contract
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__DocumentSection.py` verifies recursive LaTeX rendering across the universal component vocabulary.
+- `python/test/projectkoios/docs/test__DocumentSection.py` verifies recursive LaTeX rendering across the universal component vocabulary.
 
 ## Navigation
 
@@ -26,4 +26,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/latex/section.py`
+- `python/src/projectkoios/docs/latex/section.py`

@@ -10,6 +10,6 @@
     {"title": "Public symbols", "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`Diagram`", "Abstract semantic diagram with a shared nonempty source invariant."], ["`MermaidDiagram`", "Concrete Mermaid source with deterministic fenced Markdown rendering."]]}], "sections": []},
     {"title": "Relationships", "blocks": [{"type": "diagram", "notation": "mermaid", "source": "classDiagram\n    class Diagram {\n        <<abstract>>\n        +source: str\n        +to_md() str\n    }\n    class MermaidDiagram {\n        +to_md() str\n    }\n    Diagram <|-- MermaidDiagram"}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`Diagram`](Diagram/index.md)", "[`MermaidDiagram`](MermaidDiagram/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/diagrams.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/diagrams.py`"]}], "sections": []}
   ]
 }

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.base.data-object-action-result`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `fe77f0617c3dae6cef237b00f5b72632b20a6fc664da78aac55bc520e9e9b4dd`
+- Source SHA-256: `af868d27cd7e3d11e8b50be029c63731c3fecde7415f0047d7cb5795118dc3b2`
 
 ## Current contract
 
@@ -23,7 +23,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/base/test__DataObjectActionResult.py` verifies the exact inheritance from `DataObjectModel` and one concrete frozen result.
+- `python/test/projectkoios/base/test__DataObjectActionResult.py` verifies the exact inheritance from `DataObjectModel` and one concrete frozen result.
 
 ## Navigation
 
@@ -32,4 +32,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/base.py`
+- `python/src/projectkoios/base.py`

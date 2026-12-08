@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.citation-style`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `0c1d0a500a5c12f2dd7c07eef13aa94a9ed87505526acf5ef99bdac5622dcff7`
+- Source SHA-256: `f245d4f6c6bbdfed30080c480b14f9527eb2c80bf52dec81978febc0f4729121`
 
 ## Current responsibility
 
@@ -22,4 +22,4 @@ The module defines exact built-in string wire identities for supported human-rea
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/citation_style.py`
+- `python/src/projectkoios/docs/citation_style.py`

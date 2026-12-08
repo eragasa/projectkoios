@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.validator.validated-tasks-document`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `20541fef775e9e128d7bfb5dacb3e2e4554778a873726a1ecc425fdb616f431c`
+- Source SHA-256: `8dc5f4e7cb72a842e192466704a2af5124cea9bd9b8b646e2d098b3beb1c91a8`
 
 ## Current contract
 
@@ -19,7 +19,7 @@ The TypeScript mirror defensively copies the exact source bytes and returns a fr
 
 ## Source mapping
 
-- src/python/projectkoios/tasks/docs/validator.py
-- tests/projectkoios/tasks/docs/test__TasksDocumentValidator.py
+- python/src/projectkoios/tasks/docs/validator.py
+- python/test/projectkoios/tasks/docs/test__TasksDocumentValidator.py
 - src/typescript/projectkoios/tasks/docs/validator.ts
 - tests/typescript/projectkoios/tasks/docs/tasks_document_validator.test.ts

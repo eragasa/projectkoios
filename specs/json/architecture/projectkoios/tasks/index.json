@@ -100,12 +100,12 @@
         {
           "type": "bullet_list",
           "items": [
-            "`tests/projectkoios/tasks/specializations/test__TaskSpecializations.py`",
-            "`src/python/projectkoios/tasks/specializations.py`",
-            "`tests/projectkoios/tasks/base/test__Task.py`",
-            "`src/python/projectkoios/tasks/base.py`",
-            "`src/python/projectkoios/tasks/docs/`",
-            "`tests/projectkoios/tasks/docs/`",
+            "`python/test/projectkoios/tasks/specializations/test__TaskSpecializations.py`",
+            "`python/src/projectkoios/tasks/specializations.py`",
+            "`python/test/projectkoios/tasks/base/test__Task.py`",
+            "`python/src/projectkoios/tasks/base.py`",
+            "`python/src/projectkoios/tasks/docs/`",
+            "`python/test/projectkoios/tasks/docs/`",
             "`specs/json/tasks/`",
             "`src/typescript/projectkoios/tasks/docs/`",
             "`tests/typescript/projectkoios/tasks/docs/`",

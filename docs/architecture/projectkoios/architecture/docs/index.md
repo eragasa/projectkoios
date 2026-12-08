@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.architecture.docs`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `845b8b3922e1a7a2208ea310239a9bb572bc155419a15d7f2ca80bf2e98ef46f`
+- Source SHA-256: `964a05f9634462592787a992a3daf5c4d6dacc8798603399931c09399602965d`
 
 ## Current responsibility
 
@@ -46,7 +46,7 @@ flowchart TD
 
 ## Source mapping
 
-- `src/python/projectkoios/architecture/docs/__init__.py`
-- `src/python/projectkoios/architecture/docs/index.py`
-- `src/python/projectkoios/architecture/docs/validator.py`
-- `src/python/projectkoios/architecture/docs/renderer.py`
+- `python/src/projectkoios/architecture/docs/__init__.py`
+- `python/src/projectkoios/architecture/docs/index.py`
+- `python/src/projectkoios/architecture/docs/validator.py`
+- `python/src/projectkoios/architecture/docs/renderer.py`

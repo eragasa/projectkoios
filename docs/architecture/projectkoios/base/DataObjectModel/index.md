@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.base.data-object-model`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `b88b724c008d14ff9ad684bcac2daeb86cc8f0fd346054ff7aa8279e9ac6ebda`
+- Source SHA-256: `556efff7f088b08788226963fde01c1e3f259cdbe3bfcf17fdcea93526af3c27`
 
 ## Current contract
 
@@ -23,7 +23,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/base/test__DataObjectModel.py` verifies that a representative frozen model is both a `DataObjectModel` and `DataObject` instance.
+- `python/test/projectkoios/base/test__DataObjectModel.py` verifies that a representative frozen model is both a `DataObjectModel` and `DataObject` instance.
 - Repository, serialization, document, Policy, and Tasks tests exercise concrete `DataObjectModel` implementations.
 
 ## Navigation
@@ -33,4 +33,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/base.py`
+- `python/src/projectkoios/base.py`

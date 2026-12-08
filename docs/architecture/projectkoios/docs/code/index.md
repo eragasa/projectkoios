@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.code`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `ea1ee1b63bcd0b9439291b24632c93ecb8d7d5e95406d0ef2c48849eb34e18d2`
+- Source SHA-256: `9f47aee9431ae8876a9e848454cbaca5e29b656f8b4a505e788a29a28917d656`
 
 ## Current responsibility
 
@@ -32,4 +32,4 @@ Architecture and Policy rendering compose `CodeBlock` for structured code blocks
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/code.py`
+- `python/src/projectkoios/docs/code.py`

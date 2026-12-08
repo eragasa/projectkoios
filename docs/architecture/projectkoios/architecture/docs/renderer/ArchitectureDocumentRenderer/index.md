@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.architecture.docs.renderer.architecture-document-renderer`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `5db1ddb056b10275a90dec294a41cd532ad886fb7b63dde13d80dc84ef7be0cc`
+- Source SHA-256: `7d16ec0d94cf329470f56630b1b5bbcadfaf90458267ee18fba5584ebbbde045`
 
 ## Current contract
 
@@ -25,7 +25,7 @@ The renderer delegates title, recursive section, and universal block semantics t
 
 ## Evidence
 
-- `tests/projectkoios/architecture/docs/test__ArchitectureDocumentRenderer.py` verifies every configured Architecture source has its exact generated mirror.
+- `python/test/projectkoios/architecture/docs/test__ArchitectureDocumentRenderer.py` verifies every configured Architecture source has its exact generated mirror.
 - `ArchitectureDocumentIndex` and universal component tests cover semantic Markdown and LaTeX rendering delegated by this class.
 
 ## Navigation
@@ -35,4 +35,4 @@ The renderer delegates title, recursive section, and universal block semantics t
 
 ## Source mapping
 
-- `src/python/projectkoios/architecture/docs/renderer.py`
+- `python/src/projectkoios/architecture/docs/renderer.py`

@@ -7,8 +7,8 @@
   "title": "Class DocumentSection",
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`DocumentSection` is a frozen, slotted universal semantic component with a nonempty title and an ordered immutable content tuple. Content may contain nested `DocumentSection`, `Paragraph`, `Equation`, `BulletedList`, `NumberedList`, string-valued `Table`, `CodeBlock`, and `MermaidDiagram` values."}, {"type": "paragraph", "text": "Every component type is optional. Empty content represents absence directly. `to_md()` and `to_tex()` create format-specialized recursive sections while retaining semantic order and nesting. Concrete families may inherit `DocumentSection` and impose stricter requirements."}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__DocumentSection.py` covers recursion, optional component presence, every universal content type, and deterministic Markdown and LaTeX rendering."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/test__DocumentSection.py` covers recursion, optional component presence, every universal content type, and deterministic Markdown and LaTeX rendering."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Parent package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/section.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/section.py`"]}], "sections": []}
   ]
 }

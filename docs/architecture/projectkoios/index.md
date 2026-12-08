@@ -9,13 +9,13 @@
 - Architecture ID: `projectkoios.architecture`
 - Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `a07514610a32bee6ab49258ebb9d1e4fe791637912e508945f5a889ecb061719`
+- Source SHA-256: `5ae519a94590dd56624b5a45ddcf7458159d22e40e6a032a1a7adbcc6730c12e`
 
 ## Current responsibility
 
 The package currently owns the thin struct-like DataObject and function-like Actionizer hierarchy, deterministic model-first JSON Schema generation for DataObjectModel dataclasses, explicit repository validators for Python test ownership names, generic repository and worktree identity records, and the Python foundation used by the configured Architecture, Policy, and Tasks document families: strict reversible serialization; shared family configuration, bounded JSON validation, code blocks, and diagrams; and family-specific validation and deterministic one-way Markdown rendering. These records and tools retain exact supplied identity or authoritative source evidence.
 
-The package does not grant document acceptance, publication, task authorization, scheduling, dispatch, or execution authority. The current root architecture is limited to the JSON-authoritative `projectkoios.base`, `projectkoios.schema`, `projectkoios.validators`, `projectkoios.repository`, `projectkoios.serialization`, `projectkoios.docs`, `projectkoios.architecture`, `projectkoios.policy`, and `projectkoios.tasks` subtrees.
+The package does not grant document acceptance, publication, task authorization, scheduling, dispatch, or execution authority. The current root architecture is limited to the JSON-authoritative `projectkoios.base`, `projectkoios.json_schema`, `projectkoios.validation`, `projectkoios.repository`, `projectkoios.serialization`, `projectkoios.docs`, `projectkoios.architecture`, `projectkoios.policy`, and `projectkoios.tasks` subtrees.
 
 ## Dependency direction
 
@@ -23,8 +23,8 @@ The package does not grant document acceptance, publication, task authorization,
 flowchart TD
     REPO[projectkoios.repository identity]
     BASE[projectkoios.base.DataObjectModel]
-    SCHEMA[projectkoios.schema]
-    VALIDATORS[projectkoios.validators]
+    SCHEMA[projectkoios.json_schema]
+    VALIDATORS[projectkoios.validation]
     SER[projectkoios.serialization]
     DOCS[projectkoios.docs shared infrastructure]
     ARCH[projectkoios.architecture.docs tooling]
@@ -53,8 +53,8 @@ Arrows mean imports or depends on. The thin BaseObject hierarchy is the shared s
 | Boundary | Current ownership |
 | --- | --- |
 | `projectkoios.base` | Exact thin DataObject, immutable model, action request/result, and generic function-like Actionizer hierarchy; BaseObject remains an architecture classification rather than a Python class. |
-| `projectkoios.schema` | Deterministic Draft 2020-12 generation requests, results, and actionizer for closed DataObjectModel dataclass schemas; checked-in artifacts remain domain-owned. |
-| `projectkoios.validators` | Explicit deterministic repository checks, currently including Python test filename and sole-owner-class validation for caller-supplied paths. |
+| `projectkoios.json_schema` | Deterministic Draft 2020-12 generation requests, results, and actionizer for closed DataObjectModel dataclass schemas; checked-in artifacts remain domain-owned. |
+| `projectkoios.validation` | Explicit deterministic repository checks, currently including Python test filename and sole-owner-class validation for caller-supplied paths. |
 | `projectkoios.repository` | Canonical generic repository identity and composed local-worktree records, including compatibility exports consumed by Bootstrap specializations. |
 | `projectkoios.serialization` | Canonical typed JSON, typed records, exact string-wire enums, immutable lists, and immutable tables. |
 | `projectkoios.docs` | Universal document and section boundaries, optional semantic components, Markdown and LaTeX specializations, configured family routing, bounded strict JSON validation, code blocks, and diagram values. |
@@ -79,8 +79,8 @@ Chunking is not a standalone `projectkoios.chunking` package in this repository.
 ## Navigation
 
 - [Base-object hierarchy](base/index.md)
-- [Model-first JSON Schema generation](schema/index.md)
-- [Repository validators](validators/index.md)
+- [Model-first JSON Schema generation](json_schema/index.md)
+- [Repository validation](validation/index.md)
 - [Repository identity](repository/index.md)
 - [Serialization](serialization/index.md)
 - [Shared structured-document infrastructure](docs/index.md)
@@ -90,38 +90,38 @@ Chunking is not a standalone `projectkoios.chunking` package in this repository.
 
 ## Source mapping
 
-- `src/python/projectkoios/base.py`
-- `src/python/projectkoios/schema/`
-- `src/python/projectkoios/validators/`
-- `src/python/projectkoios/repository/`
-- `src/python/projectkoios/repositories/models.py` compatibility exports
-- `src/python/projectkoios/serialization/`
-- `src/python/projectkoios/docs/base/document.py`
-- `src/python/projectkoios/docs/section.py`
-- `src/python/projectkoios/docs/` semantic components and format specializations
-- `src/python/projectkoios/docs/configuration.py`
-- `src/python/projectkoios/docs/validator.py`
-- `src/python/projectkoios/docs/code.py`
-- `src/python/projectkoios/docs/diagrams.py`
-- `src/python/projectkoios/architecture/docs/`
-- `src/python/projectkoios/policy/docs/`
-- `src/python/projectkoios/tasks/docs/`
+- `python/src/projectkoios/base.py`
+- `python/src/projectkoios/json_schema/`
+- `python/src/projectkoios/validation/`
+- `python/src/projectkoios/repository/`
+- `python/src/projectkoios/repositories/models.py` compatibility exports
+- `python/src/projectkoios/serialization/`
+- `python/src/projectkoios/docs/base/document.py`
+- `python/src/projectkoios/docs/section.py`
+- `python/src/projectkoios/docs/` semantic components and format specializations
+- `python/src/projectkoios/docs/configuration.py`
+- `python/src/projectkoios/docs/validator.py`
+- `python/src/projectkoios/docs/code.py`
+- `python/src/projectkoios/docs/diagrams.py`
+- `python/src/projectkoios/architecture/docs/`
+- `python/src/projectkoios/policy/docs/`
+- `python/src/projectkoios/tasks/docs/`
 - `specs/json/document-families/configuration.json`
 
 ## Evidence mapping
 
-- `tests/projectkoios/base/`
-- `tests/projectkoios/schema/`
-- `tests/projectkoios/validators/`
-- `tests/projectkoios/repository/base/`
-- `tests/projectkoios/serialization/`
-- `tests/projectkoios/docs/test__BaseDocument.py`
-- `tests/projectkoios/docs/test__DocumentSection.py`
-- `tests/projectkoios/docs/` semantic component tests
-- `tests/projectkoios/docs/test__DocumentFamilyConfiguration.py`
-- `tests/projectkoios/docs/test__JsonDocumentValidator.py`
-- `tests/projectkoios/docs/test__CodeBlock.py`
-- `tests/projectkoios/docs/test__Diagram.py`
-- `tests/projectkoios/architecture/docs/test__ArchitectureDocumentRenderer.py`
-- `tests/projectkoios/policy/docs/`
-- `tests/projectkoios/tasks/docs/`
+- `python/test/projectkoios/base/`
+- `python/test/projectkoios/json_schema/`
+- `python/test/projectkoios/validation/`
+- `python/test/projectkoios/repository/base/`
+- `python/test/projectkoios/serialization/`
+- `python/test/projectkoios/docs/test__BaseDocument.py`
+- `python/test/projectkoios/docs/test__DocumentSection.py`
+- `python/test/projectkoios/docs/` semantic component tests
+- `python/test/projectkoios/docs/test__DocumentFamilyConfiguration.py`
+- `python/test/projectkoios/docs/test__JsonDocumentValidator.py`
+- `python/test/projectkoios/docs/test__CodeBlock.py`
+- `python/test/projectkoios/docs/test__Diagram.py`
+- `python/test/projectkoios/architecture/docs/test__ArchitectureDocumentRenderer.py`
+- `python/test/projectkoios/policy/docs/`
+- `python/test/projectkoios/tasks/docs/`

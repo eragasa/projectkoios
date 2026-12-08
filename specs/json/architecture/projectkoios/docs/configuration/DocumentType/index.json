@@ -7,8 +7,8 @@
   "title": "Class DocumentType",
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`DocumentType` is a closed `StrWireEnum` selecting exactly one semantic implementation: `architecture`, `policy`, or `tasks`. Unified CLI dispatch uses this value rather than deriving behavior from filesystem paths."}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__DocumentFamilyConfiguration.py` verifies the Tasks family resolves to the dedicated Tasks document type.", "`tools/render_documents.py` performs closed dispatch over the three enum values."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/test__DocumentFamilyConfiguration.py` verifies the Tasks family resolves to the dedicated Tasks document type.", "`tools/render_documents.py` performs closed dispatch over the three enum values."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/configuration.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/configuration.py`"]}], "sections": []}
   ]
 }

@@ -9,6 +9,6 @@
     {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module owns deterministic rendering of one validated semantic Architecture document to its configuration-derived Markdown mirror, narrow output containment beneath `docs/architecture`, exact writes, and regular non-symlinked byte-current checks."}], "sections": []},
     {"title": "Public symbols", "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`ArchitectureDocumentRenderer`", "Add provenance and exact-source metadata to document-owned semantic Markdown, then check or write the contained output."]]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`ArchitectureDocumentRenderer`](ArchitectureDocumentRenderer/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/architecture/docs/renderer.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/architecture/docs/renderer.py`"]}], "sections": []}
   ]
 }

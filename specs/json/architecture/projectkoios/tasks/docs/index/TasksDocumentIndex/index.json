@@ -53,8 +53,8 @@
         {
           "type": "bullet_list",
           "items": [
-            "`tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py` covers inheritance, exact mapping and JSON round trips, semantic sections, Markdown, LaTeX, identity, decomposition, dependency, and fixture invariants.",
-            "`tests/projectkoios/tasks/docs/test__TasksDocumentRenderer.py` covers byte-current generated mirrors for every configured Tasks source."
+            "`python/test/projectkoios/tasks/docs/test__TasksDocumentIndex.py` covers inheritance, exact mapping and JSON round trips, semantic sections, Markdown, LaTeX, identity, decomposition, dependency, and fixture invariants.",
+            "`python/test/projectkoios/tasks/docs/test__TasksDocumentRenderer.py` covers byte-current generated mirrors for every configured Tasks source."
           ]
         }
       ],
@@ -80,7 +80,7 @@
         {
           "type": "bullet_list",
           "items": [
-            "`src/python/projectkoios/tasks/docs/index.py`",
+            "`python/src/projectkoios/tasks/docs/index.py`",
             "`src/typescript/projectkoios/tasks/docs/index.ts`"
           ]
         }

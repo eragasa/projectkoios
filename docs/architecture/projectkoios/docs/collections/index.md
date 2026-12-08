@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.collections`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `36c1a5855a83111c5bee414e11639930c2b8ccc559948a727b36897eb9f20199`
+- Source SHA-256: `9aeeb20672b9014b6aef90dc4fe8f43a5c45585f38ef179d93e9a5e8bde75d1e`
 
 ## Current responsibility
 
@@ -22,4 +22,4 @@ The module owns ordered identity-unique collections of `BaseDocument` specializa
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/collections.py`
+- `python/src/projectkoios/docs/collections.py`

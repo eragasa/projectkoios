@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.architecture.docs.index.architecture-document-section`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `d176b4d3eb84ee6fe5e7906782bdbcfd9369e1b258da749517701b6abb8fca64`
+- Source SHA-256: `6ad88ebc768ad09e88ee6f34fb234e6f4141039d3c55d4ad9ecd3c81b5cbf928`
 
 ## Current contract
 
@@ -21,7 +21,7 @@ Inherited `to_md()` and `to_tex()` operations preserve semantic order. Architect
 
 ## Evidence
 
-- `tests/projectkoios/architecture/docs/test__ArchitectureDocumentIndex.py` covers inheritance, every Architecture block type, recursive sections, exact mapping round trips, and Markdown/LaTeX availability.
+- `python/test/projectkoios/architecture/docs/test__ArchitectureDocumentIndex.py` covers inheritance, every Architecture block type, recursive sections, exact mapping round trips, and Markdown/LaTeX availability.
 
 ## Navigation
 
@@ -30,4 +30,4 @@ Inherited `to_md()` and `to_tex()` operations preserve semantic order. Architect
 
 ## Source mapping
 
-- `src/python/projectkoios/architecture/docs/index.py`
+- `python/src/projectkoios/architecture/docs/index.py`

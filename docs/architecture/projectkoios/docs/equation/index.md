@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.equation`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `af10bc3b0765424c72b065c4a8290c089f9308ca6617847081e1da68e8384e1d`
+- Source SHA-256: `180b27307f81637cf892033272572e5250c12de54411b2f4fc89f9ef4ebd8dd8`
 
 ## Current responsibility
 
@@ -23,4 +23,4 @@ The module defines the complete universal display-equation value and delegates t
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/equation.py`
+- `python/src/projectkoios/docs/equation.py`

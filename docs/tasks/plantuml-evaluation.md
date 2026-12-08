@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.plantuml-evaluation`
 - Document version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `d115f4e87edcd423b143254e5c453c3c48421b22dc1ae11874cde2b06c1e7dfb`
+- Source SHA-256: `f18457bc62477998e4f46e9ddc047fb8dc44ff582e89354b1084501056e41491`
 
 ## Purpose
 
@@ -25,7 +25,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 
 | Source ID | Repository path | SHA-256 | Bytes |
 | --- | --- | --- | --- |
-| `diagram-architecture` | specs/json/architecture/projectkoios/docs/diagrams/index.json | `8f2e316d9b66701437378a10a5e5f57bd24898ff285ecfc130b038e570edd68d` | 1596 |
+| `diagram-architecture` | specs/json/architecture/projectkoios/docs/diagrams/index.json | `d251e4a9d8fab837a1131c5f235b1352b42b6cfafd385eb2be7eb00642bc7d62` | 1596 |
 
 ## Tasks
 

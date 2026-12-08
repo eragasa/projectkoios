@@ -105,7 +105,7 @@ export function validateSourceMirrors(repositoryRoot = process.cwd()) {
   for (const mirrorRoot of COMPLETE_MIRROR_ROOTS) {
     const pythonRoot = path.join(
       repositoryRoot,
-      "src/python/projectkoios",
+      "python/src/projectkoios",
       mirrorRoot,
     );
     const typescriptRoot = path.join(
@@ -141,7 +141,7 @@ export function validateSourceMirrors(repositoryRoot = process.cwd()) {
   const pythonPaths = moduleNames.map((moduleName) =>
     path.join(
       repositoryRoot,
-      "src/python/projectkoios",
+      "python/src/projectkoios",
       `${moduleName}.py`,
     ),
   );

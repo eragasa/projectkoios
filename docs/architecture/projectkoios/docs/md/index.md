@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.md`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `ecac9f6ba8e83e91931349ae4e20576c00994afe0541d5d49947bbc80e876869`
+- Source SHA-256: `2cd4c7fbf17e2ce372ef2156b6c65479acecb1ea97e42a95a1d240bbd991caca`
 
 ## Current responsibility
 
@@ -23,6 +23,6 @@ The subpackage owns Markdown specializations for universal document sections and
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/md/__init__.py`
-- `src/python/projectkoios/docs/md/section.py`
-- `src/python/projectkoios/docs/md/equation_rendering_model.py`
+- `python/src/projectkoios/docs/md/__init__.py`
+- `python/src/projectkoios/docs/md/section.py`
+- `python/src/projectkoios/docs/md/equation_rendering_model.py`

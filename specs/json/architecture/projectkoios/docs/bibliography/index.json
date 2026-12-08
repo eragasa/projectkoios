@@ -8,6 +8,6 @@
   "sections": [
     {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module defines the semantic `Bibliography` abstraction for citation resolution and deterministic BibTeX and human-readable outputs."}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`Bibliography`](Bibliography/index.md)", "[Bibliography entries](../bibliography_entry/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/bibliography.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/bibliography.py`"]}], "sections": []}
   ]
 }

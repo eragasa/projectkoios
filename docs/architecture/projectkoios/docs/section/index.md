@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.section`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `375c54151e2de39afbc1e0d73514126681ddb2faf5fa432cf132399da3b4cf41`
+- Source SHA-256: `a4f887022629b2d5f8c4f053fe596b25caf7d469cd873d7f896c00866d27ab63`
 
 ## Current responsibility
 
@@ -22,4 +22,4 @@ The module defines the universal recursive `DocumentSection` component used and 
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/section.py`
+- `python/src/projectkoios/docs/section.py`

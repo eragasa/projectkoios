@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.policy.docs.validator.validated-policy-document`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `fcd5a7fd65607629e2e9e68b62bc121ca884c0cd944d1a38fb415e69901cc120`
+- Source SHA-256: `1aaa1516fc1fc2fad721c43d0641ada0c73272d07c88ec018efc9a31897dfc4b`
 
 ## Current responsibility
 
@@ -23,8 +23,8 @@
 
 ## Test evidence
 
-- tests/projectkoios/policy/docs/test__PolicyDocumentValidator.py covers construction through the strict validator boundary.
+- python/test/projectkoios/policy/docs/test__PolicyDocumentValidator.py covers construction through the strict validator boundary.
 
 ## Source mapping
 
-- src/python/projectkoios/policy/docs/validator.py
+- python/src/projectkoios/policy/docs/validator.py

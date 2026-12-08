@@ -7,8 +7,8 @@
   "title": "Class DocumentCollection",
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`DocumentCollection[DocumentT: BaseDocument[DocumentSection]]` is a frozen immutable sequence retaining document order and enforcing unique nonempty `document_id` values. It provides exact optional and required identity lookup without filesystem discovery."}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__DocumentCollection.py` covers order, positional access, optional and required lookup, and duplicate identity rejection."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/test__DocumentCollection.py` covers order, positional access, optional and required lookup, and duplicate identity rejection."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Parent package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/collections.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/collections.py`"]}], "sections": []}
   ]
 }

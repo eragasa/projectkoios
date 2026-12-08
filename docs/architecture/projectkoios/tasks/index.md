@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks`
 - Architecture version: `0.7.0`
 - Status: **Draft**
-- Source SHA-256: `0e2b548a436cad4be27cbbc8a7d15408be11055b66b39b3c5e7c533586e1c245`
+- Source SHA-256: `9652e29cf9fe122cad68a42dd596ca21a631127cc4c1f534c64fb46b31a740eb`
 
 ## Current responsibility
 
@@ -65,12 +65,12 @@ Completion requires stable API and schema contracts, deterministic rendering and
 
 ## Source and test mapping
 
-- `tests/projectkoios/tasks/specializations/test__TaskSpecializations.py`
-- `src/python/projectkoios/tasks/specializations.py`
-- `tests/projectkoios/tasks/base/test__Task.py`
-- `src/python/projectkoios/tasks/base.py`
-- `src/python/projectkoios/tasks/docs/`
-- `tests/projectkoios/tasks/docs/`
+- `python/test/projectkoios/tasks/specializations/test__TaskSpecializations.py`
+- `python/src/projectkoios/tasks/specializations.py`
+- `python/test/projectkoios/tasks/base/test__Task.py`
+- `python/src/projectkoios/tasks/base.py`
+- `python/src/projectkoios/tasks/docs/`
+- `python/test/projectkoios/tasks/docs/`
 - `specs/json/tasks/`
 - `src/typescript/projectkoios/tasks/docs/`
 - `tests/typescript/projectkoios/tasks/docs/`

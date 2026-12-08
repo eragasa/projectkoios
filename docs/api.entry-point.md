@@ -5,7 +5,7 @@ Project Koios exposes its FastAPI application through an ASGI entry point.
 ## ASGI Entry Point
 
 ```python
-# src/python/projectkoios/api/main.py
+# python/src/projectkoios/api/main.py
 
 from projectkoios.api.app import ProjectKoiosApp
 

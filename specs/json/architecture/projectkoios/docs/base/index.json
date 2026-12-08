@@ -8,6 +8,6 @@
   "sections": [
     {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The subpackage contains the specialization-only `BaseDocument` hierarchy boundary. Semantic document components such as sections, paragraphs, equations, citations, bibliographies, and tables use semantic names in the parent package rather than `Base` prefixes."}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Document base](document/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/base/__init__.py`", "`src/python/projectkoios/docs/base/document.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/base/__init__.py`", "`python/src/projectkoios/docs/base/document.py`"]}], "sections": []}
   ]
 }

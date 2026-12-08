@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.equation-rendering-model.equation-rendering-model`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `6625b667530ee75468a9212277adde3daf06b3970226570db15ca84438e27930`
+- Source SHA-256: `a7e7e374fdab743279e2bdf778a7c592d66ea82aa8e6a52cd8abb504268934a9`
 
 ## Current contract
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/equations/test__EquationRenderingModel.py` verifies both concrete implementations satisfy the shared role and render deterministic inline mathematics.
+- `python/test/projectkoios/docs/equations/test__EquationRenderingModel.py` verifies both concrete implementations satisfy the shared role and render deterministic inline mathematics.
 
 ## Navigation
 
@@ -26,4 +26,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/equation_rendering_model.py`
+- `python/src/projectkoios/docs/equation_rendering_model.py`
