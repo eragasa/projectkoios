@@ -1,0 +1,13 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.semantic.documents",
+  "architecture_version": "0.2.0",
+  "status": "Draft",
+  "title": "Subpackage projectkoios.docs.semantic.documents",
+  "sections": [
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The subpackage composes semantic components into recursive sections and one renderer-neutral SemanticDocument root."}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Semantic document module](document/index.md)", "[Semantic transcript module](transcript/index.md)", "[Parent package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/semantic/documents/`"]}], "sections": []}
+  ]
+}

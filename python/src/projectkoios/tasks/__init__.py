@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from projectkoios.tasks.base import Task
-from projectkoios.tasks.docs.index import DevelopmentTask
+from projectkoios.tasks.records import DevelopmentTask
 from projectkoios.tasks.specializations import (
     ArchitectureTask,
     ImplementationTask,

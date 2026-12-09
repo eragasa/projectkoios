@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from projectkoios.docs._compatibility import deprecated_document_surface
 from projectkoios.docs.bibliography import Bibliography
 from projectkoios.docs.code import CodeBlock
 from projectkoios.docs.diagrams import MermaidDiagram
@@ -24,6 +25,9 @@ _LATEX_SECTION_COMMANDS = (
 )
 
 
+@deprecated_document_surface(
+    replacement="projectkoios.docs.renderers.latex.LatexDocumentRenderer"
+)
 @dataclass(frozen=True, slots=True, kw_only=True)
 class TexSection(DocumentSection):
     """Represent a semantic section specialized for LaTeX output.

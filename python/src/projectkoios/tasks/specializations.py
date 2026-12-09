@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from projectkoios.tasks.docs.index import DevelopmentTask
+from projectkoios.tasks.records import DevelopmentTask
 
 
 @dataclass(frozen=True, slots=True)

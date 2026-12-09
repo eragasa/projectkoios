@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.specializations.architecture-task`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `5b488b2289e6968a0fbaad6977fc195871392629d97bec2e6423edfd1582281e`
+- Source SHA-256: `79e8dfbba6e60f4305926ea4f06a24e41374930a3d268195b748438c9d158831`
 
 ## Current contract
 
@@ -25,7 +25,7 @@ ArchitectureTask is exactly a DevelopmentTask whose deliverable writes or revise
 
 - [Parent module](../index.md)
 - [Generic Task](../../base/Task/index.md)
-- [DevelopmentTask](../../docs/index/DevelopmentTask/index.md)
+- [DevelopmentTask](../../records/DevelopmentTask/index.md)
 
 ## Source and test mapping
 

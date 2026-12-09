@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from projectkoios.base import DataObjectModel
+from projectkoios.docs._compatibility import deprecated_document_surface
 from projectkoios.docs.code import CodeBlock
 from projectkoios.docs.diagrams import MermaidDiagram
 from projectkoios.docs.equation import Equation
@@ -32,6 +33,11 @@ type DocumentSectionContent = (
 )
 
 
+@deprecated_document_surface(
+    replacement=(
+        "projectkoios.docs.semantic.documents.sections.section.DocumentSection"
+    )
+)
 @dataclass(frozen=True, slots=True)
 class DocumentSection(DataObjectModel):
     """Represent one universal recursive semantic document section.

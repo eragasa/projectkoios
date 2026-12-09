@@ -1,0 +1,48 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.semantic.documents.document.semantic-document",
+  "architecture_version": "0.2.0",
+  "status": "Draft",
+  "title": "Class SemanticDocument",
+  "sections": [
+    {
+      "title": "Current contract",
+      "blocks": [
+        {"type": "paragraph", "text": "SemanticDocument is the immutable renderer-neutral root for one identified titled document with a nonempty ordered tuple of DocumentSection values. Its stable profile_id and type discriminators are part of the v1 wire contract."},
+        {"type": "paragraph", "text": "Public from_mapping(), from_dict(), from_json(), to_dict(), and to_json() preserve exact nested semantic and canonical Task record types. Tuple state is represented as ordinary JSON arrays without private tuple tags."},
+        {"type": "paragraph", "text": "json_schema() delegates to projectkoios.json_schema.DataObjectSchemaGenerator. The generated Draft 2020-12 artifact is specs/json/docs/semantic-document/schema/v1/schema.json. Correlated semantic invariants remain runtime owner validation rather than unsupported schema claims."}
+      ],
+      "sections": []
+    },
+    {
+      "title": "Specialization boundary",
+      "blocks": [
+        {"type": "paragraph", "text": "Owner-defined transcript records may specialize SemanticDocument only when they retain explicit source and transcript identity, source order, completeness, provenance, and limitation contracts. A final composed document is a newly derived SemanticDocument value rather than a mutated or demoted transcript."}
+      ],
+      "sections": []
+    },
+    {
+      "title": "Excluded authority",
+      "blocks": [
+        {"type": "bullet_list", "items": ["No Markdown, LaTeX, web, PDF, or BibLaTeX rendering.", "No extraction, OCR, layout, transcript workflow, candidate bibliography, ResearchReport, acceptance, or publication state.", "No duplicate Task or JSON Schema authority."]}
+      ],
+      "sections": []
+    },
+    {
+      "title": "Evidence",
+      "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/semantic/test__SemanticDocument.py`", "`specs/json/docs/semantic-document/schema/v1/schema.json`"]}],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Documents package](../../index.md)"]}],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/semantic/documents/document.py`"]}],
+      "sections": []
+    }
+  ]
+}

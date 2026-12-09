@@ -1,0 +1,13 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.renderers.markdown",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.docs.renderers.markdown",
+  "sections": [
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module derives portable deterministic Markdown, safe code fences, recursive headings, citation footnotes, bibliography definitions, opaque LaTeX math delimiters, and canonical Task presentations from SemanticDocument values."}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`MarkdownDocumentRenderer`](MarkdownDocumentRenderer/index.md)", "[Renderer package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/renderers/markdown.py`"]}], "sections": []}
+  ]
+}

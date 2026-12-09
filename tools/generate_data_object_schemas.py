@@ -7,12 +7,14 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+from projectkoios.docs.semantic.documents.document import SemanticDocument
+from projectkoios.docs.semantic.documents.transcript import SemanticTranscript
 from projectkoios.json_schema import (
     DataObjectSchemaGenerationRequest,
     DataObjectSchemaGenerationResult,
     DataObjectSchemaGenerator,
 )
-from projectkoios.tasks.docs.index import DevelopmentTask
+from projectkoios.tasks.records import DevelopmentTask
 
 REPOSITORY_ROOT: Path = Path(__file__).resolve().parents[1]
 
@@ -58,6 +60,30 @@ class DataObjectSchemaGenerationCommand:
                         "DevelopmentTask record. Task document graph and "
                         "source-evidence invariants remain outside this schema."
                     ),
+                ),
+            ),
+            _SchemaArtifact(
+                path=Path(
+                    "specs/json/docs/semantic-document/schema/v1/schema.json"
+                ),
+                request=DataObjectSchemaGenerationRequest(
+                    model_type=SemanticDocument,
+                    schema_id=SemanticDocument.SCHEMA_ID,
+                    schema_version=SemanticDocument.SCHEMA_VERSION,
+                    title=SemanticDocument.SCHEMA_TITLE,
+                    description=SemanticDocument.SCHEMA_DESCRIPTION,
+                ),
+            ),
+            _SchemaArtifact(
+                path=Path(
+                    "specs/json/docs/semantic-transcript/schema/v1/schema.json"
+                ),
+                request=DataObjectSchemaGenerationRequest(
+                    model_type=SemanticTranscript,
+                    schema_id=SemanticTranscript.SCHEMA_ID,
+                    schema_version=SemanticTranscript.SCHEMA_VERSION,
+                    title=SemanticTranscript.SCHEMA_TITLE,
+                    description=SemanticTranscript.SCHEMA_DESCRIPTION,
                 ),
             ),
         )

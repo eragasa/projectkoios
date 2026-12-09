@@ -1,0 +1,13 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.base.record.base-record",
+  "architecture_version": "0.2.0",
+  "status": "Draft",
+  "title": "Class BaseRecord",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "BaseRecord is an abstract, slotted DataObjectModel classification for immutable semantic records. It adds no fields or operations."}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Base package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/base/record.py`"]}], "sections": []}
+  ]
+}

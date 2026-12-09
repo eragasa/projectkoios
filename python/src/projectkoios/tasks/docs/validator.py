@@ -15,10 +15,8 @@ from projectkoios.docs.validator import (
     JsonDocumentValidator,
     ValidatedJsonDocument,
 )
-from projectkoios.tasks.docs.index import (
-    TasksDocumentIndex,
-    TaskSourceMaterial,
-)
+from projectkoios.tasks.docs.index import TasksDocumentIndex
+from projectkoios.tasks.records import TaskSourceMaterial
 
 
 @dataclass(frozen=True, slots=True)

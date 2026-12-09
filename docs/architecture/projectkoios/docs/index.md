@@ -7,108 +7,61 @@
 > Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/projectkoios/docs/index.json --write`; do not edit it independently.
 
 - Architecture ID: `projectkoios.architecture.docs`
-- Architecture version: `0.1.0`
+- Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `7da0f7a9252205826563a184a72ac75c2e29cdb1dd606fd1b4bbb03ced319058`
+- Source SHA-256: `10fbe0222eda8e7f3114f0baea4e63365648426da07c0c490896712b6442e3f9`
 
 ## Current responsibility
 
-The subpackage owns universal semantic document components and shared infrastructure for the configured Architecture, Policy, and Tasks families. `BaseDocument[SectionT: DocumentSection]` is the specialization-only complete-document boundary; `DocumentSection` is the universal recursive component specialized by concrete families.
+The subpackage owns a presentation-neutral semantic document algebra. projectkoios.docs.base supplies thin document and record foundations; projectkoios.docs.semantic supplies the closed SemanticDocument tree used by direct-authoring and upstream transcript or layout owners.
 
-Universal section content includes paragraphs, display equations, bulleted and numbered lists, string-valued tables, source-code blocks, Mermaid diagrams, and nested sections. Components may be absent. Markdown and LaTeX specializations preserve represented order without inventing placeholder content.
+Semantic records preserve represented text, citations, source references, opaque math notation, proofs, lists, tables, diagrams, bibliography state, recursive sections, and canonical Task-owned records. They do not render Markdown, LaTeX, web, or PDF output and do not own extraction, layout, workflow, acceptance, or publication effects.
 
-The package also owns family identity and repository-relative routing, strict bounded JSON validation, exact authoritative-byte retention, and reusable code and diagram values. Family-specific schema invariants and generated-file provenance remain with the Architecture, Policy, and Tasks packages.
+Document-family configuration, routing, and bounded JSON validation remain shared infrastructure. Renderer implementations remain in this distribution under projectkoios.docs.renderers and consume SemanticDocument values. Former rendering-coupled BaseDocument, component, Markdown, LaTeX, and TasksDocument surfaces remain deprecated compatibility APIs while consumers migrate; they are not semantic authorities for new code and are not removed by this migration.
 
-## Semantic hierarchy
-
-```mermaid
-flowchart TD
-    BD[BaseDocument SectionT] --> DS[DocumentSection]
-    DS --> P[Paragraph]
-    DS --> E[Equation]
-    DS --> DL[DocumentList]
-    DL --> BL[BulletedList]
-    DL --> NL[NumberedList]
-    DS --> BL
-    DS --> NL
-    DS --> T[Table]
-    DS --> C[CodeBlock]
-    DS --> D[MermaidDiagram]
-    DS --> DS
-    DS --> MS[MarkdownSection]
-    DS --> TS[TexSection]
-    P --> IC[InlineCitation]
-    IC --> B[Bibliography]
-    E --> ER[EquationRenderingModel]
-```
-
-## Shared family flow
+## Dependency direction
 
 ```mermaid
 flowchart TD
-    C[Document-family configuration JSON] --> FC[DocumentFamilyConfiguration]
-    FC --> F[DocumentFamily]
-    F --> SD[Source discovery]
-    F --> RC[DocumentRenderingContext]
-    AV[Architecture validator] --> JV[JsonDocumentValidator]
-    PV[Policy validator] --> JV
-    TV[Tasks validator] --> JV
-    JV --> SB[Pinned schema and exact source bytes]
-    AR[Architecture renderer] --> DOC[Universal document components]
-    PR[Policy renderer] --> DOC
-    TR[Tasks renderer] --> DOC
+    B[docs.base] --> S[docs.semantic]
+    T[tasks.records] --> S
+    S --> R[External renderer owners]
+    U[Transcript and authoring owners] --> S
+    S -.- NO[No rendering extraction workflow or publication effects]
+    L[Deprecated legacy docs] -. migration .-> S
 ```
+
+## Compatibility policy
+
+- Legacy rendering-coupled classes remain importable for bounded migration and expose inspectable `__deprecated__` metadata without flooding owner-internal rendering paths with warnings.
+- New code constructs SemanticDocument and exact semantic component records.
+- Schemas are generated from DataObject models by projectkoios.json_schema; docs does not own a duplicate generator.
+- Candidate bibliography state, ResearchReport, extraction, layout, transcript workflow, and BibLaTeX rendering remain owner-local and outside this core algebra.
 
 ## Navigation
 
 - [Document base](base/index.md)
-- [Document sections](section/index.md)
-- [Document collections](collections/index.md)
-- [Paragraphs](paragraph/index.md)
-- [Equations](equation/index.md)
-- [Equation rendering models](equation_rendering_model/index.md)
-- [Inline citations](inline_citation/index.md)
-- [Citation styles](citation_style/index.md)
-- [Bibliographies](bibliography/index.md)
-- [Bibliography entries](bibliography_entry/index.md)
-- [Document lists](lists/index.md)
-- [Structured section JSON](structured_section/index.md)
-- [Tables](tables/index.md)
-- [Code blocks](code/index.md)
-- [Diagrams](diagrams/index.md)
-- [Markdown specializations](md/index.md)
-- [LaTeX specializations](latex/index.md)
+- [Semantic document algebra](semantic/index.md)
+- [Semantic document renderers](renderers/index.md)
 - [Document-family configuration](configuration/index.md)
 - [Strict JSON validation](validator/index.md)
+- [Deprecated legacy document boundary](base/document/index.md)
+- [Deprecated Markdown specializations](md/index.md)
+- [Deprecated LaTeX specializations](latex/index.md)
 - [Parent package](../index.md)
 
 ## Evidence
 
-- `python/test/projectkoios/docs/test__BaseDocument.py` and `test__DocumentCollection.py` cover the complete-document boundary and identity collections.
-- `python/test/projectkoios/docs/test__DocumentSection.py` covers recursion and every universal component in Markdown and LaTeX.
-- `python/test/projectkoios/docs/test__Bibliography.py`, `test__InlineCitation.py`, and `test__Paragraph.py` cover citation semantics.
-- `python/test/projectkoios/docs/equations/` covers equations and rendering models.
-- `python/test/projectkoios/docs/test__BulletedList.py`, `test__NumberedList.py`, `test__Table.py`, `test__CodeBlock.py`, and `test__Diagram.py` cover universal block values.
-- Configuration and validator tests cover repository routing and strict authoritative JSON validation.
+- `python/test/projectkoios/docs/semantic/test__SemanticDocument.py` verifies exact public round trips, model-first schema validation, Task composition, owner transcript specialization, rendering separation, bibliography aggregation, and compatibility deprecation.
+- `specs/json/docs/semantic-document/schema/v1/schema.json` and `specs/json/docs/semantic-transcript/schema/v1/schema.json` are deterministic generated Draft 2020-12 artifacts.
+- Existing legacy document tests remain regression evidence for the deprecated migration surface.
 
 ## Source mapping
 
-- `python/src/projectkoios/docs/base/document.py`
-- `python/src/projectkoios/docs/section.py`
-- `python/src/projectkoios/docs/collections.py`
-- `python/src/projectkoios/docs/paragraph.py`
-- `python/src/projectkoios/docs/equation.py`
-- `python/src/projectkoios/docs/equation_rendering_model.py`
-- `python/src/projectkoios/docs/inline_citation.py`
-- `python/src/projectkoios/docs/citation_style.py`
-- `python/src/projectkoios/docs/bibliography.py`
-- `python/src/projectkoios/docs/bibliography_entry.py`
-- `python/src/projectkoios/docs/lists/`
-- `python/src/projectkoios/docs/structured_section.py`
-- `python/src/projectkoios/docs/tables.py`
-- `python/src/projectkoios/docs/code.py`
-- `python/src/projectkoios/docs/diagrams.py`
-- `python/src/projectkoios/docs/md/`
-- `python/src/projectkoios/docs/latex/`
+- `python/src/projectkoios/docs/base/`
+- `python/src/projectkoios/docs/semantic/`
+- `python/src/projectkoios/docs/renderers/`
 - `python/src/projectkoios/docs/configuration.py`
 - `python/src/projectkoios/docs/validator.py`
+- `python/src/projectkoios/docs/md/`
+- `python/src/projectkoios/docs/latex/`

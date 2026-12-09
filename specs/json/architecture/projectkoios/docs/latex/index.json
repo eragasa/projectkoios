@@ -4,10 +4,10 @@
   "architecture_id": "projectkoios.architecture.docs.latex",
   "architecture_version": "0.1.0",
   "status": "Draft",
-  "title": "Subpackage projectkoios.docs.latex",
+  "title": "Deprecated subpackage projectkoios.docs.latex",
   "sections": [
-    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The subpackage owns LaTeX specializations for universal document sections, equation syntax, and inline text conversion."}], "sections": []},
-    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[LaTeX sections](section/index.md)", "[LaTeX equations](equation_rendering_model/index.md)", "[Parent package](../index.md)"]}], "sections": []},
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The subpackage retains legacy LaTeX section, equation, and inline-text helpers for compatibility. New semantic-document rendering uses projectkoios.docs.renderers.latex.LatexDocumentRenderer; legacy classes expose deprecation metadata and are not removed by this migration."}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Canonical LaTeX renderer](../renderers/latex/index.md)", "[Legacy LaTeX sections](section/index.md)", "[Legacy LaTeX equations](equation_rendering_model/index.md)", "[Parent package](../index.md)"]}], "sections": []},
     {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/latex/__init__.py`", "`python/src/projectkoios/docs/latex/section.py`", "`python/src/projectkoios/docs/latex/equation_rendering_model.py`", "`python/src/projectkoios/docs/latex/text.py`"]}], "sections": []}
   ]
 }

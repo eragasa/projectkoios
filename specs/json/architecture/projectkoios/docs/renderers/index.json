@@ -1,0 +1,38 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.renderers",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Subpackage projectkoios.docs.renderers",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [
+        {"type": "paragraph", "text": "The subpackage retains presentation implementations in the projectkoios distribution while keeping them outside the semantic record algebra. Renderers consume authoritative SemanticDocument values and derive deterministic presentation text without mutating, reconstructing, accepting, publishing, extracting, or laying out source state."},
+        {"type": "paragraph", "text": "Markdown and LaTeX are the bounded current targets. Existing projectkoios.docs.md, projectkoios.docs.latex, family document renderers, and rendering methods remain deprecated compatibility surfaces and are not removed by this migration."}
+      ],
+      "sections": []
+    },
+    {
+      "title": "Dependency boundary",
+      "blocks": [{"type": "diagram", "notation": "mermaid", "source": "flowchart TD\n    S[SemanticDocument] --> R[docs.renderers]\n    R --> MD[Markdown text]\n    R --> TEX[Standalone LaTeX text]\n    R -.- NO[No extraction layout persistence acceptance publication or PDF effects]\n    OLD[Deprecated renderer paths] -. compatibility .-> R"}],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [{"type": "bullet_list", "items": ["[Renderer boundary](base/index.md)", "[Renderer target enum](type/index.md)", "[Markdown renderer](markdown/index.md)", "[LaTeX renderer](latex/index.md)", "[Parent package](../index.md)"]}],
+      "sections": []
+    },
+    {
+      "title": "Evidence",
+      "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/renderers/test__DocumentRenderers.py` asserts independent exact Markdown and LaTeX bytes, target identities, source immutability, safe Markdown fencing, and fail-closed LaTeX verbatim handling."]}],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/renderers/`"]}],
+      "sections": []
+    }
+  ]
+}

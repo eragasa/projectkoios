@@ -1,0 +1,40 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.semantic",
+  "architecture_version": "0.2.0",
+  "status": "Draft",
+  "title": "Subpackage projectkoios.docs.semantic",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [
+        {"type": "paragraph", "text": "The subpackage owns the closed presentation-neutral semantic record algebra and its exact public mapping reconstruction. SemanticRecordMapping uses a bounded annotation sieve, explicit discriminators for semantic unions, and canonical Task record reconstruction."},
+        {"type": "paragraph", "text": "Text, citations, source references, opaque math expressions with explicit notation, proof state, bibliography entries, blocks, diagrams, lists, tables, recursive sections, and complete documents remain immutable values. No record interprets LaTeX or performs rendering, extraction, layout, persistence, workflow, or publication effects."}
+      ],
+      "sections": []
+    },
+    {
+      "title": "Composition",
+      "blocks": [
+        {"type": "diagram", "notation": "mermaid", "source": "flowchart TD\n    SD[SemanticDocument] --> S[DocumentSection]\n    S --> P[Paragraph]\n    S --> M[Opaque math]\n    S --> C[Citation and source reference]\n    S --> B[Blocks lists tables diagrams proofs]\n    S --> BI[Bibliography]\n    S --> T[Canonical tasks.records]\n    S --> S"}
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [{"type": "bullet_list", "items": ["[Documents](documents/index.md)", "[Parent package](../index.md)"]}],
+      "sections": []
+    },
+    {
+      "title": "Evidence",
+      "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/semantic/test__SemanticDocument.py`", "`specs/json/docs/semantic-document/schema/v1/schema.json`"]}],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/semantic/`"]}],
+      "sections": []
+    }
+  ]
+}

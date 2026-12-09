@@ -6,6 +6,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
 from projectkoios.base import DataObjectModel
+from projectkoios.docs._compatibility import deprecated_document_surface
 from projectkoios.docs.code import CodeBlock
 
 
@@ -29,6 +30,9 @@ class Diagram(DataObjectModel, ABC):
         """Render the diagram source as deterministic LaTeX content."""
 
 
+@deprecated_document_surface(
+    replacement="projectkoios.docs.semantic.documents.diagrams.diagram.Diagram"
+)
 @dataclass(frozen=True, slots=True)
 class MermaidDiagram(Diagram):
     """Represent one Mermaid diagram as semantic source text."""

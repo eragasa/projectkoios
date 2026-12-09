@@ -9,11 +9,11 @@
 - Architecture ID: `projectkoios.architecture.tasks`
 - Architecture version: `0.7.0`
 - Status: **Draft**
-- Source SHA-256: `9652e29cf9fe122cad68a42dd596ca21a631127cc4c1f534c64fb46b31a740eb`
+- Source SHA-256: `a7deb5dc694939dd43aae196da0d0823225d6b43fc29c9422d18cf38c811b8f6`
 
 ## Current responsibility
 
-The mothership directly and permanently owns the complete `projectkoios.tasks` vertical slice. The current implementation provides the configured authoritative Tasks document family: immutable combined DevelopmentTask records, explicit source-material, source-binding, decomposition, and dependency records, strict semantic validation, and deterministic Markdown rendering.
+The mothership directly and permanently owns the complete `projectkoios.tasks` vertical slice. `projectkoios.tasks.records` is the presentation-independent Python authority for immutable DevelopmentTask, source-material, source-binding, decomposition, and dependency records. Legacy Tasks document validation and rendering remain deprecated compatibility behavior under `projectkoios.tasks.docs`.
 
 The canonical Python family now exports Task, DevelopmentTask, ArchitectureTask, and ImplementationTask. Task owns only semantic identity, title, objective, inputs, outputs, acceptance, and non-goals. DevelopmentTask adds its current development planning and provenance fields; ArchitectureTask and ImplementationTask are zero-additional-field DevelopmentTask specializations.
 
@@ -60,7 +60,8 @@ Completion requires stable API and schema contracts, deterministic rendering and
 
 - [Generic Task foundation](base/index.md)
 - [Task specializations](specializations/index.md)
-- [Tasks documents](docs/index.md)
+- [Canonical Task records](records/index.md)
+- [Deprecated Tasks documents](docs/index.md)
 - [Parent package](../index.md)
 
 ## Source and test mapping
@@ -69,6 +70,7 @@ Completion requires stable API and schema contracts, deterministic rendering and
 - `python/src/projectkoios/tasks/specializations.py`
 - `python/test/projectkoios/tasks/base/test__Task.py`
 - `python/src/projectkoios/tasks/base.py`
+- `python/src/projectkoios/tasks/records.py`
 - `python/src/projectkoios/tasks/docs/`
 - `python/test/projectkoios/tasks/docs/`
 - `specs/json/tasks/`

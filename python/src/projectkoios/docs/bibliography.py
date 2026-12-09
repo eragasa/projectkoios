@@ -5,11 +5,15 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from projectkoios.base import DataObjectModel
+from projectkoios.docs._compatibility import deprecated_document_surface
 from projectkoios.docs.bibliography_entry import BibliographyEntry
 from projectkoios.docs.citation_style import CitationStyle
 from projectkoios.docs.inline_citation import InlineCitation
 
 
+@deprecated_document_surface(
+    replacement="projectkoios.docs.semantic.bibliographies.bibliography.Bibliography"
+)
 class Bibliography(DataObjectModel, ABC):
     """Define deterministic bibliography and inline-citation rendering."""
 

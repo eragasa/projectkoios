@@ -1,24 +1,25 @@
 <!-- Generated from specs/json/architecture/projectkoios/docs/base/document/index.json. -->
 
-# Module projectkoios.docs.base.document
+# Deprecated module projectkoios.docs.base.document
 
 > **GENERATED MARKDOWN.**
 > [`specs/json/architecture/projectkoios/docs/base/document/index.json`](../../../../../../specs/json/architecture/projectkoios/docs/base/document/index.json) is authoritative.
 > Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/projectkoios/docs/base/document/index.json --write`; do not edit it independently.
 
 - Architecture ID: `projectkoios.architecture.docs.base.document`
-- Architecture version: `0.1.0`
+- Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `83b8110dd2d1d71f2a6ef3bd5b6f9f6b9f37651c6b6cdc5255e8d12f226ce4e4`
+- Source SHA-256: `ebaef97498fe72cda1c61ec3b461aec42183df1e89a096d6ecb96b59a786a0f6`
 
-## Current responsibility
+## Deprecated compatibility responsibility
 
-The module defines `BaseDocument[SectionT: DocumentSection]`, the specialization-only boundary for complete semantic documents. It retains direct document identity, title, optional author, an immutable tuple of family-specialized sections, an optional bibliography, shared final typed-record JSON reconstruction, and Markdown and LaTeX rendering obligations.
+The module retains the rendering-obligated BaseDocument boundary for existing Architecture, Policy, and Tasks document-family consumers. New semantic documents use BaseSemanticDocument and SemanticDocument. BaseDocument is explicitly deprecated and will be removed only through a separately versioned migration.
 
 ## Navigation
 
 - [`BaseDocument`](BaseDocument/index.md)
-- [Parent package](../index.md)
+- [Replacement base](../semantic_document/index.md)
+- [Base package](../index.md)
 
 ## Source mapping
 

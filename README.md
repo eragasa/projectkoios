@@ -88,6 +88,24 @@ evidence under `python/test`. Model-first JSON Schema generation is imported fro
 branch-only `projectkoios.schema` import when adopting this revision. No legacy
 module alias is retained.
 
+## Semantic documents
+
+New document composition uses the presentation-neutral
+`projectkoios.docs.semantic` algebra and the concrete
+`projectkoios.docs.semantic.documents.document.SemanticDocument` root. Semantic
+records own represented structure only; Markdown, LaTeX, web, PDF, extraction,
+layout, workflow, and publication effects remain outside the core model.
+Canonical Task content is imported from `projectkoios.tasks.records`, so the
+dependency is one-way from semantic documents to presentation-independent Task
+records.
+
+The former rendering-coupled `BaseDocument`, document components, and
+`TasksDocumentIndex` remain compatibility surfaces for migration and are
+explicitly deprecated. New consumers must not use those classes as semantic
+model authority. Renderer implementations remain in this distribution under
+`projectkoios.docs.renderers`. Existing renderer import paths remain deprecated
+compatibility surfaces during migration and are not removed by this change.
+
 ## Schema registry
 
 Published and cross-repository JSON Schemas are discoverable through the

@@ -11,7 +11,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The mothership directly and permanently owns the complete `projectkoios.tasks` vertical slice. The current implementation provides the configured authoritative Tasks document family: immutable combined DevelopmentTask records, explicit source-material, source-binding, decomposition, and dependency records, strict semantic validation, and deterministic Markdown rendering."
+          "text": "The mothership directly and permanently owns the complete `projectkoios.tasks` vertical slice. `projectkoios.tasks.records` is the presentation-independent Python authority for immutable DevelopmentTask, source-material, source-binding, decomposition, and dependency records. Legacy Tasks document validation and rendering remain deprecated compatibility behavior under `projectkoios.tasks.docs`."
         },
         {
           "type": "paragraph",
@@ -87,7 +87,8 @@
           "items": [
             "[Generic Task foundation](base/index.md)",
             "[Task specializations](specializations/index.md)",
-            "[Tasks documents](docs/index.md)",
+            "[Canonical Task records](records/index.md)",
+            "[Deprecated Tasks documents](docs/index.md)",
             "[Parent package](../index.md)"
           ]
         }
@@ -104,6 +105,7 @@
             "`python/src/projectkoios/tasks/specializations.py`",
             "`python/test/projectkoios/tasks/base/test__Task.py`",
             "`python/src/projectkoios/tasks/base.py`",
+            "`python/src/projectkoios/tasks/records.py`",
             "`python/src/projectkoios/tasks/docs/`",
             "`python/test/projectkoios/tasks/docs/`",
             "`specs/json/tasks/`",

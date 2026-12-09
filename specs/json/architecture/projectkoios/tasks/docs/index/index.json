@@ -2,91 +2,31 @@
   "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
   "schema_version": 1,
   "architecture_id": "projectkoios.architecture.tasks.docs.index",
-  "architecture_version": "0.1.0",
+  "architecture_version": "0.2.0",
   "status": "Draft",
   "title": "Module projectkoios.tasks.docs.index",
   "sections": [
     {
-      "title": "Current responsibility",
+      "title": "Deprecated compatibility responsibility",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The module reconstructs complete task documents from exact typed mappings, validates task-specific identity and graph invariants, and derives universal semantic sections for Markdown and LaTeX. Identifiers remain human-readable document-local slugs; decomposition and direct output-to-input dependency remain separate non-executable relations."
+          "text": "The module retains the legacy TasksDocumentSection and TasksDocumentIndex rendering model while consumers migrate to projectkoios.docs.semantic.documents.SemanticDocument. Both legacy document classes are explicitly deprecated."
         },
         {
           "type": "paragraph",
-          "text": "The TypeScript index.ts module source-mirrors the Python index.py module boundary for the six authorized wire records and their mapping and graph invariants. It deliberately omits TasksDocumentSection and all rendering behavior. Leaf records preserve exact canonical snake_case through fromMapping() and toMapping(); TasksDocumentIndex additionally reuses the source-mirrored BaseTypedRecord dictionary and canonical-JSON pipeline."
+          "text": "Imports of TaskSourceMaterial, TaskSourceBinding, DevelopmentTask, TaskDecompositionEdge, and TaskDependencyEdge remain compatible aliases to projectkoios.tasks.records. New Python code imports the canonical records module directly."
         }
       ],
       "sections": []
     },
     {
-      "title": "Dependency flow",
+      "title": "Dependency boundary",
       "blocks": [
         {
           "type": "diagram",
           "notation": "mermaid",
-          "source": "flowchart TD\n    JSON[Tasks JSON] --> TD[TasksDocumentIndex]\n    TD --> RECORDS[Task-specific records and graph invariants]\n    TD --> TS[TasksDocumentSection]\n    TS --> UC[Universal document components]\n    UC --> MD[Semantic Markdown]\n    UC --> TEX[Semantic LaTeX]\n    TD -.- NO[No execution or scheduling authority]"
-        }
-      ],
-      "sections": []
-    },
-    {
-      "title": "Public symbols",
-      "blocks": [
-        {
-          "type": "table",
-          "columns": [
-            "Public symbol",
-            "Responsibility"
-          ],
-          "rows": [
-            [
-              "`TaskSourceMaterial`",
-              "Exact repository source identity, hash, and byte count."
-            ],
-            [
-              "`TaskSourceBinding`",
-              "Reviewable binding from a task statement to a declared source."
-            ],
-            [
-              "`DevelopmentTask`",
-              "One bounded non-executable task node."
-            ],
-            [
-              "`TaskDecompositionEdge`",
-              "One non-temporal parent-to-child contribution."
-            ],
-            [
-              "`TaskDependencyEdge`",
-              "One direct prerequisite output consumed as dependent input."
-            ],
-            [
-              "`TasksDocumentSection`",
-              "Derived universal section specialization for task records and graph presentation."
-            ],
-            [
-              "`TasksDocumentIndex`",
-              "Inherited semantic document with exact Tasks JSON and correlated graph invariants."
-            ]
-          ]
-        }
-      ],
-      "sections": []
-    },
-    {
-      "title": "Cross-language boundary",
-      "blocks": [
-        {
-          "type": "bullet_list",
-          "items": [
-            "Python and TypeScript consume the same maintained fixtures under fixtures/tasks/.",
-            "The TypeScript module contains the same six public task record classes rather than fragmenting the source mirror into class-per-file modules.",
-            "Readonly TypeScript properties use idiomatic camelCase internally; mapping and dictionary boundaries expose only the canonical snake_case JSON fields.",
-            "TasksDocumentIndex supplies fromDict(), toDict(), fromJson(), and toJson() through the source-mirrored BaseTypedRecord.",
-            "The shared byte_count upper bound is 9007199254740991 so integer evidence remains exact in both languages.",
-            "Python-only TasksDocumentSection, Markdown, and LaTeX behavior are outside the bounded TypeScript package."
-          ]
+          "source": "flowchart TD\n    R[projectkoios.tasks.records] --> SD[projectkoios.docs.semantic]\n    R --> LEGACY[Deprecated tasks.docs.index]\n    LEGACY --> OLD[Deprecated legacy docs rendering]\n    SD -.- NO[No rendering or execution authority]"
         }
       ],
       "sections": []
@@ -97,6 +37,7 @@
         {
           "type": "bullet_list",
           "items": [
+            "[Canonical Task records](../../records/index.md)",
             "[`TasksDocumentSection`](TasksDocumentSection/index.md)",
             "[`TasksDocumentIndex`](TasksDocumentIndex/index.md)",
             "[Parent package](../index.md)"
@@ -112,7 +53,7 @@
           "type": "bullet_list",
           "items": [
             "`python/src/projectkoios/tasks/docs/index.py`",
-            "`src/typescript/projectkoios/tasks/docs/index.ts`"
+            "`python/src/projectkoios/tasks/records.py`"
           ]
         }
       ],

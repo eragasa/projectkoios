@@ -56,6 +56,24 @@
       "source_path": "specs/json/tasks/schema/development-task/v1/schema.json",
       "sha256": "61a10fa316d82390c6144796b207e4021b01549b8c3c6a34b1f5d5c9be5a2e8b",
       "byte_count": 4833
+    },
+    {
+      "schema_id": "https://projectkoios.com/specs/json/docs/semantic-document/schema/v1/schema.json",
+      "contract_id": "projectkoios.docs.semantic-document",
+      "version": "1.0.0",
+      "semantic_owner": "Documentation",
+      "source_path": "specs/json/docs/semantic-document/schema/v1/schema.json",
+      "sha256": "62d217fddfab72a75188123023deeeb7dc860ae6e58c798f20d072b21476e891",
+      "byte_count": 22330
+    },
+    {
+      "schema_id": "https://projectkoios.com/specs/json/docs/semantic-transcript/schema/v1/schema.json",
+      "contract_id": "projectkoios.docs.semantic-transcript",
+      "version": "1.0.0",
+      "semantic_owner": "Documentation",
+      "source_path": "specs/json/docs/semantic-transcript/schema/v1/schema.json",
+      "sha256": "de036915405b64d5683637a09426bb2c5e91858f3b09207bd60552dac2cc64fa",
+      "byte_count": 23594
     }
   ]
 }

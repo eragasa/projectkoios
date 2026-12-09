@@ -4,17 +4,19 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 
-from projectkoios.base import DataObjectModel
+from projectkoios.docs._compatibility import deprecated_document_surface
+from projectkoios.docs.base.semantic_document import BaseSemanticDocument
 from projectkoios.docs.bibliography import Bibliography
 from projectkoios.docs.section import DocumentSection
-from projectkoios.serialization.records import BaseTypedRecord
 
 
-class BaseDocument[SectionT: DocumentSection](
-    DataObjectModel,
-    BaseTypedRecord,
-    ABC,
-):
+@deprecated_document_surface(
+    replacement=(
+        "projectkoios.docs.base.semantic_document.BaseSemanticDocument and "
+        "projectkoios.docs.semantic.documents.document.SemanticDocument"
+    )
+)
+class BaseDocument[SectionT: DocumentSection](BaseSemanticDocument, ABC):
     """Define complete semantic state and deterministic document rendering.
 
     Attributes

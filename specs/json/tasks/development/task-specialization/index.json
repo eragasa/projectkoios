@@ -18,22 +18,22 @@
       "source_id": "task-architecture",
       "role": "requirements_source",
       "repository_path": "specs/json/architecture/projectkoios/tasks/index.json",
-      "sha256": "9652e29cf9fe122cad68a42dd596ca21a631127cc4c1f534c64fb46b31a740eb",
-      "byte_count": 7898
+      "sha256": "a7deb5dc694939dd43aae196da0d0823225d6b43fc29c9422d18cf38c811b8f6",
+      "byte_count": 8048
     },
     {
       "source_id": "task-semantics",
       "role": "requirements_source",
-      "repository_path": "python/src/projectkoios/tasks/docs/index.py",
-      "sha256": "f8ad939e0080ca90dba536246463bc4e1bd9bcd7b9e8b571447d18c0e31d2a91",
-      "byte_count": 45713
+      "repository_path": "python/src/projectkoios/tasks/records.py",
+      "sha256": "2787d90c643a9c8031669221c0120fd826d606c349a52260a1d0573ad1d7b4a3",
+      "byte_count": 21931
     },
     {
       "source_id": "task-validator",
       "role": "requirements_source",
       "repository_path": "python/src/projectkoios/tasks/docs/validator.py",
-      "sha256": "473d33e3df304eb1839a3f16c27dc4fea183afcbf7e14b1b9b84ff76ac4669e3",
-      "byte_count": 5117
+      "sha256": "0d24af0aed453aa6d4d8e3783e3749dd1ba235b895a2e2491f1632f8def104d7",
+      "byte_count": 5142
     },
     {
       "source_id": "python-code-policy",
