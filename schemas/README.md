@@ -13,10 +13,12 @@ Current ownership families are:
 | `Architecture` | System structure and boundaries | `projectkoios` |
 | `Policy` | Normative rules | `projectkoios` |
 | `Tasks` | Non-executable development-task records | `projectkoios` |
+| `Documentation` | Presentation-neutral semantic documents and transcripts | `projectkoios` |
 
 The owner names are written in full. They identify semantic responsibility, not
 permanent repository placement. New authoritative JSON specifications use
-`specs/json/architecture/`, `specs/json/policy/`, or `specs/json/tasks/`.
+`specs/json/architecture/`, `specs/json/policy/`, `specs/json/tasks/`, or
+`specs/json/docs/`.
 Unpublished prototype schemas are replaced canonically in place. Published
 schema identities remain immutable and require an explicit versioned migration.
 

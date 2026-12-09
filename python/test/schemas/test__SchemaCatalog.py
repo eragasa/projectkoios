@@ -191,7 +191,7 @@ def test__schema_catalog__uses_named_ownership_families(
         for entry in _catalog_entries(repository_root=repository_root)
     }
 
-    assert owners == {"Architecture", "Policy", "Tasks"}
+    assert owners == {"Architecture", "Documentation", "Policy", "Tasks"}
 
 
 def test__schema_catalog__registers_every_schema_file(

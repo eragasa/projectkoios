@@ -9,7 +9,15 @@ import types
 from collections.abc import Mapping
 from dataclasses import Field, dataclass, fields, is_dataclass
 from enum import Enum
-from typing import Literal, Union, cast, get_args, get_origin, get_type_hints
+from typing import (
+    Literal,
+    TypeAliasType,
+    Union,
+    cast,
+    get_args,
+    get_origin,
+    get_type_hints,
+)
 from urllib.parse import SplitResult, urlsplit
 
 import jsonschema  # type: ignore[import-untyped]
@@ -372,15 +380,26 @@ class _DataObjectSchemaBuilder:
         self,
         *,
         annotation: object,
+        aliases: frozenset[TypeAliasType] = frozenset(),
     ) -> dict[str, object]:
         """Return the bounded JSON Schema representation of one annotation."""
 
+        if isinstance(annotation, TypeAliasType):
+            if annotation in aliases:
+                raise TypeError("recursive DataObject aliases are unsupported")
+            return self._schema_for_annotation(
+                annotation=annotation.__value__,
+                aliases=aliases | {annotation},
+            )
         origin: object = get_origin(annotation)
         arguments: tuple[object, ...] = get_args(annotation)
         if origin in {types.UnionType, Union}:
             return {
                 "anyOf": [
-                    self._schema_for_annotation(annotation=argument)
+                    self._schema_for_annotation(
+                        annotation=argument,
+                        aliases=aliases,
+                    )
                     for argument in arguments
                 ]
             }
@@ -396,20 +415,27 @@ class _DataObjectSchemaBuilder:
                 raise TypeError("list annotations require one item type")
             return {
                 "type": "array",
-                "items": self._schema_for_annotation(annotation=arguments[0]),
+                "items": self._schema_for_annotation(
+                    annotation=arguments[0],
+                    aliases=aliases,
+                ),
             }
         if origin is tuple:
             if len(arguments) == 2 and arguments[1] is Ellipsis:
                 return {
                     "type": "array",
                     "items": self._schema_for_annotation(
-                        annotation=arguments[0]
+                        annotation=arguments[0],
+                        aliases=aliases,
                     ),
                 }
             return {
                 "type": "array",
                 "prefixItems": [
-                    self._schema_for_annotation(annotation=argument)
+                    self._schema_for_annotation(
+                        annotation=argument,
+                        aliases=aliases,
+                    )
                     for argument in arguments
                 ],
                 "items": False,

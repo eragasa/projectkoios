@@ -7,9 +7,13 @@ from dataclasses import dataclass
 from typing import overload
 
 from projectkoios.base import DataObjectModel
+from projectkoios.docs._compatibility import deprecated_document_surface
 from projectkoios.serialization.lists import DataList
 
 
+@deprecated_document_surface(
+    replacement="projectkoios.docs.semantic.blocks.table.Table"
+)
 @dataclass(frozen=True, slots=True)
 class TableColumn(DataObjectModel):
     """Represent one named table column."""
@@ -23,6 +27,9 @@ class TableColumn(DataObjectModel):
             raise ValueError("table column name must be a single line")
 
 
+@deprecated_document_surface(
+    replacement="projectkoios.docs.semantic.blocks.table.Table"
+)
 @dataclass(frozen=True, slots=True)
 class TableCell[ValueT](DataObjectModel):
     """Represent one typed table cell value."""
@@ -30,6 +37,9 @@ class TableCell[ValueT](DataObjectModel):
     value: ValueT
 
 
+@deprecated_document_surface(
+    replacement="projectkoios.docs.semantic.blocks.table.Table"
+)
 @dataclass(frozen=True, slots=True)
 class TableRow[ValueT](DataObjectModel, Sequence[TableCell[ValueT]]):
     """Represent one ordered row of typed table cells."""
@@ -66,6 +76,9 @@ class TableRow[ValueT](DataObjectModel, Sequence[TableCell[ValueT]]):
         return self.cells[index]
 
 
+@deprecated_document_surface(
+    replacement="projectkoios.docs.semantic.blocks.table.Table"
+)
 @dataclass(frozen=True, slots=True)
 class Table[ValueT](DataObjectModel, Sequence[TableRow[ValueT]]):
     """Represent one immutable rectangular table."""

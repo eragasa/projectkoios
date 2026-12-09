@@ -1,0 +1,13 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.base.record",
+  "architecture_version": "0.2.0",
+  "status": "Draft",
+  "title": "Module projectkoios.docs.base.record",
+  "sections": [
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module defines BaseRecord as the thin immutable DataObjectModel classification inherited by semantic record roots."}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`BaseRecord`](BaseRecord/index.md)", "[Parent package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/base/record.py`"]}], "sections": []}
+  ]
+}

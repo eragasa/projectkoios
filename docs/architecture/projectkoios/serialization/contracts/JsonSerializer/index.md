@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.serialization.contracts.json-serializer`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `949a41267bab6dab9b8a8f508dcd66fed6b149b87dd9fc3c60f257e6b05b23fd`
+- Source SHA-256: `4f24dafb35d24fa007e331e72d5b13a65dc4d08da427a1e78c119fb54c059f49`
 
 ## Current contract
 
@@ -28,4 +28,4 @@
 ## Source mapping
 
 - `python/src/projectkoios/serialization/contracts.py`
-- `src/typescript/projectkoios/serialization/contracts.ts`
+- `typescript/src/projectkoios/serialization/contracts.ts`

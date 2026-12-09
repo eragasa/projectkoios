@@ -15,7 +15,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The TypeScript modules source-mirror the same six Python module boundaries under `src/typescript/projectkoios/serialization/` without an `index.ts`. Scientific arrays, units, sparse matrices, and scientific-enum registries remain domain-owned and are not part of this package. The package initializer does not aggregate or re-export these contracts."
+          "text": "The TypeScript modules source-mirror the same six Python module boundaries under `typescript/src/projectkoios/serialization/` without an `index.ts`. Scientific arrays, units, sparse matrices, and scientific-enum registries remain domain-owned and are not part of this package. The package initializer does not aggregate or re-export these contracts."
         }
       ],
       "sections": []
@@ -121,9 +121,9 @@
             "`python/test/projectkoios/serialization/test__TypedJsonValueCodec.py` covers typed round trips, canonical bytes, closed metadata, duplicate keys, and nonstandard numbers.",
             "`python/test/projectkoios/serialization/test__StrWireEnum.py` covers ordinary-enum behavior, exact wire labels, explicit record conversion, and failure cases.",
             "`python/test/projectkoios/serialization/test__DataList.py` covers immutable tuple-backed sequence behavior.",
-            "`tests/typescript/projectkoios/serialization/test__TypedJsonValueCodec.test.ts` mirrors typed-value codec evidence.",
-            "`tests/typescript/projectkoios/serialization/test__StrWireEnum.test.ts` mirrors enum and typed-record evidence.",
-            "`tests/typescript/projectkoios/serialization/test__DataList.test.ts` mirrors immutable-list evidence.",
+            "`typescript/tests/projectkoios/serialization/test__TypedJsonValueCodec.test.ts` mirrors typed-value codec evidence.",
+            "`typescript/tests/projectkoios/serialization/test__StrWireEnum.test.ts` mirrors enum and typed-record evidence.",
+            "`typescript/tests/projectkoios/serialization/test__DataList.test.ts` mirrors immutable-list evidence.",
             "Policy and Tasks document-index tests exercise `BaseTypedRecord` and mapping serialization through production compositions."
           ]
         }
@@ -154,12 +154,12 @@
         {
           "type": "bullet_list",
           "items": [
-            "`python/src/projectkoios/serialization/contracts.py`", "`src/typescript/projectkoios/serialization/contracts.ts`",
-            "`python/src/projectkoios/serialization/enums.py`", "`src/typescript/projectkoios/serialization/enums.ts`",
-            "`python/src/projectkoios/serialization/lists.py`", "`src/typescript/projectkoios/serialization/lists.ts`",
-            "`python/src/projectkoios/serialization/typed_values.py`", "`src/typescript/projectkoios/serialization/typed_values.ts`",
-            "`python/src/projectkoios/serialization/mapping_json.py`", "`src/typescript/projectkoios/serialization/mapping_json.ts`",
-            "`python/src/projectkoios/serialization/records.py`", "`src/typescript/projectkoios/serialization/records.ts`"
+            "`python/src/projectkoios/serialization/contracts.py`", "`typescript/src/projectkoios/serialization/contracts.ts`",
+            "`python/src/projectkoios/serialization/enums.py`", "`typescript/src/projectkoios/serialization/enums.ts`",
+            "`python/src/projectkoios/serialization/lists.py`", "`typescript/src/projectkoios/serialization/lists.ts`",
+            "`python/src/projectkoios/serialization/typed_values.py`", "`typescript/src/projectkoios/serialization/typed_values.ts`",
+            "`python/src/projectkoios/serialization/mapping_json.py`", "`typescript/src/projectkoios/serialization/mapping_json.ts`",
+            "`python/src/projectkoios/serialization/records.py`", "`typescript/src/projectkoios/serialization/records.ts`"
           ]
         }
       ],

@@ -110,7 +110,7 @@ export function validateSourceMirrors(repositoryRoot = process.cwd()) {
     );
     const typescriptRoot = path.join(
       repositoryRoot,
-      "src/typescript/projectkoios",
+      "typescript/src/projectkoios",
       mirrorRoot,
     );
     let pythonModules;
@@ -161,7 +161,7 @@ export function validateSourceMirrors(repositoryRoot = process.cwd()) {
     const pythonPath = pythonPaths[index];
     const typescriptPath = path.join(
       repositoryRoot,
-      "src/typescript/projectkoios",
+      "typescript/src/projectkoios",
       `${moduleName}.ts`,
     );
     const typescript = typescriptInventory(typescriptPath);

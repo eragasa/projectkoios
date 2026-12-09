@@ -1,6 +1,6 @@
 <!-- Generated from specs/json/architecture/projectkoios/docs/latex/index.json. -->
 
-# Subpackage projectkoios.docs.latex
+# Deprecated subpackage projectkoios.docs.latex
 
 > **GENERATED MARKDOWN.**
 > [`specs/json/architecture/projectkoios/docs/latex/index.json`](../../../../../specs/json/architecture/projectkoios/docs/latex/index.json) is authoritative.
@@ -9,16 +9,17 @@
 - Architecture ID: `projectkoios.architecture.docs.latex`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `f926a86955e4dcb1936623a9dbd21b8e3cfb5df8c9ac059608d6fb25ee42ab72`
+- Source SHA-256: `7774f21ef3c70044a65bc66f3586a2184d6c08818f9ada63b528bc0029468835`
 
 ## Current responsibility
 
-The subpackage owns LaTeX specializations for universal document sections, equation syntax, and inline text conversion.
+The subpackage retains legacy LaTeX section, equation, and inline-text helpers for compatibility. New semantic-document rendering uses projectkoios.docs.renderers.latex.LatexDocumentRenderer; legacy classes expose deprecation metadata and are not removed by this migration.
 
 ## Navigation
 
-- [LaTeX sections](section/index.md)
-- [LaTeX equations](equation_rendering_model/index.md)
+- [Canonical LaTeX renderer](../renderers/latex/index.md)
+- [Legacy LaTeX sections](section/index.md)
+- [Legacy LaTeX equations](equation_rendering_model/index.md)
 - [Parent package](../index.md)
 
 ## Source mapping

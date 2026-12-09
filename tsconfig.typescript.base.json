@@ -12,7 +12,7 @@
     "lib": ["ES2023"],
     "baseUrl": ".",
     "paths": {
-      "#projectkoios/*": ["src/typescript/projectkoios/*"]
+      "#projectkoios/*": ["typescript/src/projectkoios/*"]
     }
   }
 }

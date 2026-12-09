@@ -1,0 +1,223 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json",
+  "schema_version": 1,
+  "document_id": "projectkoios.tasks.semantic-documents",
+  "document_version": "0.1.0",
+  "status": "Draft",
+  "title": "Establish the presentation-neutral semantic document algebra",
+  "purpose": "Replace rendering-coupled projectkoios.docs model authority with one Mothership-owned, immutable, presentation-neutral SemanticDocument algebra that reuses canonical Task records and model-first JSON Schema generation while retaining explicitly deprecated compatibility surfaces for bounded migration.",
+  "source_materials": [
+    {
+      "source_id": "docs-architecture",
+      "role": "requirements_source",
+      "repository_path": "specs/json/architecture/projectkoios/docs/index.json",
+      "sha256": "9c309d3492b541ec83285e7122888ce392a2657ce8a03603d1251ff54b930c9b",
+      "byte_count": 5608
+    },
+    {
+      "source_id": "task-records-architecture",
+      "role": "requirements_source",
+      "repository_path": "specs/json/architecture/projectkoios/tasks/records/index.json",
+      "sha256": "6fb0fc3cb370598bc7b25affb8fd536bf6773a20ca2983671a28e4e68eca64e7",
+      "byte_count": 2558
+    },
+    {
+      "source_id": "dataobject-schema-generation",
+      "role": "requirements_source",
+      "repository_path": "specs/json/tasks/dataobject-schema-generation.json",
+      "sha256": "f50032471dfff13f6f55c708c5bad8f9018d1f4686390c675298d43e907b35bc",
+      "byte_count": 10145
+    },
+    {
+      "source_id": "python-code-policy",
+      "role": "requirements_source",
+      "repository_path": "specs/json/policy/python/code.json",
+      "sha256": "e30698a44dac1593cff843e2fcd56657f23f9a815a8453a27f15293d1f792e84",
+      "byte_count": 99087
+    },
+    {
+      "source_id": "python-testing-policy",
+      "role": "requirements_source",
+      "repository_path": "specs/json/policy/python/testing.json",
+      "sha256": "99723e838be45de62cffd243c239699322fa3ecafd73c67cf3e1d13f4d2cc96b",
+      "byte_count": 28065
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "establish-semantic-document-algebra",
+      "title": "Establish the semantic document algebra",
+      "objective": "Provide one immutable renderer-neutral SemanticDocument root and a closed set of semantic component records under projectkoios.docs.base and projectkoios.docs.semantic.",
+      "inputs": [
+        "Reviewed docs architecture, Python policy, and bounded static prototype evidence."
+      ],
+      "outputs": [
+        "A Mothership-owned semantic document algebra with exact public reconstruction, runtime-frozen TypeScript DataObject counterparts, and no rendering effects."
+      ],
+      "changes": [
+        "Add thin BaseRecord and BaseSemanticDocument classifications.",
+        "Add semantic text, source-reference, citation, opaque math, proof, bibliography, block, list, table, diagram, recursive section, and complete-document records.",
+        "Use explicit wire discriminators and ordinary JSON arrays for immutable tuple state.",
+        "Add a private-package TypeScript semantic export containing only runtime-frozen DataObject counterparts and supporting closed scalar vocabularies."
+      ],
+      "acceptance": [
+        "SemanticDocument round trips through public from_mapping(), from_dict(), from_json(), to_dict(), and to_json() without private tuple tags.",
+        "Core semantic records expose no Markdown, LaTeX, web, PDF, extraction, workflow, or publication effects.",
+        "InlineMath and DisplayMath retain opaque expression text plus explicit notation and do not interpret LaTeX.",
+        "TypeScript semantic DataObjects preserve the reviewed fields, discriminators, immutable arrays, closed unions, and correlated invariants while exposing no renderer or mapping-codec entry point."
+      ],
+      "non_goals": [
+        "Own CandidateBibliography, candidate status, ResearchReport, transcript layout, extraction, or BibLaTeX rendering.",
+        "Own presentation rendering inside the semantic record algebra; renderers remain a separate docs.renderers layer.",
+        "Create a parallel documentation package instead of replacing projectkoios.docs authority.",
+        "Add TypeScript renderers, semantic mapping codecs, schema generation, extraction, layout, workflow, persistence, or publication behavior."
+      ],
+      "value": "renderer-neutral-document-authority",
+      "estimated_size": "large",
+      "source_bindings": [
+        {"source_id": "docs-architecture", "source_label": "Semantic ownership and compatibility boundary"},
+        {"source_id": "python-code-policy", "source_label": "Python model and ownership policy"}
+      ]
+    },
+    {
+      "task_id": "separate-task-record-authority",
+      "title": "Separate canonical Task records from legacy Task documents",
+      "objective": "Make projectkoios.tasks.records independent of docs so semantic documents may compose canonical Tasks through a one-way dependency.",
+      "inputs": [
+        "Current canonical Task records and reviewed Task ownership architecture."
+      ],
+      "outputs": [
+        "A presentation-independent canonical Task record module and deprecated legacy import aliases."
+      ],
+      "changes": [
+        "Move Python Task source, development-task, decomposition-edge, and dependency-edge authority to projectkoios.tasks.records.",
+        "Update canonical Mothership imports to use the records module.",
+        "Retain projectkoios.tasks.docs.index aliases and rendering documents only as deprecated compatibility surfaces."
+      ],
+      "acceptance": [
+        "projectkoios.tasks.records imports no projectkoios.docs module.",
+        "Semantic DocumentSection may round trip canonical Task records without a duplicate docs-owned Task model.",
+        "Legacy Task record import locations resolve to the canonical class identities during migration."
+      ],
+      "non_goals": [
+        "Add execution routes, scheduling, workflow semantics, or authorization to Task records.",
+        "Remove legacy TasksDocumentIndex in the same compatibility release.",
+        "Create another Task distribution."
+      ],
+      "value": "one-way-task-document-dependency",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {"source_id": "task-records-architecture", "source_label": "Canonical Task record ownership"},
+        {"source_id": "python-code-policy", "source_label": "One-way dependency and semantic module naming"}
+      ]
+    },
+    {
+      "task_id": "generate-semantic-document-schema",
+      "title": "Generate the SemanticDocument schema artifact",
+      "objective": "Register and deterministically check Draft 2020-12 SemanticDocument and SemanticTranscript schemas generated from authoritative dataclasses, annotations, and field metadata.",
+      "inputs": [
+        "A reviewed SemanticDocument model and the shared DataObject schema generator."
+      ],
+      "outputs": [
+        "Versioned semantic-document and semantic-transcript schema artifacts, catalog records, and drift checks."
+      ],
+      "changes": [
+        "Add SemanticDocument to the shared DataObject schema-generation command.",
+        "Generate versioned semantic-document and semantic-transcript schema artifacts under specs/json/docs.",
+        "Register exact schema identity, hash, byte count, and Documentation ownership in the local catalog."
+      ],
+      "acceptance": [
+        "Draft202012Validator accepts representative serialized SemanticDocument values and rejects unknown fields.",
+        "Repeated model-first generation produces exact identical bytes.",
+        "No docs-local schema generator or parallel schema authority is introduced."
+      ],
+      "non_goals": [
+        "Claim that JSON Schema proves correlated semantic invariants.",
+        "Publish schema URLs over HTTP.",
+        "Replace canonical Task schemas."
+      ],
+      "value": "semantic-document-schema-authority",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {"source_id": "dataobject-schema-generation", "source_label": "Shared deterministic model-first schema contract"},
+        {"source_id": "python-testing-policy", "source_label": "Independent schema and artifact evidence"}
+      ]
+    },
+    {
+      "task_id": "establish-semantic-document-renderers",
+      "title": "Establish semantic document renderers",
+      "objective": "Keep deterministic presentation implementations in this distribution under projectkoios.docs.renderers while ensuring they consume rather than own SemanticDocument values.",
+      "inputs": [
+        "A reviewed renderer-neutral SemanticDocument algebra."
+      ],
+      "outputs": [
+        "Deterministic Markdown and LaTeX renderers under projectkoios.docs.renderers."
+      ],
+      "changes": [
+        "Add a typed document-renderer boundary and closed renderer target enum.",
+        "Adapt the bounded Markdown renderer to canonical semantic records and Task records.",
+        "Add deterministic LaTeX rendering without introducing BibLaTeX, extraction, layout, persistence, or publication authority."
+      ],
+      "acceptance": [
+        "Renderers accept SemanticDocument values and do not mutate or reconstruct semantic source state.",
+        "Representative Markdown and LaTeX bytes are asserted independently and remain deterministic.",
+        "Legacy renderer paths remain available as deprecated compatibility surfaces and are not removed."
+      ],
+      "non_goals": [
+        "Interpret semantic records as extraction, workflow, acceptance, or publication instructions.",
+        "Add web, PDF, BibLaTeX, or candidate-bibliography rendering in this change.",
+        "Move renderer implementations to another distribution."
+      ],
+      "value": "in-distribution-semantic-renderers",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {"source_id": "docs-architecture", "source_label": "Renderer placement and semantic ownership boundary"},
+        {"source_id": "python-testing-policy", "source_label": "Independent deterministic rendering evidence"}
+      ]
+    },
+    {
+      "task_id": "deprecate-legacy-document-surfaces",
+      "title": "Deprecate legacy rendering-coupled document surfaces",
+      "objective": "Preserve bounded migration compatibility while making SemanticDocument the authority for new document composition.",
+      "inputs": [
+        "The semantic document replacement and the existing document-family compatibility APIs."
+      ],
+      "outputs": [
+        "Explicit runtime and architecture deprecation markers, migration guidance, and regression evidence."
+      ],
+      "changes": [
+        "Add runtime or architecture deprecation markers to legacy BaseDocument, sections, components, and Tasks document classes where practical.",
+        "Document canonical replacement imports and the retained compatibility boundary.",
+        "Retain existing legacy tests while adding focused independent-oracle SemanticDocument tests."
+      ],
+      "acceptance": [
+        "Legacy compatibility classes expose inspectable deprecation metadata without changing represented legacy data or flooding owner-internal rendering paths with warnings.",
+        "Architecture documentation labels legacy rendering-coupled surfaces as deprecated rather than semantic authority.",
+        "New semantic tests do not use legacy renderers as an oracle."
+      ],
+      "non_goals": [
+        "Remove all compatibility imports immediately.",
+        "Silently mutate legacy document values into SemanticDocument values.",
+        "Remove legacy renderer implementations or move renderers out of this distribution."
+      ],
+      "value": "reviewable-document-migration",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {"source_id": "docs-architecture", "source_label": "Replacement and compatibility policy"},
+        {"source_id": "python-testing-policy", "source_label": "Regression and independent-oracle evidence"}
+      ]
+    }
+  ],
+  "decomposition_edges": [
+    {"parent_task_id": "establish-semantic-document-algebra", "child_task_id": "separate-task-record-authority", "contribution": "Provides the one-way canonical Task composition boundary."},
+    {"parent_task_id": "establish-semantic-document-algebra", "child_task_id": "generate-semantic-document-schema", "contribution": "Provides the generated versioned wire contract and drift evidence."},
+    {"parent_task_id": "establish-semantic-document-algebra", "child_task_id": "establish-semantic-document-renderers", "contribution": "Provides deterministic presentations without transferring semantic ownership to renderers."},
+    {"parent_task_id": "establish-semantic-document-algebra", "child_task_id": "deprecate-legacy-document-surfaces", "contribution": "Provides the bounded migration from rendering-coupled compatibility APIs."}
+  ],
+  "dependency_edges": [
+    {"prerequisite_task_id": "separate-task-record-authority", "prerequisite_output": "A presentation-independent canonical Task record module and deprecated legacy import aliases.", "dependent_task_id": "establish-semantic-document-algebra", "dependent_input": "Reviewed docs architecture, Python policy, and bounded static prototype evidence.", "rationale": "The semantic algebra must compose canonical Task records without introducing a docs-to-legacy-docs cycle."},
+    {"prerequisite_task_id": "establish-semantic-document-algebra", "prerequisite_output": "A Mothership-owned semantic document algebra with exact public reconstruction, runtime-frozen TypeScript DataObject counterparts, and no rendering effects.", "dependent_task_id": "generate-semantic-document-schema", "dependent_input": "A reviewed SemanticDocument model and the shared DataObject schema generator.", "rationale": "The generated artifact follows the reviewed authoritative dataclass model."},
+    {"prerequisite_task_id": "establish-semantic-document-algebra", "prerequisite_output": "A Mothership-owned semantic document algebra with exact public reconstruction, runtime-frozen TypeScript DataObject counterparts, and no rendering effects.", "dependent_task_id": "establish-semantic-document-renderers", "dependent_input": "A reviewed renderer-neutral SemanticDocument algebra.", "rationale": "Presentation implementations consume the reviewed semantic root without owning composition."},
+    {"prerequisite_task_id": "establish-semantic-document-algebra", "prerequisite_output": "A Mothership-owned semantic document algebra with exact public reconstruction, runtime-frozen TypeScript DataObject counterparts, and no rendering effects.", "dependent_task_id": "deprecate-legacy-document-surfaces", "dependent_input": "The semantic document replacement and the existing document-family compatibility APIs.", "rationale": "Compatibility surfaces can be deprecated only after the canonical replacement exists."}
+  ]
+}

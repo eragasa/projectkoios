@@ -1,0 +1,52 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.tasks.records.task-source-binding",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class TaskSourceBinding",
+  "sections": [
+    {
+      "title": "Current contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "TaskSourceBinding is a frozen, slotted DataObjectModel linking one task to a declared source ID and a human-reviewable source label. TasksDocumentIndex rejects bindings that do not resolve locally."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Evidence",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "python/test/projectkoios/tasks/docs/test__TasksDocumentIndex.py",
+            "python/src/projectkoios/tasks/records.py"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "TypeScript source mirror",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The TypeScript class preserves the same semantic source reference and nonempty review label with exact snake_case mapping parity."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "`typescript/src/projectkoios/tasks/docs/index.ts`",
+            "`typescript/tests/projectkoios/tasks/docs/task_records.test.ts`",
+            "`typescript/tests/projectkoios/tasks/docs/tasks_document_index.test.ts`",
+            "`fixtures/tasks/`"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

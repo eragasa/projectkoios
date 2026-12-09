@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.serialization.typed-values.typed-json-value-codec`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `35ce016df0a53c5fa81afb94727418e16198fd6379d8c62c2744c8f1a35461e8`
+- Source SHA-256: `eba513c534307e68106555bc9f0be92b2716d1ef501bdda9fe6a9a1d3bb91334`
 
 ## Current contract
 
@@ -20,7 +20,7 @@ Canonical bytes use sorted keys, two-space indentation, finite standard JSON num
 ## Evidence
 
 - `python/test/projectkoios/serialization/test__TypedJsonValueCodec.py` covers recursive round trips, tuple restoration, canonical ordering, reserved metadata, duplicate keys, nonstandard numbers, and unknown tags.
-- `tests/typescript/projectkoios/serialization/test__TypedJsonValueCodec.test.ts` mirrors that maintained evidence.
+- `typescript/tests/projectkoios/serialization/test__TypedJsonValueCodec.test.ts` mirrors that maintained evidence.
 
 ## Navigation
 
@@ -30,4 +30,4 @@ Canonical bytes use sorted keys, two-space indentation, finite standard JSON num
 ## Source mapping
 
 - `python/src/projectkoios/serialization/typed_values.py`
-- `src/typescript/projectkoios/serialization/typed_values.ts`
+- `typescript/src/projectkoios/serialization/typed_values.ts`

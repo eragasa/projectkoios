@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.validator.tasks-document-validator`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `2a3eb8bd2b0a82f0d5758e69828cff1e52a0051df72495f87e4432d40389245f`
+- Source SHA-256: `e5a56ccfbbb18efc70c63a8c924c8f58dc5c2f82ac22d5a4db0626d9ffa5eff4`
 
 ## Current responsibility
 
@@ -26,7 +26,7 @@ TasksDocumentValidator consumes the configured Tasks family, validates one selec
 
 The Node-only TypeScript class applies the same bounded strict-JSON, schema, semantic reconstruction, containment, regular-file, SHA-256, and byte-count checks without importing rendering or Bootstrap application behavior.
 
-- `src/typescript/projectkoios/tasks/docs/validator.ts`
-- `tests/typescript/projectkoios/tasks/docs/tasks_document_validator.test.ts`
+- `typescript/src/projectkoios/tasks/docs/validator.ts`
+- `typescript/tests/projectkoios/tasks/docs/tasks_document_validator.test.ts`
 - `fixtures/tasks/source-evidence/`
 - `fixtures/tasks/duplicate-member.json`

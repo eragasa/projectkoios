@@ -69,7 +69,7 @@
           "type": "bullet_list",
           "items": [
             "`python/src/projectkoios/tasks/docs/`",
-            "`src/typescript/projectkoios/tasks/docs/`"
+            "`typescript/src/projectkoios/tasks/docs/`"
           ]
         }
       ],

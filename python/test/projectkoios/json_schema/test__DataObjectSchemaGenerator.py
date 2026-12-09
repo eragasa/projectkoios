@@ -23,6 +23,9 @@ from projectkoios.json_schema import (
     DataObjectSchemaGenerator,
 )
 
+type _Revision = Literal["v1"]
+type _RecursiveAlias = tuple[_RecursiveAlias, ...]
+
 
 class _Mode(Enum):
     """Supply a closed string-valued vocabulary for schema testing."""
@@ -61,7 +64,7 @@ class _Envelope(DataObjectModel):
     optional_note: str | None
     mode: _Mode
     tags: list[str]
-    revision: Literal["v1"]
+    revision: _Revision
 
 
 @dataclass(frozen=True, slots=True)
@@ -69,6 +72,13 @@ class _UnsupportedMapping(DataObjectModel):
     """Provide one deliberately unsupported mapping annotation."""
 
     values: dict[str, str]
+
+
+@dataclass(frozen=True, slots=True)
+class _RecursiveAliasModel(DataObjectModel):
+    """Provide one deliberately recursive PEP 695 alias annotation."""
+
+    values: _RecursiveAlias
 
 
 @dataclass(frozen=True, slots=True)
@@ -312,6 +322,17 @@ class TestDataObjectSchemaGenerator:
                 title="Unsupported",
             )
         )
+        recursive_request: DataObjectSchemaGenerationRequest = (
+            DataObjectSchemaGenerationRequest(
+                model_type=_RecursiveAliasModel,
+                schema_id=(
+                    "https://projectkoios.com/specs/json/examples/"
+                    "recursive-alias/schema/v1/schema.json"
+                ),
+                schema_version="1.0.0",
+                title="Recursive alias",
+            )
+        )
         override_request: DataObjectSchemaGenerationRequest = (
             DataObjectSchemaGenerationRequest(
                 model_type=_StructuralOverride,
@@ -329,6 +350,11 @@ class TestDataObjectSchemaGenerator:
             TypeError, match="unsupported DataObject annotation"
         ):
             generator.action(request=unsupported_request)
+        with pytest.raises(
+            TypeError,
+            match="recursive DataObject aliases are unsupported",
+        ):
+            generator.action(request=recursive_request)
         with pytest.raises(
             ValueError,
             match="must not override structural key 'type'",

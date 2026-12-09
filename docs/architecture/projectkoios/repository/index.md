@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.repository`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `00bdb1bf50d1b48e887b9df40a667679c53b792f054e73b85dd9b035a4bc8462`
+- Source SHA-256: `7d0d1286a2dd8977d175fb6f4cc0dc667e75e4c9627b986da0b85d8c221db9a6`
 
 ## Current responsibility
 
@@ -44,17 +44,17 @@ flowchart TD
 
 - `python/src/projectkoios/repository/__init__.py`
 - `python/src/projectkoios/repository/base.py`
-- `src/typescript/projectkoios/repository/base.ts`
+- `typescript/src/projectkoios/repository/base.ts`
 - `python/src/projectkoios/repository/worktree.py`
-- `src/typescript/projectkoios/repository/worktree.ts`
+- `typescript/src/projectkoios/repository/worktree.ts`
 - `python/src/projectkoios/repositories/models.py` compatibility re-exports
 
 ## Evidence mapping
 
 - `python/test/projectkoios/repository/base/test__Repository.py`
 - `python/test/projectkoios/repository/base/test__RepositoryWorktree.py`
-- `tests/typescript/projectkoios/repository/base.test.ts`
+- `typescript/tests/projectkoios/repository/base.test.ts`
 - `python/test/projectkoios/repository/worktree/test__RepositoryWorktreeSnapshot.py`
-- `tests/typescript/projectkoios/repository/worktree.test.ts`
+- `typescript/tests/projectkoios/repository/worktree.test.ts`
 - `projectkoios-bootstrap/python/src/projectkoios/bootstrap/integrations/git/repository/base.py`
 - `projectkoios-bootstrap/python/src/projectkoios/bootstrap/integrations/git/worktree/base.py`

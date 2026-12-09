@@ -9,6 +9,6 @@
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`JsonSerializer[RecordT, WireT]` is an abstract, stateless boundary for serializing one exact record type to JSON `str` or `bytes` without filesystem effects. Concrete serializers define supported values, canonical representation, and error policy."}], "sections": []},
     {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`TypedJsonMappingSerializer` is the concrete production implementation.", "Serialization and document-family tests exercise the concrete contract; no test independently instantiates this abstract class."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/serialization/contracts.py`", "`src/typescript/projectkoios/serialization/contracts.ts`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/serialization/contracts.py`", "`typescript/src/projectkoios/serialization/contracts.ts`"]}], "sections": []}
   ]
 }

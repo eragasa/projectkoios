@@ -28,7 +28,7 @@
     },
     {
       "title": "Source mapping",
-      "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/serialization/contracts.py`", "`src/typescript/projectkoios/serialization/contracts.ts`"]}],
+      "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/serialization/contracts.py`", "`typescript/src/projectkoios/serialization/contracts.ts`"]}],
       "sections": []
     }
   ]

@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.version-management`
 - Document version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `a1700e108b829b6510f37ce877ef02005e44c4f056bb558f5d8183dd35f0aab2`
+- Source SHA-256: `4d349394d16944b9c98e7bf14a6e0bc25357d824a5d7e86112527f0d0a555371`
 
 ## Purpose
 
@@ -25,15 +25,15 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 
 | Source ID | Repository path | SHA-256 | Bytes |
 | --- | --- | --- | --- |
-| `package-metadata` | pyproject.toml | `965734f72d2c64bc6cc9263db1d99d16cd963d0338d587bd9175b3cce7541e18` | 1282 |
+| `package-metadata` | pyproject.toml | `b48c7c396046e93c0e904f03f9e562e3bdb4039b0a9f57a33f240cccd3f2a32d` | 1282 |
 | `public-project-record` | public/project-catalog.json | `9f865563f3c95f5c878215c26a01ca127dac9b58678a46004f03f04983465338` | 4864 |
 | `contract-governance` | docs/policies/contracts.md | `4addd98ef5ede614129ef1f38807a80db24a6f49d07a8e2b216566ab8d05716f` | 10626 |
 | `prototype-persistence-policy` | specs/json/policy/python/code.json | `e30698a44dac1593cff843e2fcd56657f23f9a815a8453a27f15293d1f792e84` | 99087 |
-| `schema-catalog` | schemas/catalog.json | `93d50f6adcbd0cf2a81e18627d804109cef31ee3be46937af2e295af576ea0b3` | 2595 |
+| `schema-catalog` | schemas/catalog.json | `24529ce82c514426e114aeda7a125a3a2d68a2affa2ca51cd12090156c34eeae` | 3467 |
 | `document-family-configuration` | specs/json/document-families/configuration.json | `799bf91d28e1cefdab87797e8543047829f43655127b1d64a0181313b3dc7497` | 863 |
 | `policy-family-root` | specs/json/policy/policy.json | `40ef3e7c27ed9f908b0479a4e40c8d078e024b592af9bbaa1eb9579b3096c386` | 2060 |
 | `continuity-and-authorization-policy` | specs/json/policy/tasks/continuity-and-handoff.json | `20dd5223b59ca2fdde8a86ae2c9a87bef023069a6d5b568d386fde5bb90fb8a8` | 17104 |
-| `development-task-specialization-plan` | specs/json/tasks/development/task-specialization/index.json | `0edbaee341038bda525eb0296da3231c6bd4907bfb86776ab98611b9a4a37611` | 37830 |
+| `development-task-specialization-plan` | specs/json/tasks/development/task-specialization/index.json | `ac6f333d6888cffe78ec8399fdb98e0fac69a247864d36a4421dece8c487d7fc` | 37827 |
 
 ## Tasks
 

@@ -11,7 +11,7 @@
       "source_id": "package-metadata",
       "role": "requirements_source",
       "repository_path": "pyproject.toml",
-      "sha256": "965734f72d2c64bc6cc9263db1d99d16cd963d0338d587bd9175b3cce7541e18",
+      "sha256": "b48c7c396046e93c0e904f03f9e562e3bdb4039b0a9f57a33f240cccd3f2a32d",
       "byte_count": 1282
     },
     {
@@ -39,8 +39,8 @@
       "source_id": "schema-catalog",
       "role": "requirements_source",
       "repository_path": "schemas/catalog.json",
-      "sha256": "93d50f6adcbd0cf2a81e18627d804109cef31ee3be46937af2e295af576ea0b3",
-      "byte_count": 2595
+      "sha256": "24529ce82c514426e114aeda7a125a3a2d68a2affa2ca51cd12090156c34eeae",
+      "byte_count": 3467
     },
     {
       "source_id": "document-family-configuration",
@@ -67,8 +67,8 @@
       "source_id": "development-task-specialization-plan",
       "role": "requirements_source",
       "repository_path": "specs/json/tasks/development/task-specialization/index.json",
-      "sha256": "0edbaee341038bda525eb0296da3231c6bd4907bfb86776ab98611b9a4a37611",
-      "byte_count": 37830
+      "sha256": "ac6f333d6888cffe78ec8399fdb98e0fac69a247864d36a4421dece8c487d7fc",
+      "byte_count": 37827
     }
   ],
   "tasks": [

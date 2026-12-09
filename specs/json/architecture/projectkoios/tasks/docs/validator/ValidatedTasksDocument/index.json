@@ -28,8 +28,8 @@
           "items": [
             "python/src/projectkoios/tasks/docs/validator.py",
             "python/test/projectkoios/tasks/docs/test__TasksDocumentValidator.py",
-            "src/typescript/projectkoios/tasks/docs/validator.ts",
-            "tests/typescript/projectkoios/tasks/docs/tasks_document_validator.test.ts"
+            "typescript/src/projectkoios/tasks/docs/validator.ts",
+            "typescript/tests/projectkoios/tasks/docs/tasks_document_validator.test.ts"
           ]
         }
       ],

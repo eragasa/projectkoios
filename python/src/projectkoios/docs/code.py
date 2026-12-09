@@ -6,12 +6,16 @@ import re
 from dataclasses import dataclass
 
 from projectkoios.base import DataObjectModel
+from projectkoios.docs._compatibility import deprecated_document_surface
 
 _LANGUAGE_PATTERN: re.Pattern[str] = re.compile(
     r"^[A-Za-z0-9][A-Za-z0-9_+.-]*$"
 )
 
 
+@deprecated_document_surface(
+    replacement="projectkoios.docs.semantic.blocks.code.CodeBlock"
+)
 @dataclass(frozen=True, slots=True)
 class CodeBlock(DataObjectModel):
     """Represent source code as one format-neutral document block."""

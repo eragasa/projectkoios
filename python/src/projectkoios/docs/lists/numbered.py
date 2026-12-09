@@ -4,11 +4,15 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from projectkoios.docs._compatibility import deprecated_document_surface
 from projectkoios.docs.bibliography import Bibliography
 from projectkoios.docs.citation_style import CitationStyle
 from projectkoios.docs.lists.base import DocumentList
 
 
+@deprecated_document_surface(
+    replacement="projectkoios.docs.semantic.blocks.lists.numbered.NumberedList"
+)
 @dataclass(frozen=True, slots=True)
 class NumberedList(DocumentList):
     """Represent paragraphs as an explicitly ordinal semantic sequence.

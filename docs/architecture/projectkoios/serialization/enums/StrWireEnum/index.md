@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.serialization.enums.str-wire-enum`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `6ff67789d456a9d6d1f7d3348825b80eb013d3515d4096dae1fc2fca92a0ae76`
+- Source SHA-256: `21d8e548b44ead14ed61ce5ce0cc6a8baf5319bd9ea347393a8a776a2c7dee53`
 
 ## Current contract
 
@@ -20,7 +20,7 @@ Domain records call these methods explicitly during mapping and reconstruction. 
 ## Evidence
 
 - `python/test/projectkoios/serialization/test__StrWireEnum.py` covers ordinary-enum semantics, exact round trips, explicit record conversion, wrong types, unknown labels, and invalid member definitions.
-- `tests/typescript/projectkoios/serialization/test__StrWireEnum.test.ts` mirrors exact labels, record conversion, and failures.
+- `typescript/tests/projectkoios/serialization/test__StrWireEnum.test.ts` mirrors exact labels, record conversion, and failures.
 
 ## Navigation
 
@@ -30,4 +30,4 @@ Domain records call these methods explicitly during mapping and reconstruction. 
 ## Source mapping
 
 - `python/src/projectkoios/serialization/enums.py`
-- `src/typescript/projectkoios/serialization/enums.ts`
+- `typescript/src/projectkoios/serialization/enums.ts`

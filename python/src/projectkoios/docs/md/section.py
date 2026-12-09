@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from projectkoios.docs._compatibility import deprecated_document_surface
 from projectkoios.docs.bibliography import Bibliography
 from projectkoios.docs.citation_style import CitationStyle
 from projectkoios.docs.code import CodeBlock
@@ -16,6 +17,9 @@ from projectkoios.docs.section import DocumentSection
 from projectkoios.docs.tables import Table
 
 
+@deprecated_document_surface(
+    replacement="projectkoios.docs.renderers.markdown.MarkdownDocumentRenderer"
+)
 @dataclass(frozen=True, slots=True, kw_only=True)
 class MarkdownSection(DocumentSection):
     """Represent a semantic section specialized for Markdown output.

@@ -50,8 +50,8 @@
           "type": "bullet_list",
           "items": [
             "python/src/projectkoios/tasks/docs/validator.py",
-            "src/typescript/projectkoios/tasks/docs/validator.ts",
-            "tests/typescript/projectkoios/tasks/docs/tasks_document_validator.test.ts"
+            "typescript/src/projectkoios/tasks/docs/validator.ts",
+            "typescript/tests/projectkoios/tasks/docs/tasks_document_validator.test.ts"
           ]
         }
       ],

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.serialization.enums`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `7661b24d9365ff00f519e9e5e7e2234801d4a9d1182c2af6a20bc932ee282023`
+- Source SHA-256: `1f52a1e80e9a2a22e1a35bfc5400552e9cd7fb24f0258c4188851e50cf32a8a6`
 
 ## Current responsibility
 
@@ -29,4 +29,4 @@ The module owns behavior for ordinary closed enum vocabularies whose stable wire
 ## Source mapping
 
 - `python/src/projectkoios/serialization/enums.py`
-- `src/typescript/projectkoios/serialization/enums.ts`
+- `typescript/src/projectkoios/serialization/enums.ts`

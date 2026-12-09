@@ -1,0 +1,14 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.renderers.latex.latex-document-renderer",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class LatexDocumentRenderer",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "LatexDocumentRenderer returns deterministic standalone LaTeX from SemanticDocument. It supports recursive sections, escaped prose, citations, opaque LaTeX math, proofs, lists, tables, verbatim code and diagrams, canonical Task records, and a plain bibliography. Unsafe identifiers and verbatim terminators fail closed."}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/renderers/test__document_renderers.py`"]}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Renderer package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/renderers/latex.py`"]}], "sections": []}
+  ]
+}

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.validator`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `351447d9c4793c0c6e96f3ce9c9c09d251d5955224f65892aee25faae40562f6`
+- Source SHA-256: `01464b64070f4e7c88ff5886586cc58ce1f7c308641d84451cd0f629e6db772f`
 
 ## Current responsibility
 
@@ -27,5 +27,5 @@ The Node-only TypeScript validator.ts module source-mirrors the Python validator
 ## Source mapping
 
 - python/src/projectkoios/tasks/docs/validator.py
-- src/typescript/projectkoios/tasks/docs/validator.ts
-- tests/typescript/projectkoios/tasks/docs/tasks_document_validator.test.ts
+- typescript/src/projectkoios/tasks/docs/validator.ts
+- typescript/tests/projectkoios/tasks/docs/tasks_document_validator.test.ts

@@ -9,13 +9,13 @@
 - Architecture ID: `projectkoios.architecture.tasks.compatibility`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `4b298893084517ebc0e7a022e0dc20848f833705e8743e5b59651fec79661321`
+- Source SHA-256: `b12d8d3d81db714d75289ef44ad934ea23222c682587185647d41117a1681b12`
 
 ## Versioned baseline
 
 The compatibility contract `projectkoios.tasks.development-task-wire@0` freezes the combined DevelopmentTask behavior that existed at mothership revision `47985138029deab550a91868487af3efbf24b04f` before Task, ArchitectureTask, and ImplementationTask were introduced. It is the migration baseline for current Python and TypeScript consumers; it does not create another schema, package, provider, or historical implementation.
 
-The baseline continues to use Tasks schema identity `https://projectkoios.com/specs/json/tasks/schema/v0/schema.json` with `schema_version` 1. The private TypeScript package remains version `0.0.0` and exact-Git-consumable; that package version is not a release or publication claim.
+The baseline continues to use Tasks schema identity `https://projectkoios.com/specs/json/tasks/schema/v0/schema.json` with `schema_version` 1. The Python distribution and private TypeScript package share repository release version `0.2.0` and remain exact-Git-consumable. The private package is not published to npm, and the package version does not grant publication authority.
 
 ## Frozen compatibility surfaces
 
@@ -26,13 +26,14 @@ The baseline continues to use Tasks schema identity `https://projectkoios.com/sp
 | Python documents | TasksDocumentIndex reconstruction, graph validation, source-evidence validation, Markdown rendering, LaTeX rendering, and configured renderer behavior retain their current contracts. Unchanged inputs retain canonical output bytes, and maintained compatibility fixtures retain their checked-in bytes. |
 | Python Task family | Task supplies inherited implementation structure only. ArchitectureTask and ImplementationTask add no fields, mapping keys, discriminators, validation rules, or wire semantics to DevelopmentTask. |
 | TypeScript mirror | `@projectkoios/tasks/docs` and `@projectkoios/tasks/docs/validator` retain the current DevelopmentTask mirror, declarations, runtime exports, validators, mappings, canonical JSON, fixtures, and committed dist artifacts. |
-| Package exports | The existing `./docs`, `./docs/validator`, `./schema`, and `./fixtures/*` compatibility entry points remain supported. Unrelated repository entry points remain outside this bounded compatibility contract. |
+| Package exports | The existing `./docs`, `./docs/validator`, `./schema`, and `./fixtures/*` compatibility entry points remain supported. Release 0.2.0 adds `./semantic` as a DataObject-only semantic-document entry point without changing those Task compatibility exports. |
 
 ## TypeScript mirror boundary
 
 - TypeScript remains a compatibility mirror of the combined DevelopmentTask document surface rather than an independent Task-specialization authority.
 - The TypeScript runtime does not add Task, ArchitectureTask, ImplementationTask, specialization discriminators, or specialization-only validation.
-- A future TypeScript specialization surface requires an explicit owner contract and versioned migration; Python class additions alone do not silently expand the TypeScript wire contract.
+- The `./semantic` export mirrors semantic-document DataObjects only. It does not add TypeScript renderers, mapping codecs, schema generation, extraction, layout, workflow, or publication behavior.
+- A future TypeScript Task-specialization surface requires an explicit owner contract and versioned migration; Python class additions alone do not silently expand the TypeScript Task wire contract.
 
 ## Regression fingerprints
 
@@ -64,10 +65,10 @@ The fingerprints below were independently established from revision `47985138029
 - `python/src/projectkoios/tasks/docs/renderer.py`
 - `python/src/projectkoios/tasks/__init__.py`
 - `python/src/projectkoios/tasks/specializations.py`
-- `src/typescript/projectkoios/tasks/docs/index.ts`
-- `src/typescript/projectkoios/tasks/docs/validator.ts`
+- `typescript/src/projectkoios/tasks/docs/index.ts`
+- `typescript/src/projectkoios/tasks/docs/validator.ts`
 - `fixtures/tasks/valid-direct-dependency.json`
 - `python/test/projectkoios/tasks/docs/test__task_compatibility.py`
-- `tests/typescript/projectkoios/tasks/docs/task_compatibility.test.ts`
+- `typescript/tests/projectkoios/tasks/docs/task_compatibility.test.ts`
 - `package.json`
 - `dist/typescript/projectkoios/tasks/docs/`

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.tasks.records.task-source-material",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class TaskSourceMaterial",
+  "sections": [
+    {
+      "title": "Current contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "TaskSourceMaterial is a frozen, slotted DataObjectModel identifying one human-readable source ID, repository-relative path, role, exact SHA-256, and byte count. The configured validator verifies the declared bytes before rendering."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Evidence",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "python/test/projectkoios/tasks/docs/test__TasksDocumentValidator.py",
+            "python/src/projectkoios/tasks/records.py"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "TypeScript source mirror",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The TypeScript class preserves the same semantic source identifier, requirements_source role, repository path, lowercase SHA-256, and nonnegative safe-integer byte count."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "`typescript/src/projectkoios/tasks/docs/index.ts`",
+            "`typescript/tests/projectkoios/tasks/docs/task_records.test.ts`",
+            "`typescript/tests/projectkoios/tasks/docs/tasks_document_index.test.ts`",
+            "`fixtures/tasks/`"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

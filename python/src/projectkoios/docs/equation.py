@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from projectkoios.base import DataObjectModel
+from projectkoios.docs._compatibility import deprecated_document_surface
 
 if TYPE_CHECKING:
     from projectkoios.docs.equation_rendering_model import (
@@ -13,6 +14,9 @@ if TYPE_CHECKING:
     )
 
 
+@deprecated_document_surface(
+    replacement="projectkoios.docs.semantic.blocks.display_math.DisplayMath"
+)
 @dataclass(frozen=True, slots=True)
 class Equation(DataObjectModel):
     """Represent one display equation with optional label and visible tag."""

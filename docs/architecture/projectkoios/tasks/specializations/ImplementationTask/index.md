@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.specializations.implementation-task`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `744650bcaf2fe03c2e329e85539c6a80c10d73898a7a968340eb92896496f4f6`
+- Source SHA-256: `daa9877e52ef5008211aee020a011b3b8bd4c798da3bc8689172ad2173eddc44`
 
 ## Current contract
 
@@ -25,7 +25,7 @@ ImplementationTask is exactly a DevelopmentTask whose deliverable implements rev
 
 - [Parent module](../index.md)
 - [Generic Task](../../base/Task/index.md)
-- [DevelopmentTask](../../docs/index/DevelopmentTask/index.md)
+- [DevelopmentTask](../../records/DevelopmentTask/index.md)
 
 ## Source and test mapping
 

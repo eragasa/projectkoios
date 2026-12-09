@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+from projectkoios.docs._compatibility import deprecated_document_surface
 from projectkoios.docs.equation import Equation
 from projectkoios.docs.equation_rendering_model import (
     EquationRenderingModel,
 )
 
 
+@deprecated_document_surface(
+    replacement="projectkoios.docs.renderers.latex.LatexDocumentRenderer"
+)
 class LatexEquationRenderingModel(EquationRenderingModel):
     """Render inline math and equation environments as LaTeX."""
 

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.base.semantic-document.base-semantic-document",
+  "architecture_version": "0.2.0",
+  "status": "Draft",
+  "title": "Class BaseSemanticDocument",
+  "sections": [
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "BaseSemanticDocument is an abstract BaseTypedRecord classification for complete presentation-neutral document values. It contributes no renderer or owner-local workflow methods."}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Base package](../../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/base/semantic_document.py`"]}], "sections": []}
+  ]
+}

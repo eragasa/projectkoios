@@ -1,0 +1,13 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.renderers.latex",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Module projectkoios.docs.renderers.latex",
+  "sections": [
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module derives deterministic standalone LaTeX from SemanticDocument, escaping prose while retaining explicitly LaTeX-notated math as opaque expressions. It emits a plain thebibliography environment and does not implement BibLaTeX or PDF compilation."}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`LatexDocumentRenderer`](LatexDocumentRenderer/index.md)", "[Renderer package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/renderers/latex.py`"]}], "sections": []}
+  ]
+}

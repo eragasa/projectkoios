@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from projectkoios.base import DataObjectModel
+from projectkoios.docs._compatibility import deprecated_document_surface
 from projectkoios.docs.bibliography import Bibliography
 from projectkoios.docs.citation_style import CitationStyle
 from projectkoios.docs.inline_citation import InlineCitation
@@ -14,6 +15,9 @@ from projectkoios.docs.latex.text import text_with_inline_equations_to_tex
 type ParagraphPart = str | InlineCitation
 
 
+@deprecated_document_surface(
+    replacement="projectkoios.docs.semantic.blocks.paragraph.Paragraph"
+)
 @dataclass(frozen=True, slots=True)
 class Paragraph(DataObjectModel):
     """Preserve ordered prose and inline citation semantics."""

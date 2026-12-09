@@ -9,6 +9,6 @@
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`DictionaryRecord` is a structural protocol for values exposing a string-keyed mapping of `SerializableValue`: `to_dict()` in Python and `toDict()` in TypeScript. The typed-value codec recognizes conforming records before tuple, list, and generic mapping handling."}, {"type": "paragraph", "text": "The protocol supplies no identity, mutation, schema, or reconstruction behavior. Record owners remain responsible for their mapping fields and inverse construction."}], "sections": []},
     {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/serialization/test__TypedJsonValueCodec.py` covers nested record normalization through the protocol.", "`BaseTypedRecord` and document records provide production structural implementations."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/serialization/typed_values.py`", "`src/typescript/projectkoios/serialization/typed_values.ts`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/serialization/typed_values.py`", "`typescript/src/projectkoios/serialization/typed_values.ts`"]}], "sections": []}
   ]
 }
