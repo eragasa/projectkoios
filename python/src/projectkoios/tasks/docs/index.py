@@ -845,7 +845,7 @@ class TasksDocumentIndex(BaseDocument[TasksDocumentSection]):
         object.__setattr__(self, "sections", self._semantic_sections())
 
     @classmethod
-    def _from_mapping(
+    def from_mapping(
         cls,
         values: Mapping[str, SerializableValue],
     ) -> Self:

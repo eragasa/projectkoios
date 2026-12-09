@@ -513,7 +513,7 @@ class PolicyDocumentCollection(
         object.__setattr__(self, "sections", sections)
 
     @classmethod
-    def _from_mapping(
+    def from_mapping(
         cls,
         values: Mapping[str, SerializableValue],
     ) -> Self:

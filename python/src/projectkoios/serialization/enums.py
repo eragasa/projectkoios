@@ -11,7 +11,7 @@ class StrWireEnum(Enum):
 
     This behavior-only base intentionally does not inherit :class:`str`.
     Concrete domain enums own their members. Retained records explicitly call
-    :meth:`to_wire` in ``_mapping`` and :meth:`from_wire` in ``_from_mapping``.
+    :meth:`to_wire` in ``_mapping`` and :meth:`from_wire` in ``from_mapping``.
     """
 
     def __init__(self, value: str) -> None:

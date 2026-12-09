@@ -30,7 +30,7 @@ class ExampleProbeRecord(BaseTypedRecord):
         return {"probe": self.probe.to_wire()}
 
     @classmethod
-    def _from_mapping(
+    def from_mapping(
         cls,
         values: Mapping[str, SerializableValue],
     ) -> ExampleProbeRecord:

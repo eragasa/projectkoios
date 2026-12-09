@@ -18,8 +18,8 @@
       "source_id": "task-semantics",
       "role": "requirements_source",
       "repository_path": "python/src/projectkoios/tasks/docs/index.py",
-      "sha256": "23a63c1974bdd894d83074b2f71b6a94b4c84c524e362649e709d9bbd6f2351a",
-      "byte_count": 45714
+      "sha256": "f8ad939e0080ca90dba536246463bc4e1bd9bcd7b9e8b571447d18c0e31d2a91",
+      "byte_count": 45713
     },
     {
       "source_id": "task-validator",
@@ -60,7 +60,7 @@
       "source_id": "specialized-task-plan",
       "role": "requirements_source",
       "repository_path": "specs/json/tasks/development/task-specialization/index.json",
-      "sha256": "1711e3bd7ce88024747128a33e7cecb9043b357638383b6848d5b4e3168a1d5c",
+      "sha256": "0edbaee341038bda525eb0296da3231c6bd4907bfb86776ab98611b9a4a37611",
       "byte_count": 37830
     },
     {
@@ -74,8 +74,8 @@
       "source_id": "serialization-enums",
       "role": "requirements_source",
       "repository_path": "python/src/projectkoios/serialization/enums.py",
-      "sha256": "e4b48f313449f69c26927c8504efc7d7883c855c99da0e6c975e2b970710188f",
-      "byte_count": 1486
+      "sha256": "0a52b766ede904288017318e1231089181564716fdfc0479f2c04022ef6638bc",
+      "byte_count": 1485
     },
     {
       "source_id": "serialization-lists",
@@ -95,8 +95,8 @@
       "source_id": "serialization-records",
       "role": "requirements_source",
       "repository_path": "python/src/projectkoios/serialization/records.py",
-      "sha256": "fc6d81e6ae2deb7047ea39b5aa8fe599a022025e46f0ff37007d852dcb2a869f",
-      "byte_count": 3833
+      "sha256": "65a058689db82358d0a16a311db8221db8773d20a155d2a7d6587da24859f874",
+      "byte_count": 13722
     },
     {
       "source_id": "serialization-typed-values",
@@ -116,8 +116,8 @@
       "source_id": "serialization-enum-tests",
       "role": "requirements_source",
       "repository_path": "python/test/projectkoios/serialization/test__StrWireEnum.py",
-      "sha256": "953d32f592328ca66e2b22d1d2cf205e617b85bfd5b11eecf84468ce9ce7daf7",
-      "byte_count": 2575
+      "sha256": "fddf98d7e9781306a4a1bc00c2bee09253289751f3a4efbcb31e384bd0dbd92b",
+      "byte_count": 2574
     },
     {
       "source_id": "serialization-codec-tests",

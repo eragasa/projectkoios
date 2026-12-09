@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.typescript-task-domain`
 - Document version: `0.4.0`
 - Status: **Accepted**
-- Source SHA-256: `f3cb810f96e79942e9a8d43e697cddaf59896f4f65e166785a3ed21bfdd967fc`
+- Source SHA-256: `86d80ca5207b5bc63cd77db751ebee0f40160c154566cc50c3662e658c418b71`
 
 ## Purpose
 
@@ -26,21 +26,21 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | Source ID | Repository path | SHA-256 | Bytes |
 | --- | --- | --- | --- |
 | `task-document-schema` | specs/json/tasks/schema/v0/schema.json | `395241e4dcf85f8d8fe1329d38046dddc8c1710991832f1a2f39652e1bf3c2a8` | 6891 |
-| `task-semantics` | python/src/projectkoios/tasks/docs/index.py | `23a63c1974bdd894d83074b2f71b6a94b4c84c524e362649e709d9bbd6f2351a` | 45714 |
+| `task-semantics` | python/src/projectkoios/tasks/docs/index.py | `f8ad939e0080ca90dba536246463bc4e1bd9bcd7b9e8b571447d18c0e31d2a91` | 45713 |
 | `task-validator` | python/src/projectkoios/tasks/docs/validator.py | `473d33e3df304eb1839a3f16c27dc4fea183afcbf7e14b1b9b84ff76ac4669e3` | 5117 |
 | `typescript-code-policy` | specs/json/policy/typescript/code.json | `df6745ae5fe74440640a82a375cb6a91f90d78347b0bca62ffa016e4a9611f37` | 24090 |
 | `typescript-testing-policy` | specs/json/policy/typescript/testing.json | `30e9a336f53888157e201ac3336b2eefb2689136d68fb41001e36cfa123b0070` | 18534 |
 | `product-architecture` | specs/json/architecture/_system/product/index.json | `fecf9143525adb476b929c1c6c08a44cffc299482416ec1bea7817cf80dfab91` | 4393 |
 | `continuity-and-authorization-policy` | specs/json/policy/tasks/continuity-and-handoff.json | `20dd5223b59ca2fdde8a86ae2c9a87bef023069a6d5b568d386fde5bb90fb8a8` | 17104 |
-| `specialized-task-plan` | specs/json/tasks/development/task-specialization/index.json | `1711e3bd7ce88024747128a33e7cecb9043b357638383b6848d5b4e3168a1d5c` | 37830 |
+| `specialized-task-plan` | specs/json/tasks/development/task-specialization/index.json | `0edbaee341038bda525eb0296da3231c6bd4907bfb86776ab98611b9a4a37611` | 37830 |
 | `serialization-contracts` | python/src/projectkoios/serialization/contracts.py | `f2e287950a2fdd94c1a54af16363ee0b43bcfa96777e3203ddf1be49eec4885b` | 1894 |
-| `serialization-enums` | python/src/projectkoios/serialization/enums.py | `e4b48f313449f69c26927c8504efc7d7883c855c99da0e6c975e2b970710188f` | 1486 |
+| `serialization-enums` | python/src/projectkoios/serialization/enums.py | `0a52b766ede904288017318e1231089181564716fdfc0479f2c04022ef6638bc` | 1485 |
 | `serialization-lists` | python/src/projectkoios/serialization/lists.py | `b4863069ef4a5bd1f60bf1e6026575374c9d264e8c931cdec8fa2429a2859b23` | 991 |
 | `serialization-mapping-json` | python/src/projectkoios/serialization/mapping_json.py | `90046f57a7fb6ae5797b24bdfc75fbf5347bea58900001f49da495fb1d1f3a10` | 2937 |
-| `serialization-records` | python/src/projectkoios/serialization/records.py | `fc6d81e6ae2deb7047ea39b5aa8fe599a022025e46f0ff37007d852dcb2a869f` | 3833 |
+| `serialization-records` | python/src/projectkoios/serialization/records.py | `65a058689db82358d0a16a311db8221db8773d20a155d2a7d6587da24859f874` | 13722 |
 | `serialization-typed-values` | python/src/projectkoios/serialization/typed_values.py | `1f74e3689d0e073df7af139a372b52e7a13196741f8dfa54411f6ad3a99896fd` | 5434 |
 | `serialization-list-tests` | python/test/projectkoios/serialization/test__DataList.py | `cf0b2e6d72442fa069565b40ccc8d153e275d37566bfa083489bd0e28d946fb5` | 762 |
-| `serialization-enum-tests` | python/test/projectkoios/serialization/test__StrWireEnum.py | `953d32f592328ca66e2b22d1d2cf205e617b85bfd5b11eecf84468ce9ce7daf7` | 2575 |
+| `serialization-enum-tests` | python/test/projectkoios/serialization/test__StrWireEnum.py | `fddf98d7e9781306a4a1bc00c2bee09253289751f3a4efbcb31e384bd0dbd92b` | 2574 |
 | `serialization-codec-tests` | python/test/projectkoios/serialization/test__TypedJsonValueCodec.py | `512610cc79e49933c9e57b9a0202a9037f6340a76f355825fc260ba425c1e765` | 1937 |
 | `repository-semantics` | python/src/projectkoios/repository/base.py | `fedf2caced509cd727bc085ba473ac9ace462aa4fb7ed65603f8529ac641bee6` | 644 |
 | `repository-architecture` | specs/json/architecture/projectkoios/repository/base/index.json | `0357d62aeeaaaf1f0138084bec6f9480840cb518145f237519e7e1ed82200e04` | 2273 |

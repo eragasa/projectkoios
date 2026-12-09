@@ -178,7 +178,7 @@ class PolicyDocumentIndex(BaseDocument[PolicyDocumentSection]):
         }
 
     @classmethod
-    def _from_mapping(
+    def from_mapping(
         cls,
         values: Mapping[str, SerializableValue],
     ) -> Self:

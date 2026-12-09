@@ -2,7 +2,7 @@
   "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
   "schema_version": 1,
   "architecture_id": "projectkoios.architecture.tasks.docs.index.tasks-document-index",
-  "architecture_version": "0.1.0",
+  "architecture_version": "0.2.0",
   "status": "Draft",
   "title": "Class TasksDocumentIndex",
   "sections": [
@@ -15,7 +15,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Python inherits final typed-record operations over concrete `_mapping()` and `_from_mapping()` implementations. TypeScript inherits the corresponding fromDict(), toDict(), fromJson(), and toJson() pipeline over its fromMapping() and protected mapping() hooks. Python `to_md()` and `to_tex()` render derived sections; exact source bytes, source-material file checking, provenance, containment, writing, and byte-current checks remain external."
+          "text": "Python inherits final typed-record dictionary and JSON operations over concrete `_mapping()` and public `from_mapping()` implementations. TypeScript inherits the corresponding fromDict(), toDict(), fromJson(), and toJson() pipeline over its fromMapping() and protected mapping() hooks. Python `to_md()` and `to_tex()` render derived sections; exact source bytes, source-material file checking, provenance, containment, writing, and byte-current checks remain external."
         }
       ],
       "sections": []

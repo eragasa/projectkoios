@@ -7,9 +7,9 @@
 > Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/projectkoios/serialization/index.json --write`; do not edit it independently.
 
 - Architecture ID: `projectkoios.architecture.serialization`
-- Architecture version: `0.1.0`
+- Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `569a7ec7d870ba4fcab0686daf08aa1707ae8ec2750598410c346aa55b8b4071`
+- Source SHA-256: `199cdac83510b27549a31284dba467f1f4fd4d1a7bec6b6284001f41bf3cf013`
 
 ## Current responsibility
 
@@ -69,12 +69,12 @@ concrete record
 canonical JSON bytes
   -> TypedJsonMappingDeserializer.deserialize()
   -> typed mapping with tuples restored
-  -> BaseTypedRecord.from_dict()
-  -> concrete _from_mapping()
+  -> concrete public from_mapping()
+  -> BaseTypedRecord post-init validator sieve
   -> validated concrete record
 ```
 
-The four public `BaseTypedRecord` operations are final. Concrete records own exact fields, field types, enum conversion, and correlated domain invariants. The generic base owns only root-mapping validation and the shared serialization pipeline; it supplies no defaults and infers no domain schema.
+`BaseTypedRecord.from_mapping()` is the public owner reconstruction boundary. `to_dict()`, `from_dict()`, `to_json()`, and `from_json()` remain final shared operations, with `from_dict()` delegating to `from_mapping()`. Concrete records own mapping discrimination, enum conversion, and correlated domain invariants. The base owns the closed initialized-field validator sieve and shared serialization pipeline; it supplies no defaults and infers no domain schema.
 
 ## Error contract
 
@@ -89,7 +89,7 @@ The four public `BaseTypedRecord` operations are final. Concrete records own exa
 | Unknown enum label | `ValueError` |
 | Wrong enum string type | `TypeError` |
 | Invalid list structure | `TypeError` or `ValueError` according to the violated invariant |
-| Concrete record invariant failure | Propagated from `_from_mapping()` |
+| Concrete record invariant failure | Propagated from public `from_mapping()` or concrete post-init invariants |
 
 ## Evidence
 

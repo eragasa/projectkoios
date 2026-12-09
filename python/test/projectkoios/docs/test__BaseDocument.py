@@ -32,7 +32,7 @@ class _Document(BaseDocument[DocumentSection]):
         return {"title": self.title}
 
     @classmethod
-    def _from_mapping(
+    def from_mapping(
         cls,
         values: Mapping[str, SerializableValue],
     ) -> _Document:
