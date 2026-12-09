@@ -9,6 +9,12 @@ from projectkoios.serialization.records import BaseTypedRecord
 
 
 class BaseRecord(DataObjectModel, BaseTypedRecord, ABC):
-    """Mark an abstract record that uses Project Koios serialization."""
+    """Mark an abstract document record using typed serialization.
+
+    Notes
+    -----
+    The class exists only as a specialization point. Concrete records provide
+    represented dataclass state and public mapping reconstruction behavior.
+    """
 
     __slots__ = ()

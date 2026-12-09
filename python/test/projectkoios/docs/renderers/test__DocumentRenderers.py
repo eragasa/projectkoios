@@ -56,7 +56,7 @@ class TestDocumentRenderers:
             entries=(
                 BibliographyEntry(
                     id=_REFERENCE_ID,
-                    citekey="Key2024",
+                    citation_key="Key2024",
                     entry_type=BibliographyEntryType.ARTICLE,
                     fields=(
                         BibliographyEntryField(
@@ -78,7 +78,7 @@ class TestDocumentRenderers:
                 InlineMath(
                     expression="x^2",
                     notation=MathNotation.LATEX,
-                    profile_id="projectkoios-math-latex-v1",
+                    math_profile_id="projectkoios-math-latex-v1",
                 ),
                 Text(value=" follows "),
                 Citation(
@@ -108,7 +108,7 @@ class TestDocumentRenderers:
                         DisplayMath(
                             expression=r"x^2 \leq 4",
                             notation=MathNotation.LATEX,
-                            profile_id="projectkoios-math-latex-v1",
+                            math_profile_id="projectkoios-math-latex-v1",
                             label="bound",
                         ),
                     ),
@@ -196,7 +196,7 @@ class TestDocumentRenderers:
         document: SemanticDocument = self._document()
         provenance = (
             SourceReference(
-                id="artifact:source",
+                source_identity="artifact:source",
                 span_id="artifact:source:span:1",
             ),
         )
@@ -207,7 +207,7 @@ class TestDocumentRenderers:
             source_identity="artifact:source",
             transcript_identity="artifact:transcript",
             provenance=provenance,
-            source_order=tuple(item.span_id for item in provenance),
+            source_span_ids=tuple(item.span_id for item in provenance),
             complete=True,
         )
 

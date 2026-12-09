@@ -39,7 +39,23 @@ _FOOTNOTE_LABEL_PATTERN = re.compile(r"^[A-Za-z0-9_.:-]+$")
 
 
 class MarkdownDocumentRenderer(DocumentRenderer[str]):
-    """Render semantic documents to portable Markdown and footnotes."""
+    """Render semantic documents to deterministic portable Markdown.
+
+    Parameters
+    ----------
+    bibliography_entries
+        Optional exact presentation text keyed by bibliography-entry identity.
+
+    Attributes
+    ----------
+    _bibliography_entries
+        Immutable owner-provided bibliography presentation overrides.
+
+    Notes
+    -----
+    Rendering is pure with respect to the source document. Citations become
+    deterministic Markdown footnotes and diagrams become fenced source blocks.
+    """
 
     __slots__ = ("_bibliography_entries",)
 
@@ -48,7 +64,14 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
         *,
         bibliography_entries: Mapping[str, str] | None = None,
     ) -> None:
-        """Configure optional exact bibliography-entry presentation text."""
+        """Configure optional bibliography-entry presentation text.
+
+        Parameters
+        ----------
+        bibliography_entries
+            Optional exact text keyed by bibliography-entry identity. Missing
+            entries use deterministic field-derived text.
+        """
 
         self._bibliography_entries = MappingProxyType(
             dict(bibliography_entries or {})
@@ -56,15 +79,43 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
 
     @classmethod
     def rendering_target(cls) -> DocumentRenderingTarget:
-        """Return the Markdown presentation target."""
+        """Return the Markdown presentation target.
+
+        Returns
+        -------
+        DocumentRenderingTarget
+            :attr:`DocumentRenderingTarget.MARKDOWN`.
+        """
 
         return DocumentRenderingTarget.MARKDOWN
 
     def render(self, *, document: SemanticDocument) -> str:
-        """Render one semantic document without mutating source state."""
+        """Render one semantic document without mutating source state.
+
+        Parameters
+        ----------
+        document
+            Authoritative semantic document or transcript specialization.
+
+        Returns
+        -------
+        str
+            Deterministic Markdown ending with one newline.
+
+        Raises
+        ------
+        TypeError
+            If ``document`` or a closed semantic member has an unsupported
+            runtime type.
+        ValueError
+            If bibliography identities conflict or a citation cannot form a
+            stable Markdown footnote.
+        """
 
         if not isinstance(document, SemanticDocument):
             raise TypeError("document must be a SemanticDocument")
+        # Aggregate once so recursive sections share one identity-consistent
+        # bibliography and one deterministic footnote namespace.
         bibliography: Bibliography = BibliographyAggregator.aggregate(
             document=document
         )
@@ -101,6 +152,27 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
         definitions: dict[str, str],
         bibliography: Bibliography,
     ) -> str:
+        """Render one recursive section and its descendants.
+
+        Parameters
+        ----------
+        section
+            Section to render.
+        heading_level
+            Requested Markdown heading depth.
+        definitions
+            Mutable render-local footnote-definition accumulator.
+        bibliography
+            Aggregated bibliography used for citation resolution.
+
+        Returns
+        -------
+        str
+            Rendered section subtree.
+        """
+
+        # Markdown has six heading levels; deeper semantic nesting is retained
+        # in order while presentation depth is capped at level six.
         marker: str = "#" * min(heading_level, 6)
         blocks: list[str] = [f"{marker} {section.title}"]
         for item in section.content:
@@ -130,6 +202,29 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
         definitions: dict[str, str],
         bibliography: Bibliography,
     ) -> str:
+        """Render one member of the closed section-content union.
+
+        Parameters
+        ----------
+        value
+            Concrete semantic block or canonical Task record.
+        definitions
+            Mutable render-local footnote-definition accumulator.
+        bibliography
+            Aggregated bibliography used for citation resolution.
+
+        Returns
+        -------
+        str
+            Markdown representation of ``value``.
+
+        Raises
+        ------
+        TypeError
+            If ``value`` is outside the closed supported union.
+        """
+
+        # Exact-type dispatch mirrors DocumentSection's closed runtime union.
         if type(value) is Paragraph:
             return self._render_paragraph(
                 paragraph=value,
@@ -199,6 +294,28 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
         definitions: dict[str, str],
         bibliography: Bibliography,
     ) -> str:
+        """Render paragraph inline content in semantic order.
+
+        Parameters
+        ----------
+        paragraph
+            Paragraph whose inline union is rendered.
+        definitions
+            Mutable footnote-definition accumulator.
+        bibliography
+            Aggregated bibliography used for citation resolution.
+
+        Returns
+        -------
+        str
+            Concatenated Markdown inline content.
+
+        Raises
+        ------
+        TypeError
+            If an inline value is outside the closed paragraph union.
+        """
+
         parts: list[str] = []
         for item in paragraph.content:
             if type(item) is Text:
@@ -226,6 +343,23 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
         definitions: dict[str, str],
         bibliography: Bibliography,
     ) -> str:
+        """Render all items in one semantic citation.
+
+        Parameters
+        ----------
+        citation
+            Citation containing ordered bibliography references.
+        definitions
+            Mutable footnote-definition accumulator.
+        bibliography
+            Aggregated bibliography used for identity resolution.
+
+        Returns
+        -------
+        str
+            Concatenated Markdown footnote references.
+        """
+
         return "".join(
             self._render_citation_item(
                 item=item,
@@ -242,6 +376,31 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
         definitions: dict[str, str],
         bibliography: Bibliography,
     ) -> str:
+        """Render one citation item and record its footnote definition.
+
+        Parameters
+        ----------
+        item
+            Citation item to resolve.
+        definitions
+            Mutable footnote-definition accumulator.
+        bibliography
+            Aggregated bibliography containing ``item.reference_id``.
+
+        Returns
+        -------
+        str
+            Markdown footnote reference including semantic affixes.
+
+        Raises
+        ------
+        KeyError
+            If the referenced bibliography identity is absent.
+        ValueError
+            If locator labels are empty after normalization or one label maps
+            to conflicting definition text.
+        """
+
         entry: BibliographyEntry = bibliography.entry_by_id(
             entry_id=item.reference_id
         )
@@ -266,6 +425,28 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
         definitions: dict[str, str],
         bibliography: Bibliography,
     ) -> str:
+        """Render one proof and its closed content sequence.
+
+        Parameters
+        ----------
+        proof
+            Proof record to render.
+        definitions
+            Mutable footnote-definition accumulator.
+        bibliography
+            Aggregated bibliography used by proof paragraphs.
+
+        Returns
+        -------
+        str
+            Markdown proof block.
+
+        Raises
+        ------
+        TypeError
+            If proof content contains an unsupported value.
+        """
+
         blocks: list[str] = [f"**{proof.title or 'Proof'}.**"]
         for item in proof.content:
             if type(item) is Paragraph:
@@ -284,6 +465,19 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
 
     @staticmethod
     def _render_display_math(*, value: DisplayMath) -> str:
+        """Render opaque display mathematics as a fenced MathJax block.
+
+        Parameters
+        ----------
+        value
+            Display-math record with opaque expression text.
+
+        Returns
+        -------
+        str
+            Markdown display-math block with an optional label.
+        """
+
         label: str = f" {{#{value.label}}}" if value.label is not None else ""
         return f"$$\n{value.expression}\n$${label}"
 
@@ -295,6 +489,25 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
         definitions: dict[str, str],
         bibliography: Bibliography,
     ) -> str:
+        """Render paragraph items as one Markdown list.
+
+        Parameters
+        ----------
+        items
+            Ordered paragraph items.
+        marker
+            Markdown list marker, such as ``-`` or ``1.``.
+        definitions
+            Mutable footnote-definition accumulator.
+        bibliography
+            Aggregated bibliography used by item citations.
+
+        Returns
+        -------
+        str
+            Markdown list preserving multiline indentation.
+        """
+
         lines: list[str] = []
         for item in items:
             rendered: str = self._render_paragraph(
@@ -309,7 +522,33 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
 
     @staticmethod
     def _render_table(*, table: Table) -> str:
+        """Render a rectangular table as a Markdown pipe table.
+
+        Parameters
+        ----------
+        table
+            Validated rectangular semantic table.
+
+        Returns
+        -------
+        str
+            Markdown table with escaped separators and explicit line breaks.
+        """
+
         def cell(value: str) -> str:
+            """Escape one table cell for pipe-table syntax.
+
+            Parameters
+            ----------
+            value
+                Exact semantic cell text.
+
+            Returns
+            -------
+            str
+                Markdown-safe cell text.
+            """
+
             return value.replace("|", r"\|").replace("\n", "<br>")
 
         lines: list[str] = [
@@ -324,6 +563,23 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
 
     @staticmethod
     def _render_code(*, source: str, language: str | None) -> str:
+        """Render source text with a collision-safe Markdown fence.
+
+        Parameters
+        ----------
+        source
+            Exact code or diagram source.
+        language
+            Optional fence language identifier.
+
+        Returns
+        -------
+        str
+            Fenced source block whose delimiter exceeds any source backticks.
+        """
+
+        # Choosing a fence longer than every source run prevents source text
+        # from terminating the block early.
         longest: int = max(
             (len(match.group()) for match in re.finditer(r"`+", source)),
             default=0,
@@ -334,6 +590,19 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
 
     @staticmethod
     def _render_task(*, task: DevelopmentTask) -> str:
+        """Render one canonical development task as structured Markdown.
+
+        Parameters
+        ----------
+        task
+            Canonical Task record to present.
+
+        Returns
+        -------
+        str
+            Deterministic heading, objective, and field lists.
+        """
+
         blocks: list[str] = [
             f"### `{task.task_id}` — {task.title}",
             task.objective,
@@ -353,11 +622,44 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
 
     @staticmethod
     def _citation_key(*, entry: BibliographyEntry) -> str:
-        if _FOOTNOTE_LABEL_PATTERN.fullmatch(entry.citekey) is None:
-            raise ValueError("citekey cannot form a Markdown footnote label")
-        return entry.citekey
+        """Return a citation key valid as a Markdown footnote label.
+
+        Parameters
+        ----------
+        entry
+            Bibliography entry owning the candidate key.
+
+        Returns
+        -------
+        str
+            Validated citation key.
+
+        Raises
+        ------
+        ValueError
+            If the key contains unsupported footnote-label characters.
+        """
+
+        if _FOOTNOTE_LABEL_PATTERN.fullmatch(entry.citation_key) is None:
+            raise ValueError(
+                "citation_key cannot form a Markdown footnote label"
+            )
+        return entry.citation_key
 
     def _bibliography_entry(self, *, entry: BibliographyEntry) -> str:
+        """Return deterministic presentation text for one entry.
+
+        Parameters
+        ----------
+        entry
+            Bibliography entry to present.
+
+        Returns
+        -------
+        str
+            Owner override, selected conventional fields, or citation key.
+        """
+
         override: str | None = self._bibliography_entries.get(entry.id)
         if override is not None:
             return override
@@ -376,10 +678,28 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
             )
             if name in fields
         )
-        return ". ".join(values) if values else entry.citekey
+        return ". ".join(values) if values else entry.citation_key
 
     @staticmethod
     def _label_part(*, value: str) -> str:
+        """Normalize one locator component for a footnote label.
+
+        Parameters
+        ----------
+        value
+            Semantic locator text.
+
+        Returns
+        -------
+        str
+            Nonempty label-safe component.
+
+        Raises
+        ------
+        ValueError
+            If normalization removes every character.
+        """
+
         label: str = re.sub(r"[^A-Za-z0-9_.-]+", "-", value).strip("-")
         if not label:
             raise ValueError("citation locator cannot form a footnote label")
@@ -392,6 +712,25 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
         label: str,
         text: str,
     ) -> None:
+        """Record one deterministic footnote definition.
+
+        Parameters
+        ----------
+        definitions
+            Mutable render-local definition mapping.
+        label
+            Stable Markdown footnote label.
+        text
+            Definition text associated with ``label``.
+
+        Raises
+        ------
+        ValueError
+            If ``label`` was already associated with different text.
+        """
+
+        # Reusing an identical definition is deterministic; conflicting text
+        # would make the same footnote label presentation-dependent.
         existing: str | None = definitions.get(label)
         if existing is not None and existing != text:
             raise ValueError(f"footnote label {label!r} has conflicting text")

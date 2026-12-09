@@ -11,7 +11,15 @@ from ..paragraph import Paragraph
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class BulletedList(SemanticRecord):
-    """Group paragraphs without assigning ordinal meaning."""
+    """Group paragraphs without assigning ordinal meaning.
+
+    Attributes
+    ----------
+    type
+        Stable ``bulleted_list`` wire discriminator.
+    items
+        Nonempty ordered tuple of paragraph items.
+    """
 
     JSON_TYPE: ClassVar[str] = "bulleted_list"
 
@@ -23,9 +31,27 @@ class BulletedList(SemanticRecord):
 
     @classmethod
     def record_type(cls) -> str:
+        """Return the stable bulleted-list discriminator.
+
+        Returns
+        -------
+        str
+            Exact ``bulleted_list`` wire value.
+        """
+
         return cls.JSON_TYPE
 
     def __post_init__(self) -> None:
+        """Validate list cardinality and paragraph item types.
+
+        Raises
+        ------
+        TypeError
+            If an item is not an exact :class:`Paragraph`.
+        ValueError
+            If the list is empty or exceeds 4,096 items.
+        """
+
         super().__post_init__()
         self._validate_tuple(
             self.items,

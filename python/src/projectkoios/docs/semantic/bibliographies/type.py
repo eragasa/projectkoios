@@ -4,7 +4,14 @@ from projectkoios.serialization.enums import StrWireEnum
 
 
 class BibliographyEntryType(StrWireEnum):
-    """Entry types supported by the semantic bibliography model."""
+    """Identify entry types supported by the semantic bibliography model.
+
+    Notes
+    -----
+    Wire values follow BibLaTeX-compatible lowercase entry-type names. The
+    enum identifies source semantics only and does not perform BibLaTeX
+    rendering.
+    """
 
     ARTICLE = "article"
     ARTWORK = "artwork"

@@ -12,7 +12,17 @@ from .source_reference import SourceReference
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Citation(SemanticRecord):
-    """Group one or more cited reference identities at one content location."""
+    """Group cited references at one semantic content location.
+
+    Attributes
+    ----------
+    type
+        Stable ``citation`` wire discriminator.
+    items
+        Nonempty ordered citation items with unique reference identities.
+    source_references
+        Evidence spans supporting the citation statement itself.
+    """
 
     JSON_TYPE: ClassVar[str] = "citation"
 
@@ -28,9 +38,28 @@ class Citation(SemanticRecord):
 
     @classmethod
     def record_type(cls) -> str:
+        """Return the stable citation discriminator.
+
+        Returns
+        -------
+        str
+            Exact ``citation`` wire value.
+        """
+
         return cls.JSON_TYPE
 
     def __post_init__(self) -> None:
+        """Validate citation items, uniqueness, and source evidence.
+
+        Raises
+        ------
+        TypeError
+            If tuple members have unsupported concrete types.
+        ValueError
+            If ``items`` is empty, exceeds its bound, or repeats a reference
+            identity.
+        """
+
         super().__post_init__()
         self._validate_tuple(
             self.items,
@@ -40,6 +69,8 @@ class Citation(SemanticRecord):
         )
         if any(type(item) is not CitationItem for item in self.items):
             raise TypeError("items must contain CitationItem values")
+        # One citation location cannot assign conflicting context to the same
+        # bibliography identity through duplicate items.
         reference_ids = tuple(item.reference_id for item in self.items)
         if len(reference_ids) != len(set(reference_ids)):
             raise ValueError("citation reference identities must be unique")

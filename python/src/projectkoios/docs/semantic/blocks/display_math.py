@@ -12,7 +12,23 @@ from ..source_reference import SourceReference
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class DisplayMath(SemanticRecord):
-    """Retain one reviewed display expression with a semantic label."""
+    """Retain one reviewed display mathematical expression.
+
+    Attributes
+    ----------
+    type
+        Stable ``display_math`` wire discriminator.
+    expression
+        Opaque display-expression text.
+    notation
+        Explicit notation used by the expression.
+    math_profile_id
+        Owner-defined profile governing expression conventions.
+    label
+        Optional semantic cross-reference label.
+    source_references
+        Evidence spans supporting the expression.
+    """
 
     JSON_TYPE: ClassVar[str] = "display_math"
 
@@ -22,7 +38,7 @@ class DisplayMath(SemanticRecord):
         metadata={"json_schema": {"minLength": 1, "maxLength": 262_144}}
     )
     notation: MathNotation
-    profile_id: str = field(
+    math_profile_id: str = field(
         metadata={"json_schema": {"minLength": 1, "maxLength": 512}}
     )
     label: str | None = field(
@@ -36,9 +52,28 @@ class DisplayMath(SemanticRecord):
 
     @classmethod
     def record_type(cls) -> str:
+        """Return the stable display-math discriminator.
+
+        Returns
+        -------
+        str
+            Exact ``display_math`` wire value.
+        """
+
         return cls.JSON_TYPE
 
     def __post_init__(self) -> None:
+        """Validate expression metadata and source-reference types.
+
+        Raises
+        ------
+        TypeError
+            If ``notation`` or a source reference has an unsupported type.
+        ValueError
+            If a text field is empty, exceeds its bound, or the source tuple
+            exceeds its cardinality bound.
+        """
+
         super().__post_init__()
         self._validate_text(
             self.expression,
@@ -47,7 +82,11 @@ class DisplayMath(SemanticRecord):
         )
         if type(self.notation) is not MathNotation:
             raise TypeError("notation must be MathNotation")
-        self._validate_text(self.profile_id, name="profile_id", maximum=512)
+        self._validate_text(
+            self.math_profile_id,
+            name="math_profile_id",
+            maximum=512,
+        )
         self._validate_optional_text(self.label, name="label", maximum=512)
         self._validate_tuple(
             self.source_references,

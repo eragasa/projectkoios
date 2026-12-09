@@ -13,7 +13,21 @@ from .paragraph import Paragraph
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Proof(SemanticRecord):
-    """Represent one identified proof without presentation markup."""
+    """Represent one identified proof without presentation markup.
+
+    Attributes
+    ----------
+    type
+        Stable ``proof`` wire discriminator.
+    id
+        Stable proof identity within its owning document context.
+    title
+        Optional semantic proof title.
+    content
+        Nonempty ordered tuple of paragraphs and display mathematics.
+    source_references
+        Evidence spans supporting the proof.
+    """
 
     JSON_TYPE: ClassVar[str] = "proof"
 
@@ -36,9 +50,27 @@ class Proof(SemanticRecord):
 
     @classmethod
     def record_type(cls) -> str:
+        """Return the stable proof discriminator.
+
+        Returns
+        -------
+        str
+            Exact ``proof`` wire value.
+        """
+
         return cls.JSON_TYPE
 
     def __post_init__(self) -> None:
+        """Validate proof identity, content, and source evidence.
+
+        Raises
+        ------
+        TypeError
+            If a content or source-reference member is unsupported.
+        ValueError
+            If required text is empty or a tuple exceeds its bound.
+        """
+
         super().__post_init__()
         self._validate_text(self.id, name="id", maximum=512)
         self._validate_optional_text(self.title, name="title", maximum=4096)

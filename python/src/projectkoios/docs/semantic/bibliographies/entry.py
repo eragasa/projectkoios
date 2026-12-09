@@ -12,12 +12,26 @@ from ..record import SemanticRecord
 from .entry_field import BibliographyEntryField
 from .type import BibliographyEntryType
 
-_CITEKEY_PATTERN = re.compile(r"^[^\s,{}()=]+$")
+_CITATION_KEY_PATTERN = re.compile(r"^[^\s,{}()=]+$")
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class BibliographyEntry(SemanticRecord):
-    """Retain one identified BibTeX or BibLaTeX entry."""
+    """Retain one identified BibTeX- or BibLaTeX-compatible entry.
+
+    Attributes
+    ----------
+    type
+        Stable ``bibliography_entry`` wire discriminator.
+    id
+        Stable semantic identity referenced by citation items.
+    citation_key
+        Unique key used by citation-oriented presentation formats.
+    entry_type
+        Closed bibliography entry-type vocabulary.
+    fields
+        Nonempty ordered tuple of uniquely named entry fields.
+    """
 
     JSON_TYPE: ClassVar[str] = "bibliography_entry"
 
@@ -26,7 +40,7 @@ class BibliographyEntry(SemanticRecord):
     id: str = field(
         metadata={"json_schema": {"minLength": 1, "maxLength": 512}}
     )
-    citekey: str = field(
+    citation_key: str = field(
         metadata={
             "json_schema": {
                 "pattern": "^[^\\s,{}()=]+$",
@@ -41,18 +55,37 @@ class BibliographyEntry(SemanticRecord):
 
     @classmethod
     def record_type(cls) -> str:
+        """Return the stable bibliography-entry discriminator.
+
+        Returns
+        -------
+        str
+            Exact ``bibliography_entry`` wire value.
+        """
+
         return cls.JSON_TYPE
 
     def __post_init__(self) -> None:
+        """Validate entry identity, key, type, and unique field names.
+
+        Raises
+        ------
+        TypeError
+            If ``entry_type`` or a field has an unsupported concrete type.
+        ValueError
+            If identity or key text is invalid, fields are empty or out of
+            bounds, or field names are duplicated.
+        """
+
         super().__post_init__()
         self._validate_text(self.id, name="id", maximum=512)
         if (
-            type(self.citekey) is not str
-            or _CITEKEY_PATTERN.fullmatch(self.citekey) is None
+            type(self.citation_key) is not str
+            or _CITATION_KEY_PATTERN.fullmatch(self.citation_key) is None
         ):
-            raise ValueError("citekey is invalid")
-        if len(self.citekey) > 512:
-            raise ValueError("citekey exceeds 512 characters")
+            raise ValueError("citation_key is invalid")
+        if len(self.citation_key) > 512:
+            raise ValueError("citation_key exceeds 512 characters")
         if type(self.entry_type) is not BibliographyEntryType:
             raise TypeError("entry_type must be a BibliographyEntryType")
         self._validate_tuple(
@@ -64,13 +97,19 @@ class BibliographyEntry(SemanticRecord):
         if any(
             type(item) is not BibliographyEntryField for item in self.fields
         ):
-            raise TypeError(
-                "fields must contain BibliographyEntryField values"
-            )
+            raise TypeError("fields must contain BibliographyEntryField values")
+        # A mapping-oriented bibliography cannot represent two source values
+        # for the same normalized field name without ambiguity.
         names = tuple(item.name for item in self.fields)
         if len(set(names)) != len(names):
             raise ValueError("bibliography field names must be unique")
 
     def fields_by_name(self) -> Mapping[str, BibliographyEntryField]:
-        """Return an immutable field lookup keyed by normalized name."""
+        """Return an immutable field lookup keyed by normalized name.
+
+        Returns
+        -------
+        Mapping[str, BibliographyEntryField]
+            Read-only lookup preserving the validated field values.
+        """
         return MappingProxyType({item.name: item for item in self.fields})

@@ -23,7 +23,7 @@
     "BibliographyEntry": {
       "additionalProperties": false,
       "properties": {
-        "citekey": {
+        "citation_key": {
           "maxLength": 512,
           "pattern": "^[^\\s,{}()=]+$",
           "type": "string"
@@ -107,7 +107,7 @@
       "required": [
         "type",
         "id",
-        "citekey",
+        "citation_key",
         "entry_type",
         "fields"
       ],
@@ -491,15 +491,15 @@
           "maxLength": 512,
           "minLength": 1
         },
+        "math_profile_id": {
+          "maxLength": 512,
+          "minLength": 1,
+          "type": "string"
+        },
         "notation": {
           "enum": [
             "latex"
           ]
-        },
-        "profile_id": {
-          "maxLength": 512,
-          "minLength": 1,
-          "type": "string"
         },
         "source_references": {
           "items": {
@@ -516,7 +516,7 @@
         "type",
         "expression",
         "notation",
-        "profile_id",
+        "math_profile_id",
         "label",
         "source_references"
       ],
@@ -621,15 +621,15 @@
           "minLength": 1,
           "type": "string"
         },
+        "math_profile_id": {
+          "maxLength": 512,
+          "minLength": 1,
+          "type": "string"
+        },
         "notation": {
           "enum": [
             "latex"
           ]
-        },
-        "profile_id": {
-          "maxLength": 512,
-          "minLength": 1,
-          "type": "string"
         },
         "source_references": {
           "items": {
@@ -646,7 +646,7 @@
         "type",
         "expression",
         "notation",
-        "profile_id",
+        "math_profile_id",
         "source_references"
       ],
       "type": "object"
@@ -813,7 +813,7 @@
           "pattern": "\\S",
           "type": "string"
         },
-        "source_order": {
+        "source_span_ids": {
           "items": {
             "maxLength": 512,
             "minLength": 1,
@@ -849,7 +849,7 @@
         "source_identity",
         "transcript_identity",
         "provenance",
-        "source_order",
+        "source_span_ids",
         "complete",
         "limitations"
       ],
@@ -858,7 +858,7 @@
     "SourceReference": {
       "additionalProperties": false,
       "properties": {
-        "id": {
+        "source_identity": {
           "maxLength": 512,
           "minLength": 1,
           "type": "string"
@@ -874,7 +874,7 @@
       },
       "required": [
         "type",
-        "id",
+        "source_identity",
         "span_id"
       ],
       "type": "object"

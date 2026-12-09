@@ -14,7 +14,17 @@ from ..text import Text
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Paragraph(SemanticRecord):
-    """Retain ordered prose, mathematics, and citations without rendering."""
+    """Retain ordered inline prose, mathematics, and citations.
+
+    Attributes
+    ----------
+    type
+        Stable ``paragraph`` wire discriminator.
+    content
+        Nonempty ordered tuple of text, inline mathematics, and citations.
+    source_references
+        Evidence spans supporting the paragraph as a whole.
+    """
 
     JSON_TYPE: ClassVar[str] = "paragraph"
 
@@ -30,9 +40,27 @@ class Paragraph(SemanticRecord):
 
     @classmethod
     def record_type(cls) -> str:
+        """Return the stable paragraph discriminator.
+
+        Returns
+        -------
+        str
+            Exact ``paragraph`` wire value.
+        """
+
         return cls.JSON_TYPE
 
     def __post_init__(self) -> None:
+        """Validate inline content and source-reference types.
+
+        Raises
+        ------
+        TypeError
+            If a content or source-reference member is unsupported.
+        ValueError
+            If content is empty or a tuple exceeds its cardinality bound.
+        """
+
         super().__post_init__()
         self._validate_tuple(
             self.content,

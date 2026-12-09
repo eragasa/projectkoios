@@ -13,7 +13,17 @@ _FIELD_NAME_PATTERN = re.compile(r"^[a-z][a-z0-9_-]*$")
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class BibliographyEntryField(SemanticRecord):
-    """Retain one normalized bibliography-entry field and source value."""
+    """Retain one normalized bibliography-entry field and source value.
+
+    Attributes
+    ----------
+    type
+        Stable ``bibliography_field`` wire discriminator.
+    name
+        Normalized lowercase field name accepted by the closed pattern.
+    value
+        Exact nonempty source value without presentation conversion.
+    """
 
     JSON_TYPE: ClassVar[str] = "bibliography_field"
 
@@ -33,9 +43,26 @@ class BibliographyEntryField(SemanticRecord):
 
     @classmethod
     def record_type(cls) -> str:
+        """Return the stable bibliography-field discriminator.
+
+        Returns
+        -------
+        str
+            Exact ``bibliography_field`` wire value.
+        """
+
         return cls.JSON_TYPE
 
     def __post_init__(self) -> None:
+        """Validate the normalized field name and bounded value.
+
+        Raises
+        ------
+        ValueError
+            If ``name`` violates the field-name pattern or ``value`` is empty
+            or exceeds 1,000,000 characters.
+        """
+
         super().__post_init__()
         if (
             type(self.name) is not str

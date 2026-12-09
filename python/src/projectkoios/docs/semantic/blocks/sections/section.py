@@ -26,7 +26,23 @@ from .base import BaseDocumentSection
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class DocumentSection(BaseDocumentSection):
-    """Group ordered semantic content under one recursively nested heading."""
+    """Group ordered semantic blocks under one recursive section heading.
+
+    Attributes
+    ----------
+    type
+        Stable ``document_section`` wire discriminator.
+    content
+        Ordered closed union of semantic blocks, nested sections, and
+        canonical Task records.
+    source_references
+        Evidence spans supporting the section as a whole.
+
+    Notes
+    -----
+    Identity, title, and optional local bibliography are inherited from
+    :class:`BaseDocumentSection`.
+    """
 
     JSON_TYPE: ClassVar[str] = "document_section"
 
@@ -58,11 +74,31 @@ class DocumentSection(BaseDocumentSection):
 
     @classmethod
     def record_type(cls) -> str:
+        """Return the stable document-section discriminator.
+
+        Returns
+        -------
+        str
+            Exact ``document_section`` wire value.
+        """
+
         return cls.JSON_TYPE
 
     def __post_init__(self) -> None:
+        """Validate the closed content union and source evidence.
+
+        Raises
+        ------
+        TypeError
+            If content or source-reference members have unsupported types.
+        ValueError
+            If a tuple exceeds its cardinality bound.
+        """
+
         super().__post_init__()
         self._validate_tuple(self.content, name="content", maximum=16_384)
+        # Exact concrete types keep the recursive algebra closed and prevent
+        # unreviewed subclasses from silently extending the wire contract.
         supported_types = (
             Paragraph,
             DisplayMath,

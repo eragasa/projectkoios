@@ -9,7 +9,13 @@ from projectkoios.docs.semantic.document import SemanticDocument
 
 
 class BibliographyAggregator:
-    """Collect local section bibliographies in stable document order."""
+    """Collect local section bibliographies in stable document order.
+
+    Notes
+    -----
+    Aggregation is pure and deterministic. The first occurrence of an entry
+    identity determines order; later occurrences must be exactly equal.
+    """
 
     __slots__ = ()
 
@@ -26,6 +32,13 @@ class BibliographyAggregator:
         -------
         Bibliography
             Stable first-occurrence bibliography.
+
+        Raises
+        ------
+        TypeError
+            If ``document`` is not a :class:`SemanticDocument`.
+        ValueError
+            If one entry identity is associated with conflicting values.
         """
 
         if not isinstance(document, SemanticDocument):
@@ -37,6 +50,8 @@ class BibliographyAggregator:
             if bibliography is None:
                 continue
             for entry in bibliography.entries:
+                # Repeated identities are harmless only when the complete
+                # semantic entry is identical at every section occurrence.
                 existing: BibliographyEntry | None = entries_by_id.get(entry.id)
                 if existing is not None:
                     if existing != entry:
@@ -44,7 +59,7 @@ class BibliographyAggregator:
                             "bibliography entry identity has conflicting values"
                         )
                     continue
-                result = result.add(entry=entry)
+                result = result.with_entry(entry=entry)
                 entries_by_id[entry.id] = entry
         return result
 
@@ -54,9 +69,22 @@ class BibliographyAggregator:
         *,
         document: SemanticDocument,
     ) -> tuple[DocumentSection, ...]:
-        """Return recursive sections in stable document order."""
+        """Return recursive sections in stable document order.
+
+        Parameters
+        ----------
+        document
+            Semantic document whose section tree is traversed.
+
+        Returns
+        -------
+        tuple[DocumentSection, ...]
+            Preorder traversal preserving sibling order.
+        """
 
         ordered: list[DocumentSection] = []
+        # Reversing before stack insertion preserves source order during the
+        # iterative preorder traversal without recursion-depth dependence.
         pending: list[DocumentSection] = list(reversed(document.sections))
         while pending:
             section: DocumentSection = pending.pop()

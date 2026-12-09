@@ -9,7 +9,7 @@
     {
       "title": "Current contract",
       "blocks": [
-        {"type": "paragraph", "text": "SemanticTranscript specializes SemanticDocument for diagnostic source-derived semantic evidence. source_identity and transcript_identity are distinct nonempty identities. provenance is a nonempty ordered tuple of SourceReference values, and source_order must exactly equal their ordered span_id values."},
+        {"type": "paragraph", "text": "SemanticTranscript specializes SemanticDocument for diagnostic source-derived semantic evidence. source_identity and transcript_identity are distinct nonempty identities. provenance is a nonempty ordered tuple of SourceReference values whose source_identity values match the transcript source_identity, and source_span_ids must exactly equal their ordered span_id values."},
         {"type": "paragraph", "text": "complete explicitly records transcript coverage. An incomplete transcript must declare at least one nonempty limitation. Exact public typed-record reconstruction and a separately identified model-first schema preserve the specialization contract."}
       ],
       "sections": []

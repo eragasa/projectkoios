@@ -13,7 +13,17 @@ _LANGUAGE_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_+.-]*$")
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class CodeBlock(SemanticRecord):
-    """Retain source code without binding it to a presentation format."""
+    """Retain source code without binding it to presentation markup.
+
+    Attributes
+    ----------
+    type
+        Stable ``code_block`` wire discriminator.
+    source
+        Exact source text, including significant whitespace.
+    language
+        Optional bounded language identifier used as presentation metadata.
+    """
 
     JSON_TYPE: ClassVar[str] = "code_block"
 
@@ -34,9 +44,26 @@ class CodeBlock(SemanticRecord):
 
     @classmethod
     def record_type(cls) -> str:
+        """Return the stable code-block discriminator.
+
+        Returns
+        -------
+        str
+            Exact ``code_block`` wire value.
+        """
+
         return cls.JSON_TYPE
 
     def __post_init__(self) -> None:
+        """Validate source text and optional language syntax.
+
+        Raises
+        ------
+        ValueError
+            If source is empty or too long, or if ``language`` is empty,
+            malformed, or exceeds 128 characters.
+        """
+
         super().__post_init__()
         if type(self.source) is not str or not self.source:
             raise ValueError("source must be nonempty text")

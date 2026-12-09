@@ -11,7 +11,21 @@ from .record import SemanticRecord
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class CitationItem(SemanticRecord):
-    """Cite one stable reference identity with optional locator and affixes."""
+    """Cite one stable bibliography identity with optional context.
+
+    Attributes
+    ----------
+    type
+        Stable ``citation_item`` wire discriminator.
+    reference_id
+        Stable identity of the referenced bibliography entry.
+    locator
+        Optional source subdivision associated with the citation.
+    prefix
+        Optional semantic text placed before the rendered citation.
+    suffix
+        Optional semantic text placed after the rendered citation.
+    """
 
     JSON_TYPE: ClassVar[str] = "citation_item"
 
@@ -32,9 +46,27 @@ class CitationItem(SemanticRecord):
 
     @classmethod
     def record_type(cls) -> str:
+        """Return the stable citation-item discriminator.
+
+        Returns
+        -------
+        str
+            Exact ``citation_item`` wire value.
+        """
+
         return cls.JSON_TYPE
 
     def __post_init__(self) -> None:
+        """Validate reference identity, locator type, and optional affixes.
+
+        Raises
+        ------
+        TypeError
+            If ``locator`` is not a :class:`CitationLocator` or ``None``.
+        ValueError
+            If a text field is empty or exceeds its character bound.
+        """
+
         super().__post_init__()
         self._validate_text(
             self.reference_id,

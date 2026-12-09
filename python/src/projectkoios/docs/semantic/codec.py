@@ -25,7 +25,14 @@ from projectkoios.tasks.records import (
 
 
 class SemanticRecordCodec:
-    """Encode and decode the closed semantic-document record inventory."""
+    """Encode and decode the closed semantic-document record inventory.
+
+    Notes
+    -----
+    The codec is deliberately fail-closed. Supported annotations are handled
+    by an ordered sieve; unknown annotations, recursive aliases, and unlisted
+    record families raise rather than silently degrading to untyped values.
+    """
 
     __slots__ = ()
 
@@ -43,6 +50,12 @@ class SemanticRecordCodec:
         Mapping[str, SerializableValue]
             Exact field mapping. Tuple state is represented as JSON-compatible
             lists so model-first schemas describe the serialized shape.
+
+        Raises
+        ------
+        TypeError
+            If ``value`` is not a dataclass instance or contains an unsupported
+            field value.
         """
 
         if not is_dataclass(value) or isinstance(value, type):
@@ -73,6 +86,15 @@ class SemanticRecordCodec:
         -------
         RecordT
             Validated concrete record.
+
+        Raises
+        ------
+        TypeError
+            If the mapping or an encoded value does not match the closed
+            annotation inventory.
+        ValueError
+            If the field set, literal value, fixed tuple length, or concrete
+            record invariant differs from the contract.
         """
 
         if not isinstance(values, Mapping):
@@ -102,8 +124,27 @@ class SemanticRecordCodec:
 
     @classmethod
     def _encode_value(cls, *, value: object) -> SerializableValue:
-        """Return one serializable semantic field value."""
+        """Return one serializable semantic field value.
 
+        Parameters
+        ----------
+        value
+            Candidate scalar, enum, tuple, semantic record, or Task record.
+
+        Returns
+        -------
+        SerializableValue
+            JSON-compatible value or typed semantic record accepted by the
+            shared serialization boundary.
+
+        Raises
+        ------
+        TypeError
+            If the value belongs to no supported family.
+        """
+
+        # Order matters: enums must be converted before generic scalar checks,
+        # and semantic records must retain their typed-record boundary.
         if isinstance(value, StrWireEnum):
             return value.to_wire()
         from projectkoios.docs.semantic.record import SemanticRecord
@@ -145,8 +186,34 @@ class SemanticRecordCodec:
         value: object,
         aliases: frozenset[TypeAliasType] = frozenset(),
     ) -> object:
-        """Return one field value decoded through the closed annotation set."""
+        """Decode one field through the ordered annotation sieve.
 
+        Parameters
+        ----------
+        annotation
+            Resolved field annotation to enforce.
+        value
+            JSON-compatible encoded value.
+        aliases
+            Type aliases already expanded on the active path.
+
+        Returns
+        -------
+        object
+            Value reconstructed to the exact annotated runtime type.
+
+        Raises
+        ------
+        TypeError
+            If the annotation is unsupported, recursively aliased, or the
+            encoded value has an incompatible runtime type.
+        ValueError
+            If a literal, enum, tuple length, or nested record invariant
+            differs from the annotation contract.
+        """
+
+        # Alias tracking is path-local so nonrecursive aliases remain usable
+        # while recursive aliases fail deterministically.
         if isinstance(annotation, TypeAliasType):
             if annotation in aliases:
                 raise TypeError("recursive semantic aliases are unsupported")
@@ -167,6 +234,8 @@ class SemanticRecordCodec:
                 raise ValueError("semantic literal value differs")
             return value
         if origin is types.UnionType:
+            # Discriminated semantic unions avoid trial-order dependence when
+            # a mapping carries an explicit record-family identity.
             if value is None and type(None) in arguments:
                 return None
             candidates: tuple[object, ...] = tuple(
@@ -234,6 +303,8 @@ class SemanticRecordCodec:
                 cls._mapping_value(value=value)
             )
             return annotation.from_mapping(semantic_mapping)
+        # Canonical Task records are the only non-semantic dataclass family in
+        # the algebra; each is reconstructed through its public owner method.
         task_mapping: Mapping[str, SerializableValue] | None = (
             cls._mapping_value(value=value)
             if isinstance(value, Mapping)
@@ -279,6 +350,11 @@ class SemanticRecordCodec:
         -------
         Mapping[str, SerializableValue]
             Validated mapping accepted by concrete reconstruction boundaries.
+
+        Raises
+        ------
+        TypeError
+            If ``value`` is not a mapping with exact string keys.
         """
 
         if not isinstance(value, Mapping) or not all(

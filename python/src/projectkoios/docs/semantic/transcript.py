@@ -19,6 +19,26 @@ class SemanticTranscript(SemanticDocument):
     A transcript is diagnostic semantic evidence, not a final composed
     document. Owners derive a new ``SemanticDocument`` when composition and
     acceptance are complete; they do not mutate or demote this value.
+
+    Attributes
+    ----------
+    source_identity
+        Identity of the source artifact represented by every provenance item.
+    transcript_identity
+        Distinct identity of the transcript artifact.
+    provenance
+        Nonempty ordered source-span references.
+    source_span_ids
+        Ordered span identities exactly matching ``provenance``.
+    complete
+        Whether the transcript completely covers its declared source.
+    limitations
+        Declared limitations; required when ``complete`` is false.
+
+    Notes
+    -----
+    Document identity, title, sections, profile, and discriminator are
+    inherited from :class:`SemanticDocument`.
     """
 
     SCHEMA_ID: ClassVar[str] = (
@@ -59,7 +79,7 @@ class SemanticTranscript(SemanticDocument):
     provenance: tuple[SourceReference, ...] = field(
         metadata={"json_schema": {"minItems": 1, "maxItems": 1_000_000}}
     )
-    source_order: tuple[str, ...] = field(
+    source_span_ids: tuple[str, ...] = field(
         metadata={
             "json_schema": {"minItems": 1, "maxItems": 1_000_000},
             "json_schema_items": {
@@ -83,7 +103,17 @@ class SemanticTranscript(SemanticDocument):
     )
 
     def __post_init__(self) -> None:
-        """Validate transcript identity, order, and completeness contracts."""
+        """Validate transcript identity, order, and completeness contracts.
+
+        Raises
+        ------
+        TypeError
+            If provenance contains a non-:class:`SourceReference` value.
+        ValueError
+            If identities are invalid or equal, provenance belongs to another
+            source, span order differs, span identities repeat, or an
+            incomplete transcript omits limitations.
+        """
 
         super().__post_init__()
         self._validate_text(
@@ -111,28 +141,39 @@ class SemanticTranscript(SemanticDocument):
             for reference in self.provenance
         ):
             raise TypeError("provenance must contain SourceReference values")
+        # A transcript has one declared source identity; accepting provenance
+        # from another source would make completeness claims ambiguous.
+        if any(
+            reference.source_identity != self.source_identity
+            for reference in self.provenance
+        ):
+            raise ValueError(
+                "provenance source identities must match source_identity"
+            )
         self._validate_tuple(
-            self.source_order,
-            name="source_order",
+            self.source_span_ids,
+            name="source_span_ids",
             maximum=1_000_000,
             allow_empty=False,
         )
-        for position in self.source_order:
+        for span_id in self.source_span_ids:
             self._validate_text(
-                position,
-                name="source_order position",
+                span_id,
+                name="source_span_id",
                 maximum=512,
             )
-        expected_order: tuple[str, ...] = tuple(
+        # Redundant ordered span IDs make the source ordering contract explicit
+        # and independently checkable in the wire representation.
+        expected_span_ids: tuple[str, ...] = tuple(
             reference.span_id for reference in self.provenance
         )
-        if self.source_order != expected_order:
+        if self.source_span_ids != expected_span_ids:
             raise ValueError(
-                "source_order must exactly match ordered provenance "
+                "source_span_ids must exactly match ordered provenance "
                 "span_id values"
             )
-        if len(set(self.source_order)) != len(self.source_order):
-            raise ValueError("source_order positions must be unique")
+        if len(set(self.source_span_ids)) != len(self.source_span_ids):
+            raise ValueError("source_span_ids must be unique")
         self._validate_tuple(
             self.limitations,
             name="limitations",
@@ -144,6 +185,8 @@ class SemanticTranscript(SemanticDocument):
                 name="limitation",
                 maximum=4096,
             )
+        # Incompleteness without a limitation would lose the diagnostic reason
+        # that distinguishes a transcript from an accepted final document.
         if not self.complete and not self.limitations:
             raise ValueError(
                 "an incomplete semantic transcript must declare limitations"

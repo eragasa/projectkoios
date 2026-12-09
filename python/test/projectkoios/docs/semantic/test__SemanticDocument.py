@@ -58,7 +58,7 @@ class TestSemanticDocument:
         """Return one exact opaque source-span reference."""
 
         return SourceReference(
-            id=_SOURCE_ID,
+            source_identity=_SOURCE_ID,
             span_id="reference-evidence-span:sha256:" + "3" * 64,
         )
 
@@ -70,7 +70,7 @@ class TestSemanticDocument:
             entries=(
                 BibliographyEntry(
                     id=_REFERENCE_ID,
-                    citekey="Higham1950",
+                    citation_key="Higham1950",
                     entry_type=BibliographyEntryType.ARTICLE,
                     fields=(
                         BibliographyEntryField(
@@ -107,7 +107,7 @@ class TestSemanticDocument:
                 InlineMath(
                     expression=r"A^*A",
                     notation=MathNotation.LATEX,
-                    profile_id="projectkoios-math-latex-v1",
+                    math_profile_id="projectkoios-math-latex-v1",
                     source_references=(source,),
                 ),
             ),
@@ -116,7 +116,7 @@ class TestSemanticDocument:
         equation = DisplayMath(
             expression=r"\sum_i |\lambda_i-\mu_i|^2 \leq \lVert A-B\rVert_F^2",
             notation=MathNotation.LATEX,
-            profile_id="projectkoios-math-latex-v1",
+            math_profile_id="projectkoios-math-latex-v1",
             label="hoffman-wielandt-bound",
             source_references=(source,),
         )
@@ -196,6 +196,10 @@ class TestSemanticDocument:
 
         assert isinstance(represented, dict)
         assert represented["profile_id"] == SemanticDocument.PROFILE_ID
+        assert (
+            SemanticDocument.document_profile_id()
+            == SemanticDocument.PROFILE_ID
+        )
         assert isinstance(represented["sections"], list)
         assert "__projectkoios_type__" not in represented
         assert SemanticDocument.from_dict(value.to_dict()) == value
@@ -312,10 +316,10 @@ class TestSemanticDocument:
             id=base.id,
             title=base.title,
             sections=base.sections,
-            source_identity="artifact:source",
+            source_identity=_SOURCE_ID,
             transcript_identity="artifact:semantic-transcript",
             provenance=provenance,
-            source_order=tuple(item.span_id for item in provenance),
+            source_span_ids=tuple(item.span_id for item in provenance),
             complete=False,
             limitations=("Reading order remains provisional.",),
         )
@@ -351,6 +355,12 @@ class TestSemanticDocument:
         )
 
         assert aggregated == self._bibliography()
+        assert aggregated.entries_by_citation_key()["Higham1950"] == (
+            aggregated.entries[0]
+        )
+        assert Bibliography().with_entry(entry=aggregated.entries[0]) == (
+            aggregated
+        )
         assert value.sections[0].bibliography == self._bibliography()
 
     def test__compatibility_surface__carries_deprecation_metadata(self) -> None:
@@ -373,14 +383,37 @@ class TestSemanticDocument:
 
         base: SemanticDocument = self._document()
         provenance: tuple[SourceReference, ...] = (self._source_reference(),)
+        mismatched_provenance = (
+            SourceReference(
+                source_identity="source-document:other",
+                span_id=provenance[0].span_id,
+            ),
+        )
+        with pytest.raises(
+            ValueError,
+            match="provenance source identities must match",
+        ):
+            SemanticTranscript(
+                id=base.id,
+                title=base.title,
+                sections=base.sections,
+                source_identity=_SOURCE_ID,
+                transcript_identity="artifact:transcript",
+                provenance=mismatched_provenance,
+                source_span_ids=tuple(
+                    item.span_id for item in mismatched_provenance
+                ),
+                complete=True,
+            )
+
         with pytest.raises(ValueError, match="must declare limitations"):
             SemanticTranscript(
                 id=base.id,
                 title=base.title,
                 sections=base.sections,
-                source_identity="artifact:source",
+                source_identity=_SOURCE_ID,
                 transcript_identity="artifact:transcript",
                 provenance=provenance,
-                source_order=tuple(item.span_id for item in provenance),
+                source_span_ids=tuple(item.span_id for item in provenance),
                 complete=False,
             )

@@ -11,7 +11,15 @@ from ..paragraph import Paragraph
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class NumberedList(SemanticRecord):
-    """Group paragraphs whose order is semantically significant."""
+    """Group paragraphs whose order is semantically significant.
+
+    Attributes
+    ----------
+    type
+        Stable ``numbered_list`` wire discriminator.
+    items
+        Nonempty ordered tuple of paragraph items.
+    """
 
     JSON_TYPE: ClassVar[str] = "numbered_list"
 
@@ -23,9 +31,27 @@ class NumberedList(SemanticRecord):
 
     @classmethod
     def record_type(cls) -> str:
+        """Return the stable numbered-list discriminator.
+
+        Returns
+        -------
+        str
+            Exact ``numbered_list`` wire value.
+        """
+
         return cls.JSON_TYPE
 
     def __post_init__(self) -> None:
+        """Validate list cardinality and paragraph item types.
+
+        Raises
+        ------
+        TypeError
+            If an item is not an exact :class:`Paragraph`.
+        ValueError
+            If the list is empty or exceeds 4,096 items.
+        """
+
         super().__post_init__()
         self._validate_tuple(
             self.items,
