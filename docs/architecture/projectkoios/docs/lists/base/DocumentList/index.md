@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.lists.base.document-list`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `97e7b4f702de26d6bc0a1cf43248ffb85f791026f5f04ac11b5f3d9b9d1a978f`
+- Source SHA-256: `bdd9252949691cc7ec64de0d5508fa1522056636db8abbeedd0ba964fadeca9c`
 
 ## Current contract
 
@@ -17,9 +17,9 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__BulletedList.py` verifies shared inheritance and construction invariants.
-- `tests/projectkoios/docs/test__NumberedList.py` verifies the ordinal specialization retains the same item boundary.
+- `python/test/projectkoios/docs/test__BulletedList.py` verifies shared inheritance and construction invariants.
+- `python/test/projectkoios/docs/test__NumberedList.py` verifies the ordinal specialization retains the same item boundary.
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/lists/base.py`
+- `python/src/projectkoios/docs/lists/base.py`

@@ -8,8 +8,8 @@
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`TasksDocumentSection` is a frozen specialization of universal `DocumentSection`. It represents the semantic rendering view derived from task-specific source materials, task nodes, decomposition edges, and dependency edges without adding fields to the existing Tasks wire schema."}], "sections": []},
     {"title": "Boundary", "blocks": [{"type": "bullet_list", "items": ["Sections contain universal `Paragraph`, `BulletedList`, `Table`, and recursive `TasksDocumentSection` values.", "Derived sections preserve source order for presentation only.", "Section structure grants no execution, scheduling, dispatch, progress, or authorization semantics.", "Exact source bytes and graph validation remain outside the section value."]}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py` covers inherited section construction, nested task fields, tables, Markdown, and LaTeX.", "`tests/projectkoios/tasks/docs/test__TasksDocumentRenderer.py` verifies the derived semantic view preserves current generated Markdown bytes."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/tasks/docs/test__TasksDocumentIndex.py` covers inherited section construction, nested task fields, tables, Markdown, and LaTeX.", "`python/test/projectkoios/tasks/docs/test__TasksDocumentRenderer.py` verifies the derived semantic view preserves current generated Markdown bytes."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[`TasksDocumentIndex`](../TasksDocumentIndex/index.md)", "[Package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/tasks/docs/index.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/tasks/docs/index.py`"]}], "sections": []}
   ]
 }

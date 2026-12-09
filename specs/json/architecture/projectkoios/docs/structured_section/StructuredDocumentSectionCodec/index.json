@@ -8,7 +8,7 @@
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`StructuredDocumentSectionCodec[SectionT]` maps the closed recursive Architecture/Policy `title`, `blocks`, and `sections` wire shape to a configured `DocumentSection` specialization. Blocks map to `Paragraph`, `BulletedList`, `NumberedList`, string-valued `Table`, `CodeBlock`, and `MermaidDiagram`."}], "sections": []},
     {"title": "Ownership", "blocks": [{"type": "paragraph", "text": "The codec replaces duplicated family helpers through composition rather than another shared base class. Concrete Architecture and Policy sections retain their nominal types and invoke this collaborator for exact wire behavior."}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/architecture/docs/test__ArchitectureDocumentIndex.py` and `tests/projectkoios/policy/docs/test__PolicyDocumentIndex.py` cover every block shape and exact mapping round trips through the shared codec."]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/structured_section.py`"]}], "sections": []}
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/architecture/docs/test__ArchitectureDocumentIndex.py` and `python/test/projectkoios/policy/docs/test__PolicyDocumentIndex.py` cover every block shape and exact mapping round trips through the shared codec."]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/structured_section.py`"]}], "sections": []}
   ]
 }

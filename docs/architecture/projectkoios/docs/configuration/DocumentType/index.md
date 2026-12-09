@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.configuration.document-type`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `635c271c7037c311648d26cdbff1207180947ab0e39d308cb6f535dd9409fcd9`
+- Source SHA-256: `5a7de49d78fa43f2ac56941f6e0b49ceffd06d56e1167d3f43b999cf485e7a25`
 
 ## Current contract
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__DocumentFamilyConfiguration.py` verifies the Tasks family resolves to the dedicated Tasks document type.
+- `python/test/projectkoios/docs/test__DocumentFamilyConfiguration.py` verifies the Tasks family resolves to the dedicated Tasks document type.
 - `tools/render_documents.py` performs closed dispatch over the three enum values.
 
 ## Navigation
@@ -27,4 +27,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/configuration.py`
+- `python/src/projectkoios/docs/configuration.py`

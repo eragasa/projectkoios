@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.validator.json-document-validator`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `e1b00869613011d8834c14bf942316f4d8c05378406726cf47db66c8d46ca1da`
+- Source SHA-256: `f019099dc1bfb12973ef2939e53e4855e8d74600e20de1c8e246a58427cb94c9`
 
 ## Current contract
 
@@ -19,7 +19,7 @@ Validation checks the schema itself with the Draft 2020-12 metaschema, validates
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__JsonDocumentValidator.py` covers exact bytes, duplicate members, non-object roots, nonfinite constants, symlinks, the byte limit, invalid schemas, and nonconforming sources.
+- `python/test/projectkoios/docs/test__JsonDocumentValidator.py` covers exact bytes, duplicate members, non-object roots, nonfinite constants, symlinks, the byte limit, invalid schemas, and nonconforming sources.
 - Architecture, Policy, and Tasks validator tests cover family-specific composition.
 
 ## Navigation
@@ -29,4 +29,4 @@ Validation checks the schema itself with the Draft 2020-12 metaschema, validates
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/validator.py`
+- `python/src/projectkoios/docs/validator.py`

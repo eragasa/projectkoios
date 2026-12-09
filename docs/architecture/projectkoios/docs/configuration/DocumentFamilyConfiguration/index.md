@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.configuration.document-family-configuration`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `cfb906bb4b68db43e946157f0a4f4d3a18cfa5f861d6ce246db4689ebac34e10`
+- Source SHA-256: `35fb6f5e9bec2dd188eacb173339f9d7fa175f0c8db5f5fd1cfa88d218e92526`
 
 ## Current contract
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__DocumentFamilyConfiguration.py` verifies all three configured names, exact lookup, and Tasks type/schema identity.
+- `python/test/projectkoios/docs/test__DocumentFamilyConfiguration.py` verifies all three configured names, exact lookup, and Tasks type/schema identity.
 - `tests/conftest.py` validates and reconstructs the repository configuration for shared test fixtures.
 
 ## Navigation
@@ -27,5 +27,5 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/configuration.py`
+- `python/src/projectkoios/docs/configuration.py`
 - `specs/json/document-families/configuration.json`

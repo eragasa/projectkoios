@@ -2,7 +2,7 @@
   "$schema": "https://projectkoios.com/specs/json/document-families/schema/v0/schema.json",
   "schema_version": 1,
   "link_roots": {
-    "python-src": "src/python/projectkoios"
+    "python-src": "python/src/projectkoios"
   },
   "families": [
     {

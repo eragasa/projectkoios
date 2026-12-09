@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.lists.bulleted`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `65bb43dcf9302c7c65aa1cc6c6b0524a5a339c78ec31e89052a446460fc45901`
+- Source SHA-256: `261cf19fde8d4451a1b594bbe236814d5079bb9d933d38e372502fa6e1558054`
 
 ## Current responsibility
 
@@ -22,4 +22,4 @@ The module specializes `DocumentList` for grouped items whose positions do not a
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/lists/bulleted.py`
+- `python/src/projectkoios/docs/lists/bulleted.py`

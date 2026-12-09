@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.policy.docs.renderer.policy-document-renderer`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `ef46ac991695122bf9ac987a01264876fafb33a7529a6241544f36baa4509a8d`
+- Source SHA-256: `dcd7b16b16ba74dccd75ba0d83bd885eae1714cb8eebc4686cc3499e27b21093`
 
 ## Current contract
 
@@ -24,9 +24,9 @@
 
 ## Evidence
 
-- `tests/projectkoios/policy/docs/test__PolicyDocumentRenderer.py` verifies every configured leaf and collection output remains byte-current.
+- `python/test/projectkoios/policy/docs/test__PolicyDocumentRenderer.py` verifies every configured leaf and collection output remains byte-current.
 - Leaf and collection model tests cover semantic Markdown and LaTeX delegated by this renderer.
 
 ## Source mapping
 
-- `src/python/projectkoios/policy/docs/renderer.py`
+- `python/src/projectkoios/policy/docs/renderer.py`

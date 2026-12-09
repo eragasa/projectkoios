@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.base`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `10d6f19b1e80000a03ba2434f0bdfd4945207f064c344aae22db08090cf995ea`
+- Source SHA-256: `5a769708dfae80ddbd043c2d2fb1753d120559bc62c070bb2dc9504150414457`
 
 ## Current responsibility
 
@@ -28,5 +28,5 @@ The module owns the smallest demonstrated generic non-executable Task record. It
 
 ## Source and test mapping
 
-- `src/python/projectkoios/tasks/base.py`
-- `tests/projectkoios/tasks/base/test__Task.py`
+- `python/src/projectkoios/tasks/base.py`
+- `python/test/projectkoios/tasks/base/test__Task.py`

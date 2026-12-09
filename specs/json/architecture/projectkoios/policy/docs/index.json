@@ -74,11 +74,11 @@
         {
           "type": "bullet_list",
           "items": [
-            "`src/python/projectkoios/policy/docs/__init__.py`",
-            "`src/python/projectkoios/policy/docs/index.py`",
-            "`src/python/projectkoios/policy/docs/collection.py`",
-            "`src/python/projectkoios/policy/docs/validator.py`",
-            "`src/python/projectkoios/policy/docs/renderer.py`"
+            "`python/src/projectkoios/policy/docs/__init__.py`",
+            "`python/src/projectkoios/policy/docs/index.py`",
+            "`python/src/projectkoios/policy/docs/collection.py`",
+            "`python/src/projectkoios/policy/docs/validator.py`",
+            "`python/src/projectkoios/policy/docs/renderer.py`"
           ]
         }
       ],

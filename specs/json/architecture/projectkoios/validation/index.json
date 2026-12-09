@@ -1,0 +1,25 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.validation",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Subpackage projectkoios.validation",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [{"type": "paragraph", "text": "The subpackage owns explicit deterministic repository validation whose inputs and diagnostics are immutable DataObjects. It performs no ambient repository discovery or mutation. The initial module validates caller-supplied Python test paths against filename and sole owner-class conventions."}],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [{"type": "bullet_list", "items": ["[Python test filename validation](python_test_file_names/index.md)", "[Parent package](../index.md)"]}],
+      "sections": []
+    },
+    {
+      "title": "Source and evidence mapping",
+      "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/validation/`", "`python/test/projectkoios/validation/`"]}],
+      "sections": []
+    }
+  ]
+}

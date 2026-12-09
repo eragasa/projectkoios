@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.paragraph`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `bb658193606a37c8bc9ac4431ac2b57306e15b1e4b5dc68f6ac36c44c37ad683`
+- Source SHA-256: `cc17a1f3a8378a1dc30965f458295c263c16bfe4280f51e04dfa2260fe7852f1`
 
 ## Current responsibility
 
@@ -22,4 +22,4 @@ The module defines universal semantic paragraphs containing ordered text and opt
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/paragraph.py`
+- `python/src/projectkoios/docs/paragraph.py`

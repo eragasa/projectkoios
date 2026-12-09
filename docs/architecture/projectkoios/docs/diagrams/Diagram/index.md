@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.diagrams.diagram`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `c1875f70ba15b15fe27e88299663182c3c8974d925296b8e5cd62ad441739310`
+- Source SHA-256: `c0cd2f75d7aa7629bec8b31451e4d2b3553f630499fab5455595b00bc1e2b140`
 
 ## Current contract
 
@@ -19,7 +19,7 @@ Concrete notation classes implement `to_md()` and `to_tex()` and own their rende
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__Diagram.py` verifies that `Diagram` is abstract, `MermaidDiagram` is its nominal subtype, and the shared source invariant applies to the concrete class.
+- `python/test/projectkoios/docs/test__Diagram.py` verifies that `Diagram` is abstract, `MermaidDiagram` is its nominal subtype, and the shared source invariant applies to the concrete class.
 
 ## Navigation
 
@@ -29,4 +29,4 @@ Concrete notation classes implement `to_md()` and `to_tex()` and own their rende
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/diagrams.py`
+- `python/src/projectkoios/docs/diagrams.py`

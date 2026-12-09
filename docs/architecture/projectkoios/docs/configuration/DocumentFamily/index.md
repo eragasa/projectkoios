@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.configuration.document-family`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `b4b4fc5b12de896620f8fc0862bb008838654000e8149dc4abc3b72ab0a3f888`
+- Source SHA-256: `923ddda587645264345207a0bad9a9a6c20fa2dfccb46ac6d8b9bc400fbd73d0`
 
 ## Current contract
 
@@ -19,7 +19,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__DocumentFamilyConfiguration.py` covers source discovery, schema exclusion, nested output mirroring, and canonical command derivation.
+- `python/test/projectkoios/docs/test__DocumentFamilyConfiguration.py` covers source discovery, schema exclusion, nested output mirroring, and canonical command derivation.
 - Architecture, Policy, and Tasks renderer tests consume the configured paths end to end.
 
 ## Navigation
@@ -29,4 +29,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/configuration.py`
+- `python/src/projectkoios/docs/configuration.py`

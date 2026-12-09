@@ -14,8 +14,8 @@ reported as scientific validation or human acceptance.
 
 ## Local mapping
 
-- `tests/test__ExampleClass.py::test__example_class__calculates`
-- `tests/test__ExampleClass.py::test__example_class__rejects_non_finite`
+- `python/test/test__ExampleClass.py::test__example_class__calculates`
+- `python/test/test__ExampleClass.py::test__example_class__rejects_non_finite`
 
 ## Limitations
 

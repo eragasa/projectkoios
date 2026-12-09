@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.renderer`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `b8d2fce38a2c92eef64828cb5636870beb29754922acc599e7c23765710b554c`
+- Source SHA-256: `ba6cd47915f59a4471b79086317d840aef827dca1396fc5b65dcd11432d8816b`
 
 ## Current responsibility
 
@@ -28,4 +28,4 @@ The module adds exact-source provenance to one validated semantic Tasks document
 
 ## Source mapping
 
-- `src/python/projectkoios/tasks/docs/renderer.py`
+- `python/src/projectkoios/tasks/docs/renderer.py`

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.policy.docs.validator.policy-document-validator`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `fc0a15017329533ca98817762b99f3d24f21d6a277f8f7d602b29eb2727d536c`
+- Source SHA-256: `6fe82e476bf3ac7b7308cdcaafc1b4946e6fe4ad5fa7c8c2cb04294bcb601cd8`
 
 ## Current responsibility
 
@@ -29,9 +29,9 @@
 
 ## Test evidence
 
-- `tests/projectkoios/policy/docs/test__PolicyDocumentValidator.py` covers complete hierarchy resolution and duplicate-member rejection through `validate()`.
-- `tests/projectkoios/policy/docs/test__PolicyDocumentRenderer.py` exercises successful validation for the root collection and every maintained leaf.
+- `python/test/projectkoios/policy/docs/test__PolicyDocumentValidator.py` covers complete hierarchy resolution and duplicate-member rejection through `validate()`.
+- `python/test/projectkoios/policy/docs/test__PolicyDocumentRenderer.py` exercises successful validation for the root collection and every maintained leaf.
 
 ## Source mapping
 
-- src/python/projectkoios/policy/docs/validator.py
+- python/src/projectkoios/policy/docs/validator.py

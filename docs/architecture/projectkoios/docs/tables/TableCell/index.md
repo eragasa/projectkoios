@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.tables.table-cell`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `a661c1b62da8f3b2f4f9e89c7f788554ddb949ae9db06c8ad4eb6ed75e6f4252`
+- Source SHA-256: `1a699190ee9c33cb9751c712c6c6f06c89d84b387f42a573a77d302da9e1ee14`
 
 ## Current contract
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__Table.py` covers string-valued cells and preservation through rows and tables.
+- `python/test/projectkoios/docs/test__Table.py` covers string-valued cells and preservation through rows and tables.
 
 ## Navigation
 
@@ -26,4 +26,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/tables.py`
+- `python/src/projectkoios/docs/tables.py`

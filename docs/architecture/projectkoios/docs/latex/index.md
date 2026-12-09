@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.latex`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `a25d23473662b07661dbfddbe96fb2453db6846292351df32d159d04f7811866`
+- Source SHA-256: `f926a86955e4dcb1936623a9dbd21b8e3cfb5df8c9ac059608d6fb25ee42ab72`
 
 ## Current responsibility
 
@@ -23,7 +23,7 @@ The subpackage owns LaTeX specializations for universal document sections, equat
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/latex/__init__.py`
-- `src/python/projectkoios/docs/latex/section.py`
-- `src/python/projectkoios/docs/latex/equation_rendering_model.py`
-- `src/python/projectkoios/docs/latex/text.py`
+- `python/src/projectkoios/docs/latex/__init__.py`
+- `python/src/projectkoios/docs/latex/section.py`
+- `python/src/projectkoios/docs/latex/equation_rendering_model.py`
+- `python/src/projectkoios/docs/latex/text.py`

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.serialization.mapping-json.typed-json-mapping-deserializer`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `8d7007f11afd465d8d868d63cf1fa8d739dfd8f15b87bec78d44769c87afbe50`
+- Source SHA-256: `fb68f353e843b29eac430569b2204ed68c16c39a6bc62e932fff8e21f7adebe2`
 
 ## Current contract
 
@@ -17,8 +17,8 @@
 
 ## Evidence
 
-- `tests/projectkoios/serialization/test__StrWireEnum.py` exercises record reconstruction through this action.
-- `tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py` directly consumes the action for strict mapping fixtures.
+- `python/test/projectkoios/serialization/test__StrWireEnum.py` exercises record reconstruction through this action.
+- `python/test/projectkoios/tasks/docs/test__TasksDocumentIndex.py` directly consumes the action for strict mapping fixtures.
 - Policy and Tasks document-index tests exercise the action through `BaseTypedRecord.from_json()`.
 
 ## Navigation
@@ -28,5 +28,5 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/serialization/mapping_json.py`
+- `python/src/projectkoios/serialization/mapping_json.py`
 - `src/typescript/projectkoios/serialization/mapping_json.ts`

@@ -23,7 +23,7 @@
     },
     {
       "title": "Source mapping",
-      "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/tables.py`"]}],
+      "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/tables.py`"]}],
       "sections": []
     }
   ]

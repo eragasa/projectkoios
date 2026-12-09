@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.bibliography-entry.bibliography-entry`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `be380e726f05b37b276f951a4ad1dd3a53d10873ca93a987ffb3ba8e6cac7b5f`
+- Source SHA-256: `0dad3fd945f7ffd9a2f58d7aa56aa1440270c2efc78685982cc712dc2c4852af`
 
 ## Current contract
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__Bibliography.py` uses a concrete entry to verify citation-keyed bibliography composition and normalized BibTeX output.
+- `python/test/projectkoios/docs/test__Bibliography.py` uses a concrete entry to verify citation-keyed bibliography composition and normalized BibTeX output.
 
 ## Navigation
 
@@ -26,4 +26,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/bibliography_entry.py`
+- `python/src/projectkoios/docs/bibliography_entry.py`

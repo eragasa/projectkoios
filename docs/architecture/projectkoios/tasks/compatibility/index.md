@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.compatibility`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `ab202d2aca5335a1b9f7c9ca04a11bd8f9acee2212fcb2405df30c107bbeaa0c`
+- Source SHA-256: `4b298893084517ebc0e7a022e0dc20848f833705e8743e5b59651fec79661321`
 
 ## Versioned baseline
 
@@ -59,15 +59,15 @@ The fingerprints below were independently established from revision `47985138029
 ## Source and test mapping
 
 - `specs/json/tasks/schema/v0/schema.json`
-- `src/python/projectkoios/tasks/docs/index.py`
-- `src/python/projectkoios/tasks/docs/validator.py`
-- `src/python/projectkoios/tasks/docs/renderer.py`
-- `src/python/projectkoios/tasks/__init__.py`
-- `src/python/projectkoios/tasks/specializations.py`
+- `python/src/projectkoios/tasks/docs/index.py`
+- `python/src/projectkoios/tasks/docs/validator.py`
+- `python/src/projectkoios/tasks/docs/renderer.py`
+- `python/src/projectkoios/tasks/__init__.py`
+- `python/src/projectkoios/tasks/specializations.py`
 - `src/typescript/projectkoios/tasks/docs/index.ts`
 - `src/typescript/projectkoios/tasks/docs/validator.ts`
 - `fixtures/tasks/valid-direct-dependency.json`
-- `tests/projectkoios/tasks/docs/test__task_compatibility.py`
+- `python/test/projectkoios/tasks/docs/test__task_compatibility.py`
 - `tests/typescript/projectkoios/tasks/docs/task_compatibility.test.ts`
 - `package.json`
 - `dist/typescript/projectkoios/tasks/docs/`

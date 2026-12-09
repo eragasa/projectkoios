@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.tables.table-row`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `5cc42f6ade60f660be7baa7fc971d38526f5b2696643cdf94024fd2eff6a983f`
+- Source SHA-256: `ff2c0408b9f4260a4cb9efb0507518944f9011e4b0ab8b25b5a56417d4e66cd3`
 
 ## Current contract
 
@@ -19,7 +19,7 @@ A row may exist independently with any width. Its containing `Table` requires th
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__Table.py` covers ordered cell access, typed values, collection-type checks, and width validation by the containing table.
+- `python/test/projectkoios/docs/test__Table.py` covers ordered cell access, typed values, collection-type checks, and width validation by the containing table.
 
 ## Navigation
 
@@ -28,4 +28,4 @@ A row may exist independently with any width. Its containing `Table` requires th
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/tables.py`
+- `python/src/projectkoios/docs/tables.py`

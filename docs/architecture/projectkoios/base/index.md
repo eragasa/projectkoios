@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.base`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `c750b30f13e0c7e5262c74bf5a99ed96faa5a4a4b05775554d35458d0063cca8`
+- Source SHA-256: `2f96921cbd0b9f6fb0e597e478ffe013b85a359d50e9ce56f62dbec2f48547cd`
 
 ## Current responsibility
 
@@ -71,6 +71,6 @@ classDiagram
 
 ## Source and evidence mapping
 
-- `src/python/projectkoios/base.py`
-- `tests/projectkoios/base/`
+- `python/src/projectkoios/base.py`
+- `python/test/projectkoios/base/`
 - `specs/json/policy/python/code.json` governs the BaseObject classification and exact hierarchy.

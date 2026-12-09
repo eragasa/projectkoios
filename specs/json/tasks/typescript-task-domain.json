@@ -17,14 +17,14 @@
     {
       "source_id": "task-semantics",
       "role": "requirements_source",
-      "repository_path": "src/python/projectkoios/tasks/docs/index.py",
-      "sha256": "a8a98537bb516a3c9bbe37eae71109c5b2e44b77b074527a0050aac400a02900",
-      "byte_count": 43809
+      "repository_path": "python/src/projectkoios/tasks/docs/index.py",
+      "sha256": "f8ad939e0080ca90dba536246463bc4e1bd9bcd7b9e8b571447d18c0e31d2a91",
+      "byte_count": 45713
     },
     {
       "source_id": "task-validator",
       "role": "requirements_source",
-      "repository_path": "src/python/projectkoios/tasks/docs/validator.py",
+      "repository_path": "python/src/projectkoios/tasks/docs/validator.py",
       "sha256": "473d33e3df304eb1839a3f16c27dc4fea183afcbf7e14b1b9b84ff76ac4669e3",
       "byte_count": 5117
     },
@@ -60,76 +60,76 @@
       "source_id": "specialized-task-plan",
       "role": "requirements_source",
       "repository_path": "specs/json/tasks/development/task-specialization/index.json",
-      "sha256": "395ed955189e23f18675e419424f42e75b9f348e8d032c3f5b4ae1e12e08d1a8",
+      "sha256": "0edbaee341038bda525eb0296da3231c6bd4907bfb86776ab98611b9a4a37611",
       "byte_count": 37830
     },
     {
       "source_id": "serialization-contracts",
       "role": "requirements_source",
-      "repository_path": "src/python/projectkoios/serialization/contracts.py",
+      "repository_path": "python/src/projectkoios/serialization/contracts.py",
       "sha256": "f2e287950a2fdd94c1a54af16363ee0b43bcfa96777e3203ddf1be49eec4885b",
       "byte_count": 1894
     },
     {
       "source_id": "serialization-enums",
       "role": "requirements_source",
-      "repository_path": "src/python/projectkoios/serialization/enums.py",
-      "sha256": "e4b48f313449f69c26927c8504efc7d7883c855c99da0e6c975e2b970710188f",
-      "byte_count": 1486
+      "repository_path": "python/src/projectkoios/serialization/enums.py",
+      "sha256": "0a52b766ede904288017318e1231089181564716fdfc0479f2c04022ef6638bc",
+      "byte_count": 1485
     },
     {
       "source_id": "serialization-lists",
       "role": "requirements_source",
-      "repository_path": "src/python/projectkoios/serialization/lists.py",
+      "repository_path": "python/src/projectkoios/serialization/lists.py",
       "sha256": "b4863069ef4a5bd1f60bf1e6026575374c9d264e8c931cdec8fa2429a2859b23",
       "byte_count": 991
     },
     {
       "source_id": "serialization-mapping-json",
       "role": "requirements_source",
-      "repository_path": "src/python/projectkoios/serialization/mapping_json.py",
+      "repository_path": "python/src/projectkoios/serialization/mapping_json.py",
       "sha256": "90046f57a7fb6ae5797b24bdfc75fbf5347bea58900001f49da495fb1d1f3a10",
       "byte_count": 2937
     },
     {
       "source_id": "serialization-records",
       "role": "requirements_source",
-      "repository_path": "src/python/projectkoios/serialization/records.py",
-      "sha256": "fc6d81e6ae2deb7047ea39b5aa8fe599a022025e46f0ff37007d852dcb2a869f",
-      "byte_count": 3833
+      "repository_path": "python/src/projectkoios/serialization/records.py",
+      "sha256": "65a058689db82358d0a16a311db8221db8773d20a155d2a7d6587da24859f874",
+      "byte_count": 13722
     },
     {
       "source_id": "serialization-typed-values",
       "role": "requirements_source",
-      "repository_path": "src/python/projectkoios/serialization/typed_values.py",
+      "repository_path": "python/src/projectkoios/serialization/typed_values.py",
       "sha256": "1f74e3689d0e073df7af139a372b52e7a13196741f8dfa54411f6ad3a99896fd",
       "byte_count": 5434
     },
     {
       "source_id": "serialization-list-tests",
       "role": "requirements_source",
-      "repository_path": "tests/projectkoios/serialization/test__DataList.py",
+      "repository_path": "python/test/projectkoios/serialization/test__DataList.py",
       "sha256": "cf0b2e6d72442fa069565b40ccc8d153e275d37566bfa083489bd0e28d946fb5",
       "byte_count": 762
     },
     {
       "source_id": "serialization-enum-tests",
       "role": "requirements_source",
-      "repository_path": "tests/projectkoios/serialization/test__StrWireEnum.py",
-      "sha256": "953d32f592328ca66e2b22d1d2cf205e617b85bfd5b11eecf84468ce9ce7daf7",
-      "byte_count": 2575
+      "repository_path": "python/test/projectkoios/serialization/test__StrWireEnum.py",
+      "sha256": "fddf98d7e9781306a4a1bc00c2bee09253289751f3a4efbcb31e384bd0dbd92b",
+      "byte_count": 2574
     },
     {
       "source_id": "serialization-codec-tests",
       "role": "requirements_source",
-      "repository_path": "tests/projectkoios/serialization/test__TypedJsonValueCodec.py",
+      "repository_path": "python/test/projectkoios/serialization/test__TypedJsonValueCodec.py",
       "sha256": "512610cc79e49933c9e57b9a0202a9037f6340a76f355825fc260ba425c1e765",
       "byte_count": 1937
     },
     {
       "source_id": "repository-semantics",
       "role": "requirements_source",
-      "repository_path": "src/python/projectkoios/repository/base.py",
+      "repository_path": "python/src/projectkoios/repository/base.py",
       "sha256": "fedf2caced509cd727bc085ba473ac9ace462aa4fb7ed65603f8529ac641bee6",
       "byte_count": 644
     },
@@ -137,27 +137,27 @@
       "source_id": "repository-architecture",
       "role": "requirements_source",
       "repository_path": "specs/json/architecture/projectkoios/repository/base/index.json",
-      "sha256": "dda1f4bf9686229b60b700fc27c0e290b81ee58b32e7fcfb521af5de7ed12671",
-      "byte_count": 2261
+      "sha256": "0357d62aeeaaaf1f0138084bec6f9480840cb518145f237519e7e1ed82200e04",
+      "byte_count": 2273
     },
     {
       "source_id": "repository-tests",
       "role": "requirements_source",
-      "repository_path": "tests/projectkoios/repository/base/test__Repository.py",
+      "repository_path": "python/test/projectkoios/repository/base/test__Repository.py",
       "sha256": "63eed9cf4e504e70f27028835fe414935ee993366394b61bf7dbb349473ef7ce",
       "byte_count": 2637
     },
     {
       "source_id": "repository-worktree-tests",
       "role": "requirements_source",
-      "repository_path": "tests/projectkoios/repository/base/test__RepositoryWorktree.py",
+      "repository_path": "python/test/projectkoios/repository/base/test__RepositoryWorktree.py",
       "sha256": "f159076dd95afce92d5a5ffce0ff94d2b01a023028827af97f28d84492f6459f",
       "byte_count": 3852
     },
     {
       "source_id": "repository-worktree-snapshot-semantics",
       "role": "requirements_source",
-      "repository_path": "src/python/projectkoios/repository/worktree.py",
+      "repository_path": "python/src/projectkoios/repository/worktree.py",
       "sha256": "cb68f03f57f1b8bdd99479a8468ea334282b71dd825b14a0b7239bef2dd5a9fa",
       "byte_count": 1327
     },
@@ -165,13 +165,13 @@
       "source_id": "repository-worktree-snapshot-architecture",
       "role": "requirements_source",
       "repository_path": "specs/json/architecture/projectkoios/repository/worktree/index.json",
-      "sha256": "51b980768a4e8565de3dec0dcc8464d05eb2c07416fae0c74255816452a71a89",
-      "byte_count": 2308
+      "sha256": "d918056a9e59b96c2c6a6340148a0a57c44ce020319ce1f4b1dddc52dad534a9",
+      "byte_count": 2314
     },
     {
       "source_id": "repository-worktree-snapshot-tests",
       "role": "requirements_source",
-      "repository_path": "tests/projectkoios/repository/worktree/test__RepositoryWorktreeSnapshot.py",
+      "repository_path": "python/test/projectkoios/repository/worktree/test__RepositoryWorktreeSnapshot.py",
       "sha256": "6585ca710949e27aafdbc741666a15012d8fd22feb69d75f7994a0e4d4353510",
       "byte_count": 3956
     }

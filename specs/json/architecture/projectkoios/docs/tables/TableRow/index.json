@@ -7,8 +7,8 @@
   "title": "Class TableRow",
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`TableRow[ValueT]` is a frozen, slotted `DataObjectModel` and immutable `Sequence` of `TableCell[ValueT]` values. Its `cells` field must be a `DataList` containing only table cells."}, {"type": "paragraph", "text": "A row may exist independently with any width. Its containing `Table` requires the width to equal the table column count."}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__Table.py` covers ordered cell access, typed values, collection-type checks, and width validation by the containing table."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/test__Table.py` covers ordered cell access, typed values, collection-type checks, and width validation by the containing table."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/tables.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/tables.py`"]}], "sections": []}
   ]
 }

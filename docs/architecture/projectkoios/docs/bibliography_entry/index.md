@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.bibliography-entry`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `885b9a318731c4001f6d9333823612d7bbf9fdbad634598c83813d60fe11f682`
+- Source SHA-256: `e88969c8a4dfde1e0e9f558ce27c513ff7bc9a23c30620bc4981c4648877e2f1`
 
 ## Current responsibility
 
@@ -22,4 +22,4 @@ The module defines the semantic citation-keyed `BibliographyEntry` abstraction.
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/bibliography_entry.py`
+- `python/src/projectkoios/docs/bibliography_entry.py`

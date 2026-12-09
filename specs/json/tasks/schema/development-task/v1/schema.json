@@ -1,0 +1,194 @@
+{
+  "$defs": {
+    "DevelopmentTask": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptance": {
+          "items": {
+            "maxLength": 65536,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "changes": {
+          "items": {
+            "maxLength": 65536,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "estimated_size": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "enum": [
+            "small",
+            "medium",
+            "large",
+            null
+          ]
+        },
+        "inputs": {
+          "items": {
+            "maxLength": 65536,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "non_goals": {
+          "items": {
+            "maxLength": 65536,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "objective": {
+          "maxLength": 65536,
+          "minLength": 1,
+          "type": "string"
+        },
+        "outputs": {
+          "items": {
+            "maxLength": 65536,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "source_bindings": {
+          "items": {
+            "$ref": "#/$defs/TaskSourceBinding"
+          },
+          "maxItems": 256,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "task_id": {
+          "maxLength": 80,
+          "minLength": 3,
+          "not": {
+            "anyOf": [
+              {
+                "pattern": "^.*-[0-9]+$"
+              },
+              {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              {
+                "pattern": "^[0-9a-f]{32,80}$"
+              }
+            ]
+          },
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 65536,
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "maxLength": 80,
+          "minLength": 3,
+          "not": {
+            "anyOf": [
+              {
+                "pattern": "^.*-[0-9]+$"
+              },
+              {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              {
+                "pattern": "^[0-9a-f]{32,80}$"
+              }
+            ]
+          },
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        }
+      },
+      "required": [
+        "task_id",
+        "title",
+        "objective",
+        "inputs",
+        "outputs",
+        "acceptance",
+        "non_goals",
+        "changes",
+        "value",
+        "estimated_size",
+        "source_bindings"
+      ],
+      "type": "object"
+    },
+    "TaskSourceBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "maxLength": 80,
+          "minLength": 3,
+          "not": {
+            "anyOf": [
+              {
+                "pattern": "^.*-[0-9]+$"
+              },
+              {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              {
+                "pattern": "^[0-9a-f]{32,80}$"
+              }
+            ]
+          },
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "source_label": {
+          "maxLength": 65536,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "source_label"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://projectkoios.com/specs/json/tasks/schema/development-task/v1/schema.json",
+  "$ref": "#/$defs/DevelopmentTask",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Closed generated contract for one canonical DevelopmentTask record. Task document graph and source-evidence invariants remain outside this schema.",
+  "title": "Project Koios DevelopmentTask DataObject",
+  "x-projectkoios-contract-version": "1.0.0"
+}

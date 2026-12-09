@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.renderer.tasks-document-renderer`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `ec2adb304b716abe26c6c4ecf4a9f8c261aa680493417a4847abb717e1ab4555`
+- Source SHA-256: `a8c23c7a9616e64f808be39689b603216f0b242b2538408f1dd46b16ef90a95d`
 
 ## Current responsibility
 
@@ -26,8 +26,8 @@
 
 ## Evidence
 
-- `tests/projectkoios/tasks/docs/test__TasksDocumentRenderer.py` verifies every configured Tasks source has its exact generated mirror.
-- `tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py` covers the semantic Markdown and LaTeX delegated by this renderer.
+- `python/test/projectkoios/tasks/docs/test__TasksDocumentRenderer.py` verifies every configured Tasks source has its exact generated mirror.
+- `python/test/projectkoios/tasks/docs/test__TasksDocumentIndex.py` covers the semantic Markdown and LaTeX delegated by this renderer.
 
 ## Navigation
 
@@ -36,4 +36,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/tasks/docs/renderer.py`
+- `python/src/projectkoios/tasks/docs/renderer.py`

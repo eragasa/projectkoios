@@ -18,20 +18,20 @@
       "source_id": "task-architecture",
       "role": "requirements_source",
       "repository_path": "specs/json/architecture/projectkoios/tasks/index.json",
-      "sha256": "0e2b548a436cad4be27cbbc8a7d15408be11055b66b39b3c5e7c533586e1c245",
-      "byte_count": 7880
+      "sha256": "9652e29cf9fe122cad68a42dd596ca21a631127cc4c1f534c64fb46b31a740eb",
+      "byte_count": 7898
     },
     {
       "source_id": "task-semantics",
       "role": "requirements_source",
-      "repository_path": "src/python/projectkoios/tasks/docs/index.py",
-      "sha256": "a8a98537bb516a3c9bbe37eae71109c5b2e44b77b074527a0050aac400a02900",
-      "byte_count": 43809
+      "repository_path": "python/src/projectkoios/tasks/docs/index.py",
+      "sha256": "f8ad939e0080ca90dba536246463bc4e1bd9bcd7b9e8b571447d18c0e31d2a91",
+      "byte_count": 45713
     },
     {
       "source_id": "task-validator",
       "role": "requirements_source",
-      "repository_path": "src/python/projectkoios/tasks/docs/validator.py",
+      "repository_path": "python/src/projectkoios/tasks/docs/validator.py",
       "sha256": "473d33e3df304eb1839a3f16c27dc4fea183afcbf7e14b1b9b84ff76ac4669e3",
       "byte_count": 5117
     },
@@ -39,15 +39,15 @@
       "source_id": "python-code-policy",
       "role": "requirements_source",
       "repository_path": "specs/json/policy/python/code.json",
-      "sha256": "1bc5ea7ea1196240b7734d37d1e99261d349ecf073592b6dbcc23cffc1158780",
+      "sha256": "e30698a44dac1593cff843e2fcd56657f23f9a815a8453a27f15293d1f792e84",
       "byte_count": 99087
     },
     {
       "source_id": "python-testing-policy",
       "role": "requirements_source",
       "repository_path": "specs/json/policy/python/testing.json",
-      "sha256": "f88b31f7bc32a01f58621137b78b1127008cd469d3c9470d1ed8946af2e429ed",
-      "byte_count": 28059
+      "sha256": "99723e838be45de62cffd243c239699322fa3ecafd73c67cf3e1d13f4d2cc96b",
+      "byte_count": 28065
     },
     {
       "source_id": "continuity-and-authorization-policy",

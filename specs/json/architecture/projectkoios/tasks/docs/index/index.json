@@ -111,7 +111,7 @@
         {
           "type": "bullet_list",
           "items": [
-            "`src/python/projectkoios/tasks/docs/index.py`",
+            "`python/src/projectkoios/tasks/docs/index.py`",
             "`src/typescript/projectkoios/tasks/docs/index.ts`"
           ]
         }

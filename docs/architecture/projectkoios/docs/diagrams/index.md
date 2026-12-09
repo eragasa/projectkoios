@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.diagrams`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `8f2e316d9b66701437378a10a5e5f57bd24898ff285ecfc130b038e570edd68d`
+- Source SHA-256: `d251e4a9d8fab837a1131c5f235b1352b42b6cfafd385eb2be7eb00642bc7d62`
 
 ## Current responsibility
 
@@ -45,4 +45,4 @@ classDiagram
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/diagrams.py`
+- `python/src/projectkoios/docs/diagrams.py`

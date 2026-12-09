@@ -7,8 +7,8 @@
   "title": "Class EquationRenderingModel",
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`EquationRenderingModel` is the semantic abstract collaborator for rendering nonempty inline mathematical expressions and complete `Equation` values. It uses no `Base` prefix because the abstraction itself names the semantic role; `MarkdownEquationRenderingModel` and `LatexEquationRenderingModel` provide output-specific syntax."}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/equations/test__EquationRenderingModel.py` verifies both concrete implementations satisfy the shared role and render deterministic inline mathematics."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/equations/test__EquationRenderingModel.py` verifies both concrete implementations satisfy the shared role and render deterministic inline mathematics."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Parent package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/equation_rendering_model.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/equation_rendering_model.py`"]}], "sections": []}
   ]
 }

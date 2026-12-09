@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.policy.docs.renderer`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `426146f59e2076175fcc1c50e9088fa51e20ab77279234459337a98d67f09629`
+- Source SHA-256: `41aa91594afc0a3d7db09afc40918eb71c9913c16b70185f3a64d04186323415`
 
 ## Current responsibility
 
@@ -28,4 +28,4 @@ The module adds exact-source provenance to validated semantic Policy leaf and co
 
 ## Source mapping
 
-- `src/python/projectkoios/policy/docs/renderer.py`
+- `python/src/projectkoios/policy/docs/renderer.py`

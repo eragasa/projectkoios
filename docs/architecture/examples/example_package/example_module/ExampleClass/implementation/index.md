@@ -21,8 +21,8 @@ returns the resulting float. It performs no I/O.
 
 ## Local mapping
 
-- Code: `src/python/example_package/example_module.py::ExampleClass.calculate`
-- Test: `tests/test__ExampleClass.py::test__example_class__calculates`
+- Code: `python/src/example_package/example_module.py::ExampleClass.calculate`
+- Test: `python/test/test__ExampleClass.py::test__example_class__calculates`
 
 ## Evidence boundary
 

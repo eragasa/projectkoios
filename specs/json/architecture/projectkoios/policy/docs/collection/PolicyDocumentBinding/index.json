@@ -8,7 +8,7 @@
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`PolicyDocumentBinding` retains exact authoritative `name` and repository-relative `source_path` fields. Configured validation correlates those fields with an optional `PolicyDocumentIndex` and generated `output_path`; both resolution values are absent or populated together."}], "sections": []},
     {"title": "Boundary", "blocks": [{"type": "bullet_list", "items": ["Typed JSON reconstruction produces unresolved bindings without placeholders.", "`require_document()` and `require_output_path()` reject unresolved semantic rendering.", "Exact mapping output excludes derived resolution state."]}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/policy/docs/test__PolicyDocumentCollection.py` covers resolved binding traversal.", "`tests/projectkoios/policy/docs/test__PolicyDocumentValidator.py` covers configured resolution of every authoritative reference."]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/policy/docs/collection.py`"]}], "sections": []}
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/policy/docs/test__PolicyDocumentCollection.py` covers resolved binding traversal.", "`python/test/projectkoios/policy/docs/test__PolicyDocumentValidator.py` covers configured resolution of every authoritative reference."]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/policy/docs/collection.py`"]}], "sections": []}
   ]
 }

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.architecture.docs.index.architecture-document-index`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `453012f5be4e16302c992209b470f300e14f17b9da3370621b447bb08db79b0a`
+- Source SHA-256: `1914519b21ccdbecadf312d3b2fb836a79b7b8a1ec963b8a4607ed47ee267fca`
 
 ## Current contract
 
@@ -23,7 +23,7 @@ The family-specific `architecture_id` supplies the inherited document identity. 
 
 ## Evidence
 
-- `tests/projectkoios/architecture/docs/test__ArchitectureDocumentIndex.py` covers BaseDocument inheritance, exact mapping/JSON reconstruction, optional-component absence, and Markdown/LaTeX semantics.
+- `python/test/projectkoios/architecture/docs/test__ArchitectureDocumentIndex.py` covers BaseDocument inheritance, exact mapping/JSON reconstruction, optional-component absence, and Markdown/LaTeX semantics.
 - Architecture validator and renderer tests cover exact source evidence and byte-current generated outputs.
 
 ## Navigation
@@ -33,4 +33,4 @@ The family-specific `architecture_id` supplies the inherited document identity. 
 
 ## Source mapping
 
-- `src/python/projectkoios/architecture/docs/index.py`
+- `python/src/projectkoios/architecture/docs/index.py`

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.bibliography`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `0f39ce8bcf04d95f19f39d016b66a6754e2ac07fdc418f5af409ea00ec1c4650`
+- Source SHA-256: `430151c9e70856e474158eb9f21d7928cfef872a00daea26e16aa35d0b57d825`
 
 ## Current responsibility
 
@@ -23,4 +23,4 @@ The module defines the semantic `Bibliography` abstraction for citation resoluti
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/bibliography.py`
+- `python/src/projectkoios/docs/bibliography.py`

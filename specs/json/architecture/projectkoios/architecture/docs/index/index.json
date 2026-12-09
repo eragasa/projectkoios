@@ -9,6 +9,6 @@
     {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module reconstructs authoritative Architecture mappings as a typed `BaseDocument` specialization composed from universal semantic document components."}], "sections": []},
     {"title": "Public symbols", "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`ArchitectureDocumentSection`", "Specialize `DocumentSection` for the closed Architecture block vocabulary and exact block/child mapping."], ["`ArchitectureDocumentIndex`", "Represent one complete Architecture source with shared JSON reconstruction and Markdown/LaTeX semantics."]]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`ArchitectureDocumentSection`](ArchitectureDocumentSection/index.md)", "[`ArchitectureDocumentIndex`](ArchitectureDocumentIndex/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/architecture/docs/index.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/architecture/docs/index.py`"]}], "sections": []}
   ]
 }

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.base.document`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `5ba430c041698d7568d518b95ebf1e638f64f5c75528b52010fbcd791049657c`
+- Source SHA-256: `83b8110dd2d1d71f2a6ef3bd5b6f9f6b9f37651c6b6cdc5255e8d12f226ce4e4`
 
 ## Current responsibility
 
@@ -22,4 +22,4 @@ The module defines `BaseDocument[SectionT: DocumentSection]`, the specialization
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/base/document.py`
+- `python/src/projectkoios/docs/base/document.py`

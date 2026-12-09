@@ -8,8 +8,8 @@
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`ArchitectureDocumentSection` inherits `DocumentSection` and restricts content to the Architecture schema's paragraph, bullet list, numbered list, table, code, Mermaid diagram, and recursive Architecture section vocabulary. It delegates the shared exact Architecture/Policy block mapping to `StructuredDocumentSectionCodec` without inventing fields or another base class."}], "sections": []},
     {"title": "Rendering", "blocks": [{"type": "paragraph", "text": "Inherited `to_md()` and `to_tex()` operations preserve semantic order. Architecture Markdown is used by generated documentation; LaTeX is an available universal semantic output and does not alter configured output routing."}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/architecture/docs/test__ArchitectureDocumentIndex.py` covers inheritance, every Architecture block type, recursive sections, exact mapping round trips, and Markdown/LaTeX availability."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/architecture/docs/test__ArchitectureDocumentIndex.py` covers inheritance, every Architecture block type, recursive sections, exact mapping round trips, and Markdown/LaTeX availability."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/architecture/docs/index.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/architecture/docs/index.py`"]}], "sections": []}
   ]
 }

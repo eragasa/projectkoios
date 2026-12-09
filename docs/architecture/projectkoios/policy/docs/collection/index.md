@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.policy.docs.collection`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `f1f152250284ceddbb896e96910d4fe459193cbf8a37bab5a84ca26bc07e6628`
+- Source SHA-256: `1ffdf9975f1ccafc4db82237e64240e25982beeba45c193a34e2e1f0bdf04540`
 
 ## Current responsibility
 
@@ -32,5 +32,5 @@ The module owns exact Policy collection references, recursive nested collection 
 
 ## Source mapping
 
-- `src/python/projectkoios/policy/docs/collection.py`
+- `python/src/projectkoios/policy/docs/collection.py`
 - `specs/json/policy/policy.json`

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.tables`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `7d43db79a824568324760fdba22e6505bd56010bb05fedcccd474ceb0399c4a5`
+- Source SHA-256: `edc693b1f3b45f37fd7ca692bb0857a09fac0bcf0f99362eb6a31edb6610208f`
 
 ## Current responsibility
 
@@ -34,4 +34,4 @@ The module owns immutable generic table primitives: named columns, typed cells, 
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/tables.py`
+- `python/src/projectkoios/docs/tables.py`

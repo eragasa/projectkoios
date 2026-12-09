@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.lists.numbered`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `5da4bf72a732d4afde80c673131f94bd82e8e517e052272ede50466b7937330e`
+- Source SHA-256: `eb46e3ecf854313e3f864492ddc864f2a6855178a6233e585acc65c490176efe`
 
 ## Current responsibility
 
@@ -22,4 +22,4 @@ The module specializes `DocumentList` for items whose positions assert ordinal s
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/lists/numbered.py`
+- `python/src/projectkoios/docs/lists/numbered.py`

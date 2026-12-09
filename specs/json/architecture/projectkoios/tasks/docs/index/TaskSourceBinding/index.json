@@ -22,8 +22,8 @@
         {
           "type": "bullet_list",
           "items": [
-            "tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py",
-            "src/python/projectkoios/tasks/docs/index.py"
+            "python/test/projectkoios/tasks/docs/test__TasksDocumentIndex.py",
+            "python/src/projectkoios/tasks/docs/index.py"
           ]
         }
       ],

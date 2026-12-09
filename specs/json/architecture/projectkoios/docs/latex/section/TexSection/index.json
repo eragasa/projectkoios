@@ -7,8 +7,8 @@
   "title": "Class TexSection",
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`TexSection` is a frozen `DocumentSection` specialization with a nonnegative section level. Section commands cap at `subparagraph`. Paragraphs, equations, bullet and numbered lists, tables, code, Mermaid source, and nested sections retain semantic order and use optional bibliography context."}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__DocumentSection.py` verifies recursive LaTeX rendering across the universal component vocabulary."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/test__DocumentSection.py` verifies recursive LaTeX rendering across the universal component vocabulary."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Parent package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/latex/section.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/latex/section.py`"]}], "sections": []}
   ]
 }

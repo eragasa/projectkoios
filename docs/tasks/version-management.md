@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.version-management`
 - Document version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `15d2949ff7246ff21b3e1891768837341fbf0061f06282c404ae1f9cc8f9f0ca`
+- Source SHA-256: `a1700e108b829b6510f37ce877ef02005e44c4f056bb558f5d8183dd35f0aab2`
 
 ## Purpose
 
@@ -25,15 +25,15 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 
 | Source ID | Repository path | SHA-256 | Bytes |
 | --- | --- | --- | --- |
-| `package-metadata` | pyproject.toml | `e48133155c256f656792bab8261f495dcd6137b7496e73b0e469571525be4f5d` | 1211 |
+| `package-metadata` | pyproject.toml | `965734f72d2c64bc6cc9263db1d99d16cd963d0338d587bd9175b3cce7541e18` | 1282 |
 | `public-project-record` | public/project-catalog.json | `9f865563f3c95f5c878215c26a01ca127dac9b58678a46004f03f04983465338` | 4864 |
 | `contract-governance` | docs/policies/contracts.md | `4addd98ef5ede614129ef1f38807a80db24a6f49d07a8e2b216566ab8d05716f` | 10626 |
-| `prototype-persistence-policy` | specs/json/policy/python/code.json | `1bc5ea7ea1196240b7734d37d1e99261d349ecf073592b6dbcc23cffc1158780` | 99087 |
-| `schema-catalog` | schemas/catalog.json | `a9fa73bd07295113a9543575d46e3689f8465370c0f5138bad1a2ff71899b16f` | 2171 |
-| `document-family-configuration` | specs/json/document-families/configuration.json | `6d0954d39dd9b2b6628d6da1cf4ba0592849c0c92bdebef923509d3a224e116f` | 863 |
+| `prototype-persistence-policy` | specs/json/policy/python/code.json | `e30698a44dac1593cff843e2fcd56657f23f9a815a8453a27f15293d1f792e84` | 99087 |
+| `schema-catalog` | schemas/catalog.json | `93d50f6adcbd0cf2a81e18627d804109cef31ee3be46937af2e295af576ea0b3` | 2595 |
+| `document-family-configuration` | specs/json/document-families/configuration.json | `799bf91d28e1cefdab87797e8543047829f43655127b1d64a0181313b3dc7497` | 863 |
 | `policy-family-root` | specs/json/policy/policy.json | `40ef3e7c27ed9f908b0479a4e40c8d078e024b592af9bbaa1eb9579b3096c386` | 2060 |
 | `continuity-and-authorization-policy` | specs/json/policy/tasks/continuity-and-handoff.json | `20dd5223b59ca2fdde8a86ae2c9a87bef023069a6d5b568d386fde5bb90fb8a8` | 17104 |
-| `development-task-specialization-plan` | specs/json/tasks/development/task-specialization/index.json | `395ed955189e23f18675e419424f42e75b9f348e8d032c3f5b4ae1e12e08d1a8` | 37830 |
+| `development-task-specialization-plan` | specs/json/tasks/development/task-specialization/index.json | `0edbaee341038bda525eb0296da3231c6bd4907bfb86776ab98611b9a4a37611` | 37830 |
 
 ## Tasks
 

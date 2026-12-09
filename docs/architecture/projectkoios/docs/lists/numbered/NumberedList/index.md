@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.lists.numbered.numbered-list`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `1f1f22776e2d49b0b9f273cd9879c1a78d28b9e1ca96640df02e4f756c285356`
+- Source SHA-256: `a2428e4a1816693479dcfb103a43b62655b79cc7f1be5c6ece4f04ae3611b7e5`
 
 ## Current contract
 
@@ -17,8 +17,8 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__NumberedList.py` covers inheritance, validation, Markdown, LaTeX, and ordinal item order.
+- `python/test/projectkoios/docs/test__NumberedList.py` covers inheritance, validation, Markdown, LaTeX, and ordinal item order.
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/lists/numbered.py`
+- `python/src/projectkoios/docs/lists/numbered.py`

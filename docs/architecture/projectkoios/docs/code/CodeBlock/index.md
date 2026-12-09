@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.code.code-block`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `a0a6963f95b3c3bec78fcc8d5ed4f118dc2bc322a18a90e73bb27d71f94e0a24`
+- Source SHA-256: `9791a242be13db76dd78176b7153dd64ee55aa1fbc269282b7ca11ca2104afb9`
 
 ## Current contract
 
@@ -22,7 +22,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__CodeBlock.py` covers validation, source preservation, collision-safe fences, LaTeX rendering, and terminator rejection.
+- `python/test/projectkoios/docs/test__CodeBlock.py` covers validation, source preservation, collision-safe fences, LaTeX rendering, and terminator rejection.
 - Architecture and Policy renderer tests cover structured block composition.
 
 ## Navigation
@@ -32,4 +32,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/code.py`
+- `python/src/projectkoios/docs/code.py`

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.latex.equation-rendering-model`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `045b82ccad246fc39107273274f1a7da397042223d1d7597e36a2e28bee7f243`
+- Source SHA-256: `79b2bc116ec3d81397536dcb943c1f306fc8195dfd6bdf92d36cab965c08706e`
 
 ## Current responsibility
 
@@ -22,4 +22,4 @@ The module implements LaTeX syntax for `EquationRenderingModel`.
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/latex/equation_rendering_model.py`
+- `python/src/projectkoios/docs/latex/equation_rendering_model.py`

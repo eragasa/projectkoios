@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.repository.worktree`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `51b980768a4e8565de3dec0dcc8464d05eb2c07416fae0c74255816452a71a89`
+- Source SHA-256: `d918056a9e59b96c2c6a6340148a0a57c44ce020319ce1f4b1dddc52dad534a9`
 
 ## Current responsibility
 
@@ -36,10 +36,10 @@ The module source-mirrors one immutable snapshot associating a repository worktr
 
 ## Source mapping
 
-- `src/python/projectkoios/repository/worktree.py`
+- `python/src/projectkoios/repository/worktree.py`
 - `src/typescript/projectkoios/repository/worktree.ts`
 
 ## Evidence mapping
 
-- `tests/projectkoios/repository/worktree/test__RepositoryWorktreeSnapshot.py`
+- `python/test/projectkoios/repository/worktree/test__RepositoryWorktreeSnapshot.py`
 - `tests/typescript/projectkoios/repository/worktree.test.ts`

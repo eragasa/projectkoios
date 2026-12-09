@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.lists`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `b71d3ee1ef088b0e599f1d08e29524c3a283322c539b838d6abb6fc15312383e`
+- Source SHA-256: `0efe4f642f58556976e412a9b767d7cabce9fc7d3649aae78259d2d6ae56b6fb`
 
 ## Current responsibility
 
@@ -24,7 +24,7 @@ The subpackage owns shared immutable paragraph-list state plus distinct non-ordi
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/lists/__init__.py`
-- `src/python/projectkoios/docs/lists/base.py`
-- `src/python/projectkoios/docs/lists/bulleted.py`
-- `src/python/projectkoios/docs/lists/numbered.py`
+- `python/src/projectkoios/docs/lists/__init__.py`
+- `python/src/projectkoios/docs/lists/base.py`
+- `python/src/projectkoios/docs/lists/bulleted.py`
+- `python/src/projectkoios/docs/lists/numbered.py`

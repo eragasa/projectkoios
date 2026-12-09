@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.structured-section`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `8fd4c6cc1689f2145f94511cb33f1a6abc4c65e2c808072e754f78f5309eb5fd`
+- Source SHA-256: `96b865ae245c2fe41688fcac36ebee86c1e1a444ed8535030b47a772dcfafe60`
 
 ## Current responsibility
 
@@ -30,4 +30,4 @@ The module owns the shared exact Architecture/Policy structured-section JSON col
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/structured_section.py`
+- `python/src/projectkoios/docs/structured_section.py`

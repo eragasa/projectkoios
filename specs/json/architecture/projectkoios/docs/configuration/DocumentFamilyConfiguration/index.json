@@ -7,8 +7,8 @@
   "title": "Class DocumentFamilyConfiguration",
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`DocumentFamilyConfiguration` is a frozen, slotted record owning the complete nonempty family inventory. Family names are unique, `require()` performs exact enum lookup, and `from_mapping()` reconstructs schema version 1 from the exact top-level configuration shape."}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__DocumentFamilyConfiguration.py` verifies all three configured names, exact lookup, and Tasks type/schema identity.", "`tests/conftest.py` validates and reconstructs the repository configuration for shared test fixtures."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/test__DocumentFamilyConfiguration.py` verifies all three configured names, exact lookup, and Tasks type/schema identity.", "`tests/conftest.py` validates and reconstructs the repository configuration for shared test fixtures."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/configuration.py`", "`specs/json/document-families/configuration.json`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/configuration.py`", "`specs/json/document-families/configuration.json`"]}], "sections": []}
   ]
 }

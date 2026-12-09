@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.architecture.docs.validator.validated-architecture-document`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `3fe212b4250c195ff6453d42fbbe69d1458719af2cdb50caf7cf0ceb38abfc57`
+- Source SHA-256: `bce51ac21fadc375f616e2d92fe6f99c774c35119c9d78cfe626437617343c2e`
 
 ## Current contract
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/architecture/docs/test__ArchitectureDocumentValidator.py` verifies exact source-byte retention, Architecture identity, and derived output context.
+- `python/test/projectkoios/architecture/docs/test__ArchitectureDocumentValidator.py` verifies exact source-byte retention, Architecture identity, and derived output context.
 
 ## Navigation
 
@@ -26,4 +26,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/architecture/docs/validator.py`
+- `python/src/projectkoios/architecture/docs/validator.py`

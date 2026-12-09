@@ -9,6 +9,6 @@
     {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module adds exact-source provenance to validated semantic Policy leaf and collection documents, enforces repository output containment, and owns exact writes and byte-current checks. Semantic Markdown and LaTeX remain document-owned."}], "sections": []},
     {"title": "Public symbols", "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`PolicyDocumentRenderer`", "Add provenance to semantic Policy output, then write or check the configured mirror."]]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`PolicyDocumentRenderer`](PolicyDocumentRenderer/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/policy/docs/renderer.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/policy/docs/renderer.py`"]}], "sections": []}
   ]
 }

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.base.data-object-actionizer`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `73adc76b8ac256fa7d7c7fea7223a8154e34bc630b530aeef9930eb20e190502`
+- Source SHA-256: `96a5059318e2d4adbc96d98985def67167d5bd2c12cff239966f23a2a07e39fc`
 
 ## Current contract
 
@@ -25,7 +25,7 @@ The actionizer is not a `DataObject` and holds no represented-state classificati
 
 ## Evidence
 
-- `tests/projectkoios/base/test__DataObjectActionizer.py` verifies that the class is abstract, is not a `DataObject`, and maps a concrete typed request to a concrete typed result.
+- `python/test/projectkoios/base/test__DataObjectActionizer.py` verifies that the class is abstract, is not a `DataObject`, and maps a concrete typed request to a concrete typed result.
 
 ## Navigation
 
@@ -34,4 +34,4 @@ The actionizer is not a `DataObject` and holds no represented-state classificati
 
 ## Source mapping
 
-- `src/python/projectkoios/base.py`
+- `python/src/projectkoios/base.py`

@@ -23,7 +23,7 @@
     {
       "title": "Evidence",
       "blocks": [
-        {"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__Diagram.py` covers nominal inheritance, source validation, exact Mermaid fencing, LaTeX verbatim rendering, and source preservation.", "Architecture and Policy renderer tests cover structured Mermaid diagram composition."]}
+        {"type": "bullet_list", "items": ["`python/test/projectkoios/docs/test__Diagram.py` covers nominal inheritance, source validation, exact Mermaid fencing, LaTeX verbatim rendering, and source preservation.", "Architecture and Policy renderer tests cover structured Mermaid diagram composition."]}
       ],
       "sections": []
     },
@@ -34,7 +34,7 @@
     },
     {
       "title": "Source mapping",
-      "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/diagrams.py`"]}],
+      "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/diagrams.py`"]}],
       "sections": []
     }
   ]

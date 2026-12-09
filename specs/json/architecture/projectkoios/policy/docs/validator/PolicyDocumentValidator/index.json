@@ -42,8 +42,8 @@
         {
           "type": "bullet_list",
           "items": [
-            "`tests/projectkoios/policy/docs/test__PolicyDocumentValidator.py` covers complete hierarchy resolution and duplicate-member rejection through `validate()`.",
-            "`tests/projectkoios/policy/docs/test__PolicyDocumentRenderer.py` exercises successful validation for the root collection and every maintained leaf."
+            "`python/test/projectkoios/policy/docs/test__PolicyDocumentValidator.py` covers complete hierarchy resolution and duplicate-member rejection through `validate()`.",
+            "`python/test/projectkoios/policy/docs/test__PolicyDocumentRenderer.py` exercises successful validation for the root collection and every maintained leaf."
           ]
         }
       ],
@@ -55,7 +55,7 @@
         {
           "type": "bullet_list",
           "items": [
-            "src/python/projectkoios/policy/docs/validator.py"
+            "python/src/projectkoios/policy/docs/validator.py"
           ]
         }
       ],

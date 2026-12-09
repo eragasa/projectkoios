@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.architecture.docs.renderer`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `3d89f84080051fa31396fd6dc1097e226842231698429528fce5082510924612`
+- Source SHA-256: `ab446ccfb40671201a0b34058c0df4380dd4cc54b52977b3815212fc2e61f53c`
 
 ## Current responsibility
 
@@ -28,4 +28,4 @@ The module owns deterministic rendering of one validated semantic Architecture d
 
 ## Source mapping
 
-- `src/python/projectkoios/architecture/docs/renderer.py`
+- `python/src/projectkoios/architecture/docs/renderer.py`

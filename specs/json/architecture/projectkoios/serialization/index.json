@@ -2,7 +2,7 @@
   "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
   "schema_version": 1,
   "architecture_id": "projectkoios.architecture.serialization",
-  "architecture_version": "0.1.0",
+  "architecture_version": "0.2.0",
   "status": "Draft",
   "title": "Subpackage projectkoios.serialization",
   "sections": [
@@ -81,11 +81,11 @@
         {
           "type": "code",
           "language": "text",
-          "source": "concrete record\n  -> BaseTypedRecord.to_dict()\n  -> concrete _mapping()\n  -> TypedJsonMappingSerializer.serialize()\n  -> canonical JSON bytes\n\ncanonical JSON bytes\n  -> TypedJsonMappingDeserializer.deserialize()\n  -> typed mapping with tuples restored\n  -> BaseTypedRecord.from_dict()\n  -> concrete _from_mapping()\n  -> validated concrete record"
+          "source": "concrete record\n  -> BaseTypedRecord.to_dict()\n  -> concrete _mapping()\n  -> TypedJsonMappingSerializer.serialize()\n  -> canonical JSON bytes\n\ncanonical JSON bytes\n  -> TypedJsonMappingDeserializer.deserialize()\n  -> typed mapping with tuples restored\n  -> concrete public from_mapping()\n  -> BaseTypedRecord post-init validator sieve\n  -> validated concrete record"
         },
         {
           "type": "paragraph",
-          "text": "The four public `BaseTypedRecord` operations are final. Concrete records own exact fields, field types, enum conversion, and correlated domain invariants. The generic base owns only root-mapping validation and the shared serialization pipeline; it supplies no defaults and infers no domain schema."
+          "text": "`BaseTypedRecord.from_mapping()` is the public owner reconstruction boundary. `to_dict()`, `from_dict()`, `to_json()`, and `from_json()` remain final shared operations, with `from_dict()` delegating to `from_mapping()`. Concrete records own mapping discrimination, enum conversion, and correlated domain invariants. The base owns the closed initialized-field validator sieve and shared serialization pipeline; it supplies no defaults and infers no domain schema."
         }
       ],
       "sections": []
@@ -106,7 +106,7 @@
             ["Unknown enum label", "`ValueError`"],
             ["Wrong enum string type", "`TypeError`"],
             ["Invalid list structure", "`TypeError` or `ValueError` according to the violated invariant"],
-            ["Concrete record invariant failure", "Propagated from `_from_mapping()`"]
+            ["Concrete record invariant failure", "Propagated from public `from_mapping()` or concrete post-init invariants"]
           ]
         }
       ],
@@ -118,9 +118,9 @@
         {
           "type": "bullet_list",
           "items": [
-            "`tests/projectkoios/serialization/test__TypedJsonValueCodec.py` covers typed round trips, canonical bytes, closed metadata, duplicate keys, and nonstandard numbers.",
-            "`tests/projectkoios/serialization/test__StrWireEnum.py` covers ordinary-enum behavior, exact wire labels, explicit record conversion, and failure cases.",
-            "`tests/projectkoios/serialization/test__DataList.py` covers immutable tuple-backed sequence behavior.",
+            "`python/test/projectkoios/serialization/test__TypedJsonValueCodec.py` covers typed round trips, canonical bytes, closed metadata, duplicate keys, and nonstandard numbers.",
+            "`python/test/projectkoios/serialization/test__StrWireEnum.py` covers ordinary-enum behavior, exact wire labels, explicit record conversion, and failure cases.",
+            "`python/test/projectkoios/serialization/test__DataList.py` covers immutable tuple-backed sequence behavior.",
             "`tests/typescript/projectkoios/serialization/test__TypedJsonValueCodec.test.ts` mirrors typed-value codec evidence.",
             "`tests/typescript/projectkoios/serialization/test__StrWireEnum.test.ts` mirrors enum and typed-record evidence.",
             "`tests/typescript/projectkoios/serialization/test__DataList.test.ts` mirrors immutable-list evidence.",
@@ -154,12 +154,12 @@
         {
           "type": "bullet_list",
           "items": [
-            "`src/python/projectkoios/serialization/contracts.py`", "`src/typescript/projectkoios/serialization/contracts.ts`",
-            "`src/python/projectkoios/serialization/enums.py`", "`src/typescript/projectkoios/serialization/enums.ts`",
-            "`src/python/projectkoios/serialization/lists.py`", "`src/typescript/projectkoios/serialization/lists.ts`",
-            "`src/python/projectkoios/serialization/typed_values.py`", "`src/typescript/projectkoios/serialization/typed_values.ts`",
-            "`src/python/projectkoios/serialization/mapping_json.py`", "`src/typescript/projectkoios/serialization/mapping_json.ts`",
-            "`src/python/projectkoios/serialization/records.py`", "`src/typescript/projectkoios/serialization/records.ts`"
+            "`python/src/projectkoios/serialization/contracts.py`", "`src/typescript/projectkoios/serialization/contracts.ts`",
+            "`python/src/projectkoios/serialization/enums.py`", "`src/typescript/projectkoios/serialization/enums.ts`",
+            "`python/src/projectkoios/serialization/lists.py`", "`src/typescript/projectkoios/serialization/lists.ts`",
+            "`python/src/projectkoios/serialization/typed_values.py`", "`src/typescript/projectkoios/serialization/typed_values.ts`",
+            "`python/src/projectkoios/serialization/mapping_json.py`", "`src/typescript/projectkoios/serialization/mapping_json.ts`",
+            "`python/src/projectkoios/serialization/records.py`", "`src/typescript/projectkoios/serialization/records.ts`"
           ]
         }
       ],

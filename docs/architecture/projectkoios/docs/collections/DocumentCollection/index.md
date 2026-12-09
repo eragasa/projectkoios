@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.collections.document-collection`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `c294a76026aa1ccd5ba7f8497da00a9a138b2327604ee866ff4f41277fc15d47`
+- Source SHA-256: `10a5e2581754d85d04d2a0f9129a6f551a224b9c738fa16a36b6ad094b65aeb6`
 
 ## Current contract
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__DocumentCollection.py` covers order, positional access, optional and required lookup, and duplicate identity rejection.
+- `python/test/projectkoios/docs/test__DocumentCollection.py` covers order, positional access, optional and required lookup, and duplicate identity rejection.
 
 ## Navigation
 
@@ -26,4 +26,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/collections.py`
+- `python/src/projectkoios/docs/collections.py`

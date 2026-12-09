@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.configuration.document-rendering-context`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `dac05a463fc2f2c957a1d3d3c018cbe2f6d1f25d24b22cf9af683d40e6b00722`
+- Source SHA-256: `5ae0279f3c8a762ca7561d3b3d27932c7bc6d5cf8b4967f445fdc4c0b2053584`
 
 ## Current contract
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__DocumentFamilyConfiguration.py` verifies nested source mirroring and the exact standard command without assuming a checkout location.
+- `python/test/projectkoios/docs/test__DocumentFamilyConfiguration.py` verifies nested source mirroring and the exact standard command without assuming a checkout location.
 
 ## Navigation
 
@@ -26,4 +26,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/configuration.py`
+- `python/src/projectkoios/docs/configuration.py`

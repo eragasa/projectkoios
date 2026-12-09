@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.validator`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `6ca474a78c01242ee18b7c6c7cdd84e45bf8de1ab4a51e8df4236f5f4d2eaf69`
+- Source SHA-256: `48f6395d67d2e341466235bd06c4340174dccb780b001df070f207f03bcac728`
 
 ## Current responsibility
 
@@ -36,4 +36,4 @@ Architecture, Policy, and Tasks validators compose this shared action and then a
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/validator.py`
+- `python/src/projectkoios/docs/validator.py`

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.md.section.markdown-section`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `ed177b410d76077c69956ef9ddfdac3f3ee53815636856999bae9c99a44d138e`
+- Source SHA-256: `867e0fb1d2312a2604ec3016e17db6d7c099b95c8297bb9c502cbe7385b0e687`
 
 ## Current contract
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__DocumentSection.py` verifies recursive Markdown rendering across the universal component vocabulary.
+- `python/test/projectkoios/docs/test__DocumentSection.py` verifies recursive Markdown rendering across the universal component vocabulary.
 
 ## Navigation
 
@@ -26,4 +26,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/md/section.py`
+- `python/src/projectkoios/docs/md/section.py`

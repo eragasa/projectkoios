@@ -19,7 +19,7 @@ The shared renderer checks that both the root and the target remain contained an
 
 ## Source and navigation
 
-- [Source](../../../../../src/python/projectkoios/docs/link_roots.py)
+- [Source](../../../../../python/src/projectkoios/docs/link_roots.py)
 - [Document-family configuration](../configuration/index.md)
 - [Schematics](schematics/index.md)
 - [Implementation](implementation/index.md)

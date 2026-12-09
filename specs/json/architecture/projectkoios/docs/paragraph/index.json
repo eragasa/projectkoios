@@ -8,6 +8,6 @@
   "sections": [
     {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module defines universal semantic paragraphs containing ordered text and optional inline citations, with deterministic Markdown and LaTeX rendering."}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`Paragraph`](Paragraph/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/paragraph.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/paragraph.py`"]}], "sections": []}
   ]
 }

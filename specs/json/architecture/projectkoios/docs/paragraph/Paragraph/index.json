@@ -7,8 +7,8 @@
   "title": "Class Paragraph",
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`Paragraph` is the complete frozen semantic paragraph value; no separate base class exists. It contains a nonempty immutable tuple of text or `InlineCitation` parts, validates inline equation delimiters, and delegates citation resolution to an optional `Bibliography` during Markdown or LaTeX rendering."}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__Paragraph.py` covers ordered text, inline mathematics, citation styles, bibliography delegation, and LaTeX citation commands."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/test__Paragraph.py` covers ordered text, inline mathematics, citation styles, bibliography delegation, and LaTeX citation commands."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Parent package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/paragraph.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/paragraph.py`"]}], "sections": []}
   ]
 }

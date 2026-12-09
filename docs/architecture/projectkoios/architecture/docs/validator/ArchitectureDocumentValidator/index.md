@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.architecture.docs.validator.architecture-document-validator`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `ffd79c904157f34c1e31930e6e8e1a4e3a8b0773db404190dab28cedc4fabedc`
+- Source SHA-256: `927ee9f24a233ad158b4dbcea2b47a64d3192cd4439688ab349e2efa46819ad5`
 
 ## Current contract
 
@@ -19,8 +19,8 @@ After the Architecture schema closes identity, status, recursive section, and bl
 
 ## Evidence
 
-- `tests/projectkoios/architecture/docs/test__ArchitectureDocumentValidator.py` covers exact evidence/context correlation, wrong-family rejection, and duplicate-member rejection.
-- `tests/projectkoios/architecture/docs/test__ArchitectureDocumentRenderer.py` exercises successful validation for every maintained Architecture source.
+- `python/test/projectkoios/architecture/docs/test__ArchitectureDocumentValidator.py` covers exact evidence/context correlation, wrong-family rejection, and duplicate-member rejection.
+- `python/test/projectkoios/architecture/docs/test__ArchitectureDocumentRenderer.py` exercises successful validation for every maintained Architecture source.
 
 ## Navigation
 
@@ -29,4 +29,4 @@ After the Architecture schema closes identity, status, recursive section, and bl
 
 ## Source mapping
 
-- `src/python/projectkoios/architecture/docs/validator.py`
+- `python/src/projectkoios/architecture/docs/validator.py`

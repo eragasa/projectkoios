@@ -7,7 +7,7 @@
   "title": "Class NumberedList",
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`NumberedList` specializes `DocumentList` as an explicitly ordinal semantic sequence. Markdown uses numbered markers and LaTeX uses `enumerate`; ordinal document meaning does not independently imply task dependency, scheduling, or execution authority."}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__NumberedList.py` covers inheritance, validation, Markdown, LaTeX, and ordinal item order."]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/lists/numbered.py`"]}], "sections": []}
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/test__NumberedList.py` covers inheritance, validation, Markdown, LaTeX, and ordinal item order."]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/lists/numbered.py`"]}], "sections": []}
   ]
 }

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.base.task`
 - Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `8a09a362e680c14f45f568a8ffc2bc06ef8bd3721d153f7d1cc6bd252ed89567`
+- Source SHA-256: `1c39d69da56b13227b34b54bae3ebaa92740db2d297cb4bc23aec0c6a501ba86`
 
 ## Current contract
 
@@ -34,7 +34,7 @@ DevelopmentTask specializes Task while preserving its existing development-speci
 
 ## Source and test mapping
 
-- `src/python/projectkoios/tasks/base.py`
-- `src/python/projectkoios/tasks/docs/index.py`
-- `tests/projectkoios/tasks/base/test__Task.py`
-- `tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py`
+- `python/src/projectkoios/tasks/base.py`
+- `python/src/projectkoios/tasks/docs/index.py`
+- `python/test/projectkoios/tasks/base/test__Task.py`
+- `python/test/projectkoios/tasks/docs/test__TasksDocumentIndex.py`

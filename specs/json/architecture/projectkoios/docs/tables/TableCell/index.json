@@ -7,8 +7,8 @@
   "title": "Class TableCell",
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`TableCell[ValueT]` is a frozen, slotted `DataObjectModel` containing one typed value. The table primitive does not constrain the value type; the consuming domain selects and validates its cell inventory."}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__Table.py` covers string-valued cells and preservation through rows and tables."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/test__Table.py` covers string-valued cells and preservation through rows and tables."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/tables.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/tables.py`"]}], "sections": []}
   ]
 }

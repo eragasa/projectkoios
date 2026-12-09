@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.policy.docs.collection.policy-document-binding`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `079b976ac7e86cd74b1312f15b31b8a129534503e631e1f7e2397574f7fd1f94`
+- Source SHA-256: `017ed50a5b06a103e01fe874d9075149922b88ac83399a37c3b04674aa99fa56`
 
 ## Current contract
 
@@ -23,9 +23,9 @@
 
 ## Evidence
 
-- `tests/projectkoios/policy/docs/test__PolicyDocumentCollection.py` covers resolved binding traversal.
-- `tests/projectkoios/policy/docs/test__PolicyDocumentValidator.py` covers configured resolution of every authoritative reference.
+- `python/test/projectkoios/policy/docs/test__PolicyDocumentCollection.py` covers resolved binding traversal.
+- `python/test/projectkoios/policy/docs/test__PolicyDocumentValidator.py` covers configured resolution of every authoritative reference.
 
 ## Source mapping
 
-- `src/python/projectkoios/policy/docs/collection.py`
+- `python/src/projectkoios/policy/docs/collection.py`

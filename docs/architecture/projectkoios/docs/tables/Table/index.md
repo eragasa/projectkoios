@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.tables.table`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `354111a5e7900c4221d271a3d645e5a684eb852f77a8818dd3e1804ec63ccfcb`
+- Source SHA-256: `354b1b3df692a925cd1e5ef039986873a8acf82de135a8ff7dbbc8471d25a31e`
 
 ## Current contract
 
@@ -19,7 +19,7 @@ The table stores no presentation markers. It renders string-valued cells as dete
 
 ## Evidence
 
-- `tests/projectkoios/docs/test__Table.py` covers column and row order, typed cells, unique and nonempty columns, rectangular width, indexing, sequence length, and Markdown and LaTeX rendering.
+- `python/test/projectkoios/docs/test__Table.py` covers column and row order, typed cells, unique and nonempty columns, rectangular width, indexing, sequence length, and Markdown and LaTeX rendering.
 
 ## Navigation
 
@@ -28,4 +28,4 @@ The table stores no presentation markers. It renders string-valued cells as dete
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/tables.py`
+- `python/src/projectkoios/docs/tables.py`

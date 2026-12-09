@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.structured-section.mapping-reader`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `ebf8ee8dbd9d22a7b0e4b2fc2d13c7729a0835587497496b3c8eaf2c8afbab8d`
+- Source SHA-256: `fb27c1be23968f0a5eb876c323c3c07b7856d735b6fe6f11fc7c2258ef246552`
 
 ## Current contract
 
@@ -23,4 +23,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/structured_section.py`
+- `python/src/projectkoios/docs/structured_section.py`

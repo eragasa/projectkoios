@@ -10,6 +10,6 @@
     {"title": "Dependency flow", "blocks": [{"type": "diagram", "notation": "mermaid", "source": "flowchart TD\n    JSON[Policy leaf JSON] --> PD[PolicyDocumentIndex]\n    PD --> PS[PolicyDocumentSection]\n    PS --> CODEC[StructuredDocumentSectionCodec]\n    CODEC --> UC[Universal document components]\n    PD --> MD[Semantic Markdown and LaTeX]"}], "sections": []},
     {"title": "Public symbols", "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`PolicyDocumentSection`", "Specialize `DocumentSection` while delegating the shared exact block wire shape to a collaborator."], ["`PolicyDocumentIndex`", "Specialize `BaseDocument`, retain direct Policy fields, and provide typed JSON plus semantic Markdown and LaTeX."]]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`PolicyDocumentSection`](PolicyDocumentSection/index.md)", "[`PolicyDocumentIndex`](PolicyDocumentIndex/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/policy/docs/index.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/policy/docs/index.py`"]}], "sections": []}
   ]
 }

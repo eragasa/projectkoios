@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.architecture.docs.validator`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `b170aa679b67eb2558e978e0ddc36a4ed529b74c42cda18e64468c027c0399c8`
+- Source SHA-256: `2c7fe3a75b9618fad3cee58fbb682fc7998c7a112daf65d02ac07760d29236f3`
 
 ## Current responsibility
 
@@ -30,4 +30,4 @@ The module owns the Architecture-family adapter around shared configuration and 
 
 ## Source mapping
 
-- `src/python/projectkoios/architecture/docs/validator.py`
+- `python/src/projectkoios/architecture/docs/validator.py`

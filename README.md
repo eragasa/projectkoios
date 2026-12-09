@@ -79,6 +79,15 @@ import { TasksDocumentValidator } from "@projectkoios/tasks/docs/validator";
 The package also exposes `@projectkoios/tasks/schema` and maintained shared
 fixtures under `@projectkoios/tasks/fixtures/*`.
 
+## Python package layout
+
+The Python distribution is rooted at `python/src`, with repository-owned Python
+evidence under `python/test`. Model-first JSON Schema generation is imported from
+`projectkoios.json_schema`; Python test filename validation is imported from
+`projectkoios.validation`. Downstream exact-pin consumers must update the former
+branch-only `projectkoios.schema` import when adopting this revision. No legacy
+module alias is retained.
+
 ## Schema registry
 
 Published and cross-repository JSON Schemas are discoverable through the
@@ -86,6 +95,15 @@ Published and cross-repository JSON Schemas are discoverable through the
 URL-shaped identities and exact local content identities. Those URLs are not
 claimed to resolve over HTTP until separately published, and validators resolve
 schemas locally without implicit network access.
+
+DataObject record schemas are generated from authoritative Python dataclasses,
+type annotations, and field metadata. Regenerate or verify their exact bytes
+with:
+
+```bash
+python3.14 -m tools.generate_data_object_schemas --write
+python3.14 -m tools.generate_data_object_schemas --check
+```
 
 ## Public presentation
 

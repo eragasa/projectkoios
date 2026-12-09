@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.serialization.mapping-json.typed-json-mapping-serializer`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `96317206d1289cdd8e0a83496f3b02fbd13a422cbfd6e7c3f4eb66ba7a4fbb47`
+- Source SHA-256: `b7c8441f7aa739c8d284e5613ea36c22b3a9be0c85eecde7b3cada1ff3934148`
 
 ## Current contract
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/serialization/test__StrWireEnum.py` exercises canonical record serialization through this action.
+- `python/test/projectkoios/serialization/test__StrWireEnum.py` exercises canonical record serialization through this action.
 - Policy and Tasks document-index tests exercise the action through `BaseTypedRecord.to_json()`.
 
 ## Navigation
@@ -27,5 +27,5 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/serialization/mapping_json.py`
+- `python/src/projectkoios/serialization/mapping_json.py`
 - `src/typescript/projectkoios/serialization/mapping_json.ts`

@@ -7,8 +7,8 @@
   "title": "Class BibliographyEntry",
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`BibliographyEntry` is the semantic abstract document component for one exact citation key and deterministic BibTeX representation. Concrete entry types own their complete bibliographic fields and invariants."}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__Bibliography.py` uses a concrete entry to verify citation-keyed bibliography composition and normalized BibTeX output."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/test__Bibliography.py` uses a concrete entry to verify citation-keyed bibliography composition and normalized BibTeX output."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Parent package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/bibliography_entry.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/bibliography_entry.py`"]}], "sections": []}
   ]
 }

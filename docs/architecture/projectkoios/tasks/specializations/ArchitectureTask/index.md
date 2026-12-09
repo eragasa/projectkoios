@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.specializations.architecture-task`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `d2524421ff66b78cb9a5f194b4b03df1b18ade1cc79e4ce8ca3a00a63c380444`
+- Source SHA-256: `5b488b2289e6968a0fbaad6977fc195871392629d97bec2e6423edfd1582281e`
 
 ## Current contract
 
@@ -29,5 +29,5 @@ ArchitectureTask is exactly a DevelopmentTask whose deliverable writes or revise
 
 ## Source and test mapping
 
-- `src/python/projectkoios/tasks/specializations.py`
-- `tests/projectkoios/tasks/specializations/test__TaskSpecializations.py`
+- `python/src/projectkoios/tasks/specializations.py`
+- `python/test/projectkoios/tasks/specializations/test__TaskSpecializations.py`

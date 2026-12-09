@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.md.section`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `73c32070fc7139cfb78d9daf1dcbc827c559c4eb06fba58dbb32a6bd67658ad6`
+- Source SHA-256: `ff58029842ad2cd77c6d2797528d6c9d7ce7164281206c3d78830915c4e271b0`
 
 ## Current responsibility
 
@@ -22,4 +22,4 @@ The module specializes `DocumentSection` with a Markdown heading level and recur
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/md/section.py`
+- `python/src/projectkoios/docs/md/section.py`

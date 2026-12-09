@@ -7,8 +7,8 @@
   "title": "Class StrWireEnum",
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "Python `StrWireEnum` is an ordinary `Enum`, not a `str` subclass. TypeScript `StrWireEnum` is an abstract class whose concrete owners declare frozen members. Concrete values must be strings; `to_wire()` / `toWire()` return the exact value and `from_wire()` / `fromWire()` reconstruct the matching concrete member or reject an unknown label."}, {"type": "paragraph", "text": "Domain records call these methods explicitly during mapping and reconstruction. The generic typed-value codec does not serialize enums implicitly."}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/serialization/test__StrWireEnum.py` covers ordinary-enum semantics, exact round trips, explicit record conversion, wrong types, unknown labels, and invalid member definitions.", "`tests/typescript/projectkoios/serialization/test__StrWireEnum.test.ts` mirrors exact labels, record conversion, and failures."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/serialization/test__StrWireEnum.py` covers ordinary-enum semantics, exact round trips, explicit record conversion, wrong types, unknown labels, and invalid member definitions.", "`tests/typescript/projectkoios/serialization/test__StrWireEnum.test.ts` mirrors exact labels, record conversion, and failures."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/serialization/enums.py`", "`src/typescript/projectkoios/serialization/enums.ts`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/serialization/enums.py`", "`src/typescript/projectkoios/serialization/enums.ts`"]}], "sections": []}
   ]
 }

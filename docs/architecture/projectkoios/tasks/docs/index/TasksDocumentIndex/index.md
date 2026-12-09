@@ -7,15 +7,15 @@
 > Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/projectkoios/tasks/docs/index/TasksDocumentIndex/index.json --write`; do not edit it independently.
 
 - Architecture ID: `projectkoios.architecture.tasks.docs.index.tasks-document-index`
-- Architecture version: `0.1.0`
+- Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `701bb5a35a31b6261388a6a0b29b0d94f4d67bce0065982f0bfdcd5339033e28`
+- Source SHA-256: `71c914bf5019e96c0cc6e5e86f21b811ffa0df0936133ef446f90e2f4ef4c541`
 
 ## Current contract
 
 `TasksDocumentIndex` is a frozen `BaseDocument[TasksDocumentSection]` representing one complete authoritative Tasks source. It preserves the existing wire fields while owning document-local identity uniqueness, source-binding resolution, rooted decomposition, direct prerequisite validation, and a derived universal semantic section tree.
 
-Python inherits final typed-record operations over concrete `_mapping()` and `_from_mapping()` implementations. TypeScript inherits the corresponding fromDict(), toDict(), fromJson(), and toJson() pipeline over its fromMapping() and protected mapping() hooks. Python `to_md()` and `to_tex()` render derived sections; exact source bytes, source-material file checking, provenance, containment, writing, and byte-current checks remain external.
+Python inherits final typed-record dictionary and JSON operations over concrete `_mapping()` and public `from_mapping()` implementations. TypeScript inherits the corresponding fromDict(), toDict(), fromJson(), and toJson() pipeline over its fromMapping() and protected mapping() hooks. Python `to_md()` and `to_tex()` render derived sections; exact source bytes, source-material file checking, provenance, containment, writing, and byte-current checks remain external.
 
 ## Inheritance
 
@@ -38,8 +38,8 @@ DocumentSection
 
 ## Evidence
 
-- `tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py` covers inheritance, exact mapping and JSON round trips, semantic sections, Markdown, LaTeX, identity, decomposition, dependency, and fixture invariants.
-- `tests/projectkoios/tasks/docs/test__TasksDocumentRenderer.py` covers byte-current generated mirrors for every configured Tasks source.
+- `python/test/projectkoios/tasks/docs/test__TasksDocumentIndex.py` covers inheritance, exact mapping and JSON round trips, semantic sections, Markdown, LaTeX, identity, decomposition, dependency, and fixture invariants.
+- `python/test/projectkoios/tasks/docs/test__TasksDocumentRenderer.py` covers byte-current generated mirrors for every configured Tasks source.
 
 ## Navigation
 
@@ -49,7 +49,7 @@ DocumentSection
 
 ## Source mapping
 
-- `src/python/projectkoios/tasks/docs/index.py`
+- `python/src/projectkoios/tasks/docs/index.py`
 - `src/typescript/projectkoios/tasks/docs/index.ts`
 
 ## TypeScript source mirror

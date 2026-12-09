@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.base.data-object-action-request`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `bdac2017ccfab04d201fe0e8f9767d248f2af7cca69f37969b48065d6de61a3a`
+- Source SHA-256: `287daab53897028aee035e002cf64189fef6a031d4947c9fe1bfe5bfcdb186ab`
 
 ## Current contract
 
@@ -23,7 +23,7 @@
 
 ## Evidence
 
-- `tests/projectkoios/base/test__DataObjectActionRequest.py` verifies the exact inheritance from `DataObjectModel` and one concrete frozen request.
+- `python/test/projectkoios/base/test__DataObjectActionRequest.py` verifies the exact inheritance from `DataObjectModel` and one concrete frozen request.
 
 ## Navigation
 
@@ -32,4 +32,4 @@
 
 ## Source mapping
 
-- `src/python/projectkoios/base.py`
+- `python/src/projectkoios/base.py`

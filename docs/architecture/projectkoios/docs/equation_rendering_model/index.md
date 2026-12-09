@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.equation-rendering-model`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `cb226b81dc43981865ebbfd88c23d1ecb6ec4a70e52c0a3695173f92b978bb51`
+- Source SHA-256: `35e878ccebd1ec5f03440c4f457acfb584e9c191ac801e71ac7d61f27ee23934`
 
 ## Current responsibility
 
@@ -22,4 +22,4 @@ The module defines the semantic `EquationRenderingModel` abstraction for inline 
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/equation_rendering_model.py`
+- `python/src/projectkoios/docs/equation_rendering_model.py`

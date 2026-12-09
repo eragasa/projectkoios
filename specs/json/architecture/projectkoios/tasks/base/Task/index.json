@@ -63,10 +63,10 @@
         {
           "type": "bullet_list",
           "items": [
-            "`src/python/projectkoios/tasks/base.py`",
-            "`src/python/projectkoios/tasks/docs/index.py`",
-            "`tests/projectkoios/tasks/base/test__Task.py`",
-            "`tests/projectkoios/tasks/docs/test__TasksDocumentIndex.py`"
+            "`python/src/projectkoios/tasks/base.py`",
+            "`python/src/projectkoios/tasks/docs/index.py`",
+            "`python/test/projectkoios/tasks/base/test__Task.py`",
+            "`python/test/projectkoios/tasks/docs/test__TasksDocumentIndex.py`"
           ]
         }
       ],

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.base`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `4ea8c473cd6b7dc2c10da0caeec2e8018b6ea22641b5df88a5a002c1d25fca57`
+- Source SHA-256: `e83fd7651cf3265c709f8b065bf8d6dc76b4ce9e0efb3f88dd06d8374620c3a5`
 
 ## Current responsibility
 
@@ -22,5 +22,5 @@ The subpackage contains the specialization-only `BaseDocument` hierarchy boundar
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/base/__init__.py`
-- `src/python/projectkoios/docs/base/document.py`
+- `python/src/projectkoios/docs/base/__init__.py`
+- `python/src/projectkoios/docs/base/document.py`

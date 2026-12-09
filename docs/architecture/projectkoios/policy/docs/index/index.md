@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.policy.docs.index`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `dba6ff1fdd48cd0d2281bd70f32565827371156664e11bf1cff209643f7f8046`
+- Source SHA-256: `f9b2e3b758d5c9a93395457e25adaf875beb901b3b2a948e18888f833d8a60c7`
 
 ## Current responsibility
 
@@ -41,4 +41,4 @@ flowchart TD
 
 ## Source mapping
 
-- `src/python/projectkoios/policy/docs/index.py`
+- `python/src/projectkoios/policy/docs/index.py`

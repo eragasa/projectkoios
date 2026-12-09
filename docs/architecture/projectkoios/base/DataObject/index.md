@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.base.data-object`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `16a21fbe80a2adc26787187e6988aacb5562292970f9fa2e54c2914d3db1b7f8`
+- Source SHA-256: `b977036e03a0a79fe849466a842b877027a92187a428bf6cd4e9c08dd481d0e6`
 
 ## Current contract
 
@@ -24,7 +24,7 @@ A concrete DataObject owns its intrinsic invariants and may expose valid cheap d
 
 ## Evidence
 
-- `tests/projectkoios/base/test__DataObject.py` verifies that `DataObject` is abstract and owns only the abstract `__init__` contract.
+- `python/test/projectkoios/base/test__DataObject.py` verifies that `DataObject` is abstract and owns only the abstract `__init__` contract.
 
 ## Navigation
 
@@ -33,4 +33,4 @@ A concrete DataObject owns its intrinsic invariants and may expose valid cheap d
 
 ## Source mapping
 
-- `src/python/projectkoios/base.py`
+- `python/src/projectkoios/base.py`

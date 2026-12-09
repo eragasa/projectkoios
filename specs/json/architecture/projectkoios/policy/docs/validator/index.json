@@ -59,7 +59,7 @@
         {
           "type": "bullet_list",
           "items": [
-            "src/python/projectkoios/policy/docs/validator.py"
+            "python/src/projectkoios/policy/docs/validator.py"
           ]
         }
       ],

@@ -73,8 +73,8 @@
         {
           "type": "bullet_list",
           "items": [
-            "`src/python/projectkoios/tasks/specializations.py`",
-            "`tests/projectkoios/tasks/specializations/test__TaskSpecializations.py`"
+            "`python/src/projectkoios/tasks/specializations.py`",
+            "`python/test/projectkoios/tasks/specializations/test__TaskSpecializations.py`"
           ]
         }
       ],

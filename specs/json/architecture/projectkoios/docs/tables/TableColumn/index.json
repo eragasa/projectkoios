@@ -7,8 +7,8 @@
   "title": "Class TableColumn",
   "sections": [
     {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "`TableColumn` is a frozen, slotted `DataObjectModel` containing one nonempty, single-line built-in string name. A containing `Table` requires all column names to be unique."}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`tests/projectkoios/docs/test__Table.py` covers valid column order, duplicate names, empty tables, and multiline-name rejection."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/test__Table.py` covers valid column order, duplicate names, empty tables, and multiline-name rejection."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Package](../../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/docs/tables.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/tables.py`"]}], "sections": []}
   ]
 }

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.structured-section.section-codec`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `9a1232666cf05ef1c6bb4ca30caeae60a02f1172efbf8d00bd9f42c3e791676d`
+- Source SHA-256: `edee04489115f89204e60758d5a6d877694503f0bdb7217b622369c7c8d65897`
 
 ## Current contract
 
@@ -21,8 +21,8 @@ The codec replaces duplicated family helpers through composition rather than ano
 
 ## Evidence
 
-- `tests/projectkoios/architecture/docs/test__ArchitectureDocumentIndex.py` and `tests/projectkoios/policy/docs/test__PolicyDocumentIndex.py` cover every block shape and exact mapping round trips through the shared codec.
+- `python/test/projectkoios/architecture/docs/test__ArchitectureDocumentIndex.py` and `python/test/projectkoios/policy/docs/test__PolicyDocumentIndex.py` cover every block shape and exact mapping round trips through the shared codec.
 
 ## Source mapping
 
-- `src/python/projectkoios/docs/structured_section.py`
+- `python/src/projectkoios/docs/structured_section.py`

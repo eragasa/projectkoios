@@ -9,6 +9,6 @@
     {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module adds exact-source provenance to one validated semantic Tasks document, enforces output containment beneath `docs/tasks`, and owns exact writes and byte-current checks. Task and graph Markdown semantics remain document-owned."}], "sections": []},
     {"title": "Public symbols", "blocks": [{"type": "table", "columns": ["Public symbol", "Responsibility"], "rows": [["`TasksDocumentRenderer`", "Add provenance to semantic Markdown, then write or check the configured Tasks mirror."]]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`TasksDocumentRenderer`](TasksDocumentRenderer/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`src/python/projectkoios/tasks/docs/renderer.py`"]}], "sections": []}
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/tasks/docs/renderer.py`"]}], "sections": []}
   ]
 }
