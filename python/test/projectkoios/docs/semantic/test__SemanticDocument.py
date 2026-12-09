@@ -13,7 +13,9 @@ from projectkoios.docs.semantic.bibliographies.aggregator import (
 )
 from projectkoios.docs.semantic.bibliographies.bibliography import Bibliography
 from projectkoios.docs.semantic.bibliographies.entry import BibliographyEntry
-from projectkoios.docs.semantic.bibliographies.field import BibliographyField
+from projectkoios.docs.semantic.bibliographies.entry_field import (
+    BibliographyEntryField,
+)
 from projectkoios.docs.semantic.bibliographies.type import BibliographyEntryType
 from projectkoios.docs.semantic.blocks.code import CodeBlock
 from projectkoios.docs.semantic.blocks.diagram import Diagram, DiagramNotation
@@ -71,11 +73,11 @@ class TestSemanticDocument:
                     citekey="Higham1950",
                     entry_type=BibliographyEntryType.ARTICLE,
                     fields=(
-                        BibliographyField(
+                        BibliographyEntryField(
                             name="author",
                             value="Higham, N. J.",
                         ),
-                        BibliographyField(
+                        BibliographyEntryField(
                             name="title",
                             value="A matrix result",
                         ),

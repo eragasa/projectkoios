@@ -9,10 +9,12 @@ from projectkoios.docs.md.section import MarkdownSection
 from projectkoios.docs.renderers.base import DocumentRenderer
 from projectkoios.docs.renderers.latex import LatexDocumentRenderer
 from projectkoios.docs.renderers.markdown import MarkdownDocumentRenderer
-from projectkoios.docs.renderers.type import DocumentRendererType
+from projectkoios.docs.renderers.target import DocumentRenderingTarget
 from projectkoios.docs.semantic.bibliographies.bibliography import Bibliography
 from projectkoios.docs.semantic.bibliographies.entry import BibliographyEntry
-from projectkoios.docs.semantic.bibliographies.field import BibliographyField
+from projectkoios.docs.semantic.bibliographies.entry_field import (
+    BibliographyEntryField,
+)
 from projectkoios.docs.semantic.bibliographies.type import BibliographyEntryType
 from projectkoios.docs.semantic.blocks.code import CodeBlock
 from projectkoios.docs.semantic.blocks.diagram import Diagram, DiagramNotation
@@ -57,9 +59,15 @@ class TestDocumentRenderers:
                     citekey="Key2024",
                     entry_type=BibliographyEntryType.ARTICLE,
                     fields=(
-                        BibliographyField(name="author", value="Author"),
-                        BibliographyField(name="title", value="Title"),
-                        BibliographyField(name="year", value="2024"),
+                        BibliographyEntryField(
+                            name="author", value="Author"
+                        ),
+                        BibliographyEntryField(
+                            name="title", value="Title"
+                        ),
+                        BibliographyEntryField(
+                            name="year", value="2024"
+                        ),
                     ),
                 ),
             )
@@ -109,16 +117,21 @@ class TestDocumentRenderers:
             ),
         )
 
-    def test__renderer_types__identify_in_distribution_targets(self) -> None:
-        """Expose closed Markdown and LaTeX presentation identities."""
+    def test__rendering_targets__identify_in_distribution_targets(
+        self,
+    ) -> None:
+        """Expose closed Markdown and LaTeX presentation targets."""
 
         markdown: DocumentRenderer[str] = MarkdownDocumentRenderer()
         latex: DocumentRenderer[str] = LatexDocumentRenderer()
 
-        assert markdown.renderer_type() is DocumentRendererType.MARKDOWN
-        assert latex.renderer_type() is DocumentRendererType.LATEX
-        assert DocumentRendererType.from_wire("markdown") is (
-            DocumentRendererType.MARKDOWN
+        assert (
+            markdown.rendering_target()
+            is DocumentRenderingTarget.MARKDOWN
+        )
+        assert latex.rendering_target() is DocumentRenderingTarget.LATEX
+        assert DocumentRenderingTarget.from_wire("markdown") is (
+            DocumentRenderingTarget.MARKDOWN
         )
         assert document_surface_deprecation(class_type=MarkdownSection) == (
             "Use projectkoios.docs.renderers.markdown.MarkdownDocumentRenderer."

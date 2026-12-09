@@ -9,7 +9,7 @@ from typing import Self
 from projectkoios.docs.base.record import BaseRecord
 from projectkoios.serialization.typed_values import SerializableValue
 
-from .mapping import SemanticRecordMapping
+from .codec import SemanticRecordCodec
 
 
 class SemanticRecord(BaseRecord, ABC):
@@ -63,7 +63,7 @@ class SemanticRecord(BaseRecord, ABC):
     def _mapping(self) -> Mapping[str, SerializableValue]:
         """Return the exact presentation-neutral semantic mapping."""
 
-        return SemanticRecordMapping.encode(value=self)
+        return SemanticRecordCodec.encode(value=self)
 
     @classmethod
     def from_mapping(
@@ -72,7 +72,7 @@ class SemanticRecord(BaseRecord, ABC):
     ) -> Self:
         """Reconstruct one semantic record from its exact public mapping."""
 
-        return SemanticRecordMapping.decode(
+        return SemanticRecordCodec.decode(
             record_type=cls,
             values=values,
         )

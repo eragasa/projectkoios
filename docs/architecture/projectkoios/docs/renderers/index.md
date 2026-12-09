@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.renderers`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `aa2d7e0bdbe622bff0db385bfc3c5c8a2d840421e09b71d91bc29e1bff7ba0b1`
+- Source SHA-256: `21e56d8f68834a6bd9edb2cedd5a39b5a963843bc79ec8c5bfce929177b658ad`
 
 ## Current responsibility
 
@@ -31,7 +31,7 @@ flowchart TD
 ## Navigation
 
 - [Renderer boundary](base/index.md)
-- [Renderer target enum](type/index.md)
+- [Renderer target enum](target/index.md)
 - [Markdown renderer](markdown/index.md)
 - [LaTeX renderer](latex/index.md)
 - [Parent package](../index.md)

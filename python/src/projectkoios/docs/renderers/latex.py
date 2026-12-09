@@ -32,7 +32,7 @@ from projectkoios.tasks.records import (
 )
 
 from .base import DocumentRenderer
-from .type import DocumentRendererType
+from .target import DocumentRenderingTarget
 
 _LATEX_IDENTIFIER_PATTERN = re.compile(r"^[A-Za-z0-9_.:-]+$")
 
@@ -43,10 +43,10 @@ class LatexDocumentRenderer(DocumentRenderer[str]):
     __slots__ = ()
 
     @classmethod
-    def renderer_type(cls) -> DocumentRendererType:
-        """Return the LaTeX rendering target."""
+    def rendering_target(cls) -> DocumentRenderingTarget:
+        """Return the LaTeX presentation target."""
 
-        return DocumentRendererType.LATEX
+        return DocumentRenderingTarget.LATEX
 
     def render(self, *, document: SemanticDocument) -> str:
         """Render one semantic document without acquiring source authority."""

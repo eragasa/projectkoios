@@ -12,8 +12,8 @@ _FIELD_NAME_PATTERN = re.compile(r"^[a-z][a-z0-9_-]*$")
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
-class BibliographyField(SemanticRecord):
-    """Retain one normalized `.bib` field name and exact source value."""
+class BibliographyEntryField(SemanticRecord):
+    """Retain one normalized bibliography-entry field and source value."""
 
     JSON_TYPE: ClassVar[str] = "bibliography_field"
 

@@ -21,7 +21,7 @@
     },
     {
       "title": "Navigation",
-      "blocks": [{"type": "bullet_list", "items": ["[Renderer boundary](base/index.md)", "[Renderer target enum](type/index.md)", "[Markdown renderer](markdown/index.md)", "[LaTeX renderer](latex/index.md)", "[Parent package](../index.md)"]}],
+      "blocks": [{"type": "bullet_list", "items": ["[Renderer boundary](base/index.md)", "[Renderer target enum](target/index.md)", "[Markdown renderer](markdown/index.md)", "[LaTeX renderer](latex/index.md)", "[Parent package](../index.md)"]}],
       "sections": []
     },
     {

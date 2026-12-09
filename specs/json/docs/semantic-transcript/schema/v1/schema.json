@@ -89,7 +89,7 @@
         },
         "fields": {
           "items": {
-            "$ref": "#/$defs/BibliographyField"
+            "$ref": "#/$defs/BibliographyEntryField"
           },
           "maxItems": 4096,
           "minItems": 1,
@@ -113,7 +113,7 @@
       ],
       "type": "object"
     },
-    "BibliographyField": {
+    "BibliographyEntryField": {
       "additionalProperties": false,
       "properties": {
         "name": {

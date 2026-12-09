@@ -9,11 +9,11 @@
 - Architecture ID: `projectkoios.architecture.docs.renderers.base.document-renderer`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `8bdca78c409e538c44c435f2256716532e3d0541f2972390a1256a6e0768c8bc`
+- Source SHA-256: `24d490341a1eac3c315eed998b9a89bfcea1f15c1beaf84d4b264bbdf665ad67`
 
 ## Current contract
 
-DocumentRenderer[RenderedT] is an abstract presentation derivation boundary. renderer_type() identifies the closed target and render(document=...) consumes a SemanticDocument without owning semantic serialization or composition.
+DocumentRenderer[RenderedT] is an abstract presentation derivation boundary. rendering_target() identifies the closed presentation target and render(document=...) consumes a SemanticDocument without owning semantic serialization or composition.
 
 ## Navigation
 

@@ -6,7 +6,7 @@
   "status": "Draft",
   "title": "Class DocumentRenderer",
   "sections": [
-    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "DocumentRenderer[RenderedT] is an abstract presentation derivation boundary. renderer_type() identifies the closed target and render(document=...) consumes a SemanticDocument without owning semantic serialization or composition."}], "sections": []},
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "DocumentRenderer[RenderedT] is an abstract presentation derivation boundary. rendering_target() identifies the closed presentation target and render(document=...) consumes a SemanticDocument without owning semantic serialization or composition."}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Renderer package](../../index.md)"]}], "sections": []},
     {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/renderers/base.py`"]}], "sections": []}
   ]

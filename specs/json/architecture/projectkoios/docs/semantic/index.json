@@ -9,7 +9,7 @@
     {
       "title": "Current responsibility",
       "blocks": [
-        {"type": "paragraph", "text": "The subpackage owns the closed presentation-neutral semantic record algebra and its exact public mapping reconstruction. SemanticRecordMapping uses a bounded annotation sieve, explicit discriminators for semantic unions, and canonical Task record reconstruction."},
+        {"type": "paragraph", "text": "The subpackage owns the closed presentation-neutral semantic record algebra and its exact public mapping reconstruction. SemanticRecordCodec uses a bounded annotation sieve, explicit discriminators for semantic unions, and canonical Task record reconstruction."},
         {"type": "paragraph", "text": "Text, citations, source references, bibliography entries, document blocks, and complete documents remain immutable values. Block records share the semantic.blocks namespace; document and transcript roots remain direct semantic modules. No record interprets LaTeX or performs rendering, extraction, layout, persistence, workflow, or publication effects."}
       ],
       "sections": []

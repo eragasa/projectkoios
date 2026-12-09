@@ -33,7 +33,7 @@ from projectkoios.tasks.records import (
 )
 
 from .base import DocumentRenderer
-from .type import DocumentRendererType
+from .target import DocumentRenderingTarget
 
 _FOOTNOTE_LABEL_PATTERN = re.compile(r"^[A-Za-z0-9_.:-]+$")
 
@@ -55,10 +55,10 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
         )
 
     @classmethod
-    def renderer_type(cls) -> DocumentRendererType:
-        """Return the Markdown rendering target."""
+    def rendering_target(cls) -> DocumentRenderingTarget:
+        """Return the Markdown presentation target."""
 
-        return DocumentRendererType.MARKDOWN
+        return DocumentRenderingTarget.MARKDOWN
 
     def render(self, *, document: SemanticDocument) -> str:
         """Render one semantic document without mutating source state."""

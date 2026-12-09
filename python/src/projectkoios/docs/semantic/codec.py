@@ -24,8 +24,8 @@ from projectkoios.tasks.records import (
 )
 
 
-class SemanticRecordMapping:
-    """Map the closed semantic-document inventory to typed record values."""
+class SemanticRecordCodec:
+    """Encode and decode the closed semantic-document record inventory."""
 
     __slots__ = ()
 

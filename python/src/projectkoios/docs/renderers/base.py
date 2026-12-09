@@ -6,7 +6,7 @@ from abc import ABC, abstractmethod
 
 from projectkoios.docs.semantic.document import SemanticDocument
 
-from .type import DocumentRendererType
+from .target import DocumentRenderingTarget
 
 
 class DocumentRenderer[RenderedT](ABC):
@@ -16,8 +16,8 @@ class DocumentRenderer[RenderedT](ABC):
 
     @classmethod
     @abstractmethod
-    def renderer_type(cls) -> DocumentRendererType:
-        """Return the exact rendering target implemented by this renderer."""
+    def rendering_target(cls) -> DocumentRenderingTarget:
+        """Return the exact presentation target implemented by this renderer."""
 
     @abstractmethod
     def render(self, *, document: SemanticDocument) -> RenderedT:

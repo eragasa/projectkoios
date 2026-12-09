@@ -9,7 +9,7 @@ from types import MappingProxyType
 from typing import ClassVar, Literal
 
 from ..record import SemanticRecord
-from .field import BibliographyField
+from .entry_field import BibliographyEntryField
 from .type import BibliographyEntryType
 
 _CITEKEY_PATTERN = re.compile(r"^[^\s,{}()=]+$")
@@ -35,7 +35,7 @@ class BibliographyEntry(SemanticRecord):
         }
     )
     entry_type: BibliographyEntryType
-    fields: tuple[BibliographyField, ...] = field(
+    fields: tuple[BibliographyEntryField, ...] = field(
         metadata={"json_schema": {"minItems": 1, "maxItems": 4096}}
     )
 
@@ -61,12 +61,16 @@ class BibliographyEntry(SemanticRecord):
             maximum=4096,
             allow_empty=False,
         )
-        if any(type(item) is not BibliographyField for item in self.fields):
-            raise TypeError("fields must contain BibliographyField values")
+        if any(
+            type(item) is not BibliographyEntryField for item in self.fields
+        ):
+            raise TypeError(
+                "fields must contain BibliographyEntryField values"
+            )
         names = tuple(item.name for item in self.fields)
         if len(set(names)) != len(names):
             raise ValueError("bibliography field names must be unique")
 
-    def fields_by_name(self) -> Mapping[str, BibliographyField]:
+    def fields_by_name(self) -> Mapping[str, BibliographyEntryField]:
         """Return an immutable field lookup keyed by normalized name."""
         return MappingProxyType({item.name: item for item in self.fields})
