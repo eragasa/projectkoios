@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path, PurePosixPath
 from typing import cast
 
+from projectkoios.docs.link_roots import DocumentLinkRoots
 from projectkoios.docs.validator import JsonObject
 from projectkoios.serialization.enums import StrWireEnum
 
@@ -38,11 +39,14 @@ class DocumentRenderingContext:
         Repository-relative generated Markdown output path.
     render_command
         Standard repository command that regenerates the output.
+    link_roots
+        Named local directories available when rendering links.
     """
 
     source_path: str
     output_path: str
     render_command: str
+    link_roots: DocumentLinkRoots = DocumentLinkRoots()
 
 
 @dataclass(frozen=True, slots=True)
@@ -61,6 +65,8 @@ class DocumentFamily:
         Repository-relative root containing generated Markdown mirrors.
     schema_path
         Repository-relative pinned JSON Schema for the family.
+    link_roots
+        Named directories shared by the configured document families.
     """
 
     name: DocumentFamilyName
@@ -68,6 +74,7 @@ class DocumentFamily:
     source_root: PurePosixPath
     output_root: PurePosixPath
     schema_path: PurePosixPath
+    link_roots: DocumentLinkRoots = DocumentLinkRoots()
 
     def __post_init__(self) -> None:
         for label, value in (
@@ -165,6 +172,7 @@ class DocumentFamily:
             source_path=repository_source.as_posix(),
             output_path=repository_output.as_posix(),
             render_command=render_command,
+            link_roots=self.link_roots,
         )
 
     @classmethod
@@ -240,9 +248,12 @@ class DocumentFamilyConfiguration:
     ----------
     families
         Ordered configured document families with unique names.
+    link_roots
+        Named directories shared by the configured document families.
     """
 
     families: tuple[DocumentFamily, ...]
+    link_roots: DocumentLinkRoots = DocumentLinkRoots()
 
     def __post_init__(self) -> None:
         if not self.families:
@@ -274,7 +285,7 @@ class DocumentFamilyConfiguration:
 
         for family in self.families:
             if family.name is name:
-                return family
+                return replace(family, link_roots=self.link_roots)
         raise KeyError(name.to_wire())
 
     @classmethod
@@ -296,8 +307,15 @@ class DocumentFamilyConfiguration:
             Immutable family inventory.
         """
 
-        if set(values) != {"$schema", "schema_version", "families"}:
+        required = {"$schema", "schema_version", "families"}
+        if not required <= values.keys() <= required | {"link_roots"}:
             raise ValueError("document-family configuration fields are invalid")
+        link_values: object = values.get("link_roots", {})
+        if type(link_values) is not dict:
+            raise ValueError("document link roots must be an object")
+        links = DocumentLinkRoots.from_mapping(
+            values=cast(JsonObject, link_values)
+        )
         if values.get("schema_version") != 1:
             raise ValueError("document-family schema_version must be 1")
         family_values: object = values.get("families")
@@ -312,4 +330,4 @@ class DocumentFamilyConfiguration:
                     values=cast(JsonObject, family_value)
                 )
             )
-        return cls(families=tuple(families))
+        return cls(families=tuple(families), link_roots=links)

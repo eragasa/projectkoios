@@ -32,8 +32,8 @@
       "source_id": "document-family-configuration",
       "role": "requirements_source",
       "repository_path": "specs/json/document-families/configuration.json",
-      "sha256": "a1d5e266dacd267ff26cb641635c32cf2c6f30f9399bd6fd54d317b5e2454055",
-      "byte_count": 796
+      "sha256": "799bf91d28e1cefdab87797e8543047829f43655127b1d64a0181313b3dc7497",
+      "byte_count": 863
     },
     {
       "source_id": "task-document-contract",

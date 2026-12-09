@@ -1,0 +1,40 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.link-roots",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Named roots for document links",
+  "sections": [
+    {
+      "title": "Authoring and rendering",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "`link_roots` is an optional mapping in document-family configuration. Keys are short lowercase names; values are directory paths relative to the checkout. Authors can refer to a file under a named root using an inline Markdown link whose target is `repo:<root>/<path>` and may end in `#anchor`. Architecture, Policy, and Tasks renderers turn those destinations into relative links from the generated Markdown file."
+        },
+        {
+          "type": "paragraph",
+          "text": "The shared renderer checks that both the root and the target remain contained and that the target file exists. It preserves the optional anchor, not its validity. Existing links, inline code, and fenced code are not rewritten. The syntax is limited to one-line inline links; images and reference-style links are not part of this contract."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source and navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[Source](repo:python-src/docs/link_roots.py)",
+            "[Document-family configuration](../configuration/index.md)",
+            "[Schematics](schematics/index.md)",
+            "[Implementation](implementation/index.md)",
+            "[DocumentLinkRoots](DocumentLinkRoots/index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.link-roots.document-link-roots",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "DocumentLinkRoots",
+  "sections": [
+    {
+      "title": "Operations",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "`destination` checks and resolves a single name-and-path target. `rewrite` uses it for supported Markdown links. Both operations are read-only; the renderer owns writing the generated document."
+        },
+        {
+          "type": "bullet_list",
+          "items": ["[Schematics](schematics/index.md)", "[Implementation](implementation/index.md)", "[Module index](../index.md)"]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}
