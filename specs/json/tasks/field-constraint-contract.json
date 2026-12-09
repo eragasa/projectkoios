@@ -1,0 +1,224 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json",
+  "schema_version": 1,
+  "document_id": "projectkoios.tasks.field-constraint-contract",
+  "document_version": "0.1.0",
+  "status": "Draft",
+  "title": "Unify dataclass field constraints across runtime and JSON Schema",
+  "purpose": "Establish one closed Mothership-owned dataclass field-constraint contract that is parsed once and consumed consistently by model-first Draft 2020-12 JSON Schema generation and BaseTypedRecord runtime validation, while preserving current generated artifacts and avoiding a generic runtime JSON Schema engine.",
+  "source_materials": [
+    {
+      "source_id": "base-typed-record-architecture",
+      "role": "requirements_source",
+      "repository_path": "specs/json/architecture/projectkoios/serialization/records/BaseTypedRecord/index.json",
+      "sha256": "495b5a8c573c3f99d6af69bd358d0ed67794f34bf495d426d6906d51ebc6e473",
+      "byte_count": 4458
+    },
+    {
+      "source_id": "dataobject-schema-architecture",
+      "role": "requirements_source",
+      "repository_path": "specs/json/architecture/projectkoios/json_schema/data_object/index.json",
+      "sha256": "b11e3b74c39edb1a1a7a214481de10f018e978fb58498fb49b1fe539678b61f6",
+      "byte_count": 2634
+    },
+    {
+      "source_id": "base-typed-record-source",
+      "role": "requirements_source",
+      "repository_path": "python/src/projectkoios/serialization/records.py",
+      "sha256": "65a058689db82358d0a16a311db8221db8773d20a155d2a7d6587da24859f874",
+      "byte_count": 13722
+    },
+    {
+      "source_id": "dataobject-schema-source",
+      "role": "requirements_source",
+      "repository_path": "python/src/projectkoios/json_schema/data_object.py",
+      "sha256": "0580991ebdbdfd1112c2f03dfc3d4f783d9c839ee34c3f8aa9720802f01bf4c1",
+      "byte_count": 17828
+    },
+    {
+      "source_id": "python-code-policy",
+      "role": "requirements_source",
+      "repository_path": "specs/json/policy/python/code.json",
+      "sha256": "e30698a44dac1593cff843e2fcd56657f23f9a815a8453a27f15293d1f792e84",
+      "byte_count": 99087
+    },
+    {
+      "source_id": "python-testing-policy",
+      "role": "requirements_source",
+      "repository_path": "specs/json/policy/python/testing.json",
+      "sha256": "99723e838be45de62cffd243c239699322fa3ecafd73c67cf3e1d13f4d2cc96b",
+      "byte_count": 28065
+    },
+    {
+      "source_id": "model-first-schema-task",
+      "role": "requirements_source",
+      "repository_path": "specs/json/tasks/dataobject-schema-generation.json",
+      "sha256": "4966af42e3ca637ba7069d64454c989cd3ec0358f957db5e26e7d192315d701f",
+      "byte_count": 10145
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "establish-field-constraint-contract",
+      "title": "Establish the shared field-constraint contract",
+      "objective": "Replace independent metadata interpretation with one bounded, typed, fail-closed constraint contract shared by schema generation and typed-record runtime validation.",
+      "inputs": [
+        "Current BaseTypedRecord structural-validation seam, model-first JSON Schema generator, in-repository field metadata, and Python code and testing policies."
+      ],
+      "outputs": [
+        "A reviewed shared constraint representation, deterministic migration of current metadata, integrated schema/runtime consumers, and conformance evidence."
+      ],
+      "changes": [
+        "Inventory every in-repository json_schema and json_schema_items shape and define the exact supported semantic subset.",
+        "Introduce one neutral Mothership-owned parser and immutable constraint representation consumed by both serialization and JSON Schema code without a dependency cycle.",
+        "Migrate current metadata deterministically and preserve generated schema bytes unless an explicitly versioned correction is required.",
+        "Apply supported constraints after BaseTypedRecord structural annotation validation while retaining concrete-owner responsibility for correlated domain invariants."
+      ],
+      "acceptance": [
+        "Constraint metadata has one source interpretation and unsupported keys, values, applicability combinations, and recursive schemas fail closed.",
+        "BaseTypedRecord and DataObjectSchemaGenerator consume the same parsed constraint representation rather than duplicating keyword logic.",
+        "Current generated Task schema bytes and Task document-family compatibility remain unchanged, or any necessary difference is separately versioned and migration-tested.",
+        "Runtime and generated-schema decisions agree for representative accepted and rejected values under an independent Draft 2020-12 oracle."
+      ],
+      "non_goals": [
+        "Implement a general-purpose JSON Schema evaluator in BaseTypedRecord.",
+        "Interpret arbitrary third-party JSON Schema keywords, formats, references, conditionals, or unevaluated-property behavior.",
+        "Move correlated domain invariants, derived-state checks, persistence, or Workflow route behavior into the shared constraint layer.",
+        "Change Workflow, Bootstrap, or References ownership boundaries in this task."
+      ],
+      "value": "single-field-constraint-authority",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "base-typed-record-architecture",
+          "source_label": "Current cooperative runtime structural-validation boundary"
+        },
+        {
+          "source_id": "dataobject-schema-architecture",
+          "source_label": "Current model-first schema metadata contract"
+        },
+        {
+          "source_id": "python-code-policy",
+          "source_label": "Ownership, dependency, typing, and failure-boundary rules"
+        },
+        {
+          "source_id": "python-testing-policy",
+          "source_label": "Independent-oracle and compatibility evidence requirements"
+        },
+        {
+          "source_id": "model-first-schema-task",
+          "source_label": "Existing generated-artifact and Task compatibility commitments"
+        }
+      ]
+    },
+    {
+      "task_id": "define-closed-constraint-semantics",
+      "title": "Define the closed constraint semantics",
+      "objective": "Specify the exact field and homogeneous-item constraints that can be represented, rendered to Draft 2020-12, and evaluated against typed runtime values without semantic drift.",
+      "inputs": [
+        "Complete inventory of current json_schema and json_schema_items metadata plus current generated artifacts."
+      ],
+      "outputs": [
+        "A typed constraint representation, applicability matrix, regex portability rule, equality rule, and deterministic legacy-metadata migration."
+      ],
+      "changes": [
+        "Cover the currently used length, collection-bound, uniqueness, enumeration, pattern, and bounded logical-exclusion forms through explicit typed variants.",
+        "Define exact numeric and string boundary types, JSON-compatible enumeration values, homogeneous item application, and fail-closed error messages.",
+        "Define a portable pattern subset and conformance fixtures so runtime matching and Draft 2020-12 validation agree for supported expressions.",
+        "Reject structural schema overrides and metadata outside the reviewed subset before either consumer emits or evaluates constraints."
+      ],
+      "acceptance": [
+        "Every currently used in-repository metadata shape has one reviewed deterministic representation or an explicit versioned migration disposition.",
+        "Constraint applicability is determined from the resolved field annotation and cannot silently target an incompatible scalar or container.",
+        "Recursive aliases, arbitrary nested schemas, references, and unsupported regex constructs fail closed with stable field-owned diagnostics.",
+        "The shared contract introduces no Any, cast, hook registry, metaclass, Pydantic, Ajv, or network resolution."
+      ],
+      "non_goals": [
+        "Support the complete Draft 2020-12 vocabulary.",
+        "Guarantee equivalence for regex syntax outside the declared portable subset.",
+        "Infer constraints from concrete-owner post-init code."
+      ],
+      "value": "closed-constraint-semantics",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "dataobject-schema-source",
+          "source_label": "Current metadata extraction and safe JSON-value handling"
+        },
+        {
+          "source_id": "base-typed-record-source",
+          "source_label": "Current closed annotation validator sieve"
+        },
+        {
+          "source_id": "python-code-policy",
+          "source_label": "Closed typed implementation constraints"
+        }
+      ]
+    },
+    {
+      "task_id": "integrate-and-verify-field-constraints",
+      "title": "Integrate and verify shared field constraints",
+      "objective": "Use the shared constraint contract in both consumers and prove runtime/schema agreement without regressing existing artifacts or downstream typed records.",
+      "inputs": [
+        "Reviewed typed constraint representation, applicability rules, and deterministic metadata migration."
+      ],
+      "outputs": [
+        "Integrated runtime and schema consumers, focused independent-oracle tests, current generated artifacts, architecture updates, and downstream migration guidance."
+      ],
+      "changes": [
+        "Render the typed constraint representation into deterministic Draft 2020-12 field and homogeneous-item schema fragments.",
+        "Compile the same representation into runtime validators executed by BaseTypedRecord after annotation validation.",
+        "Add cross-consumer fixtures that compare runtime admission with Draft202012Validator decisions for the supported subset.",
+        "Revalidate Mothership schemas and the exact Workflow integration artifact without moving Workflow-owned invariants into Mothership."
+      ],
+      "acceptance": [
+        "Representative values receive identical accept/reject decisions from BaseTypedRecord and the independently evaluated generated schema.",
+        "Exact built-in type rules remain intact, including rejection of bool where integer or number is required.",
+        "Current Mothership tests, schema drift checks, render checks, type checks, lint, packaging, and architecture topology pass.",
+        "The pinned Workflow integration remains installable and its full SDK/service validation passes against the resulting exact Mothership revision."
+      ],
+      "non_goals": [
+        "Publish packages, merge branches, or deploy services.",
+        "Require BaseTypedRecord subclasses to repeat ordinary field constraints in owner post-init methods.",
+        "Use passing generated-schema tests as evidence for unrelated domain correlations."
+      ],
+      "value": "runtime-schema-conformance",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "python-testing-policy",
+          "source_label": "Independent oracle, regression, and evidence-claim boundaries"
+        },
+        {
+          "source_id": "model-first-schema-task",
+          "source_label": "Generated artifact and downstream compatibility baseline"
+        },
+        {
+          "source_id": "base-typed-record-architecture",
+          "source_label": "Concrete-owner invariant boundary"
+        }
+      ]
+    }
+  ],
+  "decomposition_edges": [
+    {
+      "parent_task_id": "establish-field-constraint-contract",
+      "child_task_id": "define-closed-constraint-semantics",
+      "contribution": "Defines the single typed constraint vocabulary and deterministic migration required by both consumers."
+    },
+    {
+      "parent_task_id": "establish-field-constraint-contract",
+      "child_task_id": "integrate-and-verify-field-constraints",
+      "contribution": "Applies the reviewed contract to schema and runtime consumers and supplies conformance evidence."
+    }
+  ],
+  "dependency_edges": [
+    {
+      "prerequisite_task_id": "define-closed-constraint-semantics",
+      "prerequisite_output": "A typed constraint representation, applicability matrix, regex portability rule, equality rule, and deterministic legacy-metadata migration.",
+      "dependent_task_id": "integrate-and-verify-field-constraints",
+      "dependent_input": "Reviewed typed constraint representation, applicability rules, and deterministic metadata migration.",
+      "rationale": "Runtime and schema consumers cannot share semantics until the exact bounded vocabulary and migration are reviewed."
+    }
+  ]
+}
