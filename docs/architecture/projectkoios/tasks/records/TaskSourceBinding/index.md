@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.records.task-source-binding`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `60a74810fdb01b853dd434e83897a2e22b090a2440e37d53f33775b4f3d17ff5`
+- Source SHA-256: `21bf2199c15c8d14883a2850ec3c1b53e568103374db74f965d09b3fe36fe213`
 
 ## Current contract
 
@@ -24,7 +24,7 @@ TaskSourceBinding is a frozen, slotted DataObjectModel linking one task to a dec
 
 The TypeScript class preserves the same semantic source reference and nonempty review label with exact snake_case mapping parity.
 
-- `src/typescript/projectkoios/tasks/docs/index.ts`
-- `tests/typescript/projectkoios/tasks/docs/task_records.test.ts`
-- `tests/typescript/projectkoios/tasks/docs/tasks_document_index.test.ts`
+- `typescript/src/projectkoios/tasks/docs/index.ts`
+- `typescript/tests/projectkoios/tasks/docs/task_records.test.ts`
+- `typescript/tests/projectkoios/tasks/docs/tasks_document_index.test.ts`
 - `fixtures/tasks/`

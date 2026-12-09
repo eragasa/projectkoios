@@ -11,8 +11,8 @@
       "source_id": "docs-architecture",
       "role": "requirements_source",
       "repository_path": "specs/json/architecture/projectkoios/docs/index.json",
-      "sha256": "98fc26120fa67d7c01222b26b730013bcfd08c97a4d8046fd913288bbcc7563a",
-      "byte_count": 5016
+      "sha256": "9c309d3492b541ec83285e7122888ce392a2657ce8a03603d1251ff54b930c9b",
+      "byte_count": 5608
     },
     {
       "source_id": "task-records-architecture",
@@ -25,7 +25,7 @@
       "source_id": "dataobject-schema-generation",
       "role": "requirements_source",
       "repository_path": "specs/json/tasks/dataobject-schema-generation.json",
-      "sha256": "e1bf14d11644020b7b2c73dc0e1dddaee63fe06b49d3120c0418d328d776c2c3",
+      "sha256": "f50032471dfff13f6f55c708c5bad8f9018d1f4686390c675298d43e907b35bc",
       "byte_count": 10145
     },
     {
@@ -52,22 +52,25 @@
         "Reviewed docs architecture, Python policy, and bounded static prototype evidence."
       ],
       "outputs": [
-        "A Mothership-owned semantic document algebra with exact public reconstruction and no rendering effects."
+        "A Mothership-owned semantic document algebra with exact public reconstruction, runtime-frozen TypeScript DataObject counterparts, and no rendering effects."
       ],
       "changes": [
         "Add thin BaseRecord and BaseSemanticDocument classifications.",
         "Add semantic text, source-reference, citation, opaque math, proof, bibliography, block, list, table, diagram, recursive section, and complete-document records.",
-        "Use explicit wire discriminators and ordinary JSON arrays for immutable tuple state."
+        "Use explicit wire discriminators and ordinary JSON arrays for immutable tuple state.",
+        "Add a private-package TypeScript semantic export containing only runtime-frozen DataObject counterparts and supporting closed scalar vocabularies."
       ],
       "acceptance": [
         "SemanticDocument round trips through public from_mapping(), from_dict(), from_json(), to_dict(), and to_json() without private tuple tags.",
         "Core semantic records expose no Markdown, LaTeX, web, PDF, extraction, workflow, or publication effects.",
-        "InlineMath and DisplayMath retain opaque expression text plus explicit notation and do not interpret LaTeX."
+        "InlineMath and DisplayMath retain opaque expression text plus explicit notation and do not interpret LaTeX.",
+        "TypeScript semantic DataObjects preserve the reviewed fields, discriminators, immutable arrays, closed unions, and correlated invariants while exposing no renderer or mapping-codec entry point."
       ],
       "non_goals": [
         "Own CandidateBibliography, candidate status, ResearchReport, transcript layout, extraction, or BibLaTeX rendering.",
         "Own presentation rendering inside the semantic record algebra; renderers remain a separate docs.renderers layer.",
-        "Create a parallel documentation package instead of replacing projectkoios.docs authority."
+        "Create a parallel documentation package instead of replacing projectkoios.docs authority.",
+        "Add TypeScript renderers, semantic mapping codecs, schema generation, extraction, layout, workflow, persistence, or publication behavior."
       ],
       "value": "renderer-neutral-document-authority",
       "estimated_size": "large",
@@ -213,8 +216,8 @@
   ],
   "dependency_edges": [
     {"prerequisite_task_id": "separate-task-record-authority", "prerequisite_output": "A presentation-independent canonical Task record module and deprecated legacy import aliases.", "dependent_task_id": "establish-semantic-document-algebra", "dependent_input": "Reviewed docs architecture, Python policy, and bounded static prototype evidence.", "rationale": "The semantic algebra must compose canonical Task records without introducing a docs-to-legacy-docs cycle."},
-    {"prerequisite_task_id": "establish-semantic-document-algebra", "prerequisite_output": "A Mothership-owned semantic document algebra with exact public reconstruction and no rendering effects.", "dependent_task_id": "generate-semantic-document-schema", "dependent_input": "A reviewed SemanticDocument model and the shared DataObject schema generator.", "rationale": "The generated artifact follows the reviewed authoritative dataclass model."},
-    {"prerequisite_task_id": "establish-semantic-document-algebra", "prerequisite_output": "A Mothership-owned semantic document algebra with exact public reconstruction and no rendering effects.", "dependent_task_id": "establish-semantic-document-renderers", "dependent_input": "A reviewed renderer-neutral SemanticDocument algebra.", "rationale": "Presentation implementations consume the reviewed semantic root without owning composition."},
-    {"prerequisite_task_id": "establish-semantic-document-algebra", "prerequisite_output": "A Mothership-owned semantic document algebra with exact public reconstruction and no rendering effects.", "dependent_task_id": "deprecate-legacy-document-surfaces", "dependent_input": "The semantic document replacement and the existing document-family compatibility APIs.", "rationale": "Compatibility surfaces can be deprecated only after the canonical replacement exists."}
+    {"prerequisite_task_id": "establish-semantic-document-algebra", "prerequisite_output": "A Mothership-owned semantic document algebra with exact public reconstruction, runtime-frozen TypeScript DataObject counterparts, and no rendering effects.", "dependent_task_id": "generate-semantic-document-schema", "dependent_input": "A reviewed SemanticDocument model and the shared DataObject schema generator.", "rationale": "The generated artifact follows the reviewed authoritative dataclass model."},
+    {"prerequisite_task_id": "establish-semantic-document-algebra", "prerequisite_output": "A Mothership-owned semantic document algebra with exact public reconstruction, runtime-frozen TypeScript DataObject counterparts, and no rendering effects.", "dependent_task_id": "establish-semantic-document-renderers", "dependent_input": "A reviewed renderer-neutral SemanticDocument algebra.", "rationale": "Presentation implementations consume the reviewed semantic root without owning composition."},
+    {"prerequisite_task_id": "establish-semantic-document-algebra", "prerequisite_output": "A Mothership-owned semantic document algebra with exact public reconstruction, runtime-frozen TypeScript DataObject counterparts, and no rendering effects.", "dependent_task_id": "deprecate-legacy-document-surfaces", "dependent_input": "The semantic document replacement and the existing document-family compatibility APIs.", "rationale": "Compatibility surfaces can be deprecated only after the canonical replacement exists."}
   ]
 }

@@ -6,7 +6,7 @@ export default tseslint.config(
   },
   ...tseslint.configs.recommendedTypeChecked,
   {
-    files: ["src/typescript/**/*.ts", "tests/typescript/**/*.ts"],
+    files: ["typescript/src/**/*.ts", "typescript/tests/**/*.ts"],
     languageOptions: {
       parserOptions: {
         project: "./tsconfig.typescript.json",

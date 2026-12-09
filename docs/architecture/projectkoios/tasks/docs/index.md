@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `9745b06ec6eefecf6718d3e5568953a6fefdadd209bec1138b809d8ccfdd6dd5`
+- Source SHA-256: `84d4bdf4a7b96c5a360e26d7e430bfcb5f9ba25ecc5d99e2a2f2b5d396f2d488`
 
 ## Current responsibility
 
@@ -35,4 +35,4 @@ The TypeScript source mirror implements only the six task records and two valida
 ## Source mapping
 
 - `python/src/projectkoios/tasks/docs/`
-- `src/typescript/projectkoios/tasks/docs/`
+- `typescript/src/projectkoios/tasks/docs/`

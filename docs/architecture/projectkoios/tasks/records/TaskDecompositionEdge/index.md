@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.records.task-decomposition-edge`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `89c41588529dcfbf79b1f0c39ab06695a596eeccd3796c8db532be863bad4466`
+- Source SHA-256: `15ef398908b03358e79bee70e278da9b16ba948a714a64c823dc95f79f479772`
 
 ## Current contract
 
@@ -26,7 +26,7 @@ TaskDecompositionEdge asserts that one child contributes to one composite parent
 
 The TypeScript class preserves the same non-self parent-to-child contribution assertion and exact endpoint mapping.
 
-- `src/typescript/projectkoios/tasks/docs/index.ts`
-- `tests/typescript/projectkoios/tasks/docs/task_records.test.ts`
-- `tests/typescript/projectkoios/tasks/docs/tasks_document_index.test.ts`
+- `typescript/src/projectkoios/tasks/docs/index.ts`
+- `typescript/tests/projectkoios/tasks/docs/task_records.test.ts`
+- `typescript/tests/projectkoios/tasks/docs/tasks_document_index.test.ts`
 - `fixtures/tasks/`

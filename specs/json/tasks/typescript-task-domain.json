@@ -60,7 +60,7 @@
       "source_id": "specialized-task-plan",
       "role": "requirements_source",
       "repository_path": "specs/json/tasks/development/task-specialization/index.json",
-      "sha256": "b22819b67447b2a2d53abc0ece7b4a5cfc7683221c8f79339a34d64431d33bdf",
+      "sha256": "ac6f333d6888cffe78ec8399fdb98e0fac69a247864d36a4421dece8c487d7fc",
       "byte_count": 37827
     },
     {
@@ -137,7 +137,7 @@
       "source_id": "repository-architecture",
       "role": "requirements_source",
       "repository_path": "specs/json/architecture/projectkoios/repository/base/index.json",
-      "sha256": "0357d62aeeaaaf1f0138084bec6f9480840cb518145f237519e7e1ed82200e04",
+      "sha256": "f0aa92e744f13d78e66fe2474a0ace931ef907b647477264d9a6b929a09ecfa0",
       "byte_count": 2273
     },
     {
@@ -165,7 +165,7 @@
       "source_id": "repository-worktree-snapshot-architecture",
       "role": "requirements_source",
       "repository_path": "specs/json/architecture/projectkoios/repository/worktree/index.json",
-      "sha256": "d918056a9e59b96c2c6a6340148a0a57c44ce020319ce1f4b1dddc52dad534a9",
+      "sha256": "2fa8e512edf7696abe3c6ea2ea16965e0560b3271391171b74f3c37a0262a819",
       "byte_count": 2314
     },
     {
@@ -195,8 +195,8 @@
         "Canonical Python and TypeScript RepositoryWorktreeSnapshot values and the @projectkoios/tasks/repository/worktree export."
       ],
       "changes": [
-        "Source-mirror the authoritative Python serialization modules under src/typescript/projectkoios/serialization without an index module.",
-        "Mirror the eight authorized task-domain and validation classes under src/typescript.",
+        "Source-mirror the authoritative Python serialization modules under typescript/src/projectkoios/serialization without an index module.",
+        "Mirror the eight authorized task-domain and validation classes under typescript/src.",
         "Add exact snake_case fromMapping and toMapping boundaries without a general TypeScript framework.",
         "Enforce Python-equivalent intrinsic, graph, schema, containment, and source-evidence semantics.",
         "Add bounded private npm package tooling and explicit docs and validator exports.",

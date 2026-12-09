@@ -41,8 +41,8 @@
         {
           "type": "bullet_list",
           "items": [
-            "`src/typescript/projectkoios/tasks/docs/validator.ts`",
-            "`tests/typescript/projectkoios/tasks/docs/tasks_document_validator.test.ts`",
+            "`typescript/src/projectkoios/tasks/docs/validator.ts`",
+            "`typescript/tests/projectkoios/tasks/docs/tasks_document_validator.test.ts`",
             "`fixtures/tasks/source-evidence/`",
             "`fixtures/tasks/duplicate-member.json`"
           ]

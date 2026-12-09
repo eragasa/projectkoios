@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.serialization.contracts`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `d8d8bec157a308bdee16edd2aacf550af27f1640fb79cadecff84b323723ca2b`
+- Source SHA-256: `de3a24de1b799aa37d410f6addb839b99bfcf4f3cc7322324c296d41cf517d6c`
 
 ## Current responsibility
 
@@ -37,4 +37,4 @@ The abstract contracts have no focused direct test. `TypedJsonMappingSerializer`
 ## Source mapping
 
 - `python/src/projectkoios/serialization/contracts.py`
-- `src/typescript/projectkoios/serialization/contracts.ts`
+- `typescript/src/projectkoios/serialization/contracts.ts`

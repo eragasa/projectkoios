@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.records.development-task`
 - Architecture version: `0.3.0`
 - Status: **Draft**
-- Source SHA-256: `2f0f7a89eb7823078556a38308b3ddcc9954582e955d86fb34ccbc855a67b2f0`
+- Source SHA-256: `7d0c81885f0d82bbe34bca477224955e005fa7dda997bdc08190c9786b575579`
 
 ## Current contract
 
@@ -34,7 +34,7 @@ Its manually chosen task_id remains a stable lowercase semantic slug scoped to o
 
 The TypeScript class preserves the same bounded non-executable task fields, semantic identifiers, unique statement arrays, estimates, and unique source bindings.
 
-- `src/typescript/projectkoios/tasks/docs/index.ts`
-- `tests/typescript/projectkoios/tasks/docs/task_records.test.ts`
-- `tests/typescript/projectkoios/tasks/docs/tasks_document_index.test.ts`
+- `typescript/src/projectkoios/tasks/docs/index.ts`
+- `typescript/tests/projectkoios/tasks/docs/task_records.test.ts`
+- `typescript/tests/projectkoios/tasks/docs/tasks_document_index.test.ts`
 - `fixtures/tasks/`

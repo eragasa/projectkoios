@@ -5,8 +5,8 @@
     "types": ["node", "vitest/globals"]
   },
   "include": [
-    "src/typescript/**/*.ts",
-    "tests/typescript/**/*.ts",
+    "typescript/src/**/*.ts",
+    "typescript/tests/**/*.ts",
     "vitest.config.ts"
   ]
 }

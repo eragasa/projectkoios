@@ -5,13 +5,13 @@ export default defineConfig({
   resolve: {
     alias: {
       "#projectkoios": fileURLToPath(
-        new URL("./src/typescript/projectkoios", import.meta.url),
+        new URL("./typescript/src/projectkoios", import.meta.url),
       ),
     },
   },
   test: {
     environment: "node",
-    include: ["tests/typescript/**/*.test.ts"],
+    include: ["typescript/tests/**/*.test.ts"],
     coverage: { enabled: false },
   },
 });

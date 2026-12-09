@@ -9,8 +9,8 @@
     {
       "title": "Current responsibility",
       "blocks": [
-        {"type": "paragraph", "text": "The subpackage owns the closed presentation-neutral semantic record algebra and its exact public mapping reconstruction. SemanticRecordCodec uses a bounded annotation sieve, explicit discriminators for semantic unions, and canonical Task record reconstruction."},
-        {"type": "paragraph", "text": "Text, citations, source references, bibliography entries, document blocks, and complete documents remain immutable values. Block records share the semantic.blocks namespace; document and transcript roots remain direct semantic modules. No record interprets LaTeX or performs rendering, extraction, layout, persistence, workflow, or publication effects."}
+        {"type": "paragraph", "text": "The subpackage owns the closed presentation-neutral semantic record algebra. Python remains authoritative for exact public mapping reconstruction through SemanticRecordCodec. The private TypeScript package exposes runtime-frozen DataObject counterparts through `@projectkoios/tasks/semantic` without adding a TypeScript codec, schema generator, or renderer."},
+        {"type": "paragraph", "text": "Text, citations, source references, bibliography entries, document blocks, and complete documents remain immutable values in both languages. TypeScript constructor inputs use camelCase while retaining the same discriminators, closed unions, cardinality bounds, and correlated invariants. Block records share the Python semantic.blocks namespace; document and transcript roots remain direct semantic modules. No record interprets LaTeX or performs rendering, extraction, layout, persistence, workflow, or publication effects."}
       ],
       "sections": []
     },
@@ -28,12 +28,12 @@
     },
     {
       "title": "Evidence",
-      "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/semantic/test__semantic_document_algebra.py`", "`specs/json/docs/semantic-document/schema/v1/schema.json`"]}],
+      "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/semantic/test__semantic_document_algebra.py`", "`typescript/tests/projectkoios/docs/semantic/semantic_data_objects.test.ts`", "`specs/json/docs/semantic-document/schema/v1/schema.json`"]}],
       "sections": []
     },
     {
       "title": "Source mapping",
-      "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/semantic/`"]}],
+      "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/semantic/`", "`typescript/src/projectkoios/docs/semantic/`"]}],
       "sections": []
     }
   ]

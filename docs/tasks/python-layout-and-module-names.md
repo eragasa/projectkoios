@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.python-layout-and-module-names`
 - Document version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `05410926631e57c195d56da879378ae5de4f2a2da780cb77fd1d56235ae46eb4`
+- Source SHA-256: `9fbb573a8ae55044cc8dcdab3e93a9d89ac1774bd5560885d80f309bf41fe989`
 
 ## Purpose
 
@@ -98,7 +98,7 @@ Relocate the complete Python package to python/src and Python-owned tests to pyt
 
 #### Non-goals
 
-- Move src/typescript or tests/typescript.
+- Move TypeScript source or tests within this Python-only migration task; a separately owned follow-up may relocate them.
 - Rename unrelated domain packages.
 - Change generated schema identities.
 

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.records.task-dependency-edge`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `6e7a74b2cee145447f087acb300736c6fdec538fd58ef02eeade47fc448bd63c`
+- Source SHA-256: `0ffba1a4299672fdfe067da1c668816cc09ea972c0de3ffbc0d3f734dfeba364`
 
 ## Current contract
 
@@ -26,7 +26,7 @@ TaskDependencyEdge asserts one direct prerequisite output consumed as one depend
 
 The TypeScript class preserves the same non-self direct prerequisite output-to-dependent input assertion and rationale.
 
-- `src/typescript/projectkoios/tasks/docs/index.ts`
-- `tests/typescript/projectkoios/tasks/docs/task_records.test.ts`
-- `tests/typescript/projectkoios/tasks/docs/tasks_document_index.test.ts`
+- `typescript/src/projectkoios/tasks/docs/index.ts`
+- `typescript/tests/projectkoios/tasks/docs/task_records.test.ts`
+- `typescript/tests/projectkoios/tasks/docs/tasks_document_index.test.ts`
 - `fixtures/tasks/`

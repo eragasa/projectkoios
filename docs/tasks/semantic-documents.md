@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.semantic-documents`
 - Document version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `ee1a1f56cbe3eff9e58dc23f2ad452f2bb105aa1e7be8cb3fedbd92893886c56`
+- Source SHA-256: `8c34014325bf82b6e5d4ce50afeb6f6bf24111ae8ec0e746bf4a7c636c89e311`
 
 ## Purpose
 
@@ -25,9 +25,9 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 
 | Source ID | Repository path | SHA-256 | Bytes |
 | --- | --- | --- | --- |
-| `docs-architecture` | specs/json/architecture/projectkoios/docs/index.json | `98fc26120fa67d7c01222b26b730013bcfd08c97a4d8046fd913288bbcc7563a` | 5016 |
+| `docs-architecture` | specs/json/architecture/projectkoios/docs/index.json | `9c309d3492b541ec83285e7122888ce392a2657ce8a03603d1251ff54b930c9b` | 5608 |
 | `task-records-architecture` | specs/json/architecture/projectkoios/tasks/records/index.json | `6fb0fc3cb370598bc7b25affb8fd536bf6773a20ca2983671a28e4e68eca64e7` | 2558 |
-| `dataobject-schema-generation` | specs/json/tasks/dataobject-schema-generation.json | `e1bf14d11644020b7b2c73dc0e1dddaee63fe06b49d3120c0418d328d776c2c3` | 10145 |
+| `dataobject-schema-generation` | specs/json/tasks/dataobject-schema-generation.json | `f50032471dfff13f6f55c708c5bad8f9018d1f4686390c675298d43e907b35bc` | 10145 |
 | `python-code-policy` | specs/json/policy/python/code.json | `e30698a44dac1593cff843e2fcd56657f23f9a815a8453a27f15293d1f792e84` | 99087 |
 | `python-testing-policy` | specs/json/policy/python/testing.json | `99723e838be45de62cffd243c239699322fa3ecafd73c67cf3e1d13f4d2cc96b` | 28065 |
 
@@ -47,25 +47,28 @@ Provide one immutable renderer-neutral SemanticDocument root and a closed set of
 
 #### Outputs
 
-- A Mothership-owned semantic document algebra with exact public reconstruction and no rendering effects.
+- A Mothership-owned semantic document algebra with exact public reconstruction, runtime-frozen TypeScript DataObject counterparts, and no rendering effects.
 
 #### Changes
 
 - Add thin BaseRecord and BaseSemanticDocument classifications.
 - Add semantic text, source-reference, citation, opaque math, proof, bibliography, block, list, table, diagram, recursive section, and complete-document records.
 - Use explicit wire discriminators and ordinary JSON arrays for immutable tuple state.
+- Add a private-package TypeScript semantic export containing only runtime-frozen DataObject counterparts and supporting closed scalar vocabularies.
 
 #### Acceptance
 
 - SemanticDocument round trips through public from_mapping(), from_dict(), from_json(), to_dict(), and to_json() without private tuple tags.
 - Core semantic records expose no Markdown, LaTeX, web, PDF, extraction, workflow, or publication effects.
 - InlineMath and DisplayMath retain opaque expression text plus explicit notation and do not interpret LaTeX.
+- TypeScript semantic DataObjects preserve the reviewed fields, discriminators, immutable arrays, closed unions, and correlated invariants while exposing no renderer or mapping-codec entry point.
 
 #### Non-goals
 
 - Own CandidateBibliography, candidate status, ResearchReport, transcript layout, extraction, or BibLaTeX rendering.
 - Own presentation rendering inside the semantic record algebra; renderers remain a separate docs.renderers layer.
 - Create a parallel documentation package instead of replacing projectkoios.docs authority.
+- Add TypeScript renderers, semantic mapping codecs, schema generation, extraction, layout, workflow, persistence, or publication behavior.
 
 ### `separate-task-record-authority` — Separate canonical Task records from legacy Task documents
 
@@ -217,6 +220,6 @@ Preserve bounded migration compatibility while making SemanticDocument the autho
 | Prerequisite task | Required output | Dependent task | Consumed input | Rationale |
 | --- | --- | --- | --- | --- |
 | `separate-task-record-authority` | A presentation-independent canonical Task record module and deprecated legacy import aliases. | `establish-semantic-document-algebra` | Reviewed docs architecture, Python policy, and bounded static prototype evidence. | The semantic algebra must compose canonical Task records without introducing a docs-to-legacy-docs cycle. |
-| `establish-semantic-document-algebra` | A Mothership-owned semantic document algebra with exact public reconstruction and no rendering effects. | `generate-semantic-document-schema` | A reviewed SemanticDocument model and the shared DataObject schema generator. | The generated artifact follows the reviewed authoritative dataclass model. |
-| `establish-semantic-document-algebra` | A Mothership-owned semantic document algebra with exact public reconstruction and no rendering effects. | `establish-semantic-document-renderers` | A reviewed renderer-neutral SemanticDocument algebra. | Presentation implementations consume the reviewed semantic root without owning composition. |
-| `establish-semantic-document-algebra` | A Mothership-owned semantic document algebra with exact public reconstruction and no rendering effects. | `deprecate-legacy-document-surfaces` | The semantic document replacement and the existing document-family compatibility APIs. | Compatibility surfaces can be deprecated only after the canonical replacement exists. |
+| `establish-semantic-document-algebra` | A Mothership-owned semantic document algebra with exact public reconstruction, runtime-frozen TypeScript DataObject counterparts, and no rendering effects. | `generate-semantic-document-schema` | A reviewed SemanticDocument model and the shared DataObject schema generator. | The generated artifact follows the reviewed authoritative dataclass model. |
+| `establish-semantic-document-algebra` | A Mothership-owned semantic document algebra with exact public reconstruction, runtime-frozen TypeScript DataObject counterparts, and no rendering effects. | `establish-semantic-document-renderers` | A reviewed renderer-neutral SemanticDocument algebra. | Presentation implementations consume the reviewed semantic root without owning composition. |
+| `establish-semantic-document-algebra` | A Mothership-owned semantic document algebra with exact public reconstruction, runtime-frozen TypeScript DataObject counterparts, and no rendering effects. | `deprecate-legacy-document-surfaces` | The semantic document replacement and the existing document-family compatibility APIs. | Compatibility surfaces can be deprecated only after the canonical replacement exists. |

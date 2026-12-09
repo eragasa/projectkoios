@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.repository.base.repository`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `f811cf19b10df2f1c9b9c2f78ea7226cdfa1d4081b9443e1e9dc7af328087c3d`
+- Source SHA-256: `d9cb57dfeafb79e4abcde86b85283d5231d98cd0e16be341aa320e7aea949a0a`
 
 ## Current contract
 
@@ -32,7 +32,7 @@ The model contains no filesystem root. It does not validate a remote, choose a h
 ## Evidence
 
 - `python/test/projectkoios/repository/base/test__Repository.py` verifies field shape, path-free identity, immutability, slots, and canonical and compatibility exports.
-- `tests/typescript/projectkoios/repository/base.test.ts` verifies supplied identity, path-free shape, and runtime freezing.
+- `typescript/tests/projectkoios/repository/base.test.ts` verifies supplied identity, path-free shape, and runtime freezing.
 
 ## Navigation
 
@@ -42,4 +42,4 @@ The model contains no filesystem root. It does not validate a remote, choose a h
 ## Source mapping
 
 - `python/src/projectkoios/repository/base.py`
-- `src/typescript/projectkoios/repository/base.ts`
+- `typescript/src/projectkoios/repository/base.ts`

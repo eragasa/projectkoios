@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.serialization.typed-values`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `df5532fd046d80abbfb60c4dcf093cb93d784719017b478da45ebb9707efc88e`
+- Source SHA-256: `dd874abc8d6206266e17501896fed771142facb6dadedbb372eac2d4bac4c9ee`
 
 ## Current responsibility
 
@@ -38,4 +38,4 @@ The type aliases are documented at module scope rather than as named-type pages.
 ## Source mapping
 
 - `python/src/projectkoios/serialization/typed_values.py`
-- `src/typescript/projectkoios/serialization/typed_values.ts`
+- `typescript/src/projectkoios/serialization/typed_values.ts`

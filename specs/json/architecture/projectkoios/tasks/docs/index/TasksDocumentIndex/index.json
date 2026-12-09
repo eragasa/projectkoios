@@ -81,7 +81,7 @@
           "type": "bullet_list",
           "items": [
             "`python/src/projectkoios/tasks/docs/index.py`",
-            "`src/typescript/projectkoios/tasks/docs/index.ts`"
+            "`typescript/src/projectkoios/tasks/docs/index.ts`"
           ]
         }
       ],
@@ -97,9 +97,9 @@
         {
           "type": "bullet_list",
           "items": [
-            "`src/typescript/projectkoios/tasks/docs/index.ts`",
-            "`tests/typescript/projectkoios/tasks/docs/task_records.test.ts`",
-            "`tests/typescript/projectkoios/tasks/docs/tasks_document_index.test.ts` verifies mapping, dictionary, and canonical-JSON round trips",
+            "`typescript/src/projectkoios/tasks/docs/index.ts`",
+            "`typescript/tests/projectkoios/tasks/docs/task_records.test.ts`",
+            "`typescript/tests/projectkoios/tasks/docs/tasks_document_index.test.ts` verifies mapping, dictionary, and canonical-JSON round trips",
             "`fixtures/tasks/`"
           ]
         }

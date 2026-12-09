@@ -1,8 +1,8 @@
 {
   "name": "@projectkoios/tasks",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Project Koios task-domain semantics",
+  "description": "Project Koios task and semantic-document DataObjects",
   "license": "Apache-2.0",
   "type": "module",
   "packageManager": "npm@12.2.3",
@@ -18,6 +18,10 @@
     "#projectkoios/*": "./dist/typescript/projectkoios/*"
   },
   "exports": {
+    "./semantic": {
+      "types": "./dist/typescript/projectkoios/docs/semantic/index.d.ts",
+      "import": "./dist/typescript/projectkoios/docs/semantic/index.js"
+    },
     "./docs": {
       "types": "./dist/typescript/projectkoios/tasks/docs/index.d.ts",
       "import": "./dist/typescript/projectkoios/tasks/docs/index.js"
@@ -39,7 +43,7 @@
   },
   "scripts": {
     "build": "rm -rf dist/typescript && tsc -p tsconfig.typescript.build.json",
-    "lint": "eslint src/typescript tests/typescript",
+    "lint": "eslint typescript/src typescript/tests",
     "test": "vitest run --config vitest.config.ts",
     "typecheck": "tsc -p tsconfig.typescript.json --noEmit",
     "verify:dist": "npm run build && git diff --exit-code -- dist/typescript && test -z \"$(git ls-files --others --exclude-standard dist/typescript)\"",

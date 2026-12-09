@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.serialization.lists`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `439e1943f62f10f7f2be1fcd9f18003a96c8194a370cc24b56eb9de2532a3283`
+- Source SHA-256: `76036e3b5759de23b1cb3c5b2a30402683a98eef061b0084f96849e48d8c96f6`
 
 ## Current responsibility
 
@@ -29,4 +29,4 @@ The module owns the immutable ordered-list primitive shared by structured record
 ## Source mapping
 
 - `python/src/projectkoios/serialization/lists.py`
-- `src/typescript/projectkoios/serialization/lists.ts`
+- `typescript/src/projectkoios/serialization/lists.ts`

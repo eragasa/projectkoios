@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.serialization.records.base-typed-record`
 - Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `495b5a8c573c3f99d6af69bd358d0ed67794f34bf495d426d6906d51ebc6e473`
+- Source SHA-256: `c5b4b40dacd3b8d31dd049f7c53e63012e234072683e62fd60ffe411e02ec653`
 
 ## Current contract
 
@@ -23,7 +23,7 @@ The base validates only initialized field types and the mapping root. It compose
 
 - `python/test/projectkoios/serialization/test__BaseTypedRecord.py` covers inherited and cooperative exact-type validation, recursive supported annotations, public mapping reconstruction, the deprecated-hook warning, derived-field ownership, and fail-closed unsupported annotations.
 - `python/test/projectkoios/serialization/test__StrWireEnum.py` covers dictionary and JSON round trips with explicit enum conversion.
-- `tests/typescript/projectkoios/serialization/test__StrWireEnum.test.ts` covers the source-mirrored TypeScript record pipeline.
+- `typescript/tests/projectkoios/serialization/test__StrWireEnum.test.ts` covers the source-mirrored TypeScript record pipeline.
 - `python/test/projectkoios/policy/docs/test__PolicyDocumentIndex.py` and `python/test/projectkoios/tasks/docs/test__TasksDocumentIndex.py` cover production record compositions and reconstruction failures.
 
 ## Navigation
@@ -34,4 +34,4 @@ The base validates only initialized field types and the mapping root. It compose
 ## Source mapping
 
 - `python/src/projectkoios/serialization/records.py`
-- `src/typescript/projectkoios/serialization/records.ts`
+- `typescript/src/projectkoios/serialization/records.ts`

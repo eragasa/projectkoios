@@ -11,7 +11,7 @@
       "source_id": "package-metadata",
       "role": "requirements_source",
       "repository_path": "pyproject.toml",
-      "sha256": "6749c7bb4a142c2d173f57ac654815be2e025565149e4f142f8ca6920b7997a3",
+      "sha256": "b48c7c396046e93c0e904f03f9e562e3bdb4039b0a9f57a33f240cccd3f2a32d",
       "byte_count": 1282
     },
     {
@@ -67,7 +67,7 @@
       "source_id": "development-task-specialization-plan",
       "role": "requirements_source",
       "repository_path": "specs/json/tasks/development/task-specialization/index.json",
-      "sha256": "b22819b67447b2a2d53abc0ece7b4a5cfc7683221c8f79339a34d64431d33bdf",
+      "sha256": "ac6f333d6888cffe78ec8399fdb98e0fac69a247864d36a4421dece8c487d7fc",
       "byte_count": 37827
     }
   ],

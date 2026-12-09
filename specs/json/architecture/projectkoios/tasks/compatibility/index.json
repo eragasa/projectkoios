@@ -15,7 +15,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The baseline continues to use Tasks schema identity `https://projectkoios.com/specs/json/tasks/schema/v0/schema.json` with `schema_version` 1. The Python distribution and private TypeScript package share repository release version `0.1.0` and remain exact-Git-consumable. The private package is not published to npm, and the package version does not grant publication authority."
+          "text": "The baseline continues to use Tasks schema identity `https://projectkoios.com/specs/json/tasks/schema/v0/schema.json` with `schema_version` 1. The Python distribution and private TypeScript package share repository release version `0.2.0` and remain exact-Git-consumable. The private package is not published to npm, and the package version does not grant publication authority."
         }
       ],
       "sections": []
@@ -52,7 +52,7 @@
             ],
             [
               "Package exports",
-              "The existing `./docs`, `./docs/validator`, `./schema`, and `./fixtures/*` compatibility entry points remain supported. Unrelated repository entry points remain outside this bounded compatibility contract."
+              "The existing `./docs`, `./docs/validator`, `./schema`, and `./fixtures/*` compatibility entry points remain supported. Release 0.2.0 adds `./semantic` as a DataObject-only semantic-document entry point without changing those Task compatibility exports."
             ]
           ]
         }
@@ -67,7 +67,8 @@
           "items": [
             "TypeScript remains a compatibility mirror of the combined DevelopmentTask document surface rather than an independent Task-specialization authority.",
             "The TypeScript runtime does not add Task, ArchitectureTask, ImplementationTask, specialization discriminators, or specialization-only validation.",
-            "A future TypeScript specialization surface requires an explicit owner contract and versioned migration; Python class additions alone do not silently expand the TypeScript wire contract."
+            "The `./semantic` export mirrors semantic-document DataObjects only. It does not add TypeScript renderers, mapping codecs, schema generation, extraction, layout, workflow, or publication behavior.",
+            "A future TypeScript Task-specialization surface requires an explicit owner contract and versioned migration; Python class additions alone do not silently expand the TypeScript Task wire contract."
           ]
         }
       ],
@@ -156,11 +157,11 @@
             "`python/src/projectkoios/tasks/docs/renderer.py`",
             "`python/src/projectkoios/tasks/__init__.py`",
             "`python/src/projectkoios/tasks/specializations.py`",
-            "`src/typescript/projectkoios/tasks/docs/index.ts`",
-            "`src/typescript/projectkoios/tasks/docs/validator.ts`",
+            "`typescript/src/projectkoios/tasks/docs/index.ts`",
+            "`typescript/src/projectkoios/tasks/docs/validator.ts`",
             "`fixtures/tasks/valid-direct-dependency.json`",
             "`python/test/projectkoios/tasks/docs/test__task_compatibility.py`",
-            "`tests/typescript/projectkoios/tasks/docs/task_compatibility.test.ts`",
+            "`typescript/tests/projectkoios/tasks/docs/task_compatibility.test.ts`",
             "`package.json`",
             "`dist/typescript/projectkoios/tasks/docs/`"
           ]

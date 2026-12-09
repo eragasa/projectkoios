@@ -106,7 +106,7 @@
         "No stale python/src or Python tests path remains in maintained authority."
       ],
       "non_goals": [
-        "Move src/typescript or tests/typescript.",
+        "Move TypeScript source or tests within this Python-only migration task; a separately owned follow-up may relocate them.",
         "Rename unrelated domain packages.",
         "Change generated schema identities."
       ],

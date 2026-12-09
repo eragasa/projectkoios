@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.typescript-task-domain`
 - Document version: `0.4.0`
 - Status: **Accepted**
-- Source SHA-256: `31029b625e5db6158f835379045f6ca121b8b95e88b3e40a2bb636b5dd693f36`
+- Source SHA-256: `c2b23c706faa579bad966815e4e5eaf4eb98f71f2ce11cb515f4b686d34dc927`
 
 ## Purpose
 
@@ -32,7 +32,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | `typescript-testing-policy` | specs/json/policy/typescript/testing.json | `30e9a336f53888157e201ac3336b2eefb2689136d68fb41001e36cfa123b0070` | 18534 |
 | `product-architecture` | specs/json/architecture/_system/product/index.json | `fecf9143525adb476b929c1c6c08a44cffc299482416ec1bea7817cf80dfab91` | 4393 |
 | `continuity-and-authorization-policy` | specs/json/policy/tasks/continuity-and-handoff.json | `20dd5223b59ca2fdde8a86ae2c9a87bef023069a6d5b568d386fde5bb90fb8a8` | 17104 |
-| `specialized-task-plan` | specs/json/tasks/development/task-specialization/index.json | `b22819b67447b2a2d53abc0ece7b4a5cfc7683221c8f79339a34d64431d33bdf` | 37827 |
+| `specialized-task-plan` | specs/json/tasks/development/task-specialization/index.json | `ac6f333d6888cffe78ec8399fdb98e0fac69a247864d36a4421dece8c487d7fc` | 37827 |
 | `serialization-contracts` | python/src/projectkoios/serialization/contracts.py | `f2e287950a2fdd94c1a54af16363ee0b43bcfa96777e3203ddf1be49eec4885b` | 1894 |
 | `serialization-enums` | python/src/projectkoios/serialization/enums.py | `0a52b766ede904288017318e1231089181564716fdfc0479f2c04022ef6638bc` | 1485 |
 | `serialization-lists` | python/src/projectkoios/serialization/lists.py | `b4863069ef4a5bd1f60bf1e6026575374c9d264e8c931cdec8fa2429a2859b23` | 991 |
@@ -43,11 +43,11 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | `serialization-enum-tests` | python/test/projectkoios/serialization/test__StrWireEnum.py | `fddf98d7e9781306a4a1bc00c2bee09253289751f3a4efbcb31e384bd0dbd92b` | 2574 |
 | `serialization-codec-tests` | python/test/projectkoios/serialization/test__TypedJsonValueCodec.py | `512610cc79e49933c9e57b9a0202a9037f6340a76f355825fc260ba425c1e765` | 1937 |
 | `repository-semantics` | python/src/projectkoios/repository/base.py | `fedf2caced509cd727bc085ba473ac9ace462aa4fb7ed65603f8529ac641bee6` | 644 |
-| `repository-architecture` | specs/json/architecture/projectkoios/repository/base/index.json | `0357d62aeeaaaf1f0138084bec6f9480840cb518145f237519e7e1ed82200e04` | 2273 |
+| `repository-architecture` | specs/json/architecture/projectkoios/repository/base/index.json | `f0aa92e744f13d78e66fe2474a0ace931ef907b647477264d9a6b929a09ecfa0` | 2273 |
 | `repository-tests` | python/test/projectkoios/repository/base/test__Repository.py | `63eed9cf4e504e70f27028835fe414935ee993366394b61bf7dbb349473ef7ce` | 2637 |
 | `repository-worktree-tests` | python/test/projectkoios/repository/base/test__RepositoryWorktree.py | `f159076dd95afce92d5a5ffce0ff94d2b01a023028827af97f28d84492f6459f` | 3852 |
 | `repository-worktree-snapshot-semantics` | python/src/projectkoios/repository/worktree.py | `cb68f03f57f1b8bdd99479a8468ea334282b71dd825b14a0b7239bef2dd5a9fa` | 1327 |
-| `repository-worktree-snapshot-architecture` | specs/json/architecture/projectkoios/repository/worktree/index.json | `d918056a9e59b96c2c6a6340148a0a57c44ce020319ce1f4b1dddc52dad534a9` | 2314 |
+| `repository-worktree-snapshot-architecture` | specs/json/architecture/projectkoios/repository/worktree/index.json | `2fa8e512edf7696abe3c6ea2ea16965e0560b3271391171b74f3c37a0262a819` | 2314 |
 | `repository-worktree-snapshot-tests` | python/test/projectkoios/repository/worktree/test__RepositoryWorktreeSnapshot.py | `6585ca710949e27aafdbc741666a15012d8fd22feb69d75f7994a0e4d4353510` | 3956 |
 
 ## Tasks
@@ -77,8 +77,8 @@ Provide one private commit-consumable TypeScript package that mirrors canonical 
 
 #### Changes
 
-- Source-mirror the authoritative Python serialization modules under src/typescript/projectkoios/serialization without an index module.
-- Mirror the eight authorized task-domain and validation classes under src/typescript.
+- Source-mirror the authoritative Python serialization modules under typescript/src/projectkoios/serialization without an index module.
+- Mirror the eight authorized task-domain and validation classes under typescript/src.
 - Add exact snake_case fromMapping and toMapping boundaries without a general TypeScript framework.
 - Enforce Python-equivalent intrinsic, graph, schema, containment, and source-evidence semantics.
 - Add bounded private npm package tooling and explicit docs and validator exports.

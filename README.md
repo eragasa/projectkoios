@@ -56,25 +56,35 @@ Bounded cross-repository demonstrations are defined separately in the
 [pilot catalog](docs/pilots/README.md). Pilot definitions do not authorize
 execution or replace component contracts and private run evidence.
 
-## TypeScript task package
+## TypeScript DataObject package
 
-This repository owns the private `@projectkoios/tasks` package. It mirrors the
-bounded Python Tasks document records and validation semantics without including
-rendering, workflow execution, Bootstrap transport, release, or publication
-behavior.
+This repository owns the private `@projectkoios/tasks` package. TypeScript
+source is rooted at `typescript/src`, with repository-owned TypeScript evidence
+under `typescript/tests`. The package mirrors the bounded Python Tasks document
+records and validation semantics and the semantic document DataObjects without
+including rendering, semantic mapping codecs, schema generation, workflow
+execution, Bootstrap transport, or publication behavior.
 
-Consume it from an exact owner commit rather than a registry release:
+Consume it from the reviewed release tag or an exact owner commit rather than
+an npm registry publication:
 
 ```bash
+npm install "github:eragasa/projectkoios#v0.2.0"
+# or pin an exact reviewed commit
 npm install "github:eragasa/projectkoios#<full-commit-sha>"
 ```
 
-The browser-safe semantic records and Node-only validator use separate exports:
+The browser-safe DataObjects and Node-only validator use separate exports:
 
 ```typescript
+import { SemanticDocument } from "@projectkoios/tasks/semantic";
 import { TasksDocumentIndex } from "@projectkoios/tasks/docs";
 import { TasksDocumentValidator } from "@projectkoios/tasks/docs/validator";
 ```
+
+The `semantic` entry point contains runtime-frozen DataObjects and their closed
+scalar vocabularies only. Python remains authoritative for semantic mapping
+reconstruction and model-first JSON Schema generation.
 
 The package also exposes `@projectkoios/tasks/schema` and maintained shared
 fixtures under `@projectkoios/tasks/fixtures/*`.

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.repository.base.repository-worktree`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `92a918dd019474a2a535386aabbcbed9e560fa109aa57ead37eb612b492604a8`
+- Source SHA-256: `d71a3ef196a4492180c6fa5ef5831039bb70218116d450753f8c443454806548`
 
 ## Current contract
 
@@ -32,7 +32,7 @@ The class composes `Repository`; it does not inherit from it. This preserves the
 ## Evidence
 
 - `python/test/projectkoios/repository/base/test__RepositoryWorktree.py` verifies composition, shared repository identity, exact local roots, immutability, slots, and canonical and compatibility exports.
-- `tests/typescript/projectkoios/repository/base.test.ts` verifies composition, shared identity, exact path-string retention, and runtime freezing.
+- `typescript/tests/projectkoios/repository/base.test.ts` verifies composition, shared identity, exact path-string retention, and runtime freezing.
 
 ## Navigation
 
@@ -42,4 +42,4 @@ The class composes `Repository`; it does not inherit from it. This preserves the
 ## Source mapping
 
 - `python/src/projectkoios/repository/base.py`
-- `src/typescript/projectkoios/repository/base.ts`
+- `typescript/src/projectkoios/repository/base.ts`

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.index.tasks-document-index`
 - Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `71c914bf5019e96c0cc6e5e86f21b811ffa0df0936133ef446f90e2f4ef4c541`
+- Source SHA-256: `e09fd8f8c821c32dbf8b6a067f34acc3b3a99b4089a9d0e3659c6ab03e0e35ef`
 
 ## Current contract
 
@@ -50,13 +50,13 @@ DocumentSection
 ## Source mapping
 
 - `python/src/projectkoios/tasks/docs/index.py`
-- `src/typescript/projectkoios/tasks/docs/index.ts`
+- `typescript/src/projectkoios/tasks/docs/index.ts`
 
 ## TypeScript source mirror
 
 The TypeScript class preserves exact Tasks JSON fields, source binding resolution, endpoint uniqueness, rooted minimum-two-child decomposition, direct dependency evidence, reachability, and acyclicity. Python-only semantic sections and rendering are intentionally excluded.
 
-- `src/typescript/projectkoios/tasks/docs/index.ts`
-- `tests/typescript/projectkoios/tasks/docs/task_records.test.ts`
-- `tests/typescript/projectkoios/tasks/docs/tasks_document_index.test.ts` verifies mapping, dictionary, and canonical-JSON round trips
+- `typescript/src/projectkoios/tasks/docs/index.ts`
+- `typescript/tests/projectkoios/tasks/docs/task_records.test.ts`
+- `typescript/tests/projectkoios/tasks/docs/tasks_document_index.test.ts` verifies mapping, dictionary, and canonical-JSON round trips
 - `fixtures/tasks/`

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.serialization.typed-values.dictionary-record`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `5e4975ebb05190ffa1735dbea577a3d628d5e83a35197af88bef71957ef0e570`
+- Source SHA-256: `554225dbeb4ce0987d3b0dbbac7dddfd01620ba997c87efdd72cbe7330eaf4cf`
 
 ## Current contract
 
@@ -30,4 +30,4 @@ The protocol supplies no identity, mutation, schema, or reconstruction behavior.
 ## Source mapping
 
 - `python/src/projectkoios/serialization/typed_values.py`
-- `src/typescript/projectkoios/serialization/typed_values.ts`
+- `typescript/src/projectkoios/serialization/typed_values.ts`

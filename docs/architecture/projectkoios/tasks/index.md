@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.tasks`
 - Architecture version: `0.7.0`
 - Status: **Draft**
-- Source SHA-256: `a7deb5dc694939dd43aae196da0d0823225d6b43fc29c9422d18cf38c811b8f6`
+- Source SHA-256: `0bed81564b7ba15b29cabaf14da5e3922355d35a2895b39685b427dba50554b7`
 
 ## Current responsibility
 
@@ -74,8 +74,8 @@ Completion requires stable API and schema contracts, deterministic rendering and
 - `python/src/projectkoios/tasks/docs/`
 - `python/test/projectkoios/tasks/docs/`
 - `specs/json/tasks/`
-- `src/typescript/projectkoios/tasks/docs/`
-- `tests/typescript/projectkoios/tasks/docs/`
+- `typescript/src/projectkoios/tasks/docs/`
+- `typescript/tests/projectkoios/tasks/docs/`
 - `fixtures/tasks/`
 - `package.json`
 - `package-lock.json`
@@ -86,10 +86,10 @@ Completion requires stable API and schema contracts, deterministic rendering and
 - `eslint.config.js`
 - `vitest.config.ts`
 - `dist/typescript/projectkoios/tasks/docs/`
-- `src/typescript/projectkoios/repository/base.ts`
-- `src/typescript/projectkoios/repository/worktree.ts`
-- `tests/typescript/projectkoios/repository/base.test.ts`
-- `tests/typescript/projectkoios/repository/worktree.test.ts`
+- `typescript/src/projectkoios/repository/base.ts`
+- `typescript/src/projectkoios/repository/worktree.ts`
+- `typescript/tests/projectkoios/repository/base.test.ts`
+- `typescript/tests/projectkoios/repository/worktree.test.ts`
 - `dist/typescript/projectkoios/repository/base.js`
 - `dist/typescript/projectkoios/repository/base.d.ts`
 - `dist/typescript/projectkoios/repository/worktree.js`
