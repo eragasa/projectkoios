@@ -15,7 +15,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The baseline continues to use Tasks schema identity `https://projectkoios.com/specs/json/tasks/schema/v0/schema.json` with `schema_version` 1. The private TypeScript package remains version `0.0.0` and exact-Git-consumable; that package version is not a release or publication claim."
+          "text": "The baseline continues to use Tasks schema identity `https://projectkoios.com/specs/json/tasks/schema/v0/schema.json` with `schema_version` 1. The Python distribution and private TypeScript package share repository release version `0.1.0` and remain exact-Git-consumable. The private package is not published to npm, and the package version does not grant publication authority."
         }
       ],
       "sections": []

@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.version-management`
 - Document version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `5168b6cd0a202f7537e727696762227dbed76e9873370062a989c318e3400d13`
+- Source SHA-256: `a687691d0b259710397c04760e41a5f61e998f758295edbde273ba4e42c20170`
 
 ## Purpose
 
@@ -25,7 +25,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 
 | Source ID | Repository path | SHA-256 | Bytes |
 | --- | --- | --- | --- |
-| `package-metadata` | pyproject.toml | `965734f72d2c64bc6cc9263db1d99d16cd963d0338d587bd9175b3cce7541e18` | 1282 |
+| `package-metadata` | pyproject.toml | `6749c7bb4a142c2d173f57ac654815be2e025565149e4f142f8ca6920b7997a3` | 1282 |
 | `public-project-record` | public/project-catalog.json | `9f865563f3c95f5c878215c26a01ca127dac9b58678a46004f03f04983465338` | 4864 |
 | `contract-governance` | docs/policies/contracts.md | `4addd98ef5ede614129ef1f38807a80db24a6f49d07a8e2b216566ab8d05716f` | 10626 |
 | `prototype-persistence-policy` | specs/json/policy/python/code.json | `e30698a44dac1593cff843e2fcd56657f23f9a815a8453a27f15293d1f792e84` | 99087 |

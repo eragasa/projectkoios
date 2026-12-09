@@ -84,7 +84,7 @@ describe("Task compatibility baseline", () => {
     const exportsMapping = mapping(packageMapping.exports, "package exports");
 
     expect(packageMapping.name).toBe("@projectkoios/tasks");
-    expect(packageMapping.version).toBe("0.0.0");
+    expect(packageMapping.version).toBe("0.1.0");
     expect(exportsMapping["./docs"]).toEqual({
       types: "./dist/typescript/projectkoios/tasks/docs/index.d.ts",
       import: "./dist/typescript/projectkoios/tasks/docs/index.js",

@@ -9,13 +9,13 @@
 - Architecture ID: `projectkoios.architecture.tasks.compatibility`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `4b298893084517ebc0e7a022e0dc20848f833705e8743e5b59651fec79661321`
+- Source SHA-256: `32147b5e802ea9d27fcd81998f93cbf5b8be6a6df5eae542b8a53c3c83333df0`
 
 ## Versioned baseline
 
 The compatibility contract `projectkoios.tasks.development-task-wire@0` freezes the combined DevelopmentTask behavior that existed at mothership revision `47985138029deab550a91868487af3efbf24b04f` before Task, ArchitectureTask, and ImplementationTask were introduced. It is the migration baseline for current Python and TypeScript consumers; it does not create another schema, package, provider, or historical implementation.
 
-The baseline continues to use Tasks schema identity `https://projectkoios.com/specs/json/tasks/schema/v0/schema.json` with `schema_version` 1. The private TypeScript package remains version `0.0.0` and exact-Git-consumable; that package version is not a release or publication claim.
+The baseline continues to use Tasks schema identity `https://projectkoios.com/specs/json/tasks/schema/v0/schema.json` with `schema_version` 1. The Python distribution and private TypeScript package share repository release version `0.1.0` and remain exact-Git-consumable. The private package is not published to npm, and the package version does not grant publication authority.
 
 ## Frozen compatibility surfaces
 

@@ -1,6 +1,6 @@
 {
   "name": "@projectkoios/tasks",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Project Koios task-domain semantics",
   "license": "Apache-2.0",
