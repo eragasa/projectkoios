@@ -12,7 +12,7 @@ from projectkoios.serialization.lists import DataList
 
 
 @deprecated_document_surface(
-    replacement="projectkoios.docs.semantic.documents.tables.table.Table"
+    replacement="projectkoios.docs.semantic.blocks.table.Table"
 )
 @dataclass(frozen=True, slots=True)
 class TableColumn(DataObjectModel):
@@ -28,7 +28,7 @@ class TableColumn(DataObjectModel):
 
 
 @deprecated_document_surface(
-    replacement="projectkoios.docs.semantic.documents.tables.table.Table"
+    replacement="projectkoios.docs.semantic.blocks.table.Table"
 )
 @dataclass(frozen=True, slots=True)
 class TableCell[ValueT](DataObjectModel):
@@ -38,7 +38,7 @@ class TableCell[ValueT](DataObjectModel):
 
 
 @deprecated_document_surface(
-    replacement="projectkoios.docs.semantic.documents.tables.table.Table"
+    replacement="projectkoios.docs.semantic.blocks.table.Table"
 )
 @dataclass(frozen=True, slots=True)
 class TableRow[ValueT](DataObjectModel, Sequence[TableCell[ValueT]]):
@@ -77,7 +77,7 @@ class TableRow[ValueT](DataObjectModel, Sequence[TableCell[ValueT]]):
 
 
 @deprecated_document_surface(
-    replacement="projectkoios.docs.semantic.documents.tables.table.Table"
+    replacement="projectkoios.docs.semantic.blocks.table.Table"
 )
 @dataclass(frozen=True, slots=True)
 class Table[ValueT](DataObjectModel, Sequence[TableRow[ValueT]]):

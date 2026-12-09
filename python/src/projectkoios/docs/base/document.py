@@ -13,7 +13,7 @@ from projectkoios.docs.section import DocumentSection
 @deprecated_document_surface(
     replacement=(
         "projectkoios.docs.base.semantic_document.BaseSemanticDocument and "
-        "projectkoios.docs.semantic.documents.document.SemanticDocument"
+        "projectkoios.docs.semantic.document.SemanticDocument"
     )
 )
 class BaseDocument[SectionT: DocumentSection](BaseSemanticDocument, ABC):

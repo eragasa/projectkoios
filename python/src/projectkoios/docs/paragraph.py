@@ -16,7 +16,7 @@ type ParagraphPart = str | InlineCitation
 
 
 @deprecated_document_surface(
-    replacement="projectkoios.docs.semantic.paragraph.Paragraph"
+    replacement="projectkoios.docs.semantic.blocks.paragraph.Paragraph"
 )
 @dataclass(frozen=True, slots=True)
 class Paragraph(DataObjectModel):

@@ -11,7 +11,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The module retains the legacy TasksDocumentSection and TasksDocumentIndex rendering model while consumers migrate to projectkoios.docs.semantic.documents.SemanticDocument. Both legacy document classes are explicitly deprecated."
+          "text": "The module retains the legacy TasksDocumentSection and TasksDocumentIndex rendering model while consumers migrate to projectkoios.docs.semantic.document.SemanticDocument. Both legacy document classes are explicitly deprecated."
         },
         {
           "type": "paragraph",

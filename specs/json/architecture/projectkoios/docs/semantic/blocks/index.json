@@ -1,0 +1,31 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.semantic.blocks",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Subpackage projectkoios.docs.semantic.blocks",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [
+        {"type": "paragraph", "text": "The subpackage owns the closed presentation-neutral document-block families: code, diagrams, display mathematics, lists, paragraphs, proofs, recursive sections, and tables. The common namespace makes block imports predictable without introducing renderer or workflow authority."}
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {"type": "bullet_list", "items": ["[Parent semantic package](../index.md)"]}
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [
+        {"type": "bullet_list", "items": ["`python/src/projectkoios/docs/semantic/blocks/`"]}
+      ],
+      "sections": []
+    }
+  ]
+}

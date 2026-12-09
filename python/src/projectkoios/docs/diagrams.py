@@ -31,7 +31,7 @@ class Diagram(DataObjectModel, ABC):
 
 
 @deprecated_document_surface(
-    replacement="projectkoios.docs.semantic.documents.diagrams.diagram.Diagram"
+    replacement="projectkoios.docs.semantic.blocks.diagram.Diagram"
 )
 @dataclass(frozen=True, slots=True)
 class MermaidDiagram(Diagram):

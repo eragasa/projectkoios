@@ -92,7 +92,7 @@ module alias is retained.
 
 New document composition uses the presentation-neutral
 `projectkoios.docs.semantic` algebra and the concrete
-`projectkoios.docs.semantic.documents.document.SemanticDocument` root. Semantic
+`projectkoios.docs.semantic.document.SemanticDocument` root. Semantic
 records own represented structure only; Markdown, LaTeX, web, PDF, extraction,
 layout, workflow, and publication effects remain outside the core model.
 Canonical Task content is imported from `projectkoios.tasks.records`, so the

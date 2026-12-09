@@ -11,7 +11,7 @@ from projectkoios.docs.lists.base import DocumentList
 
 
 @deprecated_document_surface(
-    replacement="projectkoios.docs.semantic.documents.lists.numbered.NumberedList"
+    replacement="projectkoios.docs.semantic.blocks.lists.numbered.NumberedList"
 )
 @dataclass(frozen=True, slots=True)
 class NumberedList(DocumentList):

@@ -8,36 +8,31 @@ import jsonschema
 import pytest
 from projectkoios.docs._compatibility import document_surface_deprecation
 from projectkoios.docs.paragraph import Paragraph as LegacyParagraph
+from projectkoios.docs.semantic.bibliographies.aggregator import (
+    BibliographyAggregator,
+)
 from projectkoios.docs.semantic.bibliographies.bibliography import Bibliography
 from projectkoios.docs.semantic.bibliographies.entry import BibliographyEntry
 from projectkoios.docs.semantic.bibliographies.field import BibliographyField
 from projectkoios.docs.semantic.bibliographies.type import BibliographyEntryType
+from projectkoios.docs.semantic.blocks.code import CodeBlock
+from projectkoios.docs.semantic.blocks.diagram import Diagram, DiagramNotation
+from projectkoios.docs.semantic.blocks.display_math import DisplayMath
+from projectkoios.docs.semantic.blocks.lists.bulleted import BulletedList
+from projectkoios.docs.semantic.blocks.lists.numbered import NumberedList
+from projectkoios.docs.semantic.blocks.paragraph import Paragraph
+from projectkoios.docs.semantic.blocks.proof import Proof
+from projectkoios.docs.semantic.blocks.sections.section import DocumentSection
+from projectkoios.docs.semantic.blocks.table import Table, TableRow
 from projectkoios.docs.semantic.citation import Citation
 from projectkoios.docs.semantic.citation_item import CitationItem
 from projectkoios.docs.semantic.citation_locator import CitationLocator
-from projectkoios.docs.semantic.display_math import DisplayMath
-from projectkoios.docs.semantic.documents.bibliographies.aggregator import (
-    BibliographyAggregator,
-)
-from projectkoios.docs.semantic.documents.blocks.code import CodeBlock
-from projectkoios.docs.semantic.documents.diagrams.diagram import (
-    Diagram,
-    DiagramNotation,
-)
-from projectkoios.docs.semantic.documents.document import SemanticDocument
-from projectkoios.docs.semantic.documents.lists.bulleted import BulletedList
-from projectkoios.docs.semantic.documents.lists.numbered import NumberedList
-from projectkoios.docs.semantic.documents.sections.section import (
-    DocumentSection,
-)
-from projectkoios.docs.semantic.documents.tables.table import Table, TableRow
-from projectkoios.docs.semantic.documents.transcript import SemanticTranscript
+from projectkoios.docs.semantic.document import SemanticDocument
 from projectkoios.docs.semantic.inline_math import InlineMath
 from projectkoios.docs.semantic.math_notation import MathNotation
-from projectkoios.docs.semantic.paragraph import Paragraph
-from projectkoios.docs.semantic.proofs.proof import Proof
 from projectkoios.docs.semantic.source_reference import SourceReference
 from projectkoios.docs.semantic.text import Text
+from projectkoios.docs.semantic.transcript import SemanticTranscript
 from projectkoios.tasks.docs.index import (
     DevelopmentTask as LegacyDevelopmentTask,
 )
@@ -361,7 +356,7 @@ class TestSemanticDocument:
 
         assert (
             document_surface_deprecation(class_type=LegacyParagraph)
-            == "Use projectkoios.docs.semantic.paragraph.Paragraph."
+            == "Use projectkoios.docs.semantic.blocks.paragraph.Paragraph."
         )
         assert LegacyParagraph(parts=("legacy paragraph",)).parts == (
             "legacy paragraph",

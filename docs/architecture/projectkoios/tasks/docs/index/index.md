@@ -9,11 +9,11 @@
 - Architecture ID: `projectkoios.architecture.tasks.docs.index`
 - Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `c70bfa98a27c6e593921546f623722e6ba10b8e064a558f50d54d364f40becc5`
+- Source SHA-256: `0eea877bbcfe3e054558a6360c0a7f7b892e4d28e26d1556ea230462c19d312f`
 
 ## Deprecated compatibility responsibility
 
-The module retains the legacy TasksDocumentSection and TasksDocumentIndex rendering model while consumers migrate to projectkoios.docs.semantic.documents.SemanticDocument. Both legacy document classes are explicitly deprecated.
+The module retains the legacy TasksDocumentSection and TasksDocumentIndex rendering model while consumers migrate to projectkoios.docs.semantic.document.SemanticDocument. Both legacy document classes are explicitly deprecated.
 
 Imports of TaskSourceMaterial, TaskSourceBinding, DevelopmentTask, TaskDecompositionEdge, and TaskDependencyEdge remain compatible aliases to projectkoios.tasks.records. New Python code imports the canonical records module directly.
 

@@ -35,7 +35,7 @@ _TASK_SCHEMA_ID = (
 
 @deprecated_document_surface(
     replacement=(
-        "projectkoios.docs.semantic.documents.sections.section.DocumentSection"
+        "projectkoios.docs.semantic.blocks.sections.section.DocumentSection"
     )
 )
 @dataclass(frozen=True, slots=True)
@@ -68,7 +68,7 @@ class TasksDocumentSection(DocumentSection):
 
 
 @deprecated_document_surface(
-    replacement="projectkoios.docs.semantic.documents.document.SemanticDocument"
+    replacement="projectkoios.docs.semantic.document.SemanticDocument"
 )
 @dataclass(frozen=True, slots=True)
 class TasksDocumentIndex(BaseDocument[TasksDocumentSection]):

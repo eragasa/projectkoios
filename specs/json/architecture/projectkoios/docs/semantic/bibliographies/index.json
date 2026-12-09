@@ -1,0 +1,31 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.semantic.bibliographies",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Subpackage projectkoios.docs.semantic.bibliographies",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [
+        {"type": "paragraph", "text": "The subpackage owns bibliography records, fields, entry types, and pure recursive document aggregation. Bibliography identity and aggregation therefore share one semantic namespace."}
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {"type": "bullet_list", "items": ["[Parent semantic package](../index.md)"]}
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [
+        {"type": "bullet_list", "items": ["`python/src/projectkoios/docs/semantic/bibliographies/`"]}
+      ],
+      "sections": []
+    }
+  ]
+}

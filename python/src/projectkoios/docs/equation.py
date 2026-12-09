@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 
 
 @deprecated_document_surface(
-    replacement="projectkoios.docs.semantic.display_math.DisplayMath"
+    replacement="projectkoios.docs.semantic.blocks.display_math.DisplayMath"
 )
 @dataclass(frozen=True, slots=True)
 class Equation(DataObjectModel):

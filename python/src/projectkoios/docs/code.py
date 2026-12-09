@@ -14,7 +14,7 @@ _LANGUAGE_PATTERN: re.Pattern[str] = re.compile(
 
 
 @deprecated_document_surface(
-    replacement="projectkoios.docs.semantic.documents.blocks.code.CodeBlock"
+    replacement="projectkoios.docs.semantic.blocks.code.CodeBlock"
 )
 @dataclass(frozen=True, slots=True)
 class CodeBlock(DataObjectModel):

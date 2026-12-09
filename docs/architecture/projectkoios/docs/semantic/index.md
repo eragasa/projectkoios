@@ -9,13 +9,13 @@
 - Architecture ID: `projectkoios.architecture.docs.semantic`
 - Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `8aea5c38b3cc43557afb8a4a6b2280f2473ba36e9fbd598a50d72404ca6bcbfe`
+- Source SHA-256: `3134e499328a2827f3c5892d3e35d2511d154d736d9aaa826e0ce8bde99dde72`
 
 ## Current responsibility
 
 The subpackage owns the closed presentation-neutral semantic record algebra and its exact public mapping reconstruction. SemanticRecordMapping uses a bounded annotation sieve, explicit discriminators for semantic unions, and canonical Task record reconstruction.
 
-Text, citations, source references, opaque math expressions with explicit notation, proof state, bibliography entries, blocks, diagrams, lists, tables, recursive sections, and complete documents remain immutable values. No record interprets LaTeX or performs rendering, extraction, layout, persistence, workflow, or publication effects.
+Text, citations, source references, bibliography entries, document blocks, and complete documents remain immutable values. Block records share the semantic.blocks namespace; document and transcript roots remain direct semantic modules. No record interprets LaTeX or performs rendering, extraction, layout, persistence, workflow, or publication effects.
 
 ## Composition
 
@@ -33,7 +33,10 @@ flowchart TD
 
 ## Navigation
 
-- [Documents](documents/index.md)
+- [Semantic document](document/index.md)
+- [Semantic transcript](transcript/index.md)
+- [Document blocks](blocks/index.md)
+- [Bibliographies](bibliographies/index.md)
 - [Parent package](../index.md)
 
 ## Evidence

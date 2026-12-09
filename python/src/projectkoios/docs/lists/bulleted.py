@@ -11,7 +11,7 @@ from projectkoios.docs.lists.base import DocumentList
 
 
 @deprecated_document_surface(
-    replacement="projectkoios.docs.semantic.documents.lists.bulleted.BulletedList"
+    replacement="projectkoios.docs.semantic.blocks.lists.bulleted.BulletedList"
 )
 @dataclass(frozen=True, slots=True)
 class BulletedList(DocumentList):

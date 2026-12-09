@@ -6,26 +6,24 @@ import re
 from collections.abc import Mapping
 from types import MappingProxyType
 
-from projectkoios.docs.semantic.bibliographies.bibliography import Bibliography
-from projectkoios.docs.semantic.bibliographies.entry import BibliographyEntry
-from projectkoios.docs.semantic.citation import Citation
-from projectkoios.docs.semantic.citation_item import CitationItem
-from projectkoios.docs.semantic.display_math import DisplayMath
-from projectkoios.docs.semantic.documents.bibliographies.aggregator import (
+from projectkoios.docs.semantic.bibliographies.aggregator import (
     BibliographyAggregator,
 )
-from projectkoios.docs.semantic.documents.blocks.code import CodeBlock
-from projectkoios.docs.semantic.documents.diagrams.diagram import Diagram
-from projectkoios.docs.semantic.documents.document import SemanticDocument
-from projectkoios.docs.semantic.documents.lists.bulleted import BulletedList
-from projectkoios.docs.semantic.documents.lists.numbered import NumberedList
-from projectkoios.docs.semantic.documents.sections.section import (
-    DocumentSection,
-)
-from projectkoios.docs.semantic.documents.tables.table import Table
+from projectkoios.docs.semantic.bibliographies.bibliography import Bibliography
+from projectkoios.docs.semantic.bibliographies.entry import BibliographyEntry
+from projectkoios.docs.semantic.blocks.code import CodeBlock
+from projectkoios.docs.semantic.blocks.diagram import Diagram
+from projectkoios.docs.semantic.blocks.display_math import DisplayMath
+from projectkoios.docs.semantic.blocks.lists.bulleted import BulletedList
+from projectkoios.docs.semantic.blocks.lists.numbered import NumberedList
+from projectkoios.docs.semantic.blocks.paragraph import Paragraph
+from projectkoios.docs.semantic.blocks.proof import Proof
+from projectkoios.docs.semantic.blocks.sections.section import DocumentSection
+from projectkoios.docs.semantic.blocks.table import Table
+from projectkoios.docs.semantic.citation import Citation
+from projectkoios.docs.semantic.citation_item import CitationItem
+from projectkoios.docs.semantic.document import SemanticDocument
 from projectkoios.docs.semantic.inline_math import InlineMath
-from projectkoios.docs.semantic.paragraph import Paragraph
-from projectkoios.docs.semantic.proofs.proof import Proof
 from projectkoios.docs.semantic.text import Text
 from projectkoios.tasks.records import (
     DevelopmentTask,

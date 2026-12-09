@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 
-from projectkoios.docs.semantic.documents.document import SemanticDocument
+from projectkoios.docs.semantic.document import SemanticDocument
 
 from .type import DocumentRendererType
 

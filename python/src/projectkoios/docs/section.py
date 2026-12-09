@@ -35,7 +35,7 @@ type DocumentSectionContent = (
 
 @deprecated_document_surface(
     replacement=(
-        "projectkoios.docs.semantic.documents.sections.section.DocumentSection"
+        "projectkoios.docs.semantic.blocks.sections.section.DocumentSection"
     )
 )
 @dataclass(frozen=True, slots=True)

@@ -7,8 +7,8 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from projectkoios.docs.semantic.documents.document import SemanticDocument
-from projectkoios.docs.semantic.documents.transcript import SemanticTranscript
+from projectkoios.docs.semantic.document import SemanticDocument
+from projectkoios.docs.semantic.transcript import SemanticTranscript
 from projectkoios.json_schema import (
     DataObjectSchemaGenerationRequest,
     DataObjectSchemaGenerationResult,
