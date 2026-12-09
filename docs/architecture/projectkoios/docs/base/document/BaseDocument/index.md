@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.base.document.base-document`
 - Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `2c74ac046b6436d055696be16abd6b4e17b7d4a4f954a637c978334d91ee6968`
+- Source SHA-256: `a1cb7dfefc86477f3a33cf2e818b3b08916daa16cb24c316866cd3fa50c009b7`
 
 ## Deprecated contract
 
@@ -18,7 +18,7 @@ BaseDocument is the legacy generic boundary coupling semantic document state to 
 ## Evidence
 
 - Existing BaseDocument and document-family tests preserve compatibility behavior.
-- `python/test/projectkoios/docs/semantic/test__SemanticDocument.py` proves the replacement owns no rendering methods.
+- `python/test/projectkoios/docs/semantic/test__semantic_document_algebra.py` proves the replacement owns no rendering methods.
 
 ## Navigation
 

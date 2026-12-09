@@ -72,8 +72,12 @@ class Proof(SemanticRecord):
         """
 
         super().__post_init__()
-        self._validate_text(self.id, name="id", maximum=512)
-        self._validate_optional_text(self.title, name="title", maximum=4096)
+        self._validate_text(value=self.id, name="id", maximum=512)
+        self._validate_optional_text(
+            value=self.title,
+            name="title",
+            maximum=4096,
+        )
         self._validate_tuple(
             self.content,
             name="content",

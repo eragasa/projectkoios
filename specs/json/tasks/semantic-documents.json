@@ -11,8 +11,8 @@
       "source_id": "docs-architecture",
       "role": "requirements_source",
       "repository_path": "specs/json/architecture/projectkoios/docs/index.json",
-      "sha256": "10fbe0222eda8e7f3114f0baea4e63365648426da07c0c490896712b6442e3f9",
-      "byte_count": 5007
+      "sha256": "98fc26120fa67d7c01222b26b730013bcfd08c97a4d8046fd913288bbcc7563a",
+      "byte_count": 5016
     },
     {
       "source_id": "task-records-architecture",

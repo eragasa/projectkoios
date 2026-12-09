@@ -1,4 +1,16 @@
-"""Class-owned evidence for the canonical semantic-document algebra."""
+"""Software-verification evidence for the semantic-document algebra.
+
+The artifact owner is the closed ``projectkoios.docs.semantic`` algebra and
+its public serialization, schema, composition, transcript, bibliography, and
+compatibility boundaries. Tests use small immutable synthetic records and
+exact expected identities, types, failures, and schema outcomes.
+
+Notes
+-----
+Passing establishes only the tested software contracts. It does not establish
+source truth, document acceptance, scientific validity, publication readiness,
+or renderer correctness outside the separately owned renderer tests.
+"""
 
 from __future__ import annotations
 
@@ -46,16 +58,35 @@ from projectkoios.tasks.records import (
     TaskSourceMaterial,
 )
 
-_REFERENCE_ID = "reference:sha256:" + "1" * 64
-_SOURCE_ID = "source-document:sha256:" + "2" * 64
+# Fixed synthetic identities make cross-record correlation explicit without
+# depending on private repositories or external source artifacts.
+_REFERENCE_ID: str = "reference:sha256:" + "1" * 64
+_SOURCE_ID: str = "source-document:sha256:" + "2" * 64
 
 
-class TestSemanticDocument:
-    """Own semantic-document construction and interoperability evidence."""
+class TestSemanticDocumentAlgebra:
+    """Own routine software evidence for the semantic-document artifact.
+
+    The tests exercise public constructors, mapping and JSON reconstruction,
+    generated-schema validation, canonical Task composition, transcript
+    specialization, bibliography aggregation, and deprecated compatibility
+    metadata. Exact synthetic expectations remain bounded to software behavior.
+    """
 
     @staticmethod
     def _source_reference() -> SourceReference:
-        """Return one exact opaque source-span reference."""
+        """Return the shared immutable source-span fixture.
+
+        Returns
+        -------
+        SourceReference
+            Reference whose identities are fixed independently by this test.
+
+        Notes
+        -----
+        The synthetic identity proves representation and correlation only; it
+        does not claim that an external source artifact exists.
+        """
 
         return SourceReference(
             source_identity=_SOURCE_ID,
@@ -64,7 +95,13 @@ class TestSemanticDocument:
 
     @classmethod
     def _bibliography(cls) -> Bibliography:
-        """Return one complete bibliography fixture."""
+        """Return the shared independently specified bibliography fixture.
+
+        Returns
+        -------
+        Bibliography
+            One complete entry with fixed identity, key, type, and fields.
+        """
 
         return Bibliography(
             entries=(
@@ -88,10 +125,22 @@ class TestSemanticDocument:
 
     @classmethod
     def _document(cls) -> SemanticDocument:
-        """Return one representative closed semantic document."""
+        """Return the representative closed semantic-document fixture.
+
+        Returns
+        -------
+        SemanticDocument
+            Immutable document containing prose, citation, mathematics, proof,
+            bibliography, and source-reference records.
+
+        Notes
+        -----
+        Values are explicit synthetic expectations rather than output copied
+        from the serializer or schema generator.
+        """
 
         source: SourceReference = cls._source_reference()
-        citation = Citation(
+        citation: Citation = Citation(
             items=(
                 CitationItem(
                     reference_id=_REFERENCE_ID,
@@ -100,7 +149,7 @@ class TestSemanticDocument:
             ),
             source_references=(source,),
         )
-        paragraph = Paragraph(
+        paragraph: Paragraph = Paragraph(
             content=(
                 Text(value="The bound follows from "),
                 citation,
@@ -113,14 +162,14 @@ class TestSemanticDocument:
             ),
             source_references=(source,),
         )
-        equation = DisplayMath(
+        equation: DisplayMath = DisplayMath(
             expression=r"\sum_i |\lambda_i-\mu_i|^2 \leq \lVert A-B\rVert_F^2",
             notation=MathNotation.LATEX,
             math_profile_id="projectkoios-math-latex-v1",
             label="hoffman-wielandt-bound",
             source_references=(source,),
         )
-        proof = Proof(
+        proof: Proof = Proof(
             id="hoffman-wielandt-proof",
             content=(paragraph, equation),
             source_references=(source,),
@@ -146,16 +195,27 @@ class TestSemanticDocument:
         TaskDecompositionEdge,
         TaskDependencyEdge,
     ]:
-        """Return canonical Task-owned records for document composition."""
+        """Return canonical Task-owned records for composition tests.
 
-        source = TaskSourceMaterial(
+        Returns
+        -------
+        tuple[
+            TaskSourceMaterial,
+            DevelopmentTask,
+            TaskDecompositionEdge,
+            TaskDependencyEdge,
+        ]
+            Independently constructed canonical records in document order.
+        """
+
+        source: TaskSourceMaterial = TaskSourceMaterial(
             source_id="semantic-document-requirements",
             role="requirements_source",
             repository_path="docs/requirements/semantic-documents.md",
             sha256="4" * 64,
             byte_count=1024,
         )
-        task = DevelopmentTask(
+        task: DevelopmentTask = DevelopmentTask(
             task_id="compose-semantic-document",
             title="Compose a semantic document",
             objective="Produce one renderer-neutral semantic result.",
@@ -173,12 +233,12 @@ class TestSemanticDocument:
                 ),
             ),
         )
-        decomposition = TaskDecompositionEdge(
+        decomposition: TaskDecompositionEdge = TaskDecompositionEdge(
             parent_task_id="compose-semantic-document",
             child_task_id="compose-semantic-document-section",
             contribution="Provides one recursive section.",
         )
-        dependency = TaskDependencyEdge(
+        dependency: TaskDependencyEdge = TaskDependencyEdge(
             prerequisite_task_id="compose-semantic-document-section",
             prerequisite_output="semantic section",
             dependent_task_id="compose-semantic-document",
@@ -188,7 +248,17 @@ class TestSemanticDocument:
         return source, task, decomposition, dependency
 
     def test__typed_serialization__round_trips_without_tuple_tags(self) -> None:
-        """Round-trip the closed tree through public typed serialization."""
+        """Verify exact public typed serialization without private tuple tags.
+
+        The public JSON and dictionary boundaries serialize the independently
+        specified fixture. Fixed profile identity, JSON-array representation,
+        and exact value equality are the acceptance oracle.
+
+        Notes
+        -----
+        Round-trip equality proves representation preservation only; it does
+        not independently prove every semantic invariant or schema rule.
+        """
 
         value: SemanticDocument = self._document()
         wire: bytes = value.to_json()
@@ -209,7 +279,18 @@ class TestSemanticDocument:
     def test__model_first_schema__validates_exact_serialized_shape(
         self,
     ) -> None:
-        """Use DataObject model authority for the exact wire representation."""
+        """Verify model-first schema validity and closed serialized shape.
+
+        The public schema boundary must produce a valid Draft 2020-12 schema
+        that accepts the representative document and rejects an unknown field
+        and whitespace-only title. Exact schema identity is independently
+        compared with the declared public contract.
+
+        Notes
+        -----
+        This test does not replace the shared schema generator's own oracle or
+        prove publication of the schema URL.
+        """
 
         value: SemanticDocument = self._document()
         schema: dict[str, object] = SemanticDocument.json_schema()
@@ -220,6 +301,8 @@ class TestSemanticDocument:
         assert SemanticDocument.json_schema() == schema
         assert schema["$id"] == SemanticDocument.SCHEMA_ID
 
+        # Unknown-property and semantic-text failures are separate closed-shape
+        # partitions even though both are rejected by the same schema boundary.
         assert isinstance(represented, dict)
         represented["unexpected"] = True
         with pytest.raises(jsonschema.ValidationError):
@@ -231,10 +314,23 @@ class TestSemanticDocument:
             jsonschema.validate(represented, schema)
 
     def test__task_content__uses_canonical_task_authority(self) -> None:
-        """Compose Task-owned records without a duplicate docs Task model."""
+        """Verify composition uses canonical Task-owned record classes.
 
+        Independently constructed Task records are serialized through the
+        semantic document boundary. Exact reconstructed concrete types,
+        equality, legacy alias identity, and schema acceptance form the oracle.
+
+        Notes
+        -----
+        Passing does not establish executable workflow behavior for the Tasks.
+        """
+
+        source: TaskSourceMaterial
+        task: DevelopmentTask
+        decomposition: TaskDecompositionEdge
+        dependency: TaskDependencyEdge
         source, task, decomposition, dependency = self._task_content()
-        value = SemanticDocument(
+        value: SemanticDocument = SemanticDocument(
             id="projectkoios.docs.task-content",
             title="Task content",
             sections=(
@@ -246,7 +342,9 @@ class TestSemanticDocument:
             ),
         )
 
-        reconstructed = SemanticDocument.from_json(value.to_json())
+        reconstructed: SemanticDocument = SemanticDocument.from_json(
+            value.to_json()
+        )
 
         assert reconstructed == value
         assert type(reconstructed.sections[0].content[0]) is TaskSourceMaterial
@@ -262,10 +360,19 @@ class TestSemanticDocument:
         )
 
     def test__remaining_block_algebra__round_trips_exact_types(self) -> None:
-        """Exercise every non-prose block union through the public boundary."""
+        """Verify every remaining block family reconstructs exactly.
 
-        paragraph = Paragraph(content=(Text(value="One item."),))
-        value = SemanticDocument(
+        A document containing code, diagram, both list types, and a table is
+        round-tripped through public JSON. The independently listed concrete
+        type sequence, exact equality, and schema acceptance are required.
+
+        Notes
+        -----
+        The synthetic blocks prove representation, not renderer presentation.
+        """
+
+        paragraph: Paragraph = Paragraph(content=(Text(value="One item."),))
+        value: SemanticDocument = SemanticDocument(
             id="projectkoios.docs.block-algebra",
             title="Block algebra",
             sections=(
@@ -289,10 +396,15 @@ class TestSemanticDocument:
             ),
         )
 
-        reconstructed = SemanticDocument.from_json(value.to_json())
-        content = reconstructed.sections[0].content
+        reconstructed: SemanticDocument = SemanticDocument.from_json(
+            value.to_json()
+        )
 
-        assert tuple(type(item) for item in content) == (
+        # The explicit sequence is maintained independently of codec dispatch
+        # order and therefore detects type substitution during reconstruction.
+        assert tuple(
+            type(item) for item in reconstructed.sections[0].content
+        ) == (
             CodeBlock,
             Diagram,
             BulletedList,
@@ -308,11 +420,20 @@ class TestSemanticDocument:
     def test__semantic_transcript__specializes_without_mutating_document(
         self,
     ) -> None:
-        """Allow an owner profile while retaining base document invariants."""
+        """Verify transcript specialization retains diagnostic identity.
+
+        A transcript is built from the fixed document and source provenance.
+        Exact public reconstruction, subclass identity, source immutability,
+        inequality with the base value, and schema acceptance are required.
+
+        Notes
+        -----
+        Passing does not convert the transcript into an accepted final document.
+        """
 
         base: SemanticDocument = self._document()
         provenance: tuple[SourceReference, ...] = (self._source_reference(),)
-        transcript = SemanticTranscript(
+        transcript: SemanticTranscript = SemanticTranscript(
             id=base.id,
             title=base.title,
             sections=base.sections,
@@ -334,7 +455,16 @@ class TestSemanticDocument:
         )
 
     def test__semantic_document__owns_no_rendering_effect(self) -> None:
-        """Keep rendering and upstream extraction outside semantic records."""
+        """Verify the semantic root exposes no rendering or extraction effects.
+
+        The public fixture must prohibit representative Markdown, LaTeX, PDF,
+        and extraction methods. Absence of those names is the exact acceptance
+        oracle for this bounded authority check.
+
+        Notes
+        -----
+        The check does not inventory every possible effect-like method name.
+        """
 
         value: SemanticDocument = self._document()
 
@@ -346,7 +476,16 @@ class TestSemanticDocument:
     def test__bibliography_aggregation__deduplicates_exact_identity(
         self,
     ) -> None:
-        """Aggregate recursive local bibliographies without mutating input."""
+        """Verify bibliography aggregation is exact, immutable, and indexed.
+
+        Aggregation of the fixed document must equal the independently built
+        bibliography. Citation-key lookup, immutable extension, and unchanged
+        section-local state are checked with exact equality.
+
+        Notes
+        -----
+        The single-entry fixture does not establish performance at maximum size.
+        """
 
         value: SemanticDocument = self._document()
 
@@ -355,8 +494,9 @@ class TestSemanticDocument:
         )
 
         assert aggregated == self._bibliography()
-        assert aggregated.entries_by_citation_key()["Higham1950"] == (
-            aggregated.entries[0]
+        assert (
+            aggregated.entries_by_citation_key()["Higham1950"]
+            == (aggregated.entries[0])
         )
         assert Bibliography().with_entry(entry=aggregated.entries[0]) == (
             aggregated
@@ -364,7 +504,16 @@ class TestSemanticDocument:
         assert value.sections[0].bibliography == self._bibliography()
 
     def test__compatibility_surface__carries_deprecation_metadata(self) -> None:
-        """Retain legacy construction only as an explicit deprecated surface."""
+        """Verify legacy construction remains explicitly deprecated.
+
+        The compatibility helper must expose the exact canonical replacement
+        path while the legacy paragraph remains constructible with its existing
+        public state. Both strings and tuple values are exact oracles.
+
+        Notes
+        -----
+        Passing does not extend legacy authority to new semantic construction.
+        """
 
         assert (
             document_surface_deprecation(class_type=LegacyParagraph)
@@ -375,15 +524,27 @@ class TestSemanticDocument:
         )
 
     def test__invalid_correlations__fail_at_the_owning_record(self) -> None:
-        """Reject duplicate citations and invalid transcript limitations."""
+        """Verify correlated invariants fail at their owning records.
 
-        item = CitationItem(reference_id=_REFERENCE_ID)
+        Duplicate citation identities, mismatched provenance sources, and an
+        incomplete transcript without limitations are constructed directly.
+        The narrow owning ``ValueError`` diagnostics are the acceptance oracle.
+
+        Notes
+        -----
+        These partitions cover correlated failures, not every scalar bound or
+        wrong-type case already owned by shared structural validation.
+        """
+
+        item: CitationItem = CitationItem(reference_id=_REFERENCE_ID)
         with pytest.raises(ValueError, match="must be unique"):
             Citation(items=(item, item))
 
         base: SemanticDocument = self._document()
         provenance: tuple[SourceReference, ...] = (self._source_reference(),)
-        mismatched_provenance = (
+        # The span identity is held constant so the failure is attributable to
+        # source ownership rather than ordering or missing provenance.
+        mismatched_provenance: tuple[SourceReference, ...] = (
             SourceReference(
                 source_identity="source-document:other",
                 span_id=provenance[0].span_id,

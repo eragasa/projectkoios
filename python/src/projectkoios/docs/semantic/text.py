@@ -50,4 +50,8 @@ class Text(SemanticRecord):
         """
 
         super().__post_init__()
-        self._validate_text(self.value, name="value", maximum=1_000_000)
+        self._validate_text(
+            value=self.value,
+            name="value",
+            maximum=1_000_000,
+        )

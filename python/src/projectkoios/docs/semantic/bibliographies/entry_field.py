@@ -8,7 +8,7 @@ from typing import ClassVar, Literal
 
 from ..record import SemanticRecord
 
-_FIELD_NAME_PATTERN = re.compile(r"^[a-z][a-z0-9_-]*$")
+_FIELD_NAME_PATTERN: re.Pattern[str] = re.compile(r"^[a-z][a-z0-9_-]*$")
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -69,4 +69,8 @@ class BibliographyEntryField(SemanticRecord):
             or _FIELD_NAME_PATTERN.fullmatch(self.name) is None
         ):
             raise ValueError("bibliography field name is invalid")
-        self._validate_text(self.value, name="value", maximum=1_000_000)
+        self._validate_text(
+            value=self.value,
+            name="value",
+            maximum=1_000_000,
+        )

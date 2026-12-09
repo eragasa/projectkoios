@@ -62,17 +62,23 @@ class Bibliography(SemanticRecord, Mapping[str, BibliographyEntry]):
         """
 
         super().__post_init__()
-        self._validate_tuple(self.entries, name="entries", maximum=100_000)
+        self._validate_tuple(
+            value=self.entries,
+            name="entries",
+            maximum=100_000,
+        )
         if any(type(entry) is not BibliographyEntry for entry in self.entries):
             raise TypeError("entries must contain BibliographyEntry values")
-        ids = tuple(entry.id for entry in self.entries)
-        citation_keys = tuple(entry.citation_key for entry in self.entries)
+        ids: tuple[str, ...] = tuple(entry.id for entry in self.entries)
+        citation_keys: tuple[str, ...] = tuple(
+            entry.citation_key for entry in self.entries
+        )
         if len(set(ids)) != len(ids):
             raise ValueError("bibliography entry ids must be unique")
         if len(set(citation_keys)) != len(citation_keys):
             raise ValueError("bibliography citation keys must be unique")
 
-    def with_entry(self, entry: BibliographyEntry) -> Self:
+    def with_entry(self, *, entry: BibliographyEntry) -> Self:
         """Return a new bibliography containing one additional entry.
 
         Parameters
@@ -160,7 +166,7 @@ class Bibliography(SemanticRecord, Mapping[str, BibliographyEntry]):
             {entry.citation_key: entry for entry in self.entries}
         )
 
-    def entry_by_id(self, entry_id: str) -> BibliographyEntry:
+    def entry_by_id(self, *, entry_id: str) -> BibliographyEntry:
         """Return one entry by stable semantic identity.
 
         Parameters

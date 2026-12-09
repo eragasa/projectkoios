@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import types
 from collections.abc import Mapping
-from dataclasses import fields, is_dataclass
+from dataclasses import Field, fields, is_dataclass
 from typing import (
     Literal,
     TypeAliasType,
@@ -105,7 +105,7 @@ class SemanticRecordCodec:
         )
         # ``record_type`` is runtime-checked by the concrete SemanticRecord
         # boundary; dataclasses typing cannot express that generic intersection.
-        record_fields = tuple(
+        record_fields: tuple[Field[object], ...] = tuple(
             item
             for item in fields(record_type)  # type: ignore[arg-type]
             if item.init

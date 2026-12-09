@@ -71,7 +71,9 @@ class Citation(SemanticRecord):
             raise TypeError("items must contain CitationItem values")
         # One citation location cannot assign conflicting context to the same
         # bibliography identity through duplicate items.
-        reference_ids = tuple(item.reference_id for item in self.items)
+        reference_ids: tuple[str, ...] = tuple(
+            item.reference_id for item in self.items
+        )
         if len(reference_ids) != len(set(reference_ids)):
             raise ValueError("citation reference identities must be unique")
         self._validate_tuple(

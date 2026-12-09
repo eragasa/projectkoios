@@ -88,7 +88,7 @@ class SemanticRecord(BaseRecord, ABC):
             If a present value is empty or exceeds ``maximum``.
         """
         if value is not None:
-            cls._validate_text(value, name=name, maximum=maximum)
+            cls._validate_text(value=value, name=name, maximum=maximum)
 
     @staticmethod
     def _validate_tuple(

@@ -53,9 +53,9 @@ class TableRow(SemanticRecord):
         """
 
         super().__post_init__()
-        self._validate_tuple(self.cells, name="cells", maximum=256)
+        self._validate_tuple(value=self.cells, name="cells", maximum=256)
         for cell in self.cells:
-            self._validate_text(cell, name="cell", maximum=65_536)
+            self._validate_text(value=cell, name="cell", maximum=65_536)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -119,12 +119,20 @@ class Table(SemanticRecord):
             allow_empty=False,
         )
         for column in self.columns:
-            self._validate_text(column, name="column", maximum=4096)
+            self._validate_text(
+                value=column,
+                name="column",
+                maximum=4096,
+            )
             if "\n" in column or "\r" in column:
                 raise ValueError("columns must be single-line text")
         if len(set(self.columns)) != len(self.columns):
             raise ValueError("columns must be unique")
-        self._validate_tuple(self.rows, name="rows", maximum=100_000)
+        self._validate_tuple(
+            value=self.rows,
+            name="rows",
+            maximum=100_000,
+        )
         if any(type(row) is not TableRow for row in self.rows):
             raise TypeError("rows must contain TableRow values")
         # Rectangularity is a correlated invariant and cannot be expressed by

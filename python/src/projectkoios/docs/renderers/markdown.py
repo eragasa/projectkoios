@@ -11,6 +11,9 @@ from projectkoios.docs.semantic.bibliographies.aggregator import (
 )
 from projectkoios.docs.semantic.bibliographies.bibliography import Bibliography
 from projectkoios.docs.semantic.bibliographies.entry import BibliographyEntry
+from projectkoios.docs.semantic.bibliographies.entry_field import (
+    BibliographyEntryField,
+)
 from projectkoios.docs.semantic.blocks.code import CodeBlock
 from projectkoios.docs.semantic.blocks.diagram import Diagram
 from projectkoios.docs.semantic.blocks.display_math import DisplayMath
@@ -35,7 +38,7 @@ from projectkoios.tasks.records import (
 from .base import DocumentRenderer
 from .target import DocumentRenderingTarget
 
-_FOOTNOTE_LABEL_PATTERN = re.compile(r"^[A-Za-z0-9_.:-]+$")
+_FOOTNOTE_LABEL_PATTERN: re.Pattern[str] = re.compile(r"^[A-Za-z0-9_.:-]+$")
 
 
 class MarkdownDocumentRenderer(DocumentRenderer[str]):
@@ -663,7 +666,7 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
         override: str | None = self._bibliography_entries.get(entry.id)
         if override is not None:
             return override
-        fields = entry.fields_by_name()
+        fields: Mapping[str, BibliographyEntryField] = entry.fields_by_name()
         values: tuple[str, ...] = tuple(
             fields[name].value
             for name in (

@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.semantic.document.semantic-document`
 - Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `8beeb17de5931bbe27007b3a77a5805a5da88bcb7b23512fec4560a04386fbff`
+- Source SHA-256: `2fff0145ebada3b7e91b76e0108260b6243740e89035b8f4e7f19dc370eacab1`
 
 ## Current contract
 
@@ -31,7 +31,7 @@ Owner-defined transcript records may specialize SemanticDocument only when they 
 
 ## Evidence
 
-- `python/test/projectkoios/docs/semantic/test__SemanticDocument.py`
+- `python/test/projectkoios/docs/semantic/test__semantic_document_algebra.py`
 - `specs/json/docs/semantic-document/schema/v1/schema.json`
 
 ## Navigation

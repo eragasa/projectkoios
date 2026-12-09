@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.renderers`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `21e56d8f68834a6bd9edb2cedd5a39b5a963843bc79ec8c5bfce929177b658ad`
+- Source SHA-256: `9ef264ffa4698695263497d4cfceab9be922dbde371c3d85e94950ec5f845ef4`
 
 ## Current responsibility
 
@@ -38,7 +38,7 @@ flowchart TD
 
 ## Evidence
 
-- `python/test/projectkoios/docs/renderers/test__DocumentRenderers.py` asserts independent exact Markdown and LaTeX bytes, target identities, source immutability, safe Markdown fencing, and fail-closed LaTeX verbatim handling.
+- `python/test/projectkoios/docs/renderers/test__document_renderers.py` asserts independent exact Markdown and LaTeX bytes, target identities, source immutability, safe Markdown fencing, and fail-closed LaTeX verbatim handling.
 
 ## Source mapping
 

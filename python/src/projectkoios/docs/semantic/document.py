@@ -9,6 +9,7 @@ from typing import ClassVar, Literal
 from projectkoios.docs.base.semantic_document import BaseSemanticDocument
 from projectkoios.json_schema import (
     DataObjectSchemaGenerationRequest,
+    DataObjectSchemaGenerationResult,
     DataObjectSchemaGenerator,
 )
 
@@ -142,13 +143,15 @@ class SemanticDocument(BaseSemanticDocument, SemanticRecord):
             If the shared generator does not return a JSON object.
         """
 
-        result = DataObjectSchemaGenerator().action(
-            request=DataObjectSchemaGenerationRequest(
-                model_type=cls,
-                schema_id=cls.SCHEMA_ID,
-                schema_version=cls.SCHEMA_VERSION,
-                title=cls.SCHEMA_TITLE,
-                description=cls.SCHEMA_DESCRIPTION,
+        result: DataObjectSchemaGenerationResult = (
+            DataObjectSchemaGenerator().action(
+                request=DataObjectSchemaGenerationRequest(
+                    model_type=cls,
+                    schema_id=cls.SCHEMA_ID,
+                    schema_version=cls.SCHEMA_VERSION,
+                    title=cls.SCHEMA_TITLE,
+                    description=cls.SCHEMA_DESCRIPTION,
+                )
             )
         )
         # Decode the generator bytes independently so callers receive an

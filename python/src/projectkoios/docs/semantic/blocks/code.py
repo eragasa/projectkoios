@@ -8,7 +8,9 @@ from typing import ClassVar, Literal
 
 from ..record import SemanticRecord
 
-_LANGUAGE_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_+.-]*$")
+_LANGUAGE_PATTERN: re.Pattern[str] = re.compile(
+    r"^[A-Za-z0-9][A-Za-z0-9_+.-]*$"
+)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

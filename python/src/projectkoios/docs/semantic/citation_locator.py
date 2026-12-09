@@ -55,5 +55,5 @@ class CitationLocator(SemanticRecord):
         """
 
         super().__post_init__()
-        self._validate_text(self.kind, name="kind", maximum=64)
-        self._validate_text(self.value, name="value", maximum=512)
+        self._validate_text(value=self.kind, name="kind", maximum=64)
+        self._validate_text(value=self.value, name="value", maximum=512)

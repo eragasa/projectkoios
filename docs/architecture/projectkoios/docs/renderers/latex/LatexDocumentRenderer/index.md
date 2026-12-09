@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.renderers.latex.latex-document-renderer`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `5653af76ed45c781813d4b21097695bd42ef23763a3001ae14f84eeb103a4e22`
+- Source SHA-256: `440ff8278f829e863aa7a0f40ec40743aed7edbe2c104054c2081c1d6c98ad3d`
 
 ## Current contract
 
@@ -17,7 +17,7 @@ LatexDocumentRenderer returns deterministic standalone LaTeX from SemanticDocume
 
 ## Evidence
 
-- `python/test/projectkoios/docs/renderers/test__DocumentRenderers.py`
+- `python/test/projectkoios/docs/renderers/test__document_renderers.py`
 
 ## Navigation
 

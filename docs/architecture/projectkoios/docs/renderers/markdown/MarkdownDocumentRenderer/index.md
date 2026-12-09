@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.renderers.markdown.markdown-document-renderer`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `e31c52f1c6385f57f6426ab79d575d0abe578275fa53080ae52026cac7348865`
+- Source SHA-256: `af9e0fcf03fc51ce8972015178d631fc9e4cd3323ab689391c96609bea62a800`
 
 ## Current contract
 
@@ -17,7 +17,7 @@ MarkdownDocumentRenderer returns deterministic portable Markdown from SemanticDo
 
 ## Evidence
 
-- `python/test/projectkoios/docs/renderers/test__DocumentRenderers.py`
+- `python/test/projectkoios/docs/renderers/test__document_renderers.py`
 
 ## Navigation
 

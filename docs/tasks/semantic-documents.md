@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.semantic-documents`
 - Document version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `6358188b581aaa4957e8f7c8623ce16558c0db809c0de51a13a4a65287010bdb`
+- Source SHA-256: `ee1a1f56cbe3eff9e58dc23f2ad452f2bb105aa1e7be8cb3fedbd92893886c56`
 
 ## Purpose
 
@@ -25,7 +25,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 
 | Source ID | Repository path | SHA-256 | Bytes |
 | --- | --- | --- | --- |
-| `docs-architecture` | specs/json/architecture/projectkoios/docs/index.json | `10fbe0222eda8e7f3114f0baea4e63365648426da07c0c490896712b6442e3f9` | 5007 |
+| `docs-architecture` | specs/json/architecture/projectkoios/docs/index.json | `98fc26120fa67d7c01222b26b730013bcfd08c97a4d8046fd913288bbcc7563a` | 5016 |
 | `task-records-architecture` | specs/json/architecture/projectkoios/tasks/records/index.json | `6fb0fc3cb370598bc7b25affb8fd536bf6773a20ca2983671a28e4e68eca64e7` | 2558 |
 | `dataobject-schema-generation` | specs/json/tasks/dataobject-schema-generation.json | `e1bf14d11644020b7b2c73dc0e1dddaee63fe06b49d3120c0418d328d776c2c3` | 10145 |
 | `python-code-policy` | specs/json/policy/python/code.json | `e30698a44dac1593cff843e2fcd56657f23f9a815a8453a27f15293d1f792e84` | 99087 |

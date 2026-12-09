@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.semantic.transcript.semantic-transcript`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `340c647d10cb058aa1f8d2240f195c820d1d490deed3688e0ffd77ac6d6d0b6a`
+- Source SHA-256: `3fd659ec3d84b7c89198a00921fa3558df168d9e534beb808586a2d9383b3fc6`
 
 ## Current contract
 
@@ -23,7 +23,7 @@ A final composed document is a newly derived SemanticDocument. Owners do not mut
 
 ## Evidence
 
-- `python/test/projectkoios/docs/semantic/test__SemanticDocument.py`
+- `python/test/projectkoios/docs/semantic/test__semantic_document_algebra.py`
 - `specs/json/docs/semantic-transcript/schema/v1/schema.json`
 
 ## Navigation

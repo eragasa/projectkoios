@@ -87,7 +87,11 @@ class DisplayMath(SemanticRecord):
             name="math_profile_id",
             maximum=512,
         )
-        self._validate_optional_text(self.label, name="label", maximum=512)
+        self._validate_optional_text(
+            value=self.label,
+            name="label",
+            maximum=512,
+        )
         self._validate_tuple(
             self.source_references,
             name="source_references",

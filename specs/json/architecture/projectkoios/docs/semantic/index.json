@@ -28,7 +28,7 @@
     },
     {
       "title": "Evidence",
-      "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/semantic/test__SemanticDocument.py`", "`specs/json/docs/semantic-document/schema/v1/schema.json`"]}],
+      "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/semantic/test__semantic_document_algebra.py`", "`specs/json/docs/semantic-document/schema/v1/schema.json`"]}],
       "sections": []
     },
     {

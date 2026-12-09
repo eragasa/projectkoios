@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
 
 from projectkoios.docs.semantic.bibliographies.aggregator import (
     BibliographyAggregator,
 )
 from projectkoios.docs.semantic.bibliographies.bibliography import Bibliography
 from projectkoios.docs.semantic.bibliographies.entry import BibliographyEntry
+from projectkoios.docs.semantic.bibliographies.entry_field import (
+    BibliographyEntryField,
+)
 from projectkoios.docs.semantic.blocks.code import CodeBlock
 from projectkoios.docs.semantic.blocks.diagram import Diagram
 from projectkoios.docs.semantic.blocks.display_math import DisplayMath
@@ -34,7 +38,7 @@ from projectkoios.tasks.records import (
 from .base import DocumentRenderer
 from .target import DocumentRenderingTarget
 
-_LATEX_IDENTIFIER_PATTERN = re.compile(r"^[A-Za-z0-9_.:-]+$")
+_LATEX_IDENTIFIER_PATTERN: re.Pattern[str] = re.compile(r"^[A-Za-z0-9_.:-]+$")
 
 
 class LatexDocumentRenderer(DocumentRenderer[str]):
@@ -624,7 +628,7 @@ class LatexDocumentRenderer(DocumentRenderer[str]):
             Selected conventional fields or the citation key fallback.
         """
 
-        fields = entry.fields_by_name()
+        fields: Mapping[str, BibliographyEntryField] = entry.fields_by_name()
         values: tuple[str, ...] = tuple(
             fields[name].value
             for name in (

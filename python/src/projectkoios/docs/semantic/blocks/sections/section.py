@@ -96,10 +96,14 @@ class DocumentSection(BaseDocumentSection):
         """
 
         super().__post_init__()
-        self._validate_tuple(self.content, name="content", maximum=16_384)
+        self._validate_tuple(
+            value=self.content,
+            name="content",
+            maximum=16_384,
+        )
         # Exact concrete types keep the recursive algebra closed and prevent
         # unreviewed subclasses from silently extending the wire contract.
-        supported_types = (
+        supported_types: tuple[type[object], ...] = (
             Paragraph,
             DisplayMath,
             Proof,

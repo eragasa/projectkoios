@@ -65,4 +65,8 @@ class SourceReference(SemanticRecord):
             name="source_identity",
             maximum=512,
         )
-        self._validate_text(self.span_id, name="span_id", maximum=512)
+        self._validate_text(
+            value=self.span_id,
+            name="span_id",
+            maximum=512,
+        )

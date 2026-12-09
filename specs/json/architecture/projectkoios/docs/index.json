@@ -76,7 +76,7 @@
         {
           "type": "bullet_list",
           "items": [
-            "`python/test/projectkoios/docs/semantic/test__SemanticDocument.py` verifies exact public round trips, model-first schema validation, Task composition, owner transcript specialization, rendering separation, bibliography aggregation, and compatibility deprecation.",
+            "`python/test/projectkoios/docs/semantic/test__semantic_document_algebra.py` verifies exact public round trips, model-first schema validation, Task composition, owner transcript specialization, rendering separation, bibliography aggregation, and compatibility deprecation.",
             "`specs/json/docs/semantic-document/schema/v1/schema.json` and `specs/json/docs/semantic-transcript/schema/v1/schema.json` are deterministic generated Draft 2020-12 artifacts.",
             "Existing legacy document tests remain regression evidence for the deprecated migration surface."
           ]

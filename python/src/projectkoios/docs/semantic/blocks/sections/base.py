@@ -49,8 +49,8 @@ class BaseDocumentSection(SemanticRecord, ABC):
         """
 
         super().__post_init__()
-        self._validate_text(self.id, name="id", maximum=512)
-        self._validate_text(self.title, name="title", maximum=4096)
+        self._validate_text(value=self.id, name="id", maximum=512)
+        self._validate_text(value=self.title, name="title", maximum=4096)
         if (
             self.bibliography is not None
             and type(self.bibliography) is not Bibliography

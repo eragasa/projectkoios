@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs`
 - Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `10fbe0222eda8e7f3114f0baea4e63365648426da07c0c490896712b6442e3f9`
+- Source SHA-256: `98fc26120fa67d7c01222b26b730013bcfd08c97a4d8046fd913288bbcc7563a`
 
 ## Current responsibility
 
@@ -52,7 +52,7 @@ flowchart TD
 
 ## Evidence
 
-- `python/test/projectkoios/docs/semantic/test__SemanticDocument.py` verifies exact public round trips, model-first schema validation, Task composition, owner transcript specialization, rendering separation, bibliography aggregation, and compatibility deprecation.
+- `python/test/projectkoios/docs/semantic/test__semantic_document_algebra.py` verifies exact public round trips, model-first schema validation, Task composition, owner transcript specialization, rendering separation, bibliography aggregation, and compatibility deprecation.
 - `specs/json/docs/semantic-document/schema/v1/schema.json` and `specs/json/docs/semantic-transcript/schema/v1/schema.json` are deterministic generated Draft 2020-12 artifacts.
 - Existing legacy document tests remain regression evidence for the deprecated migration surface.
 

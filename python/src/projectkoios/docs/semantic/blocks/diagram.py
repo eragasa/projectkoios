@@ -69,6 +69,10 @@ class Diagram(SemanticRecord):
         """
 
         super().__post_init__()
-        self._validate_text(self.source, name="source", maximum=1_000_000)
+        self._validate_text(
+            value=self.source,
+            name="source",
+            maximum=1_000_000,
+        )
         if type(self.notation) is not DiagramNotation:
             raise TypeError("notation must be a DiagramNotation")

@@ -7,7 +7,7 @@
   "title": "Deprecated class BaseDocument",
   "sections": [
     {"title": "Deprecated contract", "blocks": [{"type": "paragraph", "text": "BaseDocument is the legacy generic boundary coupling semantic document state to Markdown and LaTeX methods. It remains importable for migration and is documented as deprecated. New code uses BaseSemanticDocument and the concrete renderer-neutral SemanticDocument."}], "sections": []},
-    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["Existing BaseDocument and document-family tests preserve compatibility behavior.", "`python/test/projectkoios/docs/semantic/test__SemanticDocument.py` proves the replacement owns no rendering methods."]}], "sections": []},
+    {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["Existing BaseDocument and document-family tests preserve compatibility behavior.", "`python/test/projectkoios/docs/semantic/test__semantic_document_algebra.py` proves the replacement owns no rendering methods."]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Replacement](../../semantic_document/BaseSemanticDocument/index.md)"]}], "sections": []},
     {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/base/document.py`"]}], "sections": []}
   ]

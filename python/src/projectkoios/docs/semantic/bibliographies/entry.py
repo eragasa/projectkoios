@@ -12,7 +12,7 @@ from ..record import SemanticRecord
 from .entry_field import BibliographyEntryField
 from .type import BibliographyEntryType
 
-_CITATION_KEY_PATTERN = re.compile(r"^[^\s,{}()=]+$")
+_CITATION_KEY_PATTERN: re.Pattern[str] = re.compile(r"^[^\s,{}()=]+$")
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -78,7 +78,7 @@ class BibliographyEntry(SemanticRecord):
         """
 
         super().__post_init__()
-        self._validate_text(self.id, name="id", maximum=512)
+        self._validate_text(value=self.id, name="id", maximum=512)
         if (
             type(self.citation_key) is not str
             or _CITATION_KEY_PATTERN.fullmatch(self.citation_key) is None
@@ -100,7 +100,7 @@ class BibliographyEntry(SemanticRecord):
             raise TypeError("fields must contain BibliographyEntryField values")
         # A mapping-oriented bibliography cannot represent two source values
         # for the same normalized field name without ambiguity.
-        names = tuple(item.name for item in self.fields)
+        names: tuple[str, ...] = tuple(item.name for item in self.fields)
         if len(set(names)) != len(names):
             raise ValueError("bibliography field names must be unique")
 
