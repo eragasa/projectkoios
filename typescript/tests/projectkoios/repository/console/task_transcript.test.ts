@@ -84,5 +84,13 @@ describe("RepositoryTaskTranscriptComposer", () => {
       import:
         "./dist/typescript/projectkoios/repository/console/task_transcript.js",
     });
+    expect(Reflect.get(exports, "./repository/console/projection")).toEqual({
+      types: "./dist/typescript/projectkoios/repository/console/projection.d.ts",
+      import: "./dist/typescript/projectkoios/repository/console/projection.js",
+    });
+    expect(Reflect.get(exports, "./repository/console/editor")).toEqual({
+      types: "./dist/typescript/projectkoios/repository/console/editor.d.ts",
+      import: "./dist/typescript/projectkoios/repository/console/editor.js",
+    });
   });
 });

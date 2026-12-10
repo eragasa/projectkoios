@@ -31,6 +31,30 @@
       "sections": []
     },
     {
+      "title": "Editor validation and save",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "RepositoryTaskEditor accepts unsaved UTF-8 text without first modifying authority. It performs bounded duplicate-member-safe JSON parsing, configured Draft 2020-12 schema validation, canonical TasksDocumentIndex reconstruction, graph validation, and exact source-material byte-count and SHA-256 checks before composing a preview transcript."
+        },
+        {
+          "type": "paragraph",
+          "text": "Save requires the SHA-256 observed when the source was opened. A current valid candidate is written through a same-directory temporary file and atomic replace, then passed through TasksDocumentRenderer so the configured Markdown remains current. Validation and conflict failures do not mutate the source."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Trusted browser boundary",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The standard-library HTTP boundary serves one repository root chosen by the operator. It provides contained inventory, read, preview, save, and static console resources; host and port are command-line configurable. Responses are no-store, nosniff, and restricted by same-origin script and style Content Security Policy directives. The DOM view uses textContent and element construction rather than raw HTML injection."
+        }
+      ],
+      "sections": []
+    },
+    {
       "title": "Transcript identity and limitations",
       "blocks": [
         {
@@ -46,10 +70,11 @@
         {
           "type": "bullet_list",
           "items": [
-            "Python source: `python/src/projectkoios/repository/console/task_transcript.py`",
-            "TypeScript source mirror: `typescript/src/projectkoios/repository/console/task_transcript.ts`",
-            "Python tests: `python/test/projectkoios/repository/console/test__RepositoryTaskTranscriptComposer.py`",
-            "TypeScript tests: `typescript/tests/projectkoios/repository/console/task_transcript.test.ts`",
+            "Python sources: `python/src/projectkoios/repository/console/{projection,task_transcript,editor}.py`",
+            "TypeScript sources: `typescript/src/projectkoios/repository/console/{projection,task_transcript,editor}.ts`",
+            "Python tests: `python/test/projectkoios/repository/console/test__RepositoryTaskTranscriptComposer.py` and `test__RepositoryTaskEditor.py`",
+            "TypeScript tests: `typescript/tests/projectkoios/repository/console/task_transcript.test.ts` and `editor.test.ts`",
+            "Console entry point: `projectkoios-repository-console`",
             "Pilot source: `specs/json/tasks/semantic-documents.json`"
           ]
         }

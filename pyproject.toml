@@ -12,6 +12,9 @@ dependencies = [
     "jsonschema>=4.23",
 ]
 
+[project.scripts]
+projectkoios-repository-console = "projectkoios.repository.console.editor:main"
+
 [build-system]
 requires = ["setuptools>=61.0.0"]
 build-backend = "setuptools.build_meta"

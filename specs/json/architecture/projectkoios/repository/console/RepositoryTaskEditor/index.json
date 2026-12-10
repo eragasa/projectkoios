@@ -1,0 +1,44 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.repository.console.repository-task-editor",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class RepositoryTaskEditor",
+  "sections": [
+    {
+      "title": "Contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "RepositoryTaskEditor lists repository-owned Tasks JSON documents, validates unsaved source text against the configured schema and exact source-material evidence, projects valid candidates into SemanticTranscript, and atomically saves authoritative JSON with optimistic SHA-256 conflict detection. A successful save also regenerates the configured Tasks Markdown; validation failure does not mutate authority."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Browser boundary",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The TypeScript source mirror is the browser HTTP client for the same list, read, preview, and save operations. Browser content is rendered through DOM textContent and element construction rather than raw HTML injection."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[Console package](../index.md)",
+            "[Editor document](../RepositoryTaskEditorDocument/index.md)",
+            "[Transcript composer](../RepositoryTaskTranscriptComposer/index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

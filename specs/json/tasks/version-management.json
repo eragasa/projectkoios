@@ -11,8 +11,8 @@
       "source_id": "package-metadata",
       "role": "requirements_source",
       "repository_path": "pyproject.toml",
-      "sha256": "86d5b56af7174218905bc3f07b66e7747f067d294c1d0fe5cb227204aa6e804d",
-      "byte_count": 1282
+      "sha256": "c375b23be74ae3cd420f8f7fcae4828ad6f7075b62cf2a7f2382bfcd02fc3986",
+      "byte_count": 1381
     },
     {
       "source_id": "public-project-record",

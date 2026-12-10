@@ -1,0 +1,195 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json",
+  "schema_version": 1,
+  "document_id": "projectkoios.tasks.repository-console-editor",
+  "document_version": "0.1.0",
+  "status": "Draft",
+  "title": "Edit repository Tasks with semantic transcript review",
+  "purpose": "Provide a trusted-environment repository console that edits repository-owned Tasks JSON, validates unsaved candidates, presents a SemanticTranscript review without raw HTML injection, and keeps configured generated Markdown current without introducing authentication, federation, workflow, publication, release, or deployment authority.",
+  "source_materials": [
+    {
+      "source_id": "repository-console-architecture",
+      "role": "requirements_source",
+      "repository_path": "specs/json/architecture/projectkoios/repository/console/index.json",
+      "sha256": "58820af0f7472c87e6e2e618deb04bf8e348028351e321d9f49d21fd6970ef84",
+      "byte_count": 3108
+    },
+    {
+      "source_id": "semantic-document-plan",
+      "role": "requirements_source",
+      "repository_path": "specs/json/tasks/semantic-documents.json",
+      "sha256": "8c34014325bf82b6e5d4ce50afeb6f6bf24111ae8ec0e746bf4a7c636c89e311",
+      "byte_count": 14898
+    },
+    {
+      "source_id": "python-code-policy",
+      "role": "requirements_source",
+      "repository_path": "specs/json/policy/python/code.json",
+      "sha256": "e30698a44dac1593cff843e2fcd56657f23f9a815a8453a27f15293d1f792e84",
+      "byte_count": 99087
+    },
+    {
+      "source_id": "python-testing-policy",
+      "role": "requirements_source",
+      "repository_path": "specs/json/policy/python/testing.json",
+      "sha256": "99723e838be45de62cffd243c239699322fa3ecafd73c67cf3e1d13f4d2cc96b",
+      "byte_count": 28065
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "establish-repository-console-editor",
+      "title": "Establish the repository Tasks editor",
+      "objective": "Provide one bounded local editing and semantic-review surface for repository-owned Tasks JSON documents.",
+      "inputs": [
+        "The accepted repository-console transcript projection, repository console architecture, and Python implementation and testing policies."
+      ],
+      "outputs": [
+        "A trusted-environment editor that validates unsaved source, presents SemanticTranscript review, and explicitly saves authoritative JSON with generated Markdown."
+      ],
+      "changes": [
+        "Separate pure Tasks-to-transcript projection from repository file validation.",
+        "Add a repository editor with inventory, read, preview, conflict-aware save, and deterministic Markdown regeneration.",
+        "Add a safe browser view and configurable local HTTP boundary."
+      ],
+      "acceptance": [
+        "Unsaved valid source produces a SemanticTranscript without mutating repository authority.",
+        "Invalid source and stale expected SHA-256 values fail without modifying the selected source.",
+        "Successful save updates the selected Tasks JSON and its configured generated Markdown.",
+        "The browser constructs review content through DOM text nodes and receives restrictive no-store, nosniff, same-origin responses."
+      ],
+      "non_goals": [
+        "Add tokens, login, remote repository discovery, federation, or a database.",
+        "Authorize Task acceptance, workflow execution, publication, release, or deployment.",
+        "Edit non-Tasks document families in this initial slice."
+      ],
+      "value": "validated-local-document-editing",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "repository-console-architecture",
+          "source_label": "Repository-local projection and editor authority boundary"
+        },
+        {
+          "source_id": "semantic-document-plan",
+          "source_label": "Canonical SemanticTranscript and Task-record direction"
+        },
+        {
+          "source_id": "python-code-policy",
+          "source_label": "Contained explicit implementation ownership"
+        },
+        {
+          "source_id": "python-testing-policy",
+          "source_label": "Direct validation, mutation, conflict, and artifact evidence"
+        }
+      ]
+    },
+    {
+      "task_id": "implement-repository-task-editor",
+      "title": "Implement validated Tasks editing and coordinated save",
+      "objective": "Validate unsaved UTF-8 Tasks JSON against configured schema, canonical record invariants, graph relationships, and source-material evidence before preview or save.",
+      "inputs": [
+        "Repository console architecture, existing Tasks validators and renderer, and the pure semantic transcript projection."
+      ],
+      "outputs": [
+        "RepositoryTaskEditor list, read, preview, and save operations plus the SemanticTranscript wire mapping.",
+        "Exact source identity, optimistic conflict detection, and generated-Markdown coordination."
+      ],
+      "changes": [
+        "List contained authoritative Tasks JSON sources while excluding schema artifacts and symlinks.",
+        "Validate in-memory candidate text without first writing it to the repository.",
+        "Save through same-directory temporary replacement only when the opened source SHA-256 remains current, then regenerate Tasks Markdown."
+      ],
+      "acceptance": [
+        "Preview preserves exact candidate bytes and whole-file provenance in the resulting SemanticTranscript.",
+        "Source-material byte counts and SHA-256 values are checked before preview and save.",
+        "Focused tests prove no-mutation preview, invalid candidate rejection, stale-save rejection, successful JSON save, and generated Markdown update."
+      ],
+      "non_goals": [
+        "Create a generic document database or persistence framework.",
+        "Replace the configured Tasks validator, renderer, schema, or canonical records.",
+        "Resolve concurrent edits across multiple machines."
+      ],
+      "value": "safe-authoritative-task-editing",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "repository-console-architecture",
+          "source_label": "Contained editor and authority boundary"
+        },
+        {
+          "source_id": "python-code-policy",
+          "source_label": "Explicit file and action ownership"
+        },
+        {
+          "source_id": "python-testing-policy",
+          "source_label": "Independent conflict and mutation evidence"
+        }
+      ]
+    },
+    {
+      "task_id": "implement-repository-console-browser-view",
+      "title": "Implement safe browser transcript review",
+      "objective": "Provide a usable browser editor for selecting Tasks sources, modifying JSON, validating live previews, reviewing semantic structure, and explicitly saving coordinated artifacts.",
+      "inputs": [
+        "RepositoryTaskEditor list, read, preview, and save operations plus the SemanticTranscript wire mapping."
+      ],
+      "outputs": [
+        "A TypeScript browser client, DOM review view, standard-library trusted HTTP boundary, package exports, and command-line entry point."
+      ],
+      "changes": [
+        "Render transcript sections and canonical records with DOM element construction and textContent.",
+        "Debounce unsaved validation while retaining the authoritative SHA-256 used for save conflict detection.",
+        "Serve contained routes with no-store, nosniff, restrictive same-origin Content Security Policy headers, and operator-configurable host and port."
+      ],
+      "acceptance": [
+        "The browser can select configured Tasks sources and display a readable SemanticTranscript review.",
+        "Hostile owner strings are never inserted as raw HTML.",
+        "HTTP and browser-client tests cover inventory, read, preview, save, failure, headers, and exact package exports.",
+        "An installed Python 3.14 wheel can launch the console against an explicit repository checkout."
+      ],
+      "non_goals": [
+        "Add authentication, tokens, public exposure, remote fetching, or deployment configuration.",
+        "Provide a general Markdown or HTML renderer authority in projectkoios.",
+        "Replace specialized document editors for other families."
+      ],
+      "value": "rendered-review-without-terminal-json-editing",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "repository-console-architecture",
+          "source_label": "Trusted browser and safe rendering boundary"
+        },
+        {
+          "source_id": "semantic-document-plan",
+          "source_label": "Presentation-neutral semantic review source"
+        },
+        {
+          "source_id": "python-testing-policy",
+          "source_label": "Browser boundary, wheel, and regression evidence"
+        }
+      ]
+    }
+  ],
+  "decomposition_edges": [
+    {
+      "parent_task_id": "establish-repository-console-editor",
+      "child_task_id": "implement-repository-task-editor",
+      "contribution": "Provides validated unsaved projection, exact source identity, conflict detection, and coordinated authoritative save."
+    },
+    {
+      "parent_task_id": "establish-repository-console-editor",
+      "child_task_id": "implement-repository-console-browser-view",
+      "contribution": "Provides the usable safe browser editing and rendered-review surface over the editor contract."
+    }
+  ],
+  "dependency_edges": [
+    {
+      "prerequisite_task_id": "implement-repository-task-editor",
+      "prerequisite_output": "RepositoryTaskEditor list, read, preview, and save operations plus the SemanticTranscript wire mapping.",
+      "dependent_task_id": "implement-repository-console-browser-view",
+      "dependent_input": "RepositoryTaskEditor list, read, preview, and save operations plus the SemanticTranscript wire mapping.",
+      "rationale": "The browser boundary must remain a client of the validated repository editor rather than acquire source or Task authority."
+    }
+  ]
+}
