@@ -1,0 +1,44 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.repository.console.repository-task-transcript-composer",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class RepositoryTaskTranscriptComposer",
+  "sections": [
+    {
+      "title": "Contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Python RepositoryTaskTranscriptComposer implements the generic DataObjectActionizer boundary. Its TypeScript source mirror exposes the same action name and equivalent deterministic composition through the existing TypeScript TasksDocumentValidator. Both validate one contained Tasks source and compose exact canonical Task records into an incomplete SemanticTranscript with whole-file provenance."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Effects and authority",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The action reads only the selected source, configured schemas, and source-material files required by TasksDocumentValidator. It performs no mutation, network access, scheduling, workflow execution, acceptance, publication, release, or deployment."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[Console package](../index.md)",
+            "[Request](../RepositoryTaskTranscriptRequest/index.md)",
+            "[Result](../RepositoryTaskTranscriptResult/index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

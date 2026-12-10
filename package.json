@@ -38,6 +38,10 @@
       "types": "./dist/typescript/projectkoios/repository/worktree.d.ts",
       "import": "./dist/typescript/projectkoios/repository/worktree.js"
     },
+    "./repository/console/task-transcript": {
+      "types": "./dist/typescript/projectkoios/repository/console/task_transcript.d.ts",
+      "import": "./dist/typescript/projectkoios/repository/console/task_transcript.js"
+    },
     "./fixtures/*": "./fixtures/tasks/*",
     "./schema": "./specs/json/tasks/schema/v0/schema.json"
   },

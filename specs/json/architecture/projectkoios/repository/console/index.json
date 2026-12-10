@@ -1,0 +1,62 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.repository.console",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Subpackage projectkoios.repository.console",
+  "sections": [
+    {
+      "title": "Current responsibility",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The console subpackage performs explicit repository-local projections for operator inspection. Its first bounded Python and TypeScript action validates one selected Tasks JSON source in a RepositoryWorktree and produces an immutable SemanticTranscript containing the canonical Task records and graph edges in source order."
+        },
+        {
+          "type": "paragraph",
+          "text": "The source Tasks file and its configured schema remain authoritative. The transcript is diagnostic evidence and does not authorize execution, acceptance, publication, release, or mutation of the source repository."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Public contracts",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[`RepositoryTaskTranscriptRequest`](RepositoryTaskTranscriptRequest/index.md)",
+            "[`RepositoryTaskTranscriptResult`](RepositoryTaskTranscriptResult/index.md)",
+            "[`RepositoryTaskTranscriptComposer`](RepositoryTaskTranscriptComposer/index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Authority boundary",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Python composer reuses DocumentFamilyConfiguration, TasksDocumentValidator, canonical records from projectkoios.tasks.records, the generic DataObject action boundary, and SemanticTranscript. The TypeScript source mirror reuses its existing TasksDocumentValidator and runtime-frozen canonical records and is exported from `@projectkoios/tasks/repository/console/task-transcript`. Neither implementation defines another Task model, transcript model, schema, workflow, scheduler, provider, or persistence authority."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[Schematic](schematic/index.md)",
+            "[Implementation](implementation/index.md)",
+            "[Repository package](../index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}
