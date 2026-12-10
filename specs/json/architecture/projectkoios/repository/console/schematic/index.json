@@ -1,0 +1,38 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.repository.console.schematic",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Repository console schematic",
+  "sections": [
+    {
+      "title": "Projection flow",
+      "blocks": [
+        {
+          "type": "diagram",
+          "notation": "mermaid",
+          "source": "flowchart TD\n    R[RepositoryTaskTranscriptRequest]\n    W[RepositoryWorktree]\n    C[DocumentFamilyConfiguration]\n    V[TasksDocumentValidator]\n    T[Canonical Task records]\n    P[RepositoryTaskTranscriptComposer]\n    S[SemanticTranscript]\n    O[RepositoryTaskTranscriptResult]\n    R --> W\n    R --> P\n    P --> C\n    P --> V\n    V --> T\n    T --> P\n    P --> S\n    S --> O"
+        },
+        {
+          "type": "paragraph",
+          "text": "One whole-file SourceReference correlates the source content digest and repository-relative path with every projected section. The explicit incomplete status and limitations prevent the diagnostic transcript from being mistaken for an accepted final document."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[Package index](../index.md)",
+            "[Implementation](../implementation/index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

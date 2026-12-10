@@ -1,0 +1,33 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.repository.console.repository-task-transcript-result",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class RepositoryTaskTranscriptResult",
+  "sections": [
+    {
+      "title": "Contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "RepositoryTaskTranscriptResult is the immutable Python DataObjectActionResult, with a runtime-frozen TypeScript source mirror, retaining the lowercase SHA-256 of the exact validated source bytes and the resulting SemanticTranscript. It adds no persistence, rendering, acceptance, workflow, or publication effect."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[Console package](../index.md)",
+            "[Composer](../RepositoryTaskTranscriptComposer/index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

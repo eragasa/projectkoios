@@ -1,0 +1,73 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.repository.console.implementation",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Repository console implementation",
+  "sections": [
+    {
+      "title": "Contained source selection",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "RepositoryTaskTranscriptRequest accepts an exact RepositoryWorktree and a relative PurePosixPath beneath specs/json/tasks. Absolute paths, parent traversal, schema files, non-JSON inputs, symlinks, missing files, and resolved paths outside the worktree fail closed."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Validation and composition",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The composer loads the repository's configured document families through JsonDocumentValidator and selects the canonical Tasks family. TasksDocumentValidator then checks the exact source bytes, schema, canonical record invariants, graph relationships, and every declared source-material digest before composition."
+        },
+        {
+          "type": "paragraph",
+          "text": "The deprecated TasksDocumentIndex is retained only at the validated input boundary. The composer does not reuse its legacy presentation sections. Instead it places exact TaskSourceMaterial, DevelopmentTask, TaskDecompositionEdge, and TaskDependencyEdge values into new semantic DocumentSection values."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Transcript identity and limitations",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The source identity is content-addressed from the exact Tasks JSON bytes. The transcript identity is deterministically derived from the projection version, source identity, and canonical task document identity. Ordered provenance currently uses one whole-file span. The result is incomplete by contract and declares that it grants no execution, acceptance, publication, or release authority."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Verification",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "Python source: `python/src/projectkoios/repository/console/task_transcript.py`",
+            "TypeScript source mirror: `typescript/src/projectkoios/repository/console/task_transcript.ts`",
+            "Python tests: `python/test/projectkoios/repository/console/test__RepositoryTaskTranscriptComposer.py`",
+            "TypeScript tests: `typescript/tests/projectkoios/repository/console/task_transcript.test.ts`",
+            "Pilot source: `specs/json/tasks/semantic-documents.json`"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[Package index](../index.md)",
+            "[Schematic](../schematic/index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

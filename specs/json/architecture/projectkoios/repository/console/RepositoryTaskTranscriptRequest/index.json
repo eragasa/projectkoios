@@ -1,0 +1,33 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.repository.console.repository-task-transcript-request",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class RepositoryTaskTranscriptRequest",
+  "sections": [
+    {
+      "title": "Contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "RepositoryTaskTranscriptRequest is the immutable Python DataObjectActionRequest, with a runtime-frozen TypeScript source mirror, selecting one exact RepositoryWorktree and one relative JSON source beneath specs/json/tasks. It performs path-shape validation without reading files."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[Console package](../index.md)",
+            "[Composer](../RepositoryTaskTranscriptComposer/index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}
