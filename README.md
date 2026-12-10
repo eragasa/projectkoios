@@ -69,7 +69,7 @@ Consume it from the reviewed release tag or an exact owner commit rather than
 an npm registry publication:
 
 ```bash
-npm install "github:eragasa/projectkoios#v0.2.0"
+npm install "github:eragasa/projectkoios#v0.2.1"
 # or pin an exact reviewed commit
 npm install "github:eragasa/projectkoios#<full-commit-sha>"
 ```

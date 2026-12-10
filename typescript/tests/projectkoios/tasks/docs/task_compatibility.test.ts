@@ -84,7 +84,7 @@ describe("Task compatibility baseline", () => {
     const exportsMapping = mapping(packageMapping.exports, "package exports");
 
     expect(packageMapping.name).toBe("@projectkoios/tasks");
-    expect(packageMapping.version).toBe("0.2.0");
+    expect(packageMapping.version).toBe("0.2.1");
     expect(exportsMapping["./semantic"]).toEqual({
       types: "./dist/typescript/projectkoios/docs/semantic/index.d.ts",
       import: "./dist/typescript/projectkoios/docs/semantic/index.js",
