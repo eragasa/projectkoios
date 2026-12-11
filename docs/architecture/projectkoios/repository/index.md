@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.repository`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `515893556d4ae1c219b05a8f5beed4feb5f26f8be5c49e4f101c32de941bc17d`
+- Source SHA-256: `666eca9fc94fd4f8bd3092d51e3458c19cf13e7c9c7212a8c220630d5340e9fe`
 
 ## Current responsibility
 
@@ -51,6 +51,10 @@ flowchart TD
 - `python/src/projectkoios/repository/console/__init__.py`
 - `python/src/projectkoios/repository/console/task_transcript.py`
 - `typescript/src/projectkoios/repository/console/task_transcript.ts`
+- `python/src/projectkoios/repository/console/projection.py`
+- `typescript/src/projectkoios/repository/console/projection.ts`
+- `python/src/projectkoios/repository/console/editor.py`
+- `typescript/src/projectkoios/repository/console/editor.ts`
 - `python/src/projectkoios/repositories/models.py` compatibility re-exports
 
 ## Evidence mapping
@@ -61,6 +65,8 @@ flowchart TD
 - `python/test/projectkoios/repository/worktree/test__RepositoryWorktreeSnapshot.py`
 - `typescript/tests/projectkoios/repository/worktree.test.ts`
 - `python/test/projectkoios/repository/console/test__RepositoryTaskTranscriptComposer.py`
+- `python/test/projectkoios/repository/console/test__RepositoryTaskEditor.py`
 - `typescript/tests/projectkoios/repository/console/task_transcript.test.ts`
+- `typescript/tests/projectkoios/repository/console/editor.test.ts`
 - `projectkoios-bootstrap/python/src/projectkoios/bootstrap/integrations/git/repository/base.py`
 - `projectkoios-bootstrap/python/src/projectkoios/bootstrap/integrations/git/worktree/base.py`

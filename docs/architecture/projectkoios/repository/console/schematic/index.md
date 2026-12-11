@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.repository.console.schematic`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `44ce8ef6add1ac4e82ef795aa569097e6e4fba1a281c1c4e6687055d08e093ad`
+- Source SHA-256: `c7ec3f799258064e366942790cb7ed8e86f53140e17ff1156b514b21a669f2b1`
 
 ## Projection flow
 
@@ -34,6 +34,31 @@ flowchart TD
 ```
 
 One whole-file SourceReference correlates the source content digest and repository-relative path with every projected section. The explicit incomplete status and limitations prevent the diagnostic transcript from being mistaken for an accepted final document.
+
+## Editor flow
+
+```mermaid
+flowchart LR
+    B[Browser DOM editor]
+    H[Trusted local HTTP boundary]
+    E[RepositoryTaskEditor]
+    J[Authoritative Tasks JSON]
+    V[Configured validation]
+    S[SemanticTranscript preview]
+    M[Generated Tasks Markdown]
+    B -->|read or preview| H
+    H --> E
+    E --> V
+    V --> S
+    S --> H
+    H --> B
+    B -->|explicit save plus expected SHA-256| H
+    H --> E
+    E --> J
+    E --> M
+```
+
+Browser content is constructed with DOM text nodes rather than raw HTML injection. The boundary serves no-store responses with nosniff and a same-origin Content Security Policy. Host and port are operator-configurable for the trusted environment.
 
 ## Navigation
 

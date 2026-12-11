@@ -42,6 +42,14 @@
       "types": "./dist/typescript/projectkoios/repository/console/task_transcript.d.ts",
       "import": "./dist/typescript/projectkoios/repository/console/task_transcript.js"
     },
+    "./repository/console/projection": {
+      "types": "./dist/typescript/projectkoios/repository/console/projection.d.ts",
+      "import": "./dist/typescript/projectkoios/repository/console/projection.js"
+    },
+    "./repository/console/editor": {
+      "types": "./dist/typescript/projectkoios/repository/console/editor.d.ts",
+      "import": "./dist/typescript/projectkoios/repository/console/editor.js"
+    },
     "./fixtures/*": "./fixtures/tasks/*",
     "./schema": "./specs/json/tasks/schema/v0/schema.json"
   },

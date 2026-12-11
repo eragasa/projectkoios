@@ -1,0 +1,43 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.repository.console.repository-task-editor-document",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class RepositoryTaskEditorDocument",
+  "sections": [
+    {
+      "title": "Contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "RepositoryTaskEditorDocument binds one contained Tasks source path, exact UTF-8 source text, lowercase source SHA-256, and its diagnostic SemanticTranscript. Python retains the nominal transcript object; the browser client retains the corresponding JSON mapping received from the local console boundary."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Authority",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "This value is a review snapshot. It does not replace the repository-owned JSON source, grant Task acceptance, or authorize workflow, publication, release, or deployment effects."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[Console package](../index.md)",
+            "[Editor](../RepositoryTaskEditor/index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

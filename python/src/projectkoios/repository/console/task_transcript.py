@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
@@ -15,13 +14,12 @@ from projectkoios.docs.configuration import (
     DocumentFamilyConfiguration,
     DocumentFamilyName,
 )
-from projectkoios.docs.semantic.blocks.paragraph import Paragraph
-from projectkoios.docs.semantic.blocks.sections.section import DocumentSection
-from projectkoios.docs.semantic.source_reference import SourceReference
-from projectkoios.docs.semantic.text import Text
 from projectkoios.docs.semantic.transcript import SemanticTranscript
 from projectkoios.docs.validator import JsonDocumentValidator
 from projectkoios.repository.base import RepositoryWorktree
+from projectkoios.repository.console.projection import (
+    compose_repository_task_transcript,
+)
 from projectkoios.tasks.docs.validator import TasksDocumentValidator
 
 _CONFIGURATION_PATH = PurePosixPath(
@@ -31,7 +29,6 @@ _CONFIGURATION_SCHEMA_PATH = PurePosixPath(
     "specs/json/document-families/schema/v0/schema.json"
 )
 _TASK_SOURCE_ROOT = PurePosixPath("specs/json/tasks")
-_PROJECTION_VERSION = "repository-task-transcript:v1"
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -111,94 +108,10 @@ class RepositoryTaskTranscriptComposer(
             family=family,
             source_path=source_path,
         ).validate()
-        source_sha256 = hashlib.sha256(validated.source_bytes).hexdigest()
-        source_identity = (
-            "urn:projectkoios:repository-source:sha256:" + source_sha256
-        )
-        span_id = f"{request.source_path.as_posix()}#whole-file"
-        source_reference = SourceReference(
-            source_identity=source_identity,
-            span_id=span_id,
-        )
-        transcript_digest = hashlib.sha256(
-            (
-                f"{_PROJECTION_VERSION}\0{source_identity}\0"
-                f"{validated.document.document_id}"
-            ).encode()
-        ).hexdigest()
-        transcript_identity = (
-            "urn:projectkoios:repository-task-transcript:sha256:"
-            + transcript_digest
-        )
-        document = validated.document
-        sections: list[DocumentSection] = [
-            DocumentSection(
-                id="task-document-scope",
-                title="Task document scope",
-                content=(
-                    Paragraph(
-                        content=(
-                            Text(
-                                value=(
-                                    f"{document.title}. {document.purpose} "
-                                    f"Source document {document.document_id} "
-                                    f"version {document.document_version} has "
-                                    f"status {document.status}."
-                                )
-                            ),
-                        ),
-                        source_references=(source_reference,),
-                    ),
-                ),
-                source_references=(source_reference,),
-            ),
-            DocumentSection(
-                id="requirements-sources",
-                title="Requirements sources",
-                content=document.source_materials,
-                source_references=(source_reference,),
-            ),
-            DocumentSection(
-                id="tasks",
-                title="Tasks",
-                content=document.tasks,
-                source_references=(source_reference,),
-            ),
-        ]
-        if document.decomposition_edges:
-            sections.append(
-                DocumentSection(
-                    id="decomposition",
-                    title="Decomposition",
-                    content=document.decomposition_edges,
-                    source_references=(source_reference,),
-                )
-            )
-        if document.dependency_edges:
-            sections.append(
-                DocumentSection(
-                    id="dependencies",
-                    title="Dependencies",
-                    content=document.dependency_edges,
-                    source_references=(source_reference,),
-                )
-            )
-        transcript = SemanticTranscript(
-            id=transcript_identity,
-            title=document.title,
-            sections=tuple(sections),
-            source_identity=source_identity,
-            transcript_identity=transcript_identity,
-            provenance=(source_reference,),
-            source_span_ids=(span_id,),
-            complete=False,
-            limitations=(
-                "This diagnostic projection preserves canonical Task records "
-                "and graph edges but does not authorize execution, acceptance, "
-                "publication, or release.",
-                "Provenance currently identifies one whole-file source span "
-                "rather than member-level byte ranges.",
-            ),
+        source_sha256, transcript = compose_repository_task_transcript(
+            document=validated.document,
+            source_bytes=validated.source_bytes,
+            source_path=request.source_path,
         )
         return RepositoryTaskTranscriptResult(
             source_sha256=source_sha256,

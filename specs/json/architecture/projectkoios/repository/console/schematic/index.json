@@ -22,6 +22,21 @@
       "sections": []
     },
     {
+      "title": "Editor flow",
+      "blocks": [
+        {
+          "type": "diagram",
+          "notation": "mermaid",
+          "source": "flowchart LR\n    B[Browser DOM editor]\n    H[Trusted local HTTP boundary]\n    E[RepositoryTaskEditor]\n    J[Authoritative Tasks JSON]\n    V[Configured validation]\n    S[SemanticTranscript preview]\n    M[Generated Tasks Markdown]\n    B -->|read or preview| H\n    H --> E\n    E --> V\n    V --> S\n    S --> H\n    H --> B\n    B -->|explicit save plus expected SHA-256| H\n    H --> E\n    E --> J\n    E --> M"
+        },
+        {
+          "type": "paragraph",
+          "text": "Browser content is constructed with DOM text nodes rather than raw HTML injection. The boundary serves no-store responses with nosniff and a same-origin Content Security Policy. Host and port are operator-configurable for the trusted environment."
+        }
+      ],
+      "sections": []
+    },
+    {
       "title": "Navigation",
       "blocks": [
         {

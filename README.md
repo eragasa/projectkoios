@@ -116,6 +116,25 @@ model authority. Renderer implementations remain in this distribution under
 `projectkoios.docs.renderers`. Existing renderer import paths remain deprecated
 compatibility surfaces during migration and are not removed by this change.
 
+## Repository console
+
+The trusted-environment repository console edits repository-owned Tasks JSON
+while showing the corresponding `SemanticTranscript` review. Unsaved text is
+schema- and evidence-validated before preview. Save uses the SHA-256 observed
+when the source was opened and updates both the authoritative JSON and its
+configured generated Markdown.
+
+Build the browser module and start the console for an explicit checkout:
+
+```bash
+npm run build
+uv run projectkoios-repository-console --repository-root . --host 127.0.0.1 --port 8765
+```
+
+Open `http://127.0.0.1:8765/`. Host and port are operator-configurable; the
+console introduces no login, token, remote repository discovery, database,
+publication, release, or deployment behavior.
+
 ## Schema registry
 
 Published and cross-repository JSON Schemas are discoverable through the

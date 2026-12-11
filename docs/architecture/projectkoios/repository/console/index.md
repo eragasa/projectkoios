@@ -9,23 +9,25 @@
 - Architecture ID: `projectkoios.architecture.repository.console`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `3cbef60e7011cca1c5216d36e71428551393be923fed7cb1e038ab78c3b0be7c`
+- Source SHA-256: `58820af0f7472c87e6e2e618deb04bf8e348028351e321d9f49d21fd6970ef84`
 
 ## Current responsibility
 
-The console subpackage performs explicit repository-local projections for operator inspection. Its first bounded Python and TypeScript action validates one selected Tasks JSON source in a RepositoryWorktree and produces an immutable SemanticTranscript containing the canonical Task records and graph edges in source order.
+The console subpackage performs explicit repository-local projections and trusted-environment editing for operator inspection. Its bounded Python and TypeScript transcript action validates one selected Tasks JSON source in a RepositoryWorktree and produces an immutable SemanticTranscript containing the canonical Task records and graph edges in source order. The editor adds schema-validated unsaved preview, rendered browser review, optimistic conflict detection, and coordinated JSON plus generated-Markdown saves.
 
-The source Tasks file and its configured schema remain authoritative. The transcript is diagnostic evidence and does not authorize execution, acceptance, publication, release, or mutation of the source repository.
+The source Tasks file and its configured schema remain authoritative. Unsaved previews do not mutate the repository. Saves are explicit operator actions limited to the selected Tasks JSON source and its configured generated Markdown; the transcript remains diagnostic evidence and does not authorize execution, acceptance, publication, release, or deployment.
 
 ## Public contracts
 
 - [`RepositoryTaskTranscriptRequest`](RepositoryTaskTranscriptRequest/index.md)
 - [`RepositoryTaskTranscriptResult`](RepositoryTaskTranscriptResult/index.md)
 - [`RepositoryTaskTranscriptComposer`](RepositoryTaskTranscriptComposer/index.md)
+- [`RepositoryTaskEditorDocument`](RepositoryTaskEditorDocument/index.md)
+- [`RepositoryTaskEditor`](RepositoryTaskEditor/index.md)
 
 ## Authority boundary
 
-The Python composer reuses DocumentFamilyConfiguration, TasksDocumentValidator, canonical records from projectkoios.tasks.records, the generic DataObject action boundary, and SemanticTranscript. The TypeScript source mirror reuses its existing TasksDocumentValidator and runtime-frozen canonical records and is exported from `@projectkoios/tasks/repository/console/task-transcript`. Neither implementation defines another Task model, transcript model, schema, workflow, scheduler, provider, or persistence authority.
+The Python composer and editor reuse DocumentFamilyConfiguration, TasksDocumentValidator, TasksDocumentRenderer, canonical records from projectkoios.tasks.records, and SemanticTranscript. The TypeScript modules provide the matching projection, browser client, and DOM review view through explicit private-package exports. The local HTTP boundary exposes only contained Tasks inventory, read, preview, save, and static module routes; it uses no authentication, token, provider, database, scheduler, workflow, publication, release, or deployment authority.
 
 ## Navigation
 
