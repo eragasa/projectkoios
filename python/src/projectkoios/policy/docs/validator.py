@@ -108,7 +108,22 @@ class PolicyDocumentValidator:
         ValidatedPolicyDocument
             Semantic document, exact source bytes, and rendering context.
         """
-        validated: ValidatedJsonDocument = self._json_validator.validate()
+        return self._validated_document(
+            validated=self._json_validator.validate()
+        )
+
+    def validate_bytes(self, *, source_bytes: bytes) -> ValidatedPolicyDocument:
+        """Validate candidate bytes without modifying the source repository."""
+
+        return self._validated_document(
+            validated=self._json_validator.validate_bytes(
+                source_bytes=source_bytes
+            )
+        )
+
+    def _validated_document(
+        self, *, validated: ValidatedJsonDocument
+    ) -> ValidatedPolicyDocument:
         document: PolicyDocumentIndex | PolicyDocumentCollection
         if "collection_id" in validated.values:
             root: PolicyCollection = self._collection_from_values(

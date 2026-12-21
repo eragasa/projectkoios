@@ -82,7 +82,24 @@ class ArchitectureDocumentValidator:
 
         """
 
-        validated: ValidatedJsonDocument = self._json_validator.validate()
+        return self._validated_document(
+            validated=self._json_validator.validate()
+        )
+
+    def validate_bytes(
+        self, *, source_bytes: bytes
+    ) -> ValidatedArchitectureDocument:
+        """Validate candidate bytes without modifying the source repository."""
+
+        return self._validated_document(
+            validated=self._json_validator.validate_bytes(
+                source_bytes=source_bytes
+            )
+        )
+
+    def _validated_document(
+        self, *, validated: ValidatedJsonDocument
+    ) -> ValidatedArchitectureDocument:
         return ValidatedArchitectureDocument(
             document=ArchitectureDocumentIndex.from_dict(
                 cast(
