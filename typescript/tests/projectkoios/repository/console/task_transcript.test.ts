@@ -28,14 +28,14 @@ describe("RepositoryTaskTranscriptComposer", () => {
     const second = await composer.action(request());
 
     expect(first.sourceSha256).toBe(
-      "8c34014325bf82b6e5d4ce50afeb6f6bf24111ae8ec0e746bf4a7c636c89e311",
+      "a09af28e1478480fb56a07469cf912a665ab17e36663ace1039c7d8fa7f8e95c",
     );
     expect(second.sourceSha256).toBe(first.sourceSha256);
     expect(second.transcript.transcriptIdentity).toBe(
       first.transcript.transcriptIdentity,
     );
     expect(first.transcript.transcriptIdentity).toBe(
-      "urn:projectkoios:repository-task-transcript:sha256:4fd9c7579bc5c22057cc438742c3920871d04097a496f18fa343e836dbd91410",
+      "urn:projectkoios:repository-task-transcript:sha256:e65b09baf1d0094e0f300ef29fea2a3605b6496582a362a2545052c63ce8a00a",
     );
     expect(first.transcript.complete).toBe(false);
     expect(first.transcript.sourceSpanIds).toEqual([

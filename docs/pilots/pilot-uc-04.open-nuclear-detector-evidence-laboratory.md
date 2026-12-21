@@ -77,28 +77,38 @@ The pilot does not include:
 - redistribution of licensed standards or textbooks; or
 - public release of private run evidence.
 
-## Participating owners
+## Owner-routing record
 
-| Owner | Pilot responsibility |
-|---|---|
-| `projectkoios` | Use case, pilot definition, and cross-repository architecture |
-| `projectkoios-research` | Research-program identity, review meaning, and scientific disposition boundary |
-| `projectkoios-physkit` | Reusable units, counting statistics, calibration mathematics, uncertainty, and visualization when accepted by that owner |
-| `projectkoios-references` | Source and citation identity |
-| `projectkoios-ingestion` | Canonical source, observation, extract, and derivation evidence |
-| `projectkoios-search` | Retrieval over admitted evidence only |
-| `projectkoios-applications` | Cross-capability pilot composition if accepted by that owner |
-| `projectkoios-workflow` | Effect-free plans, runtime state, history, and reconciliation semantics |
-| `projectkoios-api` and `projectkoios-web` | Bounded interfaces if accepted by their owners |
-| Instrument-adapter owner | Synthetic pulse or spectrum acquisition contract; owner must be selected before implementation |
-| Inference owner | Exact model transport, evidence bounds, no-search policy, output schema, and receipts |
-| Deployment owner | Private storage, credentials, Raspberry Pi or workstation deployment, authorization, and recovery |
-| Scientific reviewer | Method, calibration, uncertainty, and interpretation review |
-| Radiation-safety authority | Required only for a separately revised pilot involving regulated sources or operational radiation measurements |
+| Owner | Routing disposition | Pilot responsibility |
+|---|---|---|
+| `projectkoios` | Accepted current owner | Use case, pilot definition, and cross-repository architecture |
+| `projectkoios-nuclear` | Accepted local-only domain owner and documentation scaffold at revision `a5cec9dea63043d4d2d88e9c3ef42f450cbe558e`; no remote or implementation | Nuclear-specific synthetic detector identity, synthetic read-only pulse or spectrum acquisition contracts, evidence specializations, declared defect fixtures, domain output and evaluation schemas, scientific limitations, and conformance |
+| `projectkoios-research` | Preserved owner boundary; exact pilot work requires owner acceptance | Research-program identity, review meaning, and scientific disposition boundary |
+| `projectkoios-physkit` | Preserved reusable owner; exact pilot work requires owner acceptance | Generic units, counting statistics, calibration mathematics, uncertainty, and visualization |
+| `projectkoios-references` | Preserved owner boundary; exact pilot work requires owner acceptance | Source and citation identity |
+| `projectkoios-ingestion` | Preserved owner boundary; exact pilot work requires owner acceptance | Canonical source, observation, extract, and derivation evidence |
+| `projectkoios-search` | Preserved owner boundary; exact pilot work requires owner acceptance | Retrieval over admitted evidence only |
+| `projectkoios-applications` | Preserved composition owner; exact pilot work requires owner acceptance | Cross-capability pilot composition, policy, recipes, and outcomes |
+| `projectkoios-workflow` | Preserved owner boundary; exact pilot work requires owner acceptance | Effect-free plans, runtime state, history, and reconciliation semantics |
+| `projectkoios-api` and `projectkoios-web` | Preserved interface owners; exact pilot work requires owner acceptance | Bounded interfaces |
+| Inference-transport owner | Unresolved blocker | Exact model transport, evidence bounds, no-search enforcement, hosted-provider selection, and receipts |
+| Deployment owner | Unresolved blocker | Private storage, credentials, Raspberry Pi or workstation deployment, authorization, recovery, and update control |
+| Scientific reviewer | External human role; assignment remains required | Method, calibration, uncertainty, and interpretation review |
+| Radiation-safety authority | External human role outside this synthetic-only revision | Required only for a separately revised pilot involving regulated sources or operational radiation measurements |
 
-Owner names in this table are routing candidates, not accepted contracts or
-implementation authority. Each owner must accept its exact responsibility
-before executable work begins.
+The product-architecture route and local-only `projectkoios-nuclear` owner
+scaffold are accepted, but this record grants no remote-creation or
+implementation authority. Applications may depend on Nuclear and other reusable
+owners. Nuclear may depend on generic PhysKit and owner-defined evidence
+contracts. PhysKit and other generic owners must not import Nuclear, and Nuclear
+must not import Applications.
+
+Nuclear does not own inference transport, hosted-provider selection,
+deployment, credentials or private storage, equipment control, regulated-source
+behavior, isotope, dose, safety, or compliance authority, or scientific
+acceptance. Inference transport and deployment remain blockers until named
+owners accept exact contracts. Every other participating owner must also accept
+its exact pilot work before executable work begins.
 
 ## Input classes
 

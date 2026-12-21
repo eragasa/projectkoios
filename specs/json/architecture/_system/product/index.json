@@ -2,7 +2,7 @@
   "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
   "schema_version": 1,
   "architecture_id": "projectkoios.system.product",
-  "architecture_version": "0.2.0",
+  "architecture_version": "0.3.0",
   "status": "Draft",
   "title": "Project Koios product architecture",
   "sections": [
@@ -48,6 +48,33 @@
         {
           "type": "paragraph",
           "text": "Retrieved evidence, generated text, and automated assessments do not establish scientific validity, publication acceptance, or human approval."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Nuclear detector evidence laboratory routing",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The accepted product-architecture route for PILOT-UC-04-01 assigns the local-only `projectkoios-nuclear` domain repository. Its documentation scaffold exists without a configured remote or implementation. This owner is justified because nuclear-specific synthetic detector identity and evidence specializations, declared defect fixtures, domain output and evaluation schemas, scientific limitations, and domain conformance are genuinely unowned. Remote repository creation, implementation, execution, and publication remain separately authorized work."
+        },
+        {
+          "type": "bullet_list",
+          "items": [
+            "`projectkoios-nuclear` owns only nuclear-domain synthetic detector and evidence specializations, synthetic read-only acquisition contracts, declared defect fixtures, domain output and evaluation schemas, explicit scientific limitations, and domain conformance.",
+            "`projectkoios-physkit` retains reusable generic units, counting statistics, calibration mathematics, uncertainty, and visualization.",
+            "`projectkoios-applications` retains cross-capability pilot composition, policy, recipes, and outcomes.",
+            "References retains source and citation identity; Ingestion retains source ingestion, canonical evidence, and exact page projection; Search retains retrieval over admitted evidence; Workflow retains orchestration and runtime state; API and Web retain bounded interfaces."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Applications may depend on Nuclear and other reusable capability owners. Nuclear may depend on generic PhysKit and owner-defined evidence contracts. PhysKit and other generic owners must not import Nuclear, and Nuclear must not import Applications."
+        },
+        {
+          "type": "paragraph",
+          "text": "Nuclear does not own inference transport, hosted-provider selection, deployment, credentials or private storage, equipment control, regulated-source behavior, isotope, dose, safety, or compliance authority, or scientific acceptance. Inference-transport ownership and deployment ownership remain explicit blockers for inference and reference-deployment implementation."
         }
       ],
       "sections": []

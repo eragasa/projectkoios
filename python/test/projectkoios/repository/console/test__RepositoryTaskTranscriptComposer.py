@@ -44,7 +44,7 @@ def test__composer__produces_deterministic_semantic_transcript() -> None:
 
     assert first == second
     assert first.source_sha256 == (
-        "8c34014325bf82b6e5d4ce50afeb6f6bf24111ae8ec0e746bf4a7c636c89e311"
+        "a09af28e1478480fb56a07469cf912a665ab17e36663ace1039c7d8fa7f8e95c"
     )
     transcript = first.transcript
     assert type(transcript) is SemanticTranscript

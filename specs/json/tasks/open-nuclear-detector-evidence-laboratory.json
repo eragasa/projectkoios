@@ -18,8 +18,8 @@
       "source_id": "nuclear-detector-pilot",
       "role": "requirements_source",
       "repository_path": "docs/pilots/pilot-uc-04.open-nuclear-detector-evidence-laboratory.md",
-      "sha256": "8e0a8359d1b0c05123734d2fb0b340467970deb2b679860bed935d45170dd4f8",
-      "byte_count": 15164
+      "sha256": "19da1b71e067c7274342b574eb45b6fdcab2ea5c3e39cbf1a68190c626170dd8",
+      "byte_count": 16872
     }
   ],
   "tasks": [

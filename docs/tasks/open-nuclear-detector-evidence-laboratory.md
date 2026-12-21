@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.open-nuclear-detector-evidence-laboratory`
 - Document version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `6adc023dfbf282006e7ee089b31864fd53bf6cf3399037c84272b8a31b0d1379`
+- Source SHA-256: `10d09b71bae23764bc091a5229aafa3e1b020a15b705a971e3cf0eb18028299c`
 
 ## Purpose
 
@@ -26,7 +26,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | Source ID | Repository path | SHA-256 | Bytes |
 | --- | --- | --- | --- |
 | `instrumented-assurance-use-case` | docs/use-cases/uc-04.evidence-grounded-instrumented-assurance.md | `c8435342b78b42c55e4df324c7b55f1ea6c16cbe4b93df191c1950f811ac195b` | 16489 |
-| `nuclear-detector-pilot` | docs/pilots/pilot-uc-04.open-nuclear-detector-evidence-laboratory.md | `8e0a8359d1b0c05123734d2fb0b340467970deb2b679860bed935d45170dd4f8` | 15164 |
+| `nuclear-detector-pilot` | docs/pilots/pilot-uc-04.open-nuclear-detector-evidence-laboratory.md | `19da1b71e067c7274342b574eb45b6fdcab2ea5c3e39cbf1a68190c626170dd8` | 16872 |
 
 ## Tasks
 

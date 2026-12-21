@@ -39,7 +39,7 @@
       "source_id": "task-family-compatibility",
       "role": "requirements_source",
       "repository_path": "specs/json/tasks/development/task-specialization/index.json",
-      "sha256": "ac6f333d6888cffe78ec8399fdb98e0fac69a247864d36a4421dece8c487d7fc",
+      "sha256": "2c9f78d91ec3b19082b05858f21b3b26e7f1c93dacf456fa78596d358be84c2c",
       "byte_count": 37827
     }
   ],

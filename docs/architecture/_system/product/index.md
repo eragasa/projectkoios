@@ -7,9 +7,9 @@
 > Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/_system/product/index.json --write`; do not edit it independently.
 
 - Architecture ID: `projectkoios.system.product`
-- Architecture version: `0.2.0`
+- Architecture version: `0.3.0`
 - Status: **Draft**
-- Source SHA-256: `fecf9143525adb476b929c1c6c08a44cffc299482416ec1bea7817cf80dfab91`
+- Source SHA-256: `66bcf14fb6950235912b51c3120d4c1c50ad5590c1891ed134f9c3191edd7ced`
 
 ## Current product architecture
 
@@ -30,6 +30,19 @@ Chunking is not a standalone package in this repository. The current page-projec
 Long-form authoring composes owner-defined References, Ingestion, Search, Applications, Workflow, API, and Web capabilities without transferring their contracts into this repository. References owns source and citation identity. Ingestion owns canonical source evidence. Search owns retrieval evidence. Applications owns cross-capability composition. Workflow owns execution state and replay. API and Web expose bounded interfaces.
 
 Retrieved evidence, generated text, and automated assessments do not establish scientific validity, publication acceptance, or human approval.
+
+## Nuclear detector evidence laboratory routing
+
+The accepted product-architecture route for PILOT-UC-04-01 assigns the local-only `projectkoios-nuclear` domain repository. Its documentation scaffold exists without a configured remote or implementation. This owner is justified because nuclear-specific synthetic detector identity and evidence specializations, declared defect fixtures, domain output and evaluation schemas, scientific limitations, and domain conformance are genuinely unowned. Remote repository creation, implementation, execution, and publication remain separately authorized work.
+
+- `projectkoios-nuclear` owns only nuclear-domain synthetic detector and evidence specializations, synthetic read-only acquisition contracts, declared defect fixtures, domain output and evaluation schemas, explicit scientific limitations, and domain conformance.
+- `projectkoios-physkit` retains reusable generic units, counting statistics, calibration mathematics, uncertainty, and visualization.
+- `projectkoios-applications` retains cross-capability pilot composition, policy, recipes, and outcomes.
+- References retains source and citation identity; Ingestion retains source ingestion, canonical evidence, and exact page projection; Search retains retrieval over admitted evidence; Workflow retains orchestration and runtime state; API and Web retain bounded interfaces.
+
+Applications may depend on Nuclear and other reusable capability owners. Nuclear may depend on generic PhysKit and owner-defined evidence contracts. PhysKit and other generic owners must not import Nuclear, and Nuclear must not import Applications.
+
+Nuclear does not own inference transport, hosted-provider selection, deployment, credentials or private storage, equipment control, regulated-source behavior, isotope, dose, safety, or compliance authority, or scientific acceptance. Inference-transport ownership and deployment ownership remain explicit blockers for inference and reference-deployment implementation.
 
 ## Planned architecture
 
