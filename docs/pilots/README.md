@@ -15,6 +15,7 @@ validity, or permit publication.
 | `PILOT-UC-01-01` | [Textbook ingestion and RAG](pilot-uc-01.textbook-ingestion-and-rag.md) | Draft | Not authorized |
 | `PILOT-UC-02-01` | [Manuscript development](pilot-uc-02.manuscript-development.md) | Draft | Not authorized |
 | `PILOT-UC-03-01` | [`ksdft2effmass` prospective research](pilot-uc-03.ksdft2effmass-prospective-research.md) | Draft | Not authorized |
+| `PILOT-UC-04-01` | [Open nuclear detector evidence laboratory](pilot-uc-04.open-nuclear-detector-evidence-laboratory.md) | Draft | Not authorized |
 
 Definition and execution statuses are coordination labels for these pilot
 records. They do not replace contract lifecycle, workflow state, review

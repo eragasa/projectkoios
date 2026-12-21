@@ -1,0 +1,343 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json",
+  "schema_version": 1,
+  "document_id": "projectkoios.tasks.open-nuclear-detector-evidence-laboratory",
+  "document_version": "0.1.0",
+  "status": "Draft",
+  "title": "Prepare the open nuclear detector evidence laboratory pilot",
+  "purpose": "Define the owner routing, synthetic measurement contracts, evidence-gated inference boundary, and reference deployment needed to make PILOT-UC-04-01 implementation-ready without authorizing regulated sources, instrument operation, inference, or deployment.",
+  "source_materials": [
+    {
+      "source_id": "instrumented-assurance-use-case",
+      "role": "requirements_source",
+      "repository_path": "docs/use-cases/uc-04.evidence-grounded-instrumented-assurance.md",
+      "sha256": "c8435342b78b42c55e4df324c7b55f1ea6c16cbe4b93df191c1950f811ac195b",
+      "byte_count": 16489
+    },
+    {
+      "source_id": "nuclear-detector-pilot",
+      "role": "requirements_source",
+      "repository_path": "docs/pilots/pilot-uc-04.open-nuclear-detector-evidence-laboratory.md",
+      "sha256": "8e0a8359d1b0c05123734d2fb0b340467970deb2b679860bed935d45170dd4f8",
+      "byte_count": 15164
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "prepare-nuclear-detector-pilot",
+      "title": "Prepare the synthetic nuclear detector evidence pilot",
+      "objective": "Produce a reviewed implementation boundary and readiness record for a synthetic-only detector evidence cycle that preserves source, instrument, observation, derivation, AI, and human-review distinctions.",
+      "inputs": [
+        "UC-04 instrumented-assurance outcome.",
+        "PILOT-UC-04-01 synthetic nuclear detector boundary."
+      ],
+      "outputs": [
+        "Reviewed owner and contract routing.",
+        "Synthetic fixture and reference-deployment plan.",
+        "Pilot readiness and blocker record."
+      ],
+      "changes": [
+        "Coordinate the bounded planning tasks without implementing duplicate capability ownership in the mothership repository."
+      ],
+      "acceptance": [
+        "Every executable or effectful responsibility has an accepted owner or remains an explicit blocker.",
+        "The first pilot revision uses synthetic pulses or explicitly approved public spectra only.",
+        "The plan contains no reactor, dose, safety, isotope-authority, compliance, equipment-control, or regulated-source behavior.",
+        "Execution remains separately authorized after readiness review."
+      ],
+      "non_goals": [
+        "Operate a detector or regulated source.",
+        "Create a new repository before owner review.",
+        "Implement capability contracts in the mothership repository.",
+        "Authorize inference or deployment."
+      ],
+      "value": "evidence-grounded-instrumentation",
+      "estimated_size": "large",
+      "source_bindings": [
+        {
+          "source_id": "instrumented-assurance-use-case",
+          "source_label": "Cross-domain instrumented-assurance requirements"
+        },
+        {
+          "source_id": "nuclear-detector-pilot",
+          "source_label": "Synthetic nuclear detector pilot boundary"
+        }
+      ]
+    },
+    {
+      "task_id": "select-pilot-owners",
+      "title": "Select pilot capability and deployment owners",
+      "objective": "Resolve ownership for instrument acquisition, measurement evidence, scientific models, cross-capability composition, inference transport, deployment, and human review before implementation begins.",
+      "inputs": [
+        "Current Project Koios product and application architecture.",
+        "Candidate owners listed by PILOT-UC-04-01."
+      ],
+      "outputs": [
+        "Reviewed owner-routing record.",
+        "Explicit owner acceptance, rejection, or blocker for each responsibility."
+      ],
+      "changes": [
+        "Map each responsibility to an existing owner when its architecture permits it.",
+        "Identify any genuinely unowned capability without creating a repository or compatibility facade.",
+        "Record dependency direction and prohibited imports."
+      ],
+      "acceptance": [
+        "The mothership retains product architecture and does not absorb instrument, inference, or application implementations.",
+        "Instrument observation remains separate from equipment control.",
+        "Scientific review and radiation-safety authority remain external human roles.",
+        "Unaccepted ownership blocks implementation rather than being inferred."
+      ],
+      "non_goals": [
+        "Create source modules or packages.",
+        "Treat a use case or pilot record as owner acceptance.",
+        "Assign protected scientific or radiation-safety authority to software."
+      ],
+      "value": "architecture-clarity",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "nuclear-detector-pilot",
+          "source_label": "Participating-owner candidates and exclusions"
+        }
+      ]
+    },
+    {
+      "task_id": "define-synthetic-measurement-contracts",
+      "title": "Define synthetic detector measurement and evidence contracts",
+      "objective": "Specify the smallest owner-defined contracts for deterministic synthetic pulses or spectra, instrument identity, calibration, immutable observations, derivations, uncertainty, and injected defects.",
+      "inputs": [
+        "Synthetic-only pilot scope.",
+        "Accepted owner-routing record.",
+        "Existing PhysKit, Ingestion, References, Search, and Workflow contracts."
+      ],
+      "outputs": [
+        "Contract proposals owned by the selected repositories.",
+        "Synthetic fixtures and conformance-test plan.",
+        "Explicit scientific limitations."
+      ],
+      "changes": [
+        "Define stable synthetic instrument and configuration identity.",
+        "Define raw pulse or spectrum observation identity without silent correction.",
+        "Define calibration and deterministic derivation relationships.",
+        "Define at least one missing, conflicting, or invalid evidence fixture.",
+        "Define offline evidence-package verification."
+      ],
+      "acceptance": [
+        "Synthetic inputs are deterministic and contain no protected or regulated-source data.",
+        "Raw observations remain distinct from derived spectra, candidate labels, and reviewed conclusions.",
+        "Units, uncertainty assumptions, exclusions, software revisions, and parameters are explicit.",
+        "No contract grants isotope, dose, safety, compliance, or operational authority."
+      ],
+      "non_goals": [
+        "Model a reactor or nuclear plant.",
+        "Qualify a detector for operational use.",
+        "Implement medical, safeguards, security, dosimetry, or health-physics behavior.",
+        "Acquire a regulated source."
+      ],
+      "value": "measurement-provenance",
+      "estimated_size": "large",
+      "source_bindings": [
+        {
+          "source_id": "instrumented-assurance-use-case",
+          "source_label": "Instrument, observation, derivation, and evidence requirements"
+        },
+        {
+          "source_id": "nuclear-detector-pilot",
+          "source_label": "Synthetic detector fixture and defect boundary"
+        }
+      ]
+    },
+    {
+      "task_id": "define-evidence-gated-inference",
+      "title": "Define the evidence-gated nuclear teaching inference boundary",
+      "objective": "Specify a provider-neutral inference contract that accepts only bounded admitted evidence, has no web-search capability, returns strict non-authoritative output, and retains exact receipts.",
+      "inputs": [
+        "Admitted method, calibration, observation, and derivation evidence.",
+        "Selected inference transport owner.",
+        "Synthetic unsupported-claim and prompt-injection fixtures."
+      ],
+      "outputs": [
+        "Task-specific request and response schema proposal.",
+        "Model, runtime, evidence-limit, no-egress, and receipt requirements.",
+        "Synthetic inference evaluation plan."
+      ],
+      "changes": [
+        "Define allowed summarization, evidence-gap, candidate-explanation, and review-question purposes.",
+        "Require exact evidence identifiers and locators for retained claims.",
+        "Require explicit insufficient-evidence and conflicting-evidence behavior.",
+        "Define cancellation, timeout, retention, and offline-degradation behavior."
+      ],
+      "acceptance": [
+        "The model cannot invoke web search or treat pretrained memory as retained evidence.",
+        "Unsupported citations and protected nuclear dispositions fail closed.",
+        "Output remains automated and unreviewed until an append-only human decision.",
+        "Inference unavailability does not block deterministic acquisition, analysis, review, or export."
+      ],
+      "non_goals": [
+        "Authorize a hosted provider or transmit private data.",
+        "Identify isotopes authoritatively.",
+        "Determine dose, safety, compliance, or operational significance.",
+        "Train a model on student, customer, or protected evidence."
+      ],
+      "value": "bounded-ai-assistance",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "instrumented-assurance-use-case",
+          "source_label": "Evidence-gated AI and human-review requirements"
+        },
+        {
+          "source_id": "nuclear-detector-pilot",
+          "source_label": "Nuclear teaching inference exclusions and receipts"
+        }
+      ]
+    },
+    {
+      "task_id": "define-reference-deployment",
+      "title": "Define the Raspberry Pi evidence-gateway reference deployment",
+      "objective": "Specify a recoverable reference deployment in which a Raspberry Pi or laptop captures synthetic evidence while inference runs on a separately governed managed or campus-local server.",
+      "inputs": [
+        "Accepted measurement and inference contract proposals.",
+        "Private-storage, network, backup, and retention requirements."
+      ],
+      "outputs": [
+        "Reference deployment profile.",
+        "Threat, privacy, recovery, and update model.",
+        "Hardware-in-the-loop and service-unavailable test plan."
+      ],
+      "changes": [
+        "Define private evidence, audit, queue, and export storage.",
+        "Define bounded authenticated inference requests and signed receipts.",
+        "Define network separation between student research, evidence intake, and inference workers.",
+        "Define backup, restoration, power-loss, queue, and explicit-update behavior."
+      ],
+      "acceptance": [
+        "The gateway needs no local LLM or GPU.",
+        "Raw evidence remains authoritative on institution-controlled storage.",
+        "The model worker requires no web-search tool or inference-time external egress.",
+        "Experiments and deterministic analysis continue when the inference service is unavailable.",
+        "No deployed model, workflow, or policy changes silently."
+      ],
+      "non_goals": [
+        "Select production credentials or customer deployment paths.",
+        "Operate an Internet-facing multi-tenant service.",
+        "Integrate with a reactor, plant historian, medical system, or safety system.",
+        "Authorize hardware procurement or deployment."
+      ],
+      "value": "deployable-open-reference",
+      "estimated_size": "medium",
+      "source_bindings": [
+        {
+          "source_id": "nuclear-detector-pilot",
+          "source_label": "Reference deployment, resilience, and safety boundary"
+        }
+      ]
+    },
+    {
+      "task_id": "freeze-pilot-readiness",
+      "title": "Freeze pilot readiness and execution blockers",
+      "objective": "Assemble owner acceptance, contracts, synthetic fixtures, deployment profile, review roles, metrics, and stop conditions into a reviewed readiness disposition without granting execution authority.",
+      "inputs": [
+        "Owner-routing record.",
+        "Measurement contract and fixture proposals.",
+        "Inference contract and evaluation plan.",
+        "Reference deployment profile."
+      ],
+      "outputs": [
+        "Immutable pilot-readiness revision.",
+        "Explicit blockers and separately required authorizations.",
+        "Implementation and synthetic-run task routing."
+      ],
+      "changes": [
+        "Verify that every readiness requirement and stop condition in PILOT-UC-04-01 has evidence.",
+        "Record unresolved architecture, safety, privacy, scientific, and deployment findings.",
+        "Route implementation to accepted owner repositories.",
+        "Require a later fresh authorization for any synthetic run."
+      ],
+      "acceptance": [
+        "Readiness can be reproduced from exact public definitions and private deployment evidence.",
+        "Unresolved findings remain blockers rather than assumed acceptance.",
+        "Implementation routing creates no duplicate mothership capability.",
+        "Readiness does not authorize regulated sources, instrument operation, inference, deployment, publication, or protected decisions."
+      ],
+      "non_goals": [
+        "Execute the pilot.",
+        "Close scientific, security, privacy, or radiation-safety review automatically.",
+        "Publish private run evidence.",
+        "Generalize the synthetic result to industrial nuclear use."
+      ],
+      "value": "controlled-pilot-readiness",
+      "estimated_size": "small",
+      "source_bindings": [
+        {
+          "source_id": "nuclear-detector-pilot",
+          "source_label": "Readiness, acceptance, and stop conditions"
+        }
+      ]
+    }
+  ],
+  "decomposition_edges": [
+    {
+      "parent_task_id": "prepare-nuclear-detector-pilot",
+      "child_task_id": "select-pilot-owners",
+      "contribution": "Establishes accountable ownership and blockers before implementation."
+    },
+    {
+      "parent_task_id": "prepare-nuclear-detector-pilot",
+      "child_task_id": "define-synthetic-measurement-contracts",
+      "contribution": "Defines the synthetic instrument, observation, calibration, and derivation evidence boundary."
+    },
+    {
+      "parent_task_id": "prepare-nuclear-detector-pilot",
+      "child_task_id": "define-evidence-gated-inference",
+      "contribution": "Defines the bounded AI assistance and receipt boundary."
+    },
+    {
+      "parent_task_id": "prepare-nuclear-detector-pilot",
+      "child_task_id": "define-reference-deployment",
+      "contribution": "Defines the recoverable Raspberry Pi gateway and remote inference deployment shape."
+    },
+    {
+      "parent_task_id": "prepare-nuclear-detector-pilot",
+      "child_task_id": "freeze-pilot-readiness",
+      "contribution": "Produces the reviewed readiness and blocker record."
+    }
+  ],
+  "dependency_edges": [
+    {
+      "prerequisite_task_id": "select-pilot-owners",
+      "prerequisite_output": "Reviewed owner-routing record.",
+      "dependent_task_id": "define-synthetic-measurement-contracts",
+      "dependent_input": "Accepted owner-routing record.",
+      "rationale": "Contract proposals require accepted capability ownership."
+    },
+    {
+      "prerequisite_task_id": "select-pilot-owners",
+      "prerequisite_output": "Explicit owner acceptance, rejection, or blocker for each responsibility.",
+      "dependent_task_id": "define-evidence-gated-inference",
+      "dependent_input": "Selected inference transport owner.",
+      "rationale": "Inference contracts require an accepted transport and deployment owner."
+    },
+    {
+      "prerequisite_task_id": "define-synthetic-measurement-contracts",
+      "prerequisite_output": "Contract proposals owned by the selected repositories.",
+      "dependent_task_id": "define-reference-deployment",
+      "dependent_input": "Accepted measurement and inference contract proposals.",
+      "rationale": "The gateway deployment depends on exact acquisition and evidence contracts."
+    },
+    {
+      "prerequisite_task_id": "define-evidence-gated-inference",
+      "prerequisite_output": "Task-specific request and response schema proposal.",
+      "dependent_task_id": "define-reference-deployment",
+      "dependent_input": "Accepted measurement and inference contract proposals.",
+      "rationale": "The gateway deployment depends on exact request, receipt, and service-degradation behavior."
+    },
+    {
+      "prerequisite_task_id": "define-reference-deployment",
+      "prerequisite_output": "Reference deployment profile.",
+      "dependent_task_id": "freeze-pilot-readiness",
+      "dependent_input": "Reference deployment profile.",
+      "rationale": "Readiness requires a reviewed deployment, recovery, and update model."
+    }
+  ]
+}

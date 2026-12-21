@@ -50,7 +50,9 @@ The current independent use cases cover:
 
 1. evidence-grounded textbook ingestion and RAG;
 2. evidence-grounded manuscript and course-note development; and
-3. evidence-grounded prospective research.
+3. evidence-grounded prospective research; and
+4. evidence-grounded instrumented assurance from reviewed requirements through
+   measurements, analysis, evidence-gated AI, and qualified human review.
 
 Bounded cross-repository demonstrations are defined separately in the
 [pilot catalog](docs/pilots/README.md). Pilot definitions do not authorize
