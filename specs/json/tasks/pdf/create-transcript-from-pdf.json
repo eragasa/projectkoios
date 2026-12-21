@@ -1,0 +1,307 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json",
+  "decomposition_edges": [
+    {
+      "child_task_id": "identify-transcript-source",
+      "contribution": "Freeze the source bytes, permissions, and page map before extraction.",
+      "parent_task_id": "create-transcript-from-pdf"
+    },
+    {
+      "child_task_id": "capture-pdf-extraction-evidence",
+      "contribution": "Preserve the machine evidence needed to inspect every transcribed passage.",
+      "parent_task_id": "create-transcript-from-pdf"
+    },
+    {
+      "child_task_id": "draft-pdf-transcript-candidate",
+      "contribution": "Derive readable text from retained evidence without claiming review.",
+      "parent_task_id": "create-transcript-from-pdf"
+    },
+    {
+      "child_task_id": "review-pdf-transcript-candidate",
+      "contribution": "Check source fidelity and characterize exactly what was reviewed.",
+      "parent_task_id": "create-transcript-from-pdf"
+    },
+    {
+      "child_task_id": "compose-semantic-pdf-transcript",
+      "contribution": "Use the Project Koios semantic contract without inventing source-span evidence.",
+      "parent_task_id": "create-transcript-from-pdf"
+    },
+    {
+      "child_task_id": "retain-pdf-transcript-in-notes",
+      "contribution": "Keep the source PDF and derived transcript together at their private vault destination.",
+      "parent_task_id": "create-transcript-from-pdf"
+    }
+  ],
+  "dependency_edges": [
+    {
+      "dependent_input": "An identified PDF and a source-and-selection manifest.",
+      "dependent_task_id": "capture-pdf-extraction-evidence",
+      "prerequisite_output": "An identified PDF and a source-and-selection manifest.",
+      "prerequisite_task_id": "identify-transcript-source",
+      "rationale": "Extraction needs the exact source and selected pages."
+    },
+    {
+      "dependent_input": "Immutable ordered native and OCR evidence with producer and page provenance.",
+      "dependent_task_id": "draft-pdf-transcript-candidate",
+      "prerequisite_output": "Immutable ordered native and OCR evidence with producer and page provenance.",
+      "prerequisite_task_id": "capture-pdf-extraction-evidence",
+      "rationale": "The candidate must be derived from retained machine evidence."
+    },
+    {
+      "dependent_input": "A transcript candidate and a source-located uncertainty and edit log.",
+      "dependent_task_id": "review-pdf-transcript-candidate",
+      "prerequisite_output": "A transcript candidate and a source-located uncertainty and edit log.",
+      "prerequisite_task_id": "draft-pdf-transcript-candidate",
+      "rationale": "Review compares a specific candidate against the scan."
+    },
+    {
+      "dependent_input": "A reviewed selection or explicit unresolved status, with page coverage and discrepancies.",
+      "dependent_task_id": "compose-semantic-pdf-transcript",
+      "prerequisite_output": "A reviewed selection or explicit unresolved status, with page coverage and discrepancies.",
+      "prerequisite_task_id": "review-pdf-transcript-candidate",
+      "rationale": "Composition must carry the actual review scope and unresolved limitations."
+    },
+    {
+      "dependent_input": "A validated SemanticTranscript or a documented reason why semantic composition was not possible.",
+      "dependent_task_id": "retain-pdf-transcript-in-notes",
+      "prerequisite_output": "A validated SemanticTranscript or a documented reason why semantic composition was not possible.",
+      "prerequisite_task_id": "compose-semantic-pdf-transcript",
+      "rationale": "Retention must distinguish a validated semantic transcript from an explicitly incomplete attempt."
+    }
+  ],
+  "document_id": "projectkoios.tasks.create-transcript-from-pdf",
+  "document_version": "0.1.0",
+  "purpose": "Describe a non-executable, source-preserving PDF-to-transcript procedure for the Hempel pilot, with both the PDF and transcript retained in projectkoios-notes after authorized execution.",
+  "schema_version": 1,
+  "source_materials": [
+    {
+      "byte_count": 11623,
+      "repository_path": "docs/pdf/create-transcript-from-pdf.md",
+      "role": "requirements_source",
+      "sha256": "7b08aabae036f97adabdb5b03ee4b255981948b444ffc0747ef65b00d76f2140",
+      "source_id": "pdf-transcript-runbook"
+    }
+  ],
+  "status": "Draft",
+  "tasks": [
+    {
+      "acceptance": [
+        "Every handoff names its input and output; any future run preserves the raw layer and makes observed coverage and limitations explicit.",
+        "The Hempel pilot is a bounded three-page selection, not a claim of a complete section or book."
+      ],
+      "changes": [
+        "Record the acquisition, extraction, candidate transcription, source review, semantic composition, and vault retention as separate tasks."
+      ],
+      "estimated_size": "medium",
+      "inputs": [
+        "A lawfully accessible PDF of an identified edition.",
+        "A declared page selection and authorized processing and retention boundaries."
+      ],
+      "non_goals": [
+        "Execute any task in this draft.",
+        "Add an extractor, model integration, renderer, or workflow engine.",
+        "Publish the source, upload it to a model, or treat transcription as scientific interpretation."
+      ],
+      "objective": "Describe how to turn an accessible PDF into a source-bound, reviewable transcript that stays with the PDF in projectkoios-notes.",
+      "outputs": [
+        "A private vault package with the unchanged PDF, raw evidence, transcript artifacts, and provenance."
+      ],
+      "source_bindings": [
+        {
+          "source_id": "pdf-transcript-runbook",
+          "source_label": "Whole runbook, including scope, procedure, optional prompt, and proposed vault destinations"
+        }
+      ],
+      "task_id": "create-transcript-from-pdf",
+      "title": "Create a transcript from a PDF",
+      "value": "traceable-reading"
+    },
+    {
+      "acceptance": [
+        "The selected pages are ordered and resolve against the exact hashed PDF.",
+        "The Hempel pilot maps viewer pages 12–14 to original printed pp. 6–8; page 28 is outside this selection."
+      ],
+      "changes": [
+        "Record edition, source location, retrieval date, byte count, SHA-256, and actual access and retention conditions.",
+        "Map viewer pages to original printed and reprint labels and account for missing or ambiguous pages."
+      ],
+      "estimated_size": "small",
+      "inputs": [
+        "A lawfully accessible PDF of an identified edition.",
+        "A declared page selection and authorized processing and retention boundaries."
+      ],
+      "non_goals": [
+        "Infer permission to transmit or publish from the ability to read a scan."
+      ],
+      "objective": "Freeze the source bytes, permissions, and page map before extraction.",
+      "outputs": [
+        "An identified PDF and a source-and-selection manifest."
+      ],
+      "source_bindings": [
+        {
+          "source_id": "pdf-transcript-runbook",
+          "source_label": "Inputs and pilot scope; procedure step 1"
+        }
+      ],
+      "task_id": "identify-transcript-source",
+      "title": "Identify the PDF and the selection",
+      "value": "verified-source-identity"
+    },
+    {
+      "acceptance": [
+        "Every selected page has extraction evidence or a recorded failure. Missing native text is not treated as a blank page.",
+        "Native and OCR outputs remain distinguishable and refer to the same PDF and selection."
+      ],
+      "changes": [
+        "Use Ingestion native extraction first and render and OCR pages or regions without adequate native text.",
+        "Retain machine outputs verbatim and record producer versions, relevant settings, warning records, and region or span identities."
+      ],
+      "estimated_size": "small",
+      "inputs": [
+        "An identified PDF and a source-and-selection manifest."
+      ],
+      "non_goals": [
+        "Replace or silently repair raw outputs."
+      ],
+      "objective": "Preserve the machine evidence needed to inspect every transcribed passage.",
+      "outputs": [
+        "Immutable ordered native and OCR evidence with producer and page provenance."
+      ],
+      "source_bindings": [
+        {
+          "source_id": "pdf-transcript-runbook",
+          "source_label": "Procedure step 2"
+        }
+      ],
+      "task_id": "capture-pdf-extraction-evidence",
+      "title": "Capture native extraction and OCR evidence",
+      "value": "replayable-source-evidence"
+    },
+    {
+      "acceptance": [
+        "The candidate preserves in-scope source order, headings, numbering, notes, and mathematical notation, or marks uncertain cases explicitly.",
+        "The candidate and edit log are separate from raw extraction and identify the pages or spans used."
+      ],
+      "changes": [
+        "Use the pinned Ingestion clean-transcript projection where its input contract applies.",
+        "For unresolved regions, transcribe manually or use the runbook prompt inside the permitted processing boundary; record prompt and model/version if used."
+      ],
+      "estimated_size": "small",
+      "inputs": [
+        "Immutable ordered native and OCR evidence with producer and page provenance."
+      ],
+      "non_goals": [
+        "Guess missing words, correct the argument, resolve citations, or use an unapproved external model."
+      ],
+      "objective": "Derive readable text from retained evidence without claiming review.",
+      "outputs": [
+        "A transcript candidate and a source-located uncertainty and edit log."
+      ],
+      "source_bindings": [
+        {
+          "source_id": "pdf-transcript-runbook",
+          "source_label": "Procedure step 3; Optional LLM prompt: transcribe one page from evidence"
+        }
+      ],
+      "task_id": "draft-pdf-transcript-candidate",
+      "title": "Make the transcript candidate",
+      "value": "readable-transcript-candidate"
+    },
+    {
+      "acceptance": [
+        "The recorded review scope agrees with actual checked pages. Each unresolved reading has a locator and no missing page was silently accepted."
+      ],
+      "changes": [
+        "Compare the candidate and raw evidence with visible pages; inspect reading order, page labels, footnote links, and symbols.",
+        "Preserve the candidate and report what was corrected, omitted, unresolved, or reviewed only by sampling."
+      ],
+      "estimated_size": "small",
+      "inputs": [
+        "A transcript candidate and a source-located uncertainty and edit log.",
+        "An identified PDF and a source-and-selection manifest."
+      ],
+      "non_goals": [
+        "Describe the pilot as a full-section, full-book, or scientifically validated transcription."
+      ],
+      "objective": "Check source fidelity and characterize exactly what was reviewed.",
+      "outputs": [
+        "A reviewed selection or explicit unresolved status, with page coverage and discrepancies."
+      ],
+      "source_bindings": [
+        {
+          "source_id": "pdf-transcript-runbook",
+          "source_label": "Procedure step 4"
+        }
+      ],
+      "task_id": "review-pdf-transcript-candidate",
+      "title": "Compare the candidate with the PDF",
+      "value": "auditable-source-review"
+    },
+    {
+      "acceptance": [
+        "Each source reference resolves to retained evidence and the ordered IDs match the provenance. Missing span evidence prevents a success claim."
+      ],
+      "changes": [
+        "Bind an exact source identity, separate transcript identity, ordered source references and matching span IDs.",
+        "Check reconstruction, source correlation, scope, and limitations; set complete to false for the Hempel pilot when the whole PDF is the declared source."
+      ],
+      "estimated_size": "small",
+      "inputs": [
+        "A reviewed selection or explicit unresolved status, with page coverage and discrepancies.",
+        "Immutable ordered native and OCR evidence with producer and page provenance."
+      ],
+      "non_goals": [
+        "Turn a typed transcript into an authored reading note, article, proof, or publication acceptance record."
+      ],
+      "objective": "Use the Project Koios semantic contract without inventing source-span evidence.",
+      "outputs": [
+        "A validated SemanticTranscript or a documented reason why semantic composition was not possible."
+      ],
+      "source_bindings": [
+        {
+          "source_id": "pdf-transcript-runbook",
+          "source_label": "Procedure step 5; linked SemanticTranscript contract"
+        }
+      ],
+      "task_id": "compose-semantic-pdf-transcript",
+      "title": "Compose the semantic transcript when evidence supports it",
+      "value": "typed-transcript-provenance"
+    },
+    {
+      "acceptance": [
+        "Source and transcript artifacts remain private under the declared vault policy; no source content or private evidence is copied into Project Koios.",
+        "The manifest identifies the retained contents and hash checks pass; differing existing bytes block an overwrite."
+      ],
+      "changes": [
+        "Retain the Hempel PDF at projectkoios-notes/.private/books/Hempel1966/Hempel1966.pdf and the excerpt under transcripts/Hempel1966.02/printed-pp-006-008, together with the exact script and schema bytes.",
+        "Verify copied bytes and record transcript status; use Hempel1966.00.md for the table of contents and the source-numbered Hempel1966.02.md, Hempel1966.02.01.md, and Hempel1966.02.02.md as metadata-only records.",
+        "Link separately authored citekey_notes.xx.yy.zz.md notes from the chapter and section records. Reading scope and transcript coverage are independent."
+      ],
+      "estimated_size": "small",
+      "inputs": [
+        "A validated SemanticTranscript or a documented reason why semantic composition was not possible.",
+        "A reviewed selection or explicit unresolved status, with page coverage and discrepancies.",
+        "An identified PDF and a source-and-selection manifest.",
+        "Immutable ordered native and OCR evidence with producer and page provenance.",
+        "A transcript candidate and a source-located uncertainty and edit log."
+      ],
+      "non_goals": [
+        "Enable vault synchronization, replace retained artifacts, or publish the PDF or transcript."
+      ],
+      "objective": "Keep the source PDF and derived transcript together at their private vault destination.",
+      "outputs": [
+        "A private vault package with the unchanged PDF, raw evidence, transcript artifacts, and provenance."
+      ],
+      "source_bindings": [
+        {
+          "source_id": "pdf-transcript-runbook",
+          "source_label": "Procedure step 6; Proposed Hempel vault destinations"
+        }
+      ],
+      "task_id": "retain-pdf-transcript-in-notes",
+      "title": "Retain the PDF and transcript in projectkoios-notes",
+      "value": "private-vault-retention"
+    }
+  ],
+  "title": "Create a transcript from a PDF"
+}

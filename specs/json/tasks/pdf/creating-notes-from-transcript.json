@@ -1,0 +1,205 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/tasks/schema/v0/schema.json",
+  "decomposition_edges": [
+    {
+      "child_task_id": "select-reading-note-evidence",
+      "contribution": "Locate the printed section and account separately for transcript and direct PDF reading.",
+      "parent_task_id": "create-reading-note-from-transcript"
+    },
+    {
+      "child_task_id": "author-section-reading-draft",
+      "contribution": "Explain the source in a separate SemanticDocument.",
+      "parent_task_id": "create-reading-note-from-transcript"
+    },
+    {
+      "child_task_id": "compose-reading-note-document",
+      "contribution": "Bind the draft to an ordered subset of the supplied transcript.",
+      "parent_task_id": "create-reading-note-from-transcript"
+    },
+    {
+      "child_task_id": "project-reading-note-to-vault",
+      "contribution": "Keep the reading note distinct from the source records and transcript artifacts.",
+      "parent_task_id": "create-reading-note-from-transcript"
+    }
+  ],
+  "dependency_edges": [
+    {
+      "dependent_input": "A printed-page reading scope and an explicit source-ordered transcript span selection.",
+      "dependent_task_id": "author-section-reading-draft",
+      "prerequisite_output": "A printed-page reading scope and an explicit source-ordered transcript span selection.",
+      "prerequisite_task_id": "select-reading-note-evidence",
+      "rationale": "Drafting needs an identified section and a verified reading scope."
+    },
+    {
+      "dependent_input": "An authored SemanticDocument draft with source locators and an explicit evidence selection.",
+      "dependent_task_id": "compose-reading-note-document",
+      "prerequisite_output": "An authored SemanticDocument draft with source locators and an explicit evidence selection.",
+      "prerequisite_task_id": "author-section-reading-draft",
+      "rationale": "The composer binds the reader’s draft, not the source prose."
+    },
+    {
+      "dependent_input": "A ReadingNoteResult with a semantic document, transcript identity, and source-numbered basename.",
+      "dependent_task_id": "project-reading-note-to-vault",
+      "prerequisite_output": "A ReadingNoteResult with a semantic document, transcript identity, and source-numbered basename.",
+      "prerequisite_task_id": "compose-reading-note-document",
+      "rationale": "Vault rendering requires a composed semantic document and stable basename."
+    }
+  ],
+  "document_id": "projectkoios.tasks.creating-notes-from-transcript",
+  "document_version": "0.1.0",
+  "purpose": "Describe the non-executable workflow for source-numbered, authored book notes, including a bounded Python composition action.",
+  "schema_version": 1,
+  "source_materials": [
+    {
+      "byte_count": 6232,
+      "repository_path": "docs/pdf/creating-notes-from-transcript.md",
+      "role": "requirements_source",
+      "sha256": "c84ea46930f1c3d26a202cc4f5e2cd7138eee36a1760cdac9d1a1d2d63456f40",
+      "source_id": "reading-note-runbook"
+    }
+  ],
+  "status": "Draft",
+  "tasks": [
+    {
+      "acceptance": [
+        "The reading note uses citekey_notes.xx.yy.zz.md as applicable and distinguishes pages read from transcript coverage."
+      ],
+      "changes": [
+        "Describe the four handoffs from source selection through composition and rendering."
+      ],
+      "estimated_size": "small",
+      "inputs": [
+        "Edition identity, source-numbered book section, retained transcript, and lawful access to the PDF."
+      ],
+      "non_goals": [
+        "Edit the PDF or transcript, generate unreviewed prose from OCR, or run a workflow engine."
+      ],
+      "objective": "Separate close reading, semantic composition, and vault projection without modifying the source transcript.",
+      "outputs": [
+        "An authored section reading note linked from the book records."
+      ],
+      "source_bindings": [
+        {
+          "source_id": "reading-note-runbook",
+          "source_label": "Whole runbook"
+        }
+      ],
+      "task_id": "create-reading-note-from-transcript",
+      "title": "Create a reading note from a transcript",
+      "value": "traceable-book-reading"
+    },
+    {
+      "acceptance": [
+        "No page read only in the PDF is presented as covered by the selected spans."
+      ],
+      "changes": [
+        "Verify the source labels and mark pages read directly from the scan."
+      ],
+      "estimated_size": "small",
+      "inputs": [
+        "Edition identity, source-numbered book section, retained transcript, and lawful access to the PDF."
+      ],
+      "non_goals": [
+        "Invent a section number, span ID, or coverage claim."
+      ],
+      "objective": "Locate the printed section and account separately for transcript and direct PDF reading.",
+      "outputs": [
+        "A printed-page reading scope and an explicit source-ordered transcript span selection."
+      ],
+      "source_bindings": [
+        {
+          "source_id": "reading-note-runbook",
+          "source_label": "Choose the section and verify the source"
+        }
+      ],
+      "task_id": "select-reading-note-evidence",
+      "title": "Select the source section and evidence",
+      "value": "bounded-reading-scope"
+    },
+    {
+      "acceptance": [
+        "Source-dependent passages cite the reviewed edition and printed locators; proposed manuscript use is labeled."
+      ],
+      "changes": [
+        "State the question and prerequisites, preserve numbered examples and claims, and separate source content from reader inference."
+      ],
+      "estimated_size": "small",
+      "inputs": [
+        "A printed-page reading scope and an explicit source-ordered transcript span selection."
+      ],
+      "non_goals": [
+        "Treat the note as a transcript correction, original-source quotation, or checked proof by default."
+      ],
+      "objective": "Explain the source in a separate SemanticDocument.",
+      "outputs": [
+        "An authored SemanticDocument draft with source locators and an explicit evidence selection."
+      ],
+      "source_bindings": [
+        {
+          "source_id": "reading-note-runbook",
+          "source_label": "Write the note"
+        }
+      ],
+      "task_id": "author-section-reading-draft",
+      "title": "Author the section draft",
+      "value": "source-grounded-exposition"
+    },
+    {
+      "acceptance": [
+        "Absent or out-of-order spans fail; the authored sections and input transcript remain unchanged."
+      ],
+      "changes": [
+        "Call ReadingNoteComposer with exact span IDs, chapter and section numbers, and separate reading and transcript scope labels."
+      ],
+      "estimated_size": "small",
+      "inputs": [
+        "An authored SemanticDocument draft with source locators and an explicit evidence selection."
+      ],
+      "non_goals": [
+        "Verify the actual author reading, render a view, or write vault files."
+      ],
+      "objective": "Bind the draft to an ordered subset of the supplied transcript.",
+      "outputs": [
+        "A ReadingNoteResult with a semantic document, transcript identity, and source-numbered basename."
+      ],
+      "source_bindings": [
+        {
+          "source_id": "reading-note-runbook",
+          "source_label": "Compose a semantic note in Python"
+        }
+      ],
+      "task_id": "compose-reading-note-document",
+      "title": "Compose and validate the semantic reading note",
+      "value": "typed-reading-note"
+    },
+    {
+      "acceptance": [
+        "The canonical .00 remains the book TOC, names preserve the source numbering, and the PDF and transcript hashes are unchanged."
+      ],
+      "changes": [
+        "Render with the existing Project Koios renderer; write only through the authorized caller and link from the chapter and section records."
+      ],
+      "estimated_size": "small",
+      "inputs": [
+        "A ReadingNoteResult with a semantic document, transcript identity, and source-numbered basename."
+      ],
+      "non_goals": [
+        "Overwrite an existing authored note, publish the book source, or add an invented subsection."
+      ],
+      "objective": "Keep the reading note distinct from the source records and transcript artifacts.",
+      "outputs": [
+        "An authored section reading note linked from the book records."
+      ],
+      "source_bindings": [
+        {
+          "source_id": "reading-note-runbook",
+          "source_label": "Name and link the note; Hempel pilot"
+        }
+      ],
+      "task_id": "project-reading-note-to-vault",
+      "title": "Render and link the note in the book",
+      "value": "book-navigation"
+    }
+  ],
+  "title": "Creating reading notes from a transcript"
+}
