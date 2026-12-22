@@ -18,8 +18,8 @@
       "source_id": "synthetic-dc-power-pilot",
       "role": "requirements_source",
       "repository_path": "docs/pilots/pilot-uc-04.synthetic-dc-power-evidence-laboratory.md",
-      "sha256": "82f5367f6ef763469e630c41a953c916ed1e422a6d45516a23142340e322578b",
-      "byte_count": 18784
+      "sha256": "636bbb0701a90cd0da6f493e90e7d62ba462c7c228eed040f5eb5849bc7e11e5",
+      "byte_count": 18981
     }
   ],
   "tasks": [

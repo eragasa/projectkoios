@@ -84,7 +84,7 @@ The pilot does not include:
 | Owner | Routing disposition | Pilot responsibility |
 |---|---|---|
 | `projectkoios` | Accepted current owner | Use case, pilot definition, cross-repository architecture, and authoritative task document |
-| `projectkoios-power` / `projectkoios.power` | Accepted local-only domain owner; documentation scaffold is authorized for this architecture slice, with no remote or implementation | Power-domain synthetic source, load, storage, topology, meter, and configuration identities; power-evidence specializations; declared defect fixtures; domain output and evaluation schemas; domain conformance; explicit scientific limitations |
+| `projectkoios-power` / `projectkoios.power` | Accepted local-only domain owner and documentation scaffold at revision `c7745774f4e0f2e16cd536201ea150b0a1c1d9f4`; no remote or implementation | Power-domain synthetic source, load, storage, topology, meter, and configuration identities; power-evidence specializations; declared defect fixtures; domain output and evaluation schemas; domain conformance; explicit scientific limitations |
 | `projectkoios-physkit` / `projectkoios.physkit` | Preserved reusable owner; exact pilot work requires owner acceptance | Generic units and quantities, electrical and physical mathematics, calibration and uncertainty mathematics, numerical integration, and generic visualization |
 | `projectkoios-simulations` / `projectkoios.simulations` | Preserved reusable owner; exact pilot work requires owner acceptance | Generic simulation abstractions, simulator-neutral configuration and result identity, and separately governed provider integrations |
 | `projectkoios-applications` / `projectkoios.applications` | Preserved composition owner; exact pilot work requires owner acceptance | Cross-capability pilot composition, policy, recipes, review questions, and application outcomes |
@@ -96,11 +96,14 @@ The pilot does not include:
 | Technical reviewer | External human role; assignment remains required before any later run | Method, sign convention, quantity roles, derivation correspondence, limitations, and bounded interpretation |
 | Electrical-safety or operational authority | External human roles outside this fixture-only revision | Required for any separately revised physical apparatus or operational context; never assigned to software by this pilot |
 
-The local-only Power owner is justified because the reusable domain meaning of
-synthetic power-system identities, power-measurement evidence specializations,
-declared domain defects, bounded outputs, evaluations, and scientific
-limitations is otherwise unowned. Those concerns do not belong in the
-mothership, generic PhysKit, generic Simulations, or Applications composition.
+The local-only Power owner and exact documentation scaffold revision are
+accepted for this architecture slice, but the record grants no remote-creation,
+implementation, adoption, or execution authority. The owner is justified
+because the reusable domain meaning of synthetic power-system identities,
+power-measurement evidence specializations, declared domain defects, bounded
+outputs, evaluations, and scientific limitations is otherwise unowned. Those
+concerns do not belong in the mothership, generic PhysKit, generic Simulations,
+or Applications composition.
 
 Applications may compose Power with generic PhysKit, Simulations, and evidence
 contracts. Power may depend narrowly on accepted generic PhysKit and evidence

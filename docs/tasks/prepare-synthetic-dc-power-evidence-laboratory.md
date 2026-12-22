@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.prepare-synthetic-dc-power-evidence-laboratory`
 - Document version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `32f15fd8fe12a9c3db1b86f9a15b6516c240adf6f8a18b6453a8b14d69403f64`
+- Source SHA-256: `8e029937e919fe87ba5fecfd26e1f2846cc9e17b5bdd9f0bd0e1652314e6c4c1`
 
 ## Purpose
 
@@ -26,7 +26,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | Source ID | Repository path | SHA-256 | Bytes |
 | --- | --- | --- | --- |
 | `instrumented-assurance-use-case` | docs/use-cases/uc-04.evidence-grounded-instrumented-assurance.md | `c8435342b78b42c55e4df324c7b55f1ea6c16cbe4b93df191c1950f811ac195b` | 16489 |
-| `synthetic-dc-power-pilot` | docs/pilots/pilot-uc-04.synthetic-dc-power-evidence-laboratory.md | `82f5367f6ef763469e630c41a953c916ed1e422a6d45516a23142340e322578b` | 18784 |
+| `synthetic-dc-power-pilot` | docs/pilots/pilot-uc-04.synthetic-dc-power-evidence-laboratory.md | `636bbb0701a90cd0da6f493e90e7d62ba462c7c228eed040f5eb5849bc7e11e5` | 18981 |
 
 ## Tasks
 

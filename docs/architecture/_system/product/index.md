@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.system.product`
 - Architecture version: `0.4.0`
 - Status: **Draft**
-- Source SHA-256: `a33d7800d4beb2c103ba071036f3e2e25d54e6ffbc4f424956b34bf850b88d0f`
+- Source SHA-256: `178212d606ada5e27c2b4ad8adca4f62fb17c02537fd284d920f9e08dfc3001c`
 
 ## Current product architecture
 
@@ -46,7 +46,7 @@ Nuclear does not own inference transport, hosted-provider selection, deployment,
 
 ## Regular-power evidence laboratory routing
 
-The accepted product-architecture route for PILOT-UC-04-02 assigns the local-only `projectkoios-power` domain repository and `projectkoios.power` namespace. A documentation-only scaffold is justified because power-domain synthetic source, load, storage, topology, meter, and configuration identities; evidence specializations; declared defect fixtures; domain output and evaluation schemas; scientific limitations; and domain conformance are genuinely unowned. Remote repository creation, implementation, candidate-stack adoption, execution, inference, deployment, publication, and equipment operation remain separately authorized work.
+The accepted product-architecture route for PILOT-UC-04-02 assigns the local-only `projectkoios-power` domain repository and `projectkoios.power` namespace. Its documentation-only scaffold exists at revision `c7745774f4e0f2e16cd536201ea150b0a1c1d9f4` without a configured remote or implementation. This owner is justified because power-domain synthetic source, load, storage, topology, meter, and configuration identities; evidence specializations; declared defect fixtures; domain output and evaluation schemas; scientific limitations; and domain conformance are genuinely unowned. Remote repository creation, implementation, candidate-stack adoption, execution, inference, deployment, publication, and equipment operation remain separately authorized work.
 
 - `projectkoios-power` owns only power-domain synthetic identities, measurement-evidence specializations, declared defect fixtures, domain output and evaluation schemas, explicit scientific limitations, and domain conformance.
 - `projectkoios-physkit` retains reusable generic physics and mathematics, including units and quantities, electrical and physical relations, calibration and uncertainty mathematics, numerical integration, and generic visualization.

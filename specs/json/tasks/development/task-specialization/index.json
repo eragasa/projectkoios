@@ -60,8 +60,8 @@
       "source_id": "product-architecture",
       "role": "requirements_source",
       "repository_path": "specs/json/architecture/_system/product/index.json",
-      "sha256": "66bcf14fb6950235912b51c3120d4c1c50ad5590c1891ed134f9c3191edd7ced",
-      "byte_count": 6814
+      "sha256": "178212d606ada5e27c2b4ad8adca4f62fb17c02537fd284d920f9e08dfc3001c",
+      "byte_count": 10328
     }
   ],
   "tasks": [

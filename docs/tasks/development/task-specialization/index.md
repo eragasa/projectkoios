@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.development-task-specialization`
 - Document version: `0.5.0`
 - Status: **Draft**
-- Source SHA-256: `2c9f78d91ec3b19082b05858f21b3b26e7f1c93dacf456fa78596d358be84c2c`
+- Source SHA-256: `fef3f3016f9c3aa1bbb11d0b906dca58b68f408db2ca5a5743de1133c90a4dc1`
 
 ## Purpose
 
@@ -32,7 +32,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | `python-code-policy` | specs/json/policy/python/code.json | `e30698a44dac1593cff843e2fcd56657f23f9a815a8453a27f15293d1f792e84` | 99087 |
 | `python-testing-policy` | specs/json/policy/python/testing.json | `99723e838be45de62cffd243c239699322fa3ecafd73c67cf3e1d13f4d2cc96b` | 28065 |
 | `continuity-and-authorization-policy` | specs/json/policy/tasks/continuity-and-handoff.json | `20dd5223b59ca2fdde8a86ae2c9a87bef023069a6d5b568d386fde5bb90fb8a8` | 17104 |
-| `product-architecture` | specs/json/architecture/_system/product/index.json | `66bcf14fb6950235912b51c3120d4c1c50ad5590c1891ed134f9c3191edd7ced` | 6814 |
+| `product-architecture` | specs/json/architecture/_system/product/index.json | `178212d606ada5e27c2b4ad8adca4f62fb17c02537fd284d920f9e08dfc3001c` | 10328 |
 
 ## Tasks
 

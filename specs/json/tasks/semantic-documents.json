@@ -25,7 +25,7 @@
       "source_id": "dataobject-schema-generation",
       "role": "requirements_source",
       "repository_path": "specs/json/tasks/dataobject-schema-generation.json",
-      "sha256": "65ebf5f26f5352d0f5637d1de35b592f78b742f69b56c5f25a0cbbc1547b9b4b",
+      "sha256": "bcae21fdcfb51983885ffcbfb214450bd5f0fb4ea31c54b252c05aeb6b52dfb3",
       "byte_count": 10145
     },
     {
