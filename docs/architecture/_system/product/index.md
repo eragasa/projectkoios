@@ -7,9 +7,9 @@
 > Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/_system/product/index.json --write`; do not edit it independently.
 
 - Architecture ID: `projectkoios.system.product`
-- Architecture version: `0.3.0`
+- Architecture version: `0.4.0`
 - Status: **Draft**
-- Source SHA-256: `66bcf14fb6950235912b51c3120d4c1c50ad5590c1891ed134f9c3191edd7ced`
+- Source SHA-256: `a33d7800d4beb2c103ba071036f3e2e25d54e6ffbc4f424956b34bf850b88d0f`
 
 ## Current product architecture
 
@@ -43,6 +43,22 @@ The accepted product-architecture route for PILOT-UC-04-01 assigns the local-onl
 Applications may depend on Nuclear and other reusable capability owners. Nuclear may depend on generic PhysKit and owner-defined evidence contracts. PhysKit and other generic owners must not import Nuclear, and Nuclear must not import Applications.
 
 Nuclear does not own inference transport, hosted-provider selection, deployment, credentials or private storage, equipment control, regulated-source behavior, isotope, dose, safety, or compliance authority, or scientific acceptance. Inference-transport ownership and deployment ownership remain explicit blockers for inference and reference-deployment implementation.
+
+## Regular-power evidence laboratory routing
+
+The accepted product-architecture route for PILOT-UC-04-02 assigns the local-only `projectkoios-power` domain repository and `projectkoios.power` namespace. A documentation-only scaffold is justified because power-domain synthetic source, load, storage, topology, meter, and configuration identities; evidence specializations; declared defect fixtures; domain output and evaluation schemas; scientific limitations; and domain conformance are genuinely unowned. Remote repository creation, implementation, candidate-stack adoption, execution, inference, deployment, publication, and equipment operation remain separately authorized work.
+
+- `projectkoios-power` owns only power-domain synthetic identities, measurement-evidence specializations, declared defect fixtures, domain output and evaluation schemas, explicit scientific limitations, and domain conformance.
+- `projectkoios-physkit` retains reusable generic physics and mathematics, including units and quantities, electrical and physical relations, calibration and uncertainty mathematics, numerical integration, and generic visualization.
+- `projectkoios-simulations` retains generic simulation abstractions, simulator-neutral configuration and result identity, and provider integrations.
+- `projectkoios-applications` retains cross-capability pilot composition, policy, recipes, review questions, and application outcomes.
+- References, Ingestion, and Search retain source and citation identity, canonical admitted evidence, immutable observation and derivation evidence, and retrieval over admitted evidence; Workflow, API, Web, inference, and deployment owners remain separate.
+
+Applications may compose Power with generic PhysKit, Simulations, and evidence contracts. Power may depend narrowly on accepted generic PhysKit and evidence contracts and may reference accepted generic simulator identities. PhysKit, Simulations, and generic evidence owners must not import Power, and Power must not import Applications or absorb application composition.
+
+Power does not own simulator implementations, telemetry transports, SCADA or HMI products, PLC runtimes, workflow execution, API, Web, inference, deployment, credentials or private storage, equipment control, switching, dispatch, protection, grid tie, mains behavior, electrical-safety authority, compliance authority, operational authority, or scientific acceptance. The first pilot is a deterministic synthetic 12--24 V DC fixture and evidence exercise only.
+
+Candidate open-source simulation and presentation components may be documented for later exact-version, license, security, dependency, and read-only-role review, but the architecture slice adopts, installs, executes, pins, or integrates none of them. Project Koios observes and exports bounded evidence; it does not build a SCADA stack or create a command path.
 
 ## Planned architecture
 
