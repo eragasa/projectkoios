@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.semantic.blocks.display-math`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `a8d802d8ada55a1f8c0c2fdb74e2adc75d28997f33f7546cbcb687b35016a1ca`
+- Source SHA-256: `df0d6e173761cae4eca043d1ad12bacc6e5e6c1ae8d544bf41e9b832e3ee2a6c`
 
 ## Current responsibility
 
@@ -39,6 +39,7 @@ A required equation, align, or gather environment and explicit visible tag would
 - `python/test/projectkoios/docs/semantic/test__semantic_document_algebra.py`
 - `python/test/projectkoios/docs/semantic/test__semantic_document_v2_algebra.py`
 - `typescript/tests/projectkoios/docs/semantic/semantic_data_objects.test.ts`
+- `typescript/tests/projectkoios/docs/semantic/semantic_data_objects_v2.test.ts`
 - `specs/json/docs/semantic-document/schema/v1/schema.json`
 - `specs/json/docs/semantic-document/schema/v2/schema.json`
 

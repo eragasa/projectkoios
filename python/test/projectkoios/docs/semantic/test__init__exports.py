@@ -22,10 +22,22 @@ from projectkoios.docs.semantic.transcript_v2 import SemanticTranscriptV2
 
 
 class TestSemanticPackageExports:
-    """Own exact identity evidence for the semantic package exports."""
+    """Own exact identity evidence for the semantic package exports.
+
+    The test compares each supported facade name and the complete ``__all__``
+    inventories against independently imported implementation owners. It does
+    not claim that unexported implementation modules are private or unstable.
+    """
 
     def test__exports__resolve_to_reviewed_owners(self) -> None:
-        """Verify every declared public name retains exact owner identity."""
+        """Verify every declared public name retains exact owner identity.
+
+        Notes
+        -----
+        Exact object identity and ordered inventory equality are the package
+        contract oracle. Passing does not add any transitive export or broader
+        compatibility promise.
+        """
 
         assert blocks.DisplayMathEnvironment is DisplayMathEnvironment
         assert blocks.DisplayMathRowNumbering is DisplayMathRowNumbering

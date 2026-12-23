@@ -39,7 +39,7 @@
       "source_id": "schema-catalog",
       "role": "requirements_source",
       "repository_path": "schemas/catalog.json",
-      "sha256": "979f8c8839aaeacd0e5c03c252df753d25595703d8b3d0afbe8adcf192b10347",
+      "sha256": "fb6e097a6ce3082ccbb9c6fa21e51f3bff518310aaa4e1ede0b260f0277f3eb3",
       "byte_count": 4339
     },
     {

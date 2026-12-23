@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.semantic.blocks.display-math.tagged-display-math`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `6d4b66f134d3a7db8759e2bb039d24a9d571a468633ddce3b152bc125f1a6003`
+- Source SHA-256: `8f5c3faee32cf51b4d6df867c8ac2ee083a2be032e463fb62c7f9ec733292c53`
 
 ## Current contract
 
@@ -30,7 +30,7 @@ SemanticDocumentV2 and SemanticTranscriptV2 admit TaggedDisplayMath through vers
 ## Evidence
 
 - `python/test/projectkoios/docs/semantic/test__semantic_document_v2_algebra.py`
-- `typescript/tests/projectkoios/docs/semantic/semantic_data_objects.test.ts`
+- `typescript/tests/projectkoios/docs/semantic/semantic_data_objects_v2.test.ts`
 - `specs/json/docs/semantic-document/schema/v2/schema.json`
 
 ## Navigation

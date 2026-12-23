@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.semantic.transcript.semantic-transcript-v2`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `a49f3475dde4f1b25bc035d26de4ee4c3b5d01038f26e70a51ee45b13ef10ead`
+- Source SHA-256: `d18d5f25021fc01ad86a98b6f43d893c88232b57d569f3e02a43f270d41808e4`
 
 ## Current contract
 
@@ -20,7 +20,7 @@ Its model-first Draft 2020-12 artifact is specs/json/docs/semantic-transcript/sc
 ## Evidence
 
 - `python/test/projectkoios/docs/semantic/test__semantic_document_v2_algebra.py`
-- `typescript/tests/projectkoios/docs/semantic/semantic_data_objects.test.ts`
+- `typescript/tests/projectkoios/docs/semantic/semantic_data_objects_v2.test.ts`
 - `specs/json/docs/semantic-transcript/schema/v2/schema.json`
 
 ## Navigation

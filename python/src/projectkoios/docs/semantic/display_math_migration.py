@@ -40,6 +40,11 @@ def migrate_display_math_v1_to_v2(
         If ``value`` is not an exact v1 :class:`DisplayMath`.
     ValueError
         If the caller requests a multi-row environment or invalid tag state.
+
+    Notes
+    -----
+    The function does not parse the expression, infer rows, sanitize retained
+    labels, migrate collections, or mutate the v1 value.
     """
 
     if type(value) is not DisplayMath:

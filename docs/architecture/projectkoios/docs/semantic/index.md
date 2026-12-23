@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.architecture.docs.semantic`
 - Architecture version: `0.3.0`
 - Status: **Draft**
-- Source SHA-256: `a9c2e2c1f22c1bff8c9c471e2bd29fd826d9ae5150f437f1c946e82b63c6fee3`
+- Source SHA-256: `57547728dc10d108e76b1ffd40a12ac242e558b910519cce9fe6850b1523653a`
 
 ## Current responsibility
 
@@ -47,6 +47,7 @@ flowchart TD
 - `python/test/projectkoios/docs/semantic/test__semantic_document_algebra.py`
 - `python/test/projectkoios/docs/semantic/test__semantic_document_v2_algebra.py`
 - `typescript/tests/projectkoios/docs/semantic/semantic_data_objects.test.ts`
+- `typescript/tests/projectkoios/docs/semantic/semantic_data_objects_v2.test.ts`
 - `specs/json/docs/semantic-document/schema/v1/schema.json`
 - `specs/json/docs/semantic-document/schema/v2/schema.json`
 

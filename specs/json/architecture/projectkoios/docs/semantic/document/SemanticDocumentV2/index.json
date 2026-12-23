@@ -37,7 +37,7 @@
           "type": "bullet_list",
           "items": [
             "`python/test/projectkoios/docs/semantic/test__semantic_document_v2_algebra.py`",
-            "`typescript/tests/projectkoios/docs/semantic/semantic_data_objects.test.ts`",
+            "`typescript/tests/projectkoios/docs/semantic/semantic_data_objects_v2.test.ts`",
             "`specs/json/docs/semantic-document/schema/v2/schema.json`"
           ]
         }

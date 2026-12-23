@@ -10,11 +10,9 @@ interface RuntimeClass {
 }
 
 function isExactInstance(value: unknown, owner: RuntimeClass): boolean {
-  return (
-    typeof value === "object" &&
-    value !== null &&
-    Object.getPrototypeOf(value) === owner.prototype
-  );
+  return typeof value === "object"
+    && value !== null
+    && Object.getPrototypeOf(value) === owner.prototype;
 }
 
 function requireText(value: unknown, name: string, maximum: number): string {
@@ -34,6 +32,31 @@ function requireOptionalText(
 ): string | null {
   if (value === null) return null;
   return requireText(value, name, maximum);
+}
+
+function requireCodePointText(
+  value: unknown,
+  name: string,
+  maximum: number,
+): string {
+  if (typeof value !== "string" || value.trim().length === 0) {
+    throw new TypeError(`${name} must be nonempty text`);
+  }
+  // JSON Schema maxLength and Python len() count Unicode code points rather
+  // than UTF-16 code units, so the v2 boundary must not use String.length.
+  if ([...value].length > maximum) {
+    throw new Error(`${name} exceeds ${maximum} characters`);
+  }
+  return value;
+}
+
+function requireOptionalCodePointText(
+  value: unknown,
+  name: string,
+  maximum: number,
+): string | null {
+  if (value === null) return null;
+  return requireCodePointText(value, name, maximum);
 }
 
 function freezeArray<ItemT>(
@@ -60,11 +83,7 @@ function requireExactItems(
   owners: readonly RuntimeClass[],
   message: string,
 ): void {
-  if (
-    !values.every((value) =>
-      owners.some((owner) => isExactInstance(value, owner)),
-    )
-  ) {
+  if (!values.every((value) => owners.some((owner) => isExactInstance(value, owner)))) {
     throw new TypeError(message);
   }
 }
@@ -151,10 +170,7 @@ export class CitationLocator {
   public readonly kind: string;
   public readonly value: string;
 
-  public constructor({
-    kind,
-    value,
-  }: Readonly<{ kind: string; value: string }>) {
+  public constructor({ kind, value }: Readonly<{ kind: string; value: string }>) {
     this.kind = requireText(kind, "kind", 64);
     this.value = requireText(value, "value", 512);
     Object.freeze(this);
@@ -302,10 +318,7 @@ export class BibliographyEntryField {
   public readonly name: string;
   public readonly value: string;
 
-  public constructor({
-    name,
-    value,
-  }: Readonly<{ name: string; value: string }>) {
+  public constructor({ name, value }: Readonly<{ name: string; value: string }>) {
     if (typeof name !== "string" || !/^[a-z][a-z0-9_-]*$/.test(name)) {
       throw new Error("bibliography field name is invalid");
     }
@@ -339,10 +352,7 @@ export class BibliographyEntry {
     fields: readonly BibliographyEntryField[];
   }>) {
     this.id = requireText(id, "id", 512);
-    if (
-      typeof citationKey !== "string" ||
-      !/^[^\s,{}()=]+$/.test(citationKey)
-    ) {
+    if (typeof citationKey !== "string" || !/^[^\s,{}()=]+$/.test(citationKey)) {
       throw new Error("citation_key is invalid");
     }
     if (citationKey.length > 512) {
@@ -367,9 +377,9 @@ export class BibliographyEntry {
   }
 
   public fieldsByName(): Readonly<Record<string, BibliographyEntryField>> {
-    return Object.freeze(
-      Object.fromEntries(this.fields.map((field) => [field.name, field])),
-    );
+    return Object.freeze(Object.fromEntries(
+      this.fields.map((field) => [field.name, field]),
+    ));
   }
 }
 
@@ -403,9 +413,7 @@ export class Bibliography implements Iterable<string> {
     return this.entries.length;
   }
 
-  public withEntry({
-    entry,
-  }: Readonly<{ entry: BibliographyEntry }>): Bibliography {
+  public withEntry({ entry }: Readonly<{ entry: BibliographyEntry }>): Bibliography {
     if (!isExactInstance(entry, BibliographyEntry)) {
       throw new TypeError("entry must be a BibliographyEntry");
     }
@@ -413,19 +421,14 @@ export class Bibliography implements Iterable<string> {
   }
 
   public entriesByCitationKey(): Readonly<Record<string, BibliographyEntry>> {
-    return Object.freeze(
-      Object.fromEntries(
-        this.entries.map((entry) => [entry.citationKey, entry]),
-      ),
-    );
+    return Object.freeze(Object.fromEntries(
+      this.entries.map((entry) => [entry.citationKey, entry]),
+    ));
   }
 
-  public entryById({
-    entryId,
-  }: Readonly<{ entryId: string }>): BibliographyEntry {
+  public entryById({ entryId }: Readonly<{ entryId: string }>): BibliographyEntry {
     const entry = this.entries.find((candidate) => candidate.id === entryId);
-    if (entry === undefined)
-      throw new Error(`unknown bibliography entry: ${entryId}`);
+    if (entry === undefined) throw new Error(`unknown bibliography entry: ${entryId}`);
     return entry;
   }
 
@@ -462,10 +465,10 @@ export class CodeBlock {
       throw new Error("source exceeds 1000000 characters");
     }
     if (
-      language !== null &&
-      (typeof language !== "string" ||
-        !/^[A-Za-z0-9][A-Za-z0-9_+.-]*$/.test(language) ||
-        language.length > 128)
+      language !== null
+      && (typeof language !== "string"
+        || !/^[A-Za-z0-9][A-Za-z0-9_+.-]*$/.test(language)
+        || language.length > 128)
     ) {
       throw new Error("language must be a syntax name or null");
     }
@@ -585,7 +588,7 @@ export class TaggedDisplayMathRow {
     visibleTag?: string | null;
     label?: string | null;
   }>) {
-    this.expression = requireText(expression, "expression", 262_144);
+    this.expression = requireCodePointText(expression, "expression", 262_144);
     if (!Object.values(DisplayMathRowNumbering).includes(numbering)) {
       throw new TypeError("numbering must be a DisplayMathRowNumbering");
     }
@@ -654,7 +657,11 @@ export class TaggedDisplayMath {
     if (notation !== MathNotation.LATEX)
       throw new TypeError("notation must be a MathNotation");
     this.notation = notation;
-    this.mathProfileId = requireText(mathProfileId, "math_profile_id", 512);
+    this.mathProfileId = requireCodePointText(
+      mathProfileId,
+      "math_profile_id",
+      512,
+    );
     this.sourceReferences = freezeArray(
       sourceReferences,
       "source_references",
@@ -789,9 +796,8 @@ export class TableRow {
 
   public constructor({ cells }: Readonly<{ cells: readonly string[] }>) {
     const frozenCells = freezeArray(cells, "cells", 256);
-    this.cells = Object.freeze(
-      frozenCells.map((cell) => requireText(cell, "cell", 65_536)),
-    );
+    this.cells = Object.freeze(frozenCells.map((cell) =>
+      requireText(cell, "cell", 65_536)));
     Object.freeze(this);
   }
 }
@@ -808,24 +814,18 @@ export class Table {
     rows = [],
   }: Readonly<{ columns: readonly string[]; rows?: readonly TableRow[] }>) {
     const frozenColumns = freezeArray(columns, "columns", 256, false);
-    this.columns = Object.freeze(
-      frozenColumns.map((column) => {
-        const value = requireText(column, "column", 4096);
-        if (value.includes("\n") || value.includes("\r")) {
-          throw new Error("columns must be single-line text");
-        }
-        return value;
-      }),
-    );
+    this.columns = Object.freeze(frozenColumns.map((column) => {
+      const value = requireText(column, "column", 4096);
+      if (value.includes("\n") || value.includes("\r")) {
+        throw new Error("columns must be single-line text");
+      }
+      return value;
+    }));
     if (new Set(this.columns).size !== this.columns.length) {
       throw new Error("columns must be unique");
     }
     this.rows = freezeArray(rows, "rows", 100_000);
-    requireExactItems(
-      this.rows,
-      [TableRow],
-      "rows must contain TableRow values",
-    );
+    requireExactItems(this.rows, [TableRow], "rows must contain TableRow values");
     if (this.rows.some((row) => row.cells.length !== this.columns.length)) {
       throw new Error("every row must match the column count");
     }
@@ -930,8 +930,8 @@ export class ProofV2 {
     title?: string | null;
     sourceReferences?: readonly SourceReference[];
   }>) {
-    this.id = requireText(id, "id", 512);
-    this.title = requireOptionalText(title, "title", 4096);
+    this.id = requireCodePointText(id, "id", 512);
+    this.title = requireOptionalCodePointText(title, "title", 4096);
     this.content = freezeArray(content, "content", 16_384, false);
     requireExactItems(
       this.content,
@@ -989,8 +989,8 @@ export class DocumentSectionV2 {
     content?: readonly DocumentSectionContentV2[];
     sourceReferences?: readonly SourceReference[];
   }>) {
-    this.id = requireText(id, "id", 512);
-    this.title = requireText(title, "title", 4096);
+    this.id = requireCodePointText(id, "id", 512);
+    this.title = requireCodePointText(title, "title", 4096);
     if (bibliography !== null && !isExactInstance(bibliography, Bibliography)) {
       throw new TypeError("bibliography must be a Bibliography or null");
     }
@@ -1085,8 +1085,7 @@ export interface SemanticTranscriptValues extends SemanticDocumentValues {
 }
 
 export class SemanticTranscript extends SemanticDocument {
-  public static readonly PROFILE_ID =
-    "projectkoios.docs.semantic-transcript:v1";
+  public static readonly PROFILE_ID = "projectkoios.docs.semantic-transcript:v1";
   public static readonly JSON_TYPE = "semantic_transcript";
 
   public readonly sourceIdentity: string;
@@ -1128,9 +1127,7 @@ export class SemanticTranscript extends SemanticDocument {
         (reference) => reference.sourceIdentity !== this.sourceIdentity,
       )
     ) {
-      throw new Error(
-        "provenance source identities must match source_identity",
-      );
+      throw new Error("provenance source identities must match source_identity");
     }
     const frozenSpanIds = freezeArray(
       sourceSpanIds,
@@ -1138,15 +1135,12 @@ export class SemanticTranscript extends SemanticDocument {
       1_000_000,
       false,
     );
-    this.sourceSpanIds = Object.freeze(
-      frozenSpanIds.map((spanId) => requireText(spanId, "source_span_id", 512)),
-    );
-    const expectedSpanIds = this.provenance.map(
-      (reference) => reference.spanId,
-    );
+    this.sourceSpanIds = Object.freeze(frozenSpanIds.map((spanId) =>
+      requireText(spanId, "source_span_id", 512)));
+    const expectedSpanIds = this.provenance.map((reference) => reference.spanId);
     if (
-      this.sourceSpanIds.length !== expectedSpanIds.length ||
-      this.sourceSpanIds.some(
+      this.sourceSpanIds.length !== expectedSpanIds.length
+      || this.sourceSpanIds.some(
         (spanId, index) => spanId !== expectedSpanIds[index],
       )
     ) {
@@ -1162,11 +1156,8 @@ export class SemanticTranscript extends SemanticDocument {
     }
     this.complete = complete;
     const frozenLimitations = freezeArray(limitations, "limitations", 4096);
-    this.limitations = Object.freeze(
-      frozenLimitations.map((limitation) =>
-        requireText(limitation, "limitation", 4096),
-      ),
-    );
+    this.limitations = Object.freeze(frozenLimitations.map((limitation) =>
+      requireText(limitation, "limitation", 4096)));
     if (!this.complete && this.limitations.length === 0) {
       throw new Error(
         "an incomplete semantic transcript must declare limitations",
@@ -1187,7 +1178,6 @@ export class SemanticTranscript extends SemanticDocument {
     return SemanticTranscript.PROFILE_ID;
   }
 }
-
 export interface SemanticDocumentV2Values {
   readonly id: string;
   readonly title: string;
@@ -1203,8 +1193,8 @@ export class SemanticDocumentV2 {
   public readonly sections: readonly DocumentSectionV2[];
 
   public constructor({ id, title, sections }: SemanticDocumentV2Values) {
-    this.id = requireText(id, "id", 512);
-    this.title = requireText(title, "title", 4096);
+    this.id = requireCodePointText(id, "id", 512);
+    this.title = requireCodePointText(title, "title", 4096);
     this.sections = freezeArray(sections, "sections", 4096, false);
     requireExactItems(
       this.sections,
@@ -1261,8 +1251,12 @@ export class SemanticTranscriptV2 extends SemanticDocumentV2 {
     limitations = [],
   }: SemanticTranscriptV2Values) {
     super({ id, title, sections });
-    this.sourceIdentity = requireText(sourceIdentity, "source_identity", 512);
-    this.transcriptIdentity = requireText(
+    this.sourceIdentity = requireCodePointText(
+      sourceIdentity,
+      "source_identity",
+      512,
+    );
+    this.transcriptIdentity = requireCodePointText(
       transcriptIdentity,
       "transcript_identity",
       512,
@@ -1291,7 +1285,9 @@ export class SemanticTranscriptV2 extends SemanticDocumentV2 {
       false,
     );
     this.sourceSpanIds = Object.freeze(
-      frozenSpanIds.map((spanId) => requireText(spanId, "source_span_id", 512)),
+      frozenSpanIds.map((spanId) =>
+        requireCodePointText(spanId, "source_span_id", 512),
+      ),
     );
     const expectedSpanIds = this.provenance.map(
       (reference) => reference.spanId,
@@ -1314,7 +1310,7 @@ export class SemanticTranscriptV2 extends SemanticDocumentV2 {
     const frozenLimitations = freezeArray(limitations, "limitations", 4096);
     this.limitations = Object.freeze(
       frozenLimitations.map((limitation) =>
-        requireText(limitation, "limitation", 4096),
+        requireCodePointText(limitation, "limitation", 4096),
       ),
     );
     if (!this.complete && this.limitations.length === 0)

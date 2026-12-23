@@ -14,7 +14,28 @@ type _TranscriptV2Type = Literal["semantic_transcript"]
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class SemanticTranscriptV2(SemanticDocumentV2):
-    """Retain v1 transcript invariants over version-two semantic sections."""
+    """Retain v1 transcript invariants over version-two semantic sections.
+
+    Attributes
+    ----------
+    source_identity
+        Identity of the one source represented by every provenance item.
+    transcript_identity
+        Distinct identity of the transcript artifact.
+    provenance
+        Nonempty ordered tuple of exact source references.
+    source_span_ids
+        Ordered span identities exactly matching ``provenance``.
+    complete
+        Whether represented transcript coverage is complete.
+    limitations
+        Nonempty diagnostic limitations when ``complete`` is false.
+
+    Notes
+    -----
+    Document identity, title, v2 sections, profile, and discriminator are
+    inherited from :class:`SemanticDocumentV2`.
+    """
 
     SCHEMA_ID: ClassVar[str] = (
         "https://projectkoios.com/specs/json/docs/"
@@ -80,7 +101,16 @@ class SemanticTranscriptV2(SemanticDocumentV2):
     )
 
     def __post_init__(self) -> None:
-        """Validate exact v1 transcript invariants over the v2 document."""
+        """Validate exact v1 transcript invariants over the v2 document.
+
+        Raises
+        ------
+        TypeError
+            If provenance contains a non-:class:`SourceReference` value.
+        ValueError
+            If identities collide, provenance sources differ, span order or
+            uniqueness fails, or an incomplete transcript omits limitations.
+        """
 
         super().__post_init__()
         self._validate_text(

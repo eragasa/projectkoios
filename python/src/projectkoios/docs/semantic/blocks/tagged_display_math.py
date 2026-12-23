@@ -18,7 +18,17 @@ _SAFE_TOKEN_PATTERN: re.Pattern[str] = re.compile(
 
 
 class DisplayMathEnvironment(StrWireEnum):
-    """Identify one reviewed tagged-display structural environment."""
+    """Identify one reviewed tagged-display structural environment.
+
+    Attributes
+    ----------
+    EQUATION
+        Single-row equation environment.
+    ALIGN
+        One or more structurally represented alignment rows.
+    GATHER
+        One or more structurally represented gathered rows.
+    """
 
     EQUATION = "equation"
     ALIGN = "align"
@@ -26,7 +36,15 @@ class DisplayMathEnvironment(StrWireEnum):
 
 
 class DisplayMathRowNumbering(StrWireEnum):
-    """Identify whether one display row has represented visible numbering."""
+    """Identify whether one row has represented visible numbering.
+
+    Attributes
+    ----------
+    TAGGED
+        The row carries a required visible tag and optional label.
+    SUPPRESSED
+        The row carries neither a visible tag nor a label.
+    """
 
     TAGGED = "tagged"
     SUPPRESSED = "suppressed"
@@ -34,7 +52,21 @@ class DisplayMathRowNumbering(StrWireEnum):
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class TaggedDisplayMathRow(SemanticRecord):
-    """Represent one opaque display row with explicit numbering state."""
+    """Represent one opaque display row with explicit numbering state.
+
+    Attributes
+    ----------
+    type
+        Stable ``tagged_display_math_row`` wire discriminator.
+    expression
+        Nonempty opaque mathematical source retained without parsing.
+    numbering
+        Explicit tagged or suppressed row state.
+    visible_tag
+        Required safe token for a tagged row and ``None`` when suppressed.
+    label
+        Optional safe cross-reference label for a tagged row.
+    """
 
     JSON_TYPE: ClassVar[str] = "tagged_display_math_row"
 
@@ -72,12 +104,27 @@ class TaggedDisplayMathRow(SemanticRecord):
 
     @classmethod
     def record_type(cls) -> str:
-        """Return the stable tagged-row discriminator."""
+        """Return the stable tagged-row discriminator.
+
+        Returns
+        -------
+        str
+            Exact ``tagged_display_math_row`` wire value.
+        """
 
         return cls.JSON_TYPE
 
     def __post_init__(self) -> None:
-        """Validate opaque expression, safe tokens, and row correlations."""
+        """Validate opaque expression, safe tokens, and row correlations.
+
+        Raises
+        ------
+        TypeError
+            If a field differs from its exact annotated runtime type.
+        ValueError
+            If text or safe-token bounds fail, a tagged row omits its tag, or
+            a suppressed row carries a tag or label.
+        """
 
         super().__post_init__()
         self._validate_text(
@@ -106,7 +153,23 @@ class TaggedDisplayMathRow(SemanticRecord):
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class TaggedDisplayMath(SemanticRecord):
-    """Represent structured tagged display mathematics without inference."""
+    """Represent structured tagged display mathematics without inference.
+
+    Attributes
+    ----------
+    type
+        Stable ``tagged_display_math`` wire discriminator.
+    environment
+        Explicit equation, align, or gather environment.
+    rows
+        Nonempty ordered tuple of exact represented rows.
+    notation
+        Reviewed opaque mathematical source notation.
+    math_profile_id
+        Nonempty owner-selected mathematical profile identity.
+    source_references
+        Evidence spans supporting the complete display.
+    """
 
     JSON_TYPE: ClassVar[str] = "tagged_display_math"
 
@@ -132,12 +195,26 @@ class TaggedDisplayMath(SemanticRecord):
 
     @classmethod
     def record_type(cls) -> str:
-        """Return the stable tagged-display discriminator."""
+        """Return the stable tagged-display discriminator.
+
+        Returns
+        -------
+        str
+            Exact ``tagged_display_math`` wire value.
+        """
 
         return cls.JSON_TYPE
 
     def __post_init__(self) -> None:
-        """Validate rows, equation cardinality, profile, and evidence."""
+        """Validate rows, equation cardinality, profile, and evidence.
+
+        Raises
+        ------
+        TypeError
+            If rows or source references contain unsupported concrete values.
+        ValueError
+            If row or text bounds fail, or an equation has other than one row.
+        """
 
         super().__post_init__()
         self._validate_tuple(

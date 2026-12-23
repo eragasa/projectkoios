@@ -68,6 +68,7 @@
             "`python/test/projectkoios/docs/semantic/test__semantic_document_algebra.py`",
             "`python/test/projectkoios/docs/semantic/test__semantic_document_v2_algebra.py`",
             "`typescript/tests/projectkoios/docs/semantic/semantic_data_objects.test.ts`",
+            "`typescript/tests/projectkoios/docs/semantic/semantic_data_objects_v2.test.ts`",
             "`specs/json/docs/semantic-document/schema/v1/schema.json`",
             "`specs/json/docs/semantic-document/schema/v2/schema.json`"
           ]

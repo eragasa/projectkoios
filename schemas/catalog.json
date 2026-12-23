@@ -81,8 +81,8 @@
       "version": "2.0.0",
       "semantic_owner": "Documentation",
       "source_path": "specs/json/docs/semantic-document/schema/v2/schema.json",
-      "sha256": "98c156f0c7269457be04806743a2344469e42704e569387e2b0d240fc1d0b64e",
-      "byte_count": 23634
+      "sha256": "853ac2609dc1822f89a389caf69b01f22dba761c5700cfd2a1afa04629656aaa",
+      "byte_count": 23746
     },
     {
       "schema_id": "https://projectkoios.com/specs/json/docs/semantic-transcript/schema/v2/schema.json",
@@ -90,8 +90,8 @@
       "version": "2.0.0",
       "semantic_owner": "Documentation",
       "source_path": "specs/json/docs/semantic-transcript/schema/v2/schema.json",
-      "sha256": "3a99933a37753800343800b1b9ba9090070a061dbf236e43f7e2f01ce993722e",
-      "byte_count": 24903
+      "sha256": "00c9545b970aad4d59f749a5751c00ae79d75b7800d375a2d3cba4648630bb99",
+      "byte_count": 25015
     }
   ]
 }

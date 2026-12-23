@@ -26,10 +26,44 @@ from .base import BaseDocumentSection
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class DocumentSectionV2(BaseDocumentSection):
-    """Group the closed v2 semantic block union under one section heading."""
+    """Group the closed v2 semantic block union under one section heading.
+
+    Attributes
+    ----------
+    type
+        Stable ``document_section`` discriminator scoped by a v2 root.
+    content
+        Ordered closed union of shared blocks, tagged displays, v2 proofs,
+        nested v2 sections, and canonical Task records.
+    source_references
+        Evidence spans supporting the section as a whole.
+
+    Notes
+    -----
+    Identity, title, and optional bibliography invariants are inherited from
+    :class:`BaseDocumentSection` without admitting v1 section subclasses.
+    """
 
     JSON_TYPE: ClassVar[str] = "document_section"
 
+    id: str = field(
+        metadata={
+            "json_schema": {
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": r"\S",
+            }
+        }
+    )
+    title: str = field(
+        metadata={
+            "json_schema": {
+                "minLength": 1,
+                "maxLength": 4096,
+                "pattern": r"\S",
+            }
+        }
+    )
     type: Literal["document_section"] = "document_section"
     content: tuple[
         Paragraph
@@ -57,12 +91,26 @@ class DocumentSectionV2(BaseDocumentSection):
 
     @classmethod
     def record_type(cls) -> str:
-        """Return the stable document-section discriminator."""
+        """Return the stable document-section discriminator.
+
+        Returns
+        -------
+        str
+            Exact ``document_section`` wire value interpreted by a v2 root.
+        """
 
         return cls.JSON_TYPE
 
     def __post_init__(self) -> None:
-        """Validate the closed v2 content union and source evidence."""
+        """Validate the closed v2 content union and source evidence.
+
+        Raises
+        ------
+        TypeError
+            If content or source references contain unsupported exact types.
+        ValueError
+            If inherited text validation or tuple cardinality bounds fail.
+        """
 
         super().__post_init__()
         self._validate_tuple(
