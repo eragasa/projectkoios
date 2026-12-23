@@ -1,0 +1,311 @@
+<!-- Generated from specs/json/tasks/scope-combined-cycle-generation-evidence-research.json. -->
+
+# Scope synthetic combined-cycle generation evidence research
+
+> **GENERATED MARKDOWN.**
+> [`specs/json/tasks/scope-combined-cycle-generation-evidence-research.json`](../../specs/json/tasks/scope-combined-cycle-generation-evidence-research.json) is authoritative.
+> Render this file with `python3.14 -m tools.render_documents --family Tasks --source specs/json/tasks/scope-combined-cycle-generation-evidence-research.json --write`; do not edit it independently.
+
+- Task document ID: `projectkoios.tasks.scope-combined-cycle-generation-evidence-research`
+- Document version: `0.1.0`
+- Status: **Draft**
+- Source SHA-256: `d3d39258886df3a04fe0baf12d6817f719bba5d87df1363febf268db4afe1bab`
+
+## Purpose
+
+Define owner routing, curriculum and source baselines, synthetic plant-evidence boundaries, application composition, and readiness blockers for PILOT-UC-04-03 without expanding the accepted 12--24 V DC Power boundary by inference or authorizing real plant data, simulation execution, plant-system access, operating procedures, maintenance action, environmental or compliance disposition, commercial action, deployment, or operational authority.
+
+## Identity and graph semantics
+
+Task IDs are stable human-readable slugs scoped to this document. The complete reference is `projectkoios.tasks.scope-combined-cycle-generation-evidence-research#<task_id>`. Array order does not imply priority, execution order, or dependency.
+
+Decomposition states contribution to a composite outcome. Dependencies are separate direct output-to-input assertions. Neither relation authorizes execution.
+
+## Requirements sources
+
+| Source ID | Repository path | SHA-256 | Bytes |
+| --- | --- | --- | --- |
+| `instrumented-assurance-use-case` | docs/use-cases/uc-04.evidence-grounded-instrumented-assurance.md | `c8435342b78b42c55e4df324c7b55f1ea6c16cbe4b93df191c1950f811ac195b` | 16489 |
+| `synthetic-combined-cycle-research-pilot` | docs/pilots/pilot-uc-04.synthetic-combined-cycle-generation-evidence-research.md | `24161f051f1c7b52dc302ad8d61d087867035e8514f62f9203da59754b2ba47b` | 20693 |
+
+## Tasks
+
+### `scope-combined-cycle-generation-research` — Scope the combined-cycle generation evidence research program
+
+Produce a reviewed documentary boundary for a retrospective synthetic gas-turbine combined-cycle evidence and curriculum program while keeping owner decisions, reusable contracts, application composition, protected reviews, implementation, execution, and operation distinct.
+
+- Value: `evidence-grounded-instrumentation`
+- Estimated size: `large`
+- Requirements bindings: `instrumented-assurance-use-case` (Cross-domain instrumented-assurance requirements), `synthetic-combined-cycle-research-pilot` (Synthetic combined-cycle generation research boundary)
+
+#### Inputs
+
+- UC-04 evidence-grounded instrumented-assurance outcome.
+- PILOT-UC-04-03 documentary research boundary.
+- projectkoios-power curriculum research manuscript at commit 9024476262d08b7e5829da3ea47d0d706a22dbf6.
+- projectkoios-applications research plan at commit ca53b13829ef8424ad70ca94f0172b3c379c11bc.
+
+#### Outputs
+
+- Reviewed utility-scale generation owner-routing disposition or explicit deferral.
+- Frozen curriculum, source-role, and rights baseline.
+- Synthetic plant-evidence boundary and contract-routing record.
+- Reviewed application-composition plan.
+- Research readiness and blocker record.
+
+#### Changes
+
+- Coordinate documentation-only planning for a fictional retrospective combined-cycle evidence case without creating implementation, execution, deployment, plant access, or operational authority.
+
+#### Acceptance
+
+- The current accepted projectkoios-power boundary remains synthetic 12--24 V DC unless a separate product-architecture decision explicitly changes it.
+- Reusable generation-domain ownership is accepted, split, or deferred explicitly rather than inferred from the curriculum or pilot.
+- PhysKit retains generic thermodynamic and electrical mathematics; Simulations retains generic simulation abstractions and provider integrations; Applications retains curriculum and case composition; evidence, Workflow, interfaces, deployment, and human authorities remain separate.
+- Only synthetic or explicitly admitted public evidence is contemplated, with no real facility identity, protected operating data, live endpoint, procedure, command, setpoint, or protected disposition.
+- Implementation and any later synthetic run require separate tasks and fresh authorization.
+
+#### Non-goals
+
+- Create or expand a repository, namespace, package, remote, or contract owner automatically.
+- Implement a plant model, simulator, digital twin, application package, workflow, service, interface, inference client, or deployment.
+- Install, execute, pin, integrate, or adopt external software or a plant model.
+- Connect to or describe procedures for a real plant, historian, DCS, turbine controller, protection system, emissions monitor, maintenance system, fuel system, or market interface.
+- Authorize performance acceptance, reliability, maintenance, budget, environmental, compliance, safety, publication, or operational decisions.
+
+### `establish-generation-domain-owner-routing` — Establish utility-scale generation-domain owner routing
+
+Decide whether reusable combined-cycle generation identities and evidence semantics belong in a bounded expansion of projectkoios-power, a separate future generation owner, a reviewed split among owners, or explicit deferral.
+
+- Value: `architecture-clarity`
+- Estimated size: `medium`
+- Requirements bindings: `synthetic-combined-cycle-research-pilot` (Owner candidates, exclusions, and protected authority boundaries)
+
+#### Inputs
+
+- Current Project Koios product and application architecture.
+- Accepted synthetic 12--24 V DC Power boundary.
+- Inventory of candidate plant, train, asset, configuration, performance, event, maintenance-link, environmental-link, output, evaluation, and limitation semantics.
+
+#### Outputs
+
+- Reviewed owner-routing disposition or explicit unresolved blocker.
+- Dependency direction and prohibited-import record.
+- Repository, namespace, and contract-identity authorization status.
+
+#### Changes
+
+- Compare bounded Power expansion, separate generation ownership, split ownership, and deferral without creating a new repository or package.
+- Preserve generic PhysKit, Simulations, Applications, evidence, Workflow, interface, inference, deployment, and protected human-authority boundaries.
+- Identify materially affected owners required for later review.
+
+#### Acceptance
+
+- The decision lists every candidate reusable semantic area and its accepted owner or blocker.
+- No utility-scale generation behavior is assigned to projectkoios-power solely because it owns the low-voltage DC pilot.
+- Applications does not absorb reusable generation records, mathematics, simulator abstractions, evidence contracts, or workflow runtime.
+- No software owner receives plant, safety, maintenance, environmental, compliance, commercial, or operational authority.
+- Remote creation, repository creation, implementation, and execution remain separately authorized.
+
+#### Non-goals
+
+- Create a projectkoios-generation repository or namespace.
+- Modify owner implementations.
+- Register or accept contracts.
+- Select a simulator or plant model.
+- Treat curriculum scope as architecture acceptance.
+
+### `freeze-generation-curriculum-and-sources` — Freeze the combined-cycle curriculum and source-role baseline
+
+Review and freeze the public academic, textbook, standard, government, and professional reference roles used by the curriculum without redistributing protected content or treating explanatory sources as controlling authority.
+
+- Value: `curriculum-and-source-provenance`
+- Estimated size: `medium`
+- Requirements bindings: `synthetic-combined-cycle-research-pilot` (Curriculum modules and public source baseline)
+
+#### Inputs
+
+- projectkoios-power research manuscript at commit 9024476262d08b7e5829da3ea47d0d706a22dbf6.
+- projectkoios-applications curriculum plan at commit ca53b13829ef8424ad70ca94f0172b3c379c11bc.
+- Official public NC State, publisher, ASME, NERC, DOE/NETL, EPA, and ISO source pages.
+
+#### Outputs
+
+- Reviewed module and learning-outcome baseline.
+- Exact source register with evidence roles, editions or versions, locators, and rights limitations.
+- Explicit gaps requiring future expert or owner review.
+
+#### Changes
+
+- Review modules covering ownership, thermodynamics, gas turbines, HRSG and steam cycles, balance of plant, instrumentation, performance, reliability, maintenance, utility economics, environmental evidence, management review, and capstone composition.
+- Separate syllabus-listed readings, independent recommendations, standards, guidance, and regulatory sources by evidence role.
+- Record source freshness and exact-version requirements.
+
+#### Acceptance
+
+- Every retained source has an exact public locator and declared role.
+- The curriculum does not claim NC State affiliation, academic credit, professional qualification, or course equivalence.
+- No copyrighted textbook or standard content is copied into public artifacts beyond permitted citation and summary.
+- A standard, textbook, or government page does not silently become applicability, compliance, contractual, or operational authority.
+- Missing or inaccessible source evidence remains a visible gap.
+
+#### Non-goals
+
+- Acquire or redistribute textbooks, standards, course materials, or licensed data.
+- Create operator training or qualification material.
+- Approve a method, performance code, reporting classification, or compliance interpretation.
+- Select executable software.
+- Publish private or protected sources.
+
+### `define-synthetic-generation-evidence-boundary` — Define the synthetic combined-cycle evidence boundary
+
+Specify the candidate identity, observation, derivation-link, defect, assessment, review, and package boundaries needed by a fictional retrospective combined-cycle case without implementing contracts or duplicating generic mathematics and evidence ownership.
+
+- Value: `synthetic-generation-evidence`
+- Estimated size: `large`
+- Requirements bindings: `instrumented-assurance-use-case` (Observation, derivation, evidence, and human-review requirements), `synthetic-combined-cycle-research-pilot` (Fictional plant boundary, evidence classes, defects, and exclusions)
+
+#### Inputs
+
+- Reviewed owner-routing disposition or explicit blockers.
+- Frozen curriculum and source-role baseline.
+- Exact accepted PhysKit and generic evidence contracts, or explicit unbound blockers.
+
+#### Outputs
+
+- Candidate generation-domain contract inventory and owner routing.
+- Synthetic observation and declared-defect fixture plan.
+- Bounded automated-assessment and human-review plan.
+- Scientific, privacy, security, and authority limitations.
+
+#### Changes
+
+- Inventory fictional plant, train, gas turbine, HRSG, steam turbine, generator, condenser or cooling, auxiliary, fuel, emissions, meter, configuration, and revision identities.
+- Inventory raw thermodynamic, electrical, event, inspection, maintenance, cost, and environmental observation roles with explicit unit, time, quality, reference-condition, and configuration semantics.
+- Route heat balance, heat rate, efficiency, availability, aggregation, calibration, uncertainty, and integration mathematics to accepted generic owners.
+- Define defects such as configuration mismatch, missing fuel quality, gross-versus-net conflict, stale ambient data, missing auxiliary interval, duplicate event, unsupported outage class, unresolved inspection finding, missing emissions method, and conflicting cost basis.
+- Define only supported, contradicted, or insufficient-evidence automated outcomes plus separate human review dispositions.
+
+#### Acceptance
+
+- No candidate record identifies a real facility, asset, customer, utility, market, permit, setpoint, endpoint, credential, protection setting, or private operating record.
+- Raw observations, derivations, defects, automated assessments, maintenance records, and human dispositions remain distinct.
+- Generic mathematics and canonical evidence contracts remain external exact dependencies or blockers.
+- No record or outcome grants startup, shutdown, dispatch, alarm response, protection, maintenance, return-to-service, environmental, compliance, budget, commercial, or operational authority.
+- The boundary remains a contract and fixture plan, not implementation or execution.
+
+#### Non-goals
+
+- Implement plant-domain records, schemas, fixtures, mathematics, or validators.
+- Create a heat-balance, performance-test, reliability, maintenance, environmental, financial, or compliance engine.
+- Use real plant or protected data.
+- Connect to a plant or enterprise system.
+- Create operating or maintenance procedures.
+
+### `review-generation-application-composition` — Review the combined-cycle application composition plan
+
+Review the Applications-owned curriculum sequence, fictional scenario policy, evidence recipe, review questions, capstone, and non-authoritative outcomes without creating an application package or workflow.
+
+- Value: `application-composition-clarity`
+- Estimated size: `medium`
+- Requirements bindings: `synthetic-combined-cycle-research-pilot` (Curriculum ownership, evidence flow, review roles, and stop conditions)
+
+#### Inputs
+
+- projectkoios-applications research plan at commit ca53b13829ef8424ad70ca94f0172b3c379c11bc.
+- Reviewed owner-routing disposition or blockers.
+- Candidate synthetic generation evidence boundary.
+
+#### Outputs
+
+- Reviewed Applications curriculum and scenario disposition.
+- Cross-capability dependency and contract inventory.
+- Future application, workflow, fixture, and review implementation blockers.
+
+#### Changes
+
+- Review the thirteen-module sequence, learning outcomes, fictional reference case, evidence package, review gates, and stop conditions.
+- Confirm that application policy composes owner-defined contracts without absorbing reusable domain, mathematics, simulation, evidence, or workflow ownership.
+- Keep technical, maintenance, financial, environmental, and final research reviews separate.
+
+#### Acceptance
+
+- The plan remains documentation-only and creates no Python package, workflow, runner, service, or executable fixture generator.
+- The fictional reference case contains no real plant identity or protected operating information.
+- Application outcomes remain research correspondence or insufficient-evidence states rather than protected decisions.
+- Dependencies point from Applications to accepted reusable owners; reusable owners do not import Applications.
+- Any later workflow or execution requires exact contracts and separate authorization.
+
+#### Non-goals
+
+- Implement an application capability.
+- Select a simulator, provider, workflow engine, UI, inference model, or deployment.
+- Create operator training, operating guidance, or maintenance instructions.
+- Authorize real data or a live system connection.
+- Establish scientific or external acceptance.
+
+### `freeze-combined-cycle-research-readiness` — Freeze combined-cycle research readiness and blockers
+
+Assemble the owner decision, curriculum and source baseline, evidence-boundary plan, Applications disposition, reviewer roles, privacy and security limits, and stop conditions into a documentary readiness record without authorizing implementation or execution.
+
+- Value: `controlled-research-readiness`
+- Estimated size: `small`
+- Requirements bindings: `synthetic-combined-cycle-research-pilot` (Readiness evidence, phases, metrics, stop conditions, and completion meaning)
+
+#### Inputs
+
+- Reviewed owner-routing disposition or explicit deferral.
+- Frozen curriculum and source-role baseline.
+- Synthetic generation evidence boundary.
+- Reviewed application-composition plan.
+
+#### Outputs
+
+- Immutable research-readiness revision.
+- Explicit owner, contract, source, rights, privacy, security, scientific, and review blockers.
+- Separately required implementation and synthetic-run task routing.
+
+#### Changes
+
+- Verify every planning requirement and stop condition in PILOT-UC-04-03.
+- Record unresolved findings as blockers rather than inferred acceptance.
+- Route later contract and implementation work only to accepted owner repositories.
+- Require fresh authorization for fixture generation, software acquisition, implementation, execution, inference, interfaces, deployment, publication, or use of non-synthetic evidence.
+
+#### Acceptance
+
+- Readiness can be reproduced from exact pilot, task, source, research-manuscript, and application-plan revisions.
+- Owner expansion, contract acceptance, implementation, and execution remain separate decisions.
+- No live plant, private data, endpoint, software execution, procedure, command, setpoint, protected disposition, or operational recommendation is authorized.
+- Required qualified human reviews are explicit and cannot be replaced by automated checks.
+- The readiness record states what completion does and does not establish.
+
+#### Non-goals
+
+- Execute the pilot or generate a plant fixture.
+- Install or run a model, simulator, service, dashboard, workflow, or inference component.
+- Connect to or use data from a real plant or enterprise system.
+- Close scientific, privacy, security, environmental, compliance, maintenance, commercial, safety, or operational review automatically.
+- Publish or deploy.
+
+## Decomposition
+
+| Parent task | Child task | Contribution |
+| --- | --- | --- |
+| `scope-combined-cycle-generation-research` | `establish-generation-domain-owner-routing` | Produces the explicit reusable owner and dependency decision required before domain contract planning. |
+| `scope-combined-cycle-generation-research` | `freeze-generation-curriculum-and-sources` | Freezes the academic and technical source roles that organize the research program. |
+| `scope-combined-cycle-generation-research` | `define-synthetic-generation-evidence-boundary` | Defines the candidate fictional plant identities, observations, derivation links, defects, assessments, reviews, and limitations. |
+| `scope-combined-cycle-generation-research` | `review-generation-application-composition` | Reviews the Applications-owned curriculum, scenario, evidence recipe, review questions, and capstone boundary. |
+| `scope-combined-cycle-generation-research` | `freeze-combined-cycle-research-readiness` | Produces the reviewed documentary readiness and blocker record. |
+
+## Dependencies
+
+| Prerequisite task | Required output | Dependent task | Consumed input | Rationale |
+| --- | --- | --- | --- | --- |
+| `establish-generation-domain-owner-routing` | Reviewed owner-routing disposition or explicit unresolved blocker. | `define-synthetic-generation-evidence-boundary` | Reviewed owner-routing disposition or explicit blockers. | Plant-domain contract planning requires explicit reusable capability ownership or bounded deferral. |
+| `freeze-generation-curriculum-and-sources` | Reviewed module and learning-outcome baseline. | `define-synthetic-generation-evidence-boundary` | Frozen curriculum and source-role baseline. | The candidate evidence boundary must trace to reviewed subject and source roles without treating them as authority. |
+| `establish-generation-domain-owner-routing` | Dependency direction and prohibited-import record. | `review-generation-application-composition` | Reviewed owner-routing disposition or blockers. | Application composition must consume rather than absorb reusable owner contracts. |
+| `define-synthetic-generation-evidence-boundary` | Candidate generation-domain contract inventory and owner routing. | `review-generation-application-composition` | Candidate synthetic generation evidence boundary. | The curriculum case and review questions need an explicit candidate evidence boundary. |
+| `define-synthetic-generation-evidence-boundary` | Synthetic observation and declared-defect fixture plan. | `freeze-combined-cycle-research-readiness` | Synthetic generation evidence boundary. | Readiness requires a bounded synthetic evidence and defect plan. |
+| `review-generation-application-composition` | Reviewed Applications curriculum and scenario disposition. | `freeze-combined-cycle-research-readiness` | Reviewed application-composition plan. | Readiness requires Applications acceptance or explicit deferral of curriculum and case composition. |
+| `freeze-generation-curriculum-and-sources` | Exact source register with evidence roles, editions or versions, locators, and rights limitations. | `freeze-combined-cycle-research-readiness` | Frozen curriculum and source-role baseline. | Readiness must retain exact source provenance and rights limitations. |

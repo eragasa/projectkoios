@@ -17,6 +17,7 @@ validity, or permit publication.
 | `PILOT-UC-03-01` | [`ksdft2effmass` prospective research](pilot-uc-03.ksdft2effmass-prospective-research.md) | Draft | Not authorized |
 | `PILOT-UC-04-01` | [Open nuclear detector evidence laboratory](pilot-uc-04.open-nuclear-detector-evidence-laboratory.md) | Draft | Not authorized |
 | `PILOT-UC-04-02` | [Synthetic DC power evidence laboratory](pilot-uc-04.synthetic-dc-power-evidence-laboratory.md) | Draft | Not authorized |
+| `PILOT-UC-04-03` | [Synthetic combined-cycle generation evidence research](pilot-uc-04.synthetic-combined-cycle-generation-evidence-research.md) | Draft | Not authorized |
 
 Definition and execution statuses are coordination labels for these pilot
 records. They do not replace contract lifecycle, workflow state, review

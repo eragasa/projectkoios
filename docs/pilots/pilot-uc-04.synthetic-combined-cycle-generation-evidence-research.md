@@ -1,0 +1,420 @@
+# PILOT-UC-04-03: Synthetic combined-cycle generation evidence research
+
+## Record status
+
+- **Pilot ID:** `PILOT-UC-04-03`
+- **Definition status:** Draft
+- **Execution status:** Not authorized
+- **Use case:**
+  [UC-04](../use-cases/uc-04.evidence-grounded-instrumented-assurance.md)
+- **Evidence architecture:**
+  [product architecture](../architecture/_system/product/index.md)
+- **Application architecture:**
+  [applications](../architecture.applications.md)
+- **Workflow architecture:**
+  [planned architecture](../architecture/_system/product/index.md#planned-architecture)
+- **Owner-routing task:**
+  `projectkoios.tasks.scope-combined-cycle-generation-evidence-research`
+
+This definition does not authorize access to a power plant, plant historian,
+distributed-control system, turbine controller, protection system, emissions
+monitor, maintenance-management system, market interface, fuel system, or
+private plant record. It does not authorize simulation execution, network
+services, inference, deployment, hardware operation, startup, shutdown,
+synchronization, switching, dispatch, alarm response, protection, maintenance,
+return to service, environmental or compliance disposition, commercial action,
+or operational control.
+
+## Research baselines
+
+- `projectkoios-power` research manuscript at commit
+  `9024476262d08b7e5829da3ea47d0d706a22dbf6`, path
+  `docs/research/nc-state-power-coursework-basis.md`.
+- `projectkoios-applications` curriculum and composition plan at commit
+  `ca53b13829ef8424ad70ca94f0172b3c379c11bc`, path
+  `docs/research/combined-cycle-generation-evidence-program.md`.
+
+These baselines are documentary research inputs. They do not amend product
+architecture, accept an owner, register a contract, authorize implementation,
+or grant operational authority.
+
+## Objective
+
+Define a safe, retrospective, fully synthetic or admitted-public evidence
+research scenario for a generic gas-turbine combined-cycle generating plant.
+The scenario should connect a frozen plant configuration to immutable thermal,
+electrical, event, maintenance, commercial, and environmental observations;
+transparent deterministic derivations; declared evidence defects; and separate
+qualified human reviews.
+
+The pilot is an evidence-system and curriculum demonstration. It is not a plant
+simulator, operator-training simulator, digital twin, performance-acceptance
+test, reliability authority, maintenance system, environmental-compliance
+system, market system, asset-management authority, or operational decision
+support system.
+
+## Bounded research scope
+
+A future revision may contain only:
+
+- one fictional, generic combined-cycle plant identity;
+- one frozen synthetic configuration with a gas turbine-generator,
+  heat-recovery steam generator, steam turbine-generator, condenser or cooling
+  boundary, declared auxiliary loads, synthetic fuel stream, and synthetic
+  emissions observations;
+- one bounded retrospective period represented by deterministic fixtures;
+- immutable thermodynamic, electrical, event, maintenance, commercial, and
+  environmental observations;
+- explicit units, quantity roles, timestamps or reporting intervals, quality
+  flags, reference conditions, and correction bases;
+- deterministic heat-balance, heat-rate, efficiency, gross-versus-net output,
+  availability, or evidence-quality derivations through accepted generic
+  contracts;
+- at least three declared missing, stale, conflicting, mismatched, duplicate,
+  or invalid evidence conditions;
+- separate technical, maintenance, financial, environmental, and final research
+  review questions and dispositions; and
+- one portable package verifiable without a live service.
+
+The first case should remain retrospective. It must not represent an active
+plant state requiring an operator response.
+
+## Explicit exclusions
+
+The pilot does not include:
+
+- a real plant name, location, topology, asset identifier, equipment serial
+  number, customer, utility, fuel contract, market position, permit, limit,
+  setpoint, protection setting, credential, endpoint, or private record;
+- connection to a historian, DCS, turbine control, PLC, SCADA/HMI, protection,
+  emissions-monitoring, maintenance, fuel, market, or enterprise system;
+- startup, shutdown, purge, ignition, synchronization, loading, unloading,
+  dispatch, ramping, trip, alarm, emergency, protection, or operator procedure;
+- work authorization, isolation, lockout/tagout, inspection release, outage
+  execution, maintenance deferral, return to service, or continued-operation
+  disposition;
+- physical performance testing, emissions testing, water-chemistry control, or
+  environmental sampling;
+- automatic cause analysis, reliability determination, contractual acceptance,
+  compliance determination, budget approval, or operational recommendation;
+- installation, execution, pinning, integration, or adoption of a simulator,
+  plant model, protocol service, dashboard, AI model, or external component;
+- customer, utility, facility, market, regulated, export-controlled, licensed,
+  or protected operational data; or
+- publication or external filing of private evidence.
+
+## Owner-routing question
+
+The current accepted `projectkoios-power` owner boundary is limited to
+synthetic 12--24 V DC measurement evidence. Utility-scale generation introduces
+materially different thermal, machinery, plant-asset, outage, maintenance,
+environmental, commercial, and protected-authority concerns. Product
+architecture must decide among these dispositions without assuming one:
+
+1. accept a carefully bounded expansion of `projectkoios-power`;
+2. assign reusable generation-domain identities and evidence semantics to a
+   separate future owner such as a generation-domain package or repository;
+3. split reusable electrical and thermal plant semantics between accepted
+   owners with an explicit dependency boundary; or
+4. defer utility-scale generation-domain ownership and keep the pilot
+   documentation-only.
+
+No new repository, namespace, remote, package, or contract identity is
+accepted by this pilot definition.
+
+## Candidate owner-routing record
+
+| Owner or role | Candidate disposition | Research responsibility |
+|---|---|---|
+| `projectkoios` | Accepted current product owner | Use case, pilot definition, cross-repository architecture, authoritative task, and owner decision |
+| `projectkoios-power` | Existing owner boundary preserved; expansion unresolved | Candidate reusable generation-domain electrical and evidence semantics only if product architecture separately accepts them |
+| Future generation-domain owner | Unresolved candidate; no repository or namespace authorized | Candidate plant, train, thermal-generation asset, event, performance, maintenance-link, and limitation semantics |
+| `projectkoios-physkit` | Preserved reusable owner; exact work requires acceptance | Generic thermodynamics, electrical and physical relations, units, quantities, heat balances, efficiency, calibration, uncertainty, numerical integration, and visualization |
+| `projectkoios-simulations` | Preserved reusable owner; exact work requires acceptance | Generic simulation abstractions, simulator-neutral configuration and result identity, and separately governed provider integrations |
+| `projectkoios-applications` | Preserved composition owner; documentation plan exists at `ca53b13829ef8424ad70ca94f0172b3c379c11bc` | Curriculum, synthetic scenario policy, cross-capability recipe, review questions, future workflow composition, and application outcomes |
+| References, Ingestion, and Search owners | Preserved evidence-owner boundaries | Source and citation identity, canonical admitted evidence, immutable source and observation evidence, and retrieval over admitted evidence |
+| `projectkoios-workflow` | Preserved generic owner; no execution authorized | Plans, runtime state, history, replay, reconciliation, and effect semantics |
+| `projectkoios-api` and `projectkoios-web` | Preserved interface owners; unused by this revision | Bounded interfaces after exact owner acceptance |
+| Inference and deployment owners | Separate and unused | No inference, credentials, private storage, service, or deployment is part of this revision |
+| Technical-performance reviewer | External qualified human role | Method, system boundary, measurement, heat balance, performance, and limitation review |
+| Maintenance and reliability reviewer | External qualified human role | Event, inspection, maintenance, outage, and reliability-evidence review |
+| Financial or asset reviewer | External qualified human role | Cost, risk, capital, O&M, and asset-management review |
+| Environmental or compliance reviewer | External qualified human role | Source, applicability, method, environmental evidence, and protected disposition |
+| Plant operational authority | External protected human and organizational role | Never assigned to software; no operational decision is made by this pilot |
+
+## Curriculum and research modules
+
+The application plan defines twelve subject modules plus a capstone:
+
+1. evidence, ownership, and authority;
+2. thermodynamic foundations;
+3. gas-turbine train;
+4. heat-recovery and steam-bottoming cycle;
+5. balance of plant and plant electrical systems;
+6. instrumentation and data quality;
+7. performance and heat-rate evidence;
+8. availability, reliability, and event evidence;
+9. maintenance and outage management;
+10. utility business, economics, and asset management;
+11. environmental and compliance evidence;
+12. integrated management review; and
+13. a synthetic retrospective capstone.
+
+Curriculum sequence, exercises, and review questions belong to Applications.
+Reusable domain identities and evidence meaning require the product-architecture
+owner decision. Mathematical relations remain with PhysKit. Generic simulation
+and provider integrations remain with Simulations.
+
+## Evidence shape
+
+The intended documentation-only flow is:
+
+```text
+public curriculum and technical references
+             ↓
+owner-routing and evidence-definition review
+             ↓
+frozen fictional plant configuration
+             ↓
+deterministic retrospective observation fixtures
+             ↓
+accepted generic-math derivation links
+             ↓
+declared defects and bounded automated assessments
+             ↓
+separate technical, maintenance, financial, and environmental reviews
+             ↓
+offline-verifiable research package
+```
+
+There is no live plant, simulator, protocol, inference, workflow, interface, or
+deployment in this revision.
+
+## Evidence classes
+
+### Plant and asset configuration
+
+Candidate future records may identify a fictional plant, train, gas turbine,
+HRSG, steam turbine, generators, condenser or cooling boundary, auxiliary
+systems, fuel boundary, emissions-control boundary, meters, configuration, and
+revision relationships. They must not identify a real plant or operational
+asset.
+
+### Raw observations
+
+Candidate fixtures may contain synthetic ambient, fuel, thermal-state,
+electrical-output, auxiliary-load, event, inspection, maintenance, cost, and
+environmental observations with explicit units, time basis, quality, source
+role, and configuration identity. Raw observations remain immutable.
+
+### Deterministic derivations
+
+Candidate derivations may include bounded heat balance, gross and net output,
+auxiliary consumption, heat rate, efficiency, availability, event totals, or
+evidence-quality results. Every derivation must identify exact inputs,
+mathematics, software, parameters, reference conditions, exclusions,
+uncertainty assumptions, and output identity.
+
+### Declared defects
+
+At least three defects should be visible, such as:
+
+- configuration revision mismatch;
+- missing fuel quality or reference condition;
+- gross-versus-net role conflict;
+- stale ambient observation;
+- missing auxiliary-load interval;
+- duplicate event;
+- unsupported outage classification;
+- unresolved inspection finding;
+- missing emissions-method identity; or
+- conflicting cost basis.
+
+Defects must not be silently repaired or converted into inferred evidence.
+
+### Automated assessments
+
+Automated outcomes may be only bounded correspondence states such as
+`supported`, `contradicted`, or `insufficient_evidence`. They must not approve
+performance, reliability, maintenance, expenditure, compliance, operation, or
+publication.
+
+### Human reviews
+
+Technical, maintenance, financial, environmental, and final research reviews
+remain distinct. A reviewer can confirm correspondence, request correction,
+defer, reject, or forward the matter to a separately governed protected
+process. Role attribution does not authenticate qualification by itself.
+
+## Public source baseline
+
+The research basis uses official NC State, publisher, professional-body, and
+government pages, including:
+
+- NC State M.S. in Electric Power Systems Engineering:
+  <https://ece.ncsu.edu/grad/masters/epse/>
+- NC State MAE 302 Engineering Thermodynamics II:
+  <https://engineeringonline.ncsu.edu/mae-302-engineering-thermodynamics-ii/>
+- NC State MAE 501 syllabus:
+  <https://engineeringonline.ncsu.edu/wp-content/uploads/sites/280/2026/01/MAE501_Spring_2026_Syllabus.pdf>
+- NC State ECE 585 syllabus:
+  <https://engineeringonline.ncsu.edu/wp-content/uploads/sites/280/2025/08/Fall-2025-ECE-585-Business-of-Electric-Utility-Syllabus-rev2-20250817.pdf>
+- NC State Maintenance and Reliability Management:
+  <https://lifelonglearning.ncsu.edu/maintenance-and-reliability-management-diploma/>
+- NC State Facilities Engineering:
+  <https://mem.grad.ncsu.edu/engineering-management-concentrations/facilities-engineering/>
+- ASME PTC 22:
+  <https://www.asme.org/codes-standards/find-codes-standards/gas-turbines>
+- ASME PTC 46:
+  <https://www.asme.org/codes-standards/find-codes-standards/overall-plant-performance>
+- NERC GADS instructions:
+  <https://www.nerc.com/programs/reliability-assessment--performance-analysis/generating-availability-data-system/gads-conventional/data-reporting-instructions--templates>
+- U.S. DOE/NETL Cost and Performance Baseline:
+  <https://netl.doe.gov/NETLVol1BaselineTool>
+- U.S. EPA stationary combustion turbines:
+  <https://www.epa.gov/stationary-sources-air-pollution/stationary-gas-and-combustion-turbines-new-source-performance>
+- ISO 55001:
+  <https://committee.iso.org/sites/tc251/home/projects/published/iso-55001.html>
+
+A linked source explains terminology or method context only under its declared
+role. A link does not establish applicability, compliance, acceptance, or
+permission to use copyrighted content beyond its terms.
+
+## Required planning evidence
+
+Before the pilot can move beyond documentary research, the owner task must
+record:
+
+1. accepted or explicitly deferred utility-scale generation-domain ownership;
+2. exact dependency direction and prohibited imports;
+3. accepted PhysKit and generic evidence contract IDs and versions;
+4. accepted plant-domain identity, configuration, event, performance,
+   maintenance-link, environmental-link, output, evaluation, and limitation
+   contracts, or explicit blockers;
+5. Applications acceptance of the curriculum, scenario, recipe, review
+   questions, and application outcomes;
+6. Simulations acceptance of any generic model or provider role;
+7. exact public source, fixture, and rights identities;
+8. a threat and privacy review proving that no live plant or protected data is
+   involved;
+9. exact technical, maintenance, financial, environmental, and final reviewer
+   roles;
+10. stop conditions and fail-closed behavior; and
+11. separate authorization for implementation and for any later run.
+
+If any item is incomplete, the pilot remains documentation-only.
+
+## Proposed research phases
+
+### Phase 0 — Freeze the documentary revision
+
+1. Record the pilot, task, research-manuscript, and application-plan revisions.
+2. Freeze exclusions, source roles, owner candidates, and stop conditions.
+3. Confirm that no owner expansion, implementation, execution, or operation is
+   implied.
+
+### Phase 1 — Decide owner routing
+
+1. Inventory reusable plant, train, asset, configuration, performance, event,
+   maintenance-link, environmental-link, and limitation semantics.
+2. Compare bounded expansion of Power, a separate generation owner, split
+   ownership, and deferral.
+3. Preserve PhysKit, Simulations, Applications, evidence, Workflow, interface,
+   deployment, and human-authority boundaries.
+4. Record an explicit architecture decision or unresolved blocker.
+
+### Phase 2 — Freeze curriculum and reference roles
+
+1. Review the Applications curriculum plan.
+2. Classify academic, textbook, standard, government, manufacturer, and public
+   data sources by evidence role and rights boundary.
+3. Select no simulator or operating manual.
+4. Preserve exact editions and version dates for future use.
+
+### Phase 3 — Define the synthetic evidence boundary
+
+1. Define the fictional plant and configuration identity requirements.
+2. Define raw observation roles and quality semantics.
+3. Bind derivations to accepted generic mathematics.
+4. Define defects and fail-closed assessments.
+5. Define separate review roles and non-authoritative outcomes.
+
+### Phase 4 — Prepare deterministic fixtures
+
+1. Create only synthetic or explicitly admitted public fixture plans.
+2. Exclude real facility topology, identifiers, limits, setpoints, and operating
+   records.
+3. Include declared thermodynamic, electrical, event, maintenance, commercial,
+   and environmental defects.
+4. Require exact hashes and reproducibility.
+
+No fixture generation is authorized by this documentary phase.
+
+### Phase 5 — Freeze readiness
+
+1. Verify owner, contract, source, rights, privacy, security, scientific, and
+   review evidence.
+2. Record unresolved findings as blockers.
+3. Route future implementation only to accepted owner repositories.
+4. Require separate implementation and run authorization.
+
+## Metrics for a later synthetic revision
+
+A later authorized synthetic revision may record:
+
+- plant and configuration identity completeness;
+- unit, quantity-role, time-basis, quality, and reference-condition validation;
+- immutable raw-observation retention;
+- deterministic derivation reproducibility;
+- declared-defect detection;
+- gross-versus-net boundary consistency;
+- heat-rate and efficiency evidence completeness;
+- event and outage classification completeness;
+- maintenance and inspection evidence linkage;
+- environmental method and source linkage;
+- separate review-role completion;
+- evidence-package integrity and restoration; and
+- absence of live connection, control, operational procedure, protected data,
+  and autonomous protected dispositions.
+
+These metrics would establish only bounded synthetic evidence-system behavior.
+They would not establish plant fidelity, performance, reliability, safety,
+compliance, commercial value, or operational fitness.
+
+## Stop conditions
+
+Stop planning or any later work immediately if:
+
+- utility-scale generation ownership is assumed rather than accepted;
+- a real plant, customer, utility, market, fuel, environmental, maintenance, or
+  facility identity or record enters a public artifact;
+- a live endpoint, historian, controller, protection system, emissions monitor,
+  maintenance system, market interface, credential, command, setpoint, or
+  operating limit enters scope;
+- an academic or evidence exercise becomes an operating, maintenance,
+  alarm-response, dispatch, safety, environmental, or compliance procedure;
+- a simulator, model, service, package, or candidate is installed, executed,
+  pinned, integrated, or selected without its own task and authorization;
+- raw evidence is silently corrected or a declared defect is hidden;
+- an automated output is presented as performance acceptance, reliability,
+  maintenance, budget, compliance, safety, or operational authority;
+- required qualified human review is bypassed; or
+- package integrity or restoration cannot be verified.
+
+## Completion meaning
+
+Completing this pilot definition and its owner-routing task would establish a
+reviewable documentary boundary for future synthetic combined-cycle generation
+evidence research.
+
+It would not establish:
+
+- an accepted expansion of `projectkoios-power`;
+- a new generation owner, repository, namespace, or contract;
+- an implemented application, simulator, workflow, interface, or deployment;
+- a valid plant model, heat balance, performance test, reliability assessment,
+  maintenance plan, asset plan, environmental record, or financial analysis;
+- compliance, safety, commercial, scientific, or operational acceptance;
+- permission to use real plant data; or
+- permission to connect, test, operate, maintain, dispatch, control, publish, or
+  act.
