@@ -245,7 +245,9 @@ remain distinct. A reviewer can confirm correspondence, request correction,
 defer, reject, or forward the matter to a separately governed protected
 process. Role attribution does not authenticate qualification by itself.
 
-## Public source baseline
+## Source baseline
+
+### Public identity and context sources
 
 The research basis uses official NC State, publisher, professional-body, and
 government pages, including:
@@ -279,6 +281,35 @@ A linked source explains terminology or method context only under its declared
 role. A link does not establish applicability, compliance, acceptance, or
 permission to use copyrighted content beyond its terms.
 
+### Pinned private historical sources
+
+Project Koios References has registered and byte-verified five
+operator-provided, copyright-restricted candidates:
+
+- G. R. Nagpal, *Power Plant Engineering*, 15th ed., 4th reprint, 2006;
+- Meherwan P. Boyce, *Gas Turbine Engineering Handbook*, 2nd ed., 2002;
+- Rolf Kehlhofer, *Combined-Cycle Gas & Steam Turbine Power Plants*, 2nd ed.,
+  1997;
+- ASME PTC 22-2014, *Gas Turbines*; and
+- ASME PTC 46-1996, *Performance Test Code on Overall Plant Performance*.
+
+The private acquisition identity is
+`acquisition-manifest:sha256:790156889846ff35c5e50ec2db1b37bcc31a5da16876802b3ce69c47098888f4`.
+A bounded extraction pass completed for all five source-byte identities, but
+raw extraction does not establish canonical identity, rights, text accuracy,
+scientific validity, or reference acceptance. The sources and extraction
+artifacts remain outside Git and may not be published or redistributed.
+
+The source-role and rights register is frozen by `projectkoios-power` commit
+`d7793c38e9938238694ab955b45a86b5003df437`; the application-composition use of
+that baseline is frozen by `projectkoios-applications` commit
+`2b664fdd976ca2a722f3f906fa175d6cfdf5c167`.
+
+The supplied PTC editions are historical. Current-edition migration to ASME
+PTC 22-2023 and ASME PTC 46-2015 (R2025) remains blocked until those editions
+are lawfully available, reviewed, and incorporated through an accepted
+revision. No current-PTC conformance claim is permitted.
+
 ## Required planning evidence
 
 Before the pilot can move beyond documentary research, the owner task must
@@ -294,7 +325,8 @@ record:
 5. Applications acceptance of the curriculum, scenario, recipe, review
    questions, and application outcomes;
 6. Simulations acceptance of any generic model or provider role;
-7. exact public source, fixture, and rights identities;
+7. exact public and private source, fixture, edition, hash, and rights
+   identities;
 8. a threat and privacy review proving that no live plant or protected data is
    involved;
 9. exact technical, maintenance, financial, environmental, and final reviewer
@@ -328,10 +360,13 @@ If any item is incomplete, the pilot remains documentation-only.
 ### Phase 2 — Freeze curriculum and reference roles
 
 1. Review the Applications curriculum plan.
-2. Classify academic, textbook, standard, government, manufacturer, and public
-   data sources by evidence role and rights boundary.
+2. Classify academic, textbook, standard, government, manufacturer, private
+   candidate, and public-data sources by evidence role and rights boundary.
 3. Select no simulator or operating manual.
-4. Preserve exact editions and version dates for future use.
+4. Preserve exact editions, byte identities, acquisition evidence, rights
+   limits, supersession status, and version dates for future use.
+5. Keep current-PTC migration and canonical References acceptance as explicit
+   blockers.
 
 ### Phase 3 — Define the synthetic evidence boundary
 
@@ -401,7 +436,9 @@ Stop planning or any later work immediately if:
 - raw evidence is silently corrected or a declared defect is hidden;
 - an automated output is presented as performance acceptance, reliability,
   maintenance, budget, compliance, safety, or operational authority;
-- required qualified human review is bypassed; or
+- required qualified human review is bypassed;
+- a protected source or extraction artifact is copied, published, or
+  redistributed without verified authority; or
 - package integrity or restoration cannot be verified.
 
 ## Completion meaning

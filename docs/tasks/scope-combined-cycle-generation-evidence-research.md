@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.scope-combined-cycle-generation-evidence-research`
 - Document version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `65855d2f7cf4a4808d096ce88e24eed3854f4e160019e24c004d989dd25232e2`
+- Source SHA-256: `a7a351fd6a67b680cf2b09db1ac358ff42454edfe68c5f867f4c89075d46ea04`
 
 ## Purpose
 
@@ -26,7 +26,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | Source ID | Repository path | SHA-256 | Bytes |
 | --- | --- | --- | --- |
 | `instrumented-assurance-use-case` | docs/use-cases/uc-04.evidence-grounded-instrumented-assurance.md | `c8435342b78b42c55e4df324c7b55f1ea6c16cbe4b93df191c1950f811ac195b` | 16489 |
-| `synthetic-combined-cycle-research-pilot` | docs/pilots/pilot-uc-04.synthetic-combined-cycle-generation-evidence-research.md | `3467a6eedef0eb1638125847d3a27a0dc84b9843a13564398445e3c814f1ac14` | 20969 |
+| `synthetic-combined-cycle-research-pilot` | docs/pilots/pilot-uc-04.synthetic-combined-cycle-generation-evidence-research.md | `bf1e26509d0914ba4e282c01b1822fec46fcb16f013e9cb322726bf8559343f1` | 22813 |
 
 ## Tasks
 
@@ -42,8 +42,9 @@ Produce a reviewed documentary boundary for a retrospective synthetic gas-turbin
 
 - UC-04 evidence-grounded instrumented-assurance outcome.
 - PILOT-UC-04-03 documentary research boundary.
-- projectkoios-power curriculum research manuscript at commit afe62c7fce79da51d0a6ce1d4d70c447dac708e4.
-- projectkoios-applications research plan at commit 300fc4bd34796f7bab7c23162b156bc353f9c7a7.
+- projectkoios-power curriculum and historical-source baseline at commit d7793c38e9938238694ab955b45a86b5003df437.
+- projectkoios-applications research plan at commit 2b664fdd976ca2a722f3f906fa175d6cfdf5c167.
+- References private acquisition manifest acquisition-manifest:sha256:790156889846ff35c5e50ec2db1b37bcc31a5da16876802b3ce69c47098888f4 and its bounded extraction evidence.
 
 #### Outputs
 
@@ -117,7 +118,7 @@ Record projectkoios-power as the reusable owner for bounded combined-cycle gener
 
 ### `freeze-generation-curriculum-and-sources` — Freeze the combined-cycle curriculum and source-role baseline
 
-Review and freeze the public academic, textbook, standard, government, and professional reference roles used by the curriculum without redistributing protected content or treating explanatory sources as controlling authority.
+Review and freeze the public academic and technical source roles plus the private historical textbook and standard candidates used by the curriculum without redistributing protected content, treating raw extraction as accepted evidence, or treating explanatory sources as controlling authority.
 
 - Value: `curriculum-and-source-provenance`
 - Estimated size: `medium`
@@ -125,36 +126,39 @@ Review and freeze the public academic, textbook, standard, government, and profe
 
 #### Inputs
 
-- projectkoios-power research manuscript at commit afe62c7fce79da51d0a6ce1d4d70c447dac708e4.
-- projectkoios-applications curriculum plan at commit 300fc4bd34796f7bab7c23162b156bc353f9c7a7.
+- projectkoios-power research manuscript and historical-source register at commit d7793c38e9938238694ab955b45a86b5003df437.
+- projectkoios-applications curriculum plan at commit 2b664fdd976ca2a722f3f906fa175d6cfdf5c167.
+- References private acquisition manifest acquisition-manifest:sha256:790156889846ff35c5e50ec2db1b37bcc31a5da16876802b3ce69c47098888f4 and bounded extraction identities.
 - Official public NC State, publisher, ASME, NERC, DOE/NETL, EPA, and ISO source pages.
 
 #### Outputs
 
 - Reviewed module and learning-outcome baseline.
-- Exact source register with evidence roles, editions or versions, locators, and rights limitations.
+- Exact source register with evidence roles, editions or versions, public locators or private byte identities, acquisition evidence, supersession status, and rights limitations.
 - Explicit gaps requiring future expert or owner review.
 
 #### Changes
 
 - Review modules covering ownership, thermodynamics, gas turbines, HRSG and steam cycles, balance of plant, instrumentation, performance, reliability, maintenance, utility economics, environmental evidence, management review, and capstone composition.
-- Separate syllabus-listed readings, independent recommendations, standards, guidance, and regulatory sources by evidence role.
-- Record source freshness and exact-version requirements.
+- Separate syllabus-listed readings, independent recommendations, private historical candidates, standards, guidance, and regulatory sources by evidence role.
+- Record source freshness, exact-version requirements, byte identities, extraction status, rights cautions, and current-edition migration blockers.
 
 #### Acceptance
 
-- Every retained source has an exact public locator and declared role.
+- Every retained public source has an exact public locator and declared role; every retained private candidate has an exact byte identity, edition, acquisition identity, rights status, and declared role.
 - The curriculum does not claim NC State affiliation, academic credit, professional qualification, or course equivalence.
 - No copyrighted textbook or standard content is copied into public artifacts beyond permitted citation and summary.
 - A standard, textbook, or government page does not silently become applicability, compliance, contractual, or operational authority.
-- Missing or inaccessible source evidence remains a visible gap.
+- Missing, inaccessible, rights-unverified, superseded, unreviewed, or noncanonical source evidence remains a visible gap.
+- ASME PTC 22-2014 and ASME PTC 46-1996 remain historical research baselines only; current-PTC conformance stays blocked pending lawful review of PTC 22-2023 and PTC 46-2015 (R2025).
 
 #### Non-goals
 
-- Acquire or redistribute textbooks, standards, course materials, or licensed data.
+- Download, purchase, publish, or redistribute textbooks, standards, course materials, extraction artifacts, or licensed data.
 - Create operator training or qualification material.
 - Approve a method, performance code, reporting classification, or compliance interpretation.
 - Select executable software.
+- Promote raw extraction to canonical or accepted reference evidence.
 - Publish private or protected sources.
 
 ### `define-synthetic-generation-evidence-boundary` — Define the synthetic combined-cycle evidence boundary
@@ -308,4 +312,4 @@ Assemble the owner decision, curriculum and source baseline, evidence-boundary p
 | `define-synthetic-generation-evidence-boundary` | Candidate generation-domain contract inventory and owner routing. | `review-generation-application-composition` | Candidate synthetic generation evidence boundary. | The curriculum case and review questions need an explicit candidate evidence boundary. |
 | `define-synthetic-generation-evidence-boundary` | Synthetic observation and declared-defect fixture plan. | `freeze-combined-cycle-research-readiness` | Synthetic generation evidence boundary. | Readiness requires a bounded synthetic evidence and defect plan. |
 | `review-generation-application-composition` | Reviewed Applications curriculum and scenario disposition. | `freeze-combined-cycle-research-readiness` | Reviewed application-composition plan. | Readiness requires Applications acceptance or explicit deferral of curriculum and case composition. |
-| `freeze-generation-curriculum-and-sources` | Exact source register with evidence roles, editions or versions, locators, and rights limitations. | `freeze-combined-cycle-research-readiness` | Frozen curriculum and source-role baseline. | Readiness must retain exact source provenance and rights limitations. |
+| `freeze-generation-curriculum-and-sources` | Exact source register with evidence roles, editions or versions, public locators or private byte identities, acquisition evidence, supersession status, and rights limitations. | `freeze-combined-cycle-research-readiness` | Frozen curriculum and source-role baseline. | Readiness must retain exact source provenance and rights limitations. |
