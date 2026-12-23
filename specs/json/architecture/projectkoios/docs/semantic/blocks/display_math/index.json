@@ -2,7 +2,7 @@
   "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
   "schema_version": 1,
   "architecture_id": "projectkoios.architecture.docs.semantic.blocks.display-math",
-  "architecture_version": "0.1.0",
+  "architecture_version": "0.2.0",
   "status": "Draft",
   "title": "Module projectkoios.docs.semantic.blocks.display_math",
   "sections": [
@@ -25,7 +25,7 @@
         },
         {
           "type": "paragraph",
-          "text": "A required equation, align, or gather environment and explicit visible tag would change the represented semantic state. That evolution must retain unchanged v1 mapping and canonical-serialization behavior and introduce a separately reviewed version boundary before implementation; silent defaults, positional numbering, label reuse, and content-derived inference are excluded."
+          "text": "The reviewed v2 boundary requires an equation to contain exactly one tagged row and requires align or gather to contain at least one tagged row. Every remaining row is explicitly suppressed or independently tagged. V1 mapping and canonical-serialization behavior remain unchanged; silent defaults, positional numbering, label reuse, and content-derived inference are excluded."
         }
       ],
       "sections": []

@@ -7,13 +7,13 @@
 > Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/projectkoios/docs/renderers/base/DocumentRenderer/index.json --write`; do not edit it independently.
 
 - Architecture ID: `projectkoios.architecture.docs.renderers.base.document-renderer`
-- Architecture version: `0.1.0`
+- Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `24d490341a1eac3c315eed998b9a89bfcea1f15c1beaf84d4b264bbdf665ad67`
+- Source SHA-256: `a8847f4ffa6f23d813827251dbe42cb64c726e99be6d62d320db621cbd8bfc47`
 
 ## Current contract
 
-DocumentRenderer[RenderedT] is an abstract presentation derivation boundary. rendering_target() identifies the closed presentation target and render(document=...) consumes a SemanticDocument without owning semantic serialization or composition.
+DocumentRenderer[RenderedT] is an abstract presentation derivation boundary. rendering_target() identifies the closed presentation target and render(document=...) consumes the closed RenderableSemanticDocument union of SemanticDocument v1 and SemanticDocumentV2 without owning semantic serialization or composition.
 
 ## Navigation
 

@@ -3,7 +3,7 @@
   "schema_version": 1,
   "status": "Draft",
   "architecture_id": "projectkoios.architecture.docs.semantic.blocks.display-math.tagged-display-math",
-  "architecture_version": "0.1.0",
+  "architecture_version": "0.2.0",
   "title": "Class TaggedDisplayMath",
   "sections": [
     {
@@ -11,7 +11,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "TaggedDisplayMath is the version-two immutable display-mathematics record. It retains a closed equation, align, or gather environment; one through 4,096 exact TaggedDisplayMathRow values; notation; math_profile_id; and source_references. An equation contains exactly one row."
+          "text": "TaggedDisplayMath is the version-two immutable display-mathematics record. It retains a closed equation, align, or gather environment; one through 4,096 exact TaggedDisplayMathRow values; notation; math_profile_id; and source_references. An equation contains exactly one tagged row. Align and gather contain at least one tagged row, with every remaining row explicitly suppressed or independently tagged."
         },
         {
           "type": "paragraph",

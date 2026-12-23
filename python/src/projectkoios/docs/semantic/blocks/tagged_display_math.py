@@ -206,14 +206,15 @@ class TaggedDisplayMath(SemanticRecord):
         return cls.JSON_TYPE
 
     def __post_init__(self) -> None:
-        """Validate rows, equation cardinality, profile, and evidence.
+        """Validate rows, represented numbering, profile, and evidence.
 
         Raises
         ------
         TypeError
             If rows or source references contain unsupported concrete values.
         ValueError
-            If row or text bounds fail, or an equation has other than one row.
+            If row or text bounds fail, an equation is not one tagged row, or
+            align or gather contains no tagged row.
         """
 
         super().__post_init__()
@@ -225,11 +226,18 @@ class TaggedDisplayMath(SemanticRecord):
         )
         if any(type(row) is not TaggedDisplayMathRow for row in self.rows):
             raise TypeError("rows must contain TaggedDisplayMathRow values")
-        if (
-            self.environment is DisplayMathEnvironment.EQUATION
-            and len(self.rows) != 1
-        ):
-            raise ValueError("equation displays must contain exactly one row")
+        tagged_row_count: int = sum(
+            row.numbering is DisplayMathRowNumbering.TAGGED for row in self.rows
+        )
+        if self.environment is DisplayMathEnvironment.EQUATION:
+            if len(self.rows) != 1 or tagged_row_count != 1:
+                raise ValueError(
+                    "equation displays must contain exactly one tagged row"
+                )
+        elif tagged_row_count == 0:
+            raise ValueError(
+                "align and gather displays must contain at least one tagged row"
+            )
         self._validate_text(
             value=self.math_profile_id,
             name="math_profile_id",

@@ -7,13 +7,13 @@
 > Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/projectkoios/docs/semantic/blocks/display_math/TaggedDisplayMath/index.json --write`; do not edit it independently.
 
 - Architecture ID: `projectkoios.architecture.docs.semantic.blocks.display-math.tagged-display-math`
-- Architecture version: `0.1.0`
+- Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `8f5c3faee32cf51b4d6df867c8ac2ee083a2be032e463fb62c7f9ec733292c53`
+- Source SHA-256: `d0ea7fba159350350454b4140e8a6c5dc6e3b945ef2efd40d0ebdbb4f46460bc`
 
 ## Current contract
 
-TaggedDisplayMath is the version-two immutable display-mathematics record. It retains a closed equation, align, or gather environment; one through 4,096 exact TaggedDisplayMathRow values; notation; math_profile_id; and source_references. An equation contains exactly one row.
+TaggedDisplayMath is the version-two immutable display-mathematics record. It retains a closed equation, align, or gather environment; one through 4,096 exact TaggedDisplayMathRow values; notation; math_profile_id; and source_references. An equation contains exactly one tagged row. Align and gather contain at least one tagged row, with every remaining row explicitly suppressed or independently tagged.
 
 Each TaggedDisplayMathRow retains one opaque expression and explicit tagged or suppressed numbering state. Tagged rows require a safe visible tag and may carry a separate safe label. Suppressed rows carry neither. Environment, row boundaries, tags, labels, profiles, and provenance are never inferred from expression text or position.
 

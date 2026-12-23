@@ -2,11 +2,11 @@
   "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
   "schema_version": 1,
   "architecture_id": "projectkoios.architecture.docs.renderers.latex.latex-document-renderer",
-  "architecture_version": "0.1.0",
+  "architecture_version": "0.2.0",
   "status": "Draft",
   "title": "Class LatexDocumentRenderer",
   "sections": [
-    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "LatexDocumentRenderer returns deterministic standalone LaTeX from SemanticDocument. It supports recursive sections, escaped prose, citations, opaque LaTeX math, proofs, lists, tables, verbatim code and diagrams, canonical Task records, and a plain bibliography. Unsafe identifiers and verbatim terminators fail closed."}], "sections": []},
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "LatexDocumentRenderer returns deterministic standalone LaTeX from SemanticDocument v1 or SemanticDocumentV2. It supports version-matched recursive sections and proofs, escaped prose, citations, opaque LaTeX math, lists, tables, verbatim code and diagrams, canonical Task records, and a plain bibliography. V1 DisplayMath bytes remain exact. V2 tagged rows use starred equation-family environments, unchanged expression text, structural row separators, and explicit safe tag and optional label commands only for tagged rows. Unsafe identifiers, contradictory row state, and verbatim terminators fail closed."}], "sections": []},
     {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/renderers/test__document_renderers.py`"]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Renderer package](../../index.md)"]}], "sections": []},
     {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/renderers/latex.py`"]}], "sections": []}

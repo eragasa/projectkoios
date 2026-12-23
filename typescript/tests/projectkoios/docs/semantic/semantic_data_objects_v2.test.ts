@@ -209,7 +209,40 @@ describe("semantic document v2 DataObjects", () => {
           notation: MathNotation.LATEX,
           mathProfileId: "projectkoios.math.latex:v1",
         }),
-    ).toThrow("exactly one row");
+    ).toThrow("exactly one tagged row");
+    expect(
+      () =>
+        new TaggedDisplayMath({
+          environment: DisplayMathEnvironment.EQUATION,
+          rows: [
+            new TaggedDisplayMathRow({
+              expression: "a=b",
+              numbering: DisplayMathRowNumbering.SUPPRESSED,
+            }),
+          ],
+          notation: MathNotation.LATEX,
+          mathProfileId: "projectkoios.math.latex:v1",
+        }),
+    ).toThrow("exactly one tagged row");
+    for (const environment of [
+      DisplayMathEnvironment.ALIGN,
+      DisplayMathEnvironment.GATHER,
+    ]) {
+      expect(
+        () =>
+          new TaggedDisplayMath({
+            environment,
+            rows: [
+              new TaggedDisplayMathRow({
+                expression: "a=b",
+                numbering: DisplayMathRowNumbering.SUPPRESSED,
+              }),
+            ],
+            notation: MathNotation.LATEX,
+            mathProfileId: "projectkoios.math.latex:v1",
+          }),
+      ).toThrow("at least one tagged row");
+    }
   });
 
   it("migrates only explicit single-row v1 equations", () => {

@@ -18,7 +18,7 @@
       "source_id": "display-math-architecture",
       "role": "requirements_source",
       "repository_path": "specs/json/architecture/projectkoios/docs/semantic/blocks/display_math/index.json",
-      "sha256": "df0d6e173761cae4eca043d1ad12bacc6e5e6c1ae8d544bf41e9b832e3ee2a6c",
+      "sha256": "1145361ee018d40bb9818372cd833365f6eb21d4c4976e096db5c1f08712b0c5",
       "byte_count": 3884
     },
     {
@@ -39,8 +39,8 @@
       "source_id": "typescript-semantic-dataobjects",
       "role": "requirements_source",
       "repository_path": "typescript/src/projectkoios/docs/semantic/data_objects.ts",
-      "sha256": "e9b23b8639233824fbddedba97be25900d3396fd2d549cab8a4c85d5af209b0a",
-      "byte_count": 40572
+      "sha256": "3bb6cb7aa42ae819f57596021bc8362682335ef0e0adc67facdf592c5ddb7dd5",
+      "byte_count": 40959
     },
     {
       "source_id": "semantic-document-schema",
@@ -95,15 +95,15 @@
       "source_id": "latex-renderer",
       "role": "requirements_source",
       "repository_path": "python/src/projectkoios/docs/renderers/latex.py",
-      "sha256": "c569bfd02cd08face625b21fe4019af6b06f8e7997abf4acd94c1a4dc655340d",
-      "byte_count": 22877
+      "sha256": "118de7788b8a912b5f3bb2fadcb1e58800f5724e034ef0020ce680e2e0ae4d77",
+      "byte_count": 28352
     },
     {
       "source_id": "markdown-renderer",
       "role": "requirements_source",
       "repository_path": "python/src/projectkoios/docs/renderers/markdown.py",
-      "sha256": "c2ee8565fec7195943ee3a724309072f243fd64aefb059e2e913e6e4a9f4e08d",
-      "byte_count": 23083
+      "sha256": "3b487a538820cc5236e7d8523a72f2133c22882795d7dbc7e6b3c188b4e65aff",
+      "byte_count": 26397
     },
     {
       "source_id": "python-testing-policy",

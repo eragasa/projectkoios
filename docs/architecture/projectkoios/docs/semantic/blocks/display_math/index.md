@@ -7,9 +7,9 @@
 > Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/projectkoios/docs/semantic/blocks/display_math/index.json --write`; do not edit it independently.
 
 - Architecture ID: `projectkoios.architecture.docs.semantic.blocks.display-math`
-- Architecture version: `0.1.0`
+- Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `df0d6e173761cae4eca043d1ad12bacc6e5e6c1ae8d544bf41e9b832e3ee2a6c`
+- Source SHA-256: `1145361ee018d40bb9818372cd833365f6eb21d4c4976e096db5c1f08712b0c5`
 
 ## Current responsibility
 
@@ -19,7 +19,7 @@ The module owns two explicitly versioned immutable presentation-neutral display 
 
 The DisplayMath shape used by the SemanticDocument v1 profile contains expression, notation, math_profile_id, optional label, and source_references. It has no display-environment field and no visible-tag field. The optional label is a semantic cross-reference identity rather than rendered numbering, and no owner may reinterpret it as a visible tag.
 
-A required equation, align, or gather environment and explicit visible tag would change the represented semantic state. That evolution must retain unchanged v1 mapping and canonical-serialization behavior and introduce a separately reviewed version boundary before implementation; silent defaults, positional numbering, label reuse, and content-derived inference are excluded.
+The reviewed v2 boundary requires an equation to contain exactly one tagged row and requires align or gather to contain at least one tagged row. Every remaining row is explicitly suppressed or independently tagged. V1 mapping and canonical-serialization behavior remain unchanged; silent defaults, positional numbering, label reuse, and content-derived inference are excluded.
 
 ## Excluded authority
 

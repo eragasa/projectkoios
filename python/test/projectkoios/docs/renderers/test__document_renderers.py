@@ -35,17 +35,29 @@ from projectkoios.docs.semantic.blocks.lists.bulleted import BulletedList
 from projectkoios.docs.semantic.blocks.lists.numbered import NumberedList
 from projectkoios.docs.semantic.blocks.paragraph import Paragraph
 from projectkoios.docs.semantic.blocks.proof import Proof
+from projectkoios.docs.semantic.blocks.proof_v2 import ProofV2
 from projectkoios.docs.semantic.blocks.sections.section import DocumentSection
+from projectkoios.docs.semantic.blocks.sections.section_v2 import (
+    DocumentSectionV2,
+)
 from projectkoios.docs.semantic.blocks.table import Table, TableRow
+from projectkoios.docs.semantic.blocks.tagged_display_math import (
+    DisplayMathEnvironment,
+    DisplayMathRowNumbering,
+    TaggedDisplayMath,
+    TaggedDisplayMathRow,
+)
 from projectkoios.docs.semantic.citation import Citation
 from projectkoios.docs.semantic.citation_item import CitationItem
 from projectkoios.docs.semantic.citation_locator import CitationLocator
 from projectkoios.docs.semantic.document import SemanticDocument
+from projectkoios.docs.semantic.document_v2 import SemanticDocumentV2
 from projectkoios.docs.semantic.inline_math import InlineMath
 from projectkoios.docs.semantic.math_notation import MathNotation
 from projectkoios.docs.semantic.source_reference import SourceReference
 from projectkoios.docs.semantic.text import Text
 from projectkoios.docs.semantic.transcript import SemanticTranscript
+from projectkoios.docs.semantic.transcript_v2 import SemanticTranscriptV2
 from projectkoios.tasks.records import (
     DevelopmentTask,
     TaskDecompositionEdge,
@@ -138,6 +150,51 @@ class TestDocumentRenderers:
                         ),
                     ),
                     bibliography=bibliography,
+                ),
+            ),
+        )
+
+    @staticmethod
+    def _tagged_document(
+        *,
+        environment: DisplayMathEnvironment,
+        rows: tuple[TaggedDisplayMathRow, ...],
+    ) -> SemanticDocumentV2:
+        """Return one independently specified v2 renderer fixture.
+
+        Parameters
+        ----------
+        environment
+            Explicit equation, align, or gather structure.
+        rows
+            Ordered represented tagged and suppressed row state.
+
+        Returns
+        -------
+        SemanticDocumentV2
+            One-section document containing exactly one tagged display.
+
+        Notes
+        -----
+        Fixture state is constructed independently of renderer output and does
+        not infer row boundaries or numbering from expression text.
+        """
+
+        return SemanticDocumentV2(
+            id="projectkoios.docs.tagged-renderer-fixture",
+            title="Tagged display",
+            sections=(
+                DocumentSectionV2(
+                    id="display",
+                    title="Display",
+                    content=(
+                        TaggedDisplayMath(
+                            environment=environment,
+                            rows=rows,
+                            notation=MathNotation.LATEX,
+                            math_profile_id="projectkoios-math-latex-v1",
+                        ),
+                    ),
                 ),
             ),
         )
@@ -243,6 +300,350 @@ class TestDocumentRenderers:
             "\\end{document}\n"
         )
         assert document == self._document()
+
+    @pytest.mark.parametrize(
+        ("environment", "rows", "expected_display"),
+        (
+            pytest.param(
+                DisplayMathEnvironment.EQUATION,
+                (
+                    TaggedDisplayMathRow(
+                        expression="E=mc^2",
+                        numbering=DisplayMathRowNumbering.TAGGED,
+                        visible_tag="1.2",
+                        label="eq:energy",
+                    ),
+                ),
+                (
+                    "\\begin{equation*}\n"
+                    "E=mc^2 \\tag{1.2}\\label{eq:energy}\n"
+                    "\\end{equation*}"
+                ),
+                id="one-row-equation",
+            ),
+            pytest.param(
+                DisplayMathEnvironment.ALIGN,
+                (
+                    TaggedDisplayMathRow(
+                        expression="a&=b",
+                        numbering=DisplayMathRowNumbering.TAGGED,
+                        visible_tag="A.1",
+                    ),
+                ),
+                ("\\begin{align*}\na&=b \\tag{A.1}\n\\end{align*}"),
+                id="one-row-align",
+            ),
+            pytest.param(
+                DisplayMathEnvironment.ALIGN,
+                (
+                    TaggedDisplayMathRow(
+                        expression="a&=b",
+                        numbering=DisplayMathRowNumbering.TAGGED,
+                        visible_tag="A.1",
+                        label="eq:A.1",
+                    ),
+                    TaggedDisplayMathRow(
+                        expression="c&=d",
+                        numbering=DisplayMathRowNumbering.SUPPRESSED,
+                    ),
+                    TaggedDisplayMathRow(
+                        expression="e&=f",
+                        numbering=DisplayMathRowNumbering.TAGGED,
+                        visible_tag="A.3",
+                    ),
+                ),
+                (
+                    "\\begin{align*}\n"
+                    "a&=b \\tag{A.1}\\label{eq:A.1} \\\\\n"
+                    "c&=d \\\\\n"
+                    "e&=f \\tag{A.3}\n"
+                    "\\end{align*}"
+                ),
+                id="multi-row-align",
+            ),
+            pytest.param(
+                DisplayMathEnvironment.GATHER,
+                (
+                    TaggedDisplayMathRow(
+                        expression="a=b",
+                        numbering=DisplayMathRowNumbering.TAGGED,
+                        visible_tag="G.1",
+                    ),
+                ),
+                ("\\begin{gather*}\na=b \\tag{G.1}\n\\end{gather*}"),
+                id="one-row-gather",
+            ),
+            pytest.param(
+                DisplayMathEnvironment.GATHER,
+                (
+                    TaggedDisplayMathRow(
+                        expression="a=b",
+                        numbering=DisplayMathRowNumbering.SUPPRESSED,
+                    ),
+                    TaggedDisplayMathRow(
+                        expression="c=d",
+                        numbering=DisplayMathRowNumbering.TAGGED,
+                        visible_tag="G.2",
+                        label="eq:G.2",
+                    ),
+                ),
+                (
+                    "\\begin{gather*}\n"
+                    "a=b \\\\\n"
+                    "c=d \\tag{G.2}\\label{eq:G.2}\n"
+                    "\\end{gather*}"
+                ),
+                id="multi-row-gather",
+            ),
+        ),
+    )
+    def test__latex_renderer__matches_exact_tagged_display_presentation(
+        self,
+        environment: DisplayMathEnvironment,
+        rows: tuple[TaggedDisplayMathRow, ...],
+        expected_display: str,
+    ) -> None:
+        """Verify every reviewed v2 environment has exact starred LaTeX.
+
+        Parameters
+        ----------
+        environment
+            Explicit equation, align, or gather partition.
+        rows
+            Independently specified tagged and suppressed row state.
+        expected_display
+            Complete manually maintained starred-environment oracle.
+
+        Notes
+        -----
+        Exact bytes prove structural presentation only. They do not compile the
+        LaTeX or validate the mathematical expressions.
+        """
+
+        document: SemanticDocumentV2 = self._tagged_document(
+            environment=environment,
+            rows=rows,
+        )
+        rendered: str = LatexDocumentRenderer().render(document=document)
+
+        assert rendered == (
+            "\\documentclass{article}\n\n"
+            "\\usepackage{amsmath}\n\n"
+            "\\usepackage{amsthm}\n\n"
+            "\\usepackage[T1]{fontenc}\n\n"
+            "\\begin{document}\n\n"
+            "\\title{Tagged display}\n\n"
+            "\\maketitle\n\n"
+            "\\section{Display}\n\n"
+            f"{expected_display}\n\n"
+            "\\end{document}\n"
+        )
+        assert document == self._tagged_document(
+            environment=environment,
+            rows=rows,
+        )
+
+    def test__markdown_renderer__preserves_exact_tagged_display_json(
+        self,
+    ) -> None:
+        """Verify Markdown preserves the complete canonical v2 payload.
+
+        A manually maintained complete Markdown string is the independent byte
+        oracle. The extracted payload must reconstruct the identical tagged
+        display through the existing semantic codec.
+
+        Notes
+        -----
+        Passing does not claim that generic Markdown engines visually render
+        the custom projectkoios-display-math fence.
+        """
+
+        display: TaggedDisplayMath = TaggedDisplayMath(
+            environment=DisplayMathEnvironment.EQUATION,
+            rows=(
+                TaggedDisplayMathRow(
+                    expression="E=mc^2",
+                    numbering=DisplayMathRowNumbering.TAGGED,
+                    visible_tag="1.2",
+                    label="eq:energy",
+                ),
+            ),
+            notation=MathNotation.LATEX,
+            math_profile_id="projectkoios-math-latex-v1",
+        )
+        document: SemanticDocumentV2 = SemanticDocumentV2(
+            id="projectkoios.docs.tagged-markdown",
+            title="Tagged display",
+            sections=(
+                DocumentSectionV2(
+                    id="display",
+                    title="Display",
+                    content=(display,),
+                ),
+            ),
+        )
+        rendered: str = MarkdownDocumentRenderer().render(document=document)
+        expected_payload: str = (
+            "{\n"
+            '  "environment": "equation",\n'
+            '  "math_profile_id": "projectkoios-math-latex-v1",\n'
+            '  "notation": "latex",\n'
+            '  "rows": [\n'
+            "    {\n"
+            '      "expression": "E=mc^2",\n'
+            '      "label": "eq:energy",\n'
+            '      "numbering": "tagged",\n'
+            '      "type": "tagged_display_math_row",\n'
+            '      "visible_tag": "1.2"\n'
+            "    }\n"
+            "  ],\n"
+            '  "source_references": [],\n'
+            '  "type": "tagged_display_math"\n'
+            "}\n"
+        )
+        expected: str = (
+            "# Tagged display\n\n"
+            "## Display\n\n"
+            "```projectkoios-display-math\n" + expected_payload + "```\n"
+        )
+
+        assert rendered == expected
+        payload: str = rendered.removeprefix(
+            "# Tagged display\n\n## Display\n\n```projectkoios-display-math\n"
+        ).removesuffix("```\n")
+        assert payload == expected_payload
+        assert payload.encode("utf-8") == display.to_json()
+        assert TaggedDisplayMath.from_json(wire=payload.encode("utf-8")) == (
+            display
+        )
+
+    def test__v2_rendering__supports_recursive_proofs_and_bibliography(
+        self,
+    ) -> None:
+        """Verify shared blocks compose through v2 sections and proofs.
+
+        A recursive section contains a paragraph citation and a v2 proof. Exact
+        required fragments independently establish bibliography aggregation,
+        version-matched recursion, proof dispatch, and tagged-display dispatch.
+
+        Notes
+        -----
+        Fragment evidence supplements rather than replaces the exact renderer
+        byte contracts.
+        """
+
+        bibliography: Bibliography = Bibliography(
+            entries=(
+                BibliographyEntry(
+                    id=_REFERENCE_ID,
+                    citation_key="Key2024",
+                    entry_type=BibliographyEntryType.ARTICLE,
+                    fields=(
+                        BibliographyEntryField(name="title", value="Title"),
+                    ),
+                ),
+            )
+        )
+        paragraph: Paragraph = Paragraph(
+            content=(
+                Text(value="See "),
+                Citation(items=(CitationItem(reference_id=_REFERENCE_ID),)),
+            )
+        )
+        display: TaggedDisplayMath = TaggedDisplayMath(
+            environment=DisplayMathEnvironment.EQUATION,
+            rows=(
+                TaggedDisplayMathRow(
+                    expression="a=b",
+                    numbering=DisplayMathRowNumbering.TAGGED,
+                    visible_tag="P.1",
+                ),
+            ),
+            notation=MathNotation.LATEX,
+            math_profile_id="projectkoios-math-latex-v1",
+        )
+        document: SemanticDocumentV2 = SemanticDocumentV2(
+            id="projectkoios.docs.v2-composition",
+            title="V2 composition",
+            sections=(
+                DocumentSectionV2(
+                    id="outer",
+                    title="Outer",
+                    content=(
+                        DocumentSectionV2(
+                            id="inner",
+                            title="Inner",
+                            content=(
+                                paragraph,
+                                ProofV2(
+                                    id="proof-v2",
+                                    content=(display,),
+                                ),
+                            ),
+                            bibliography=bibliography,
+                        ),
+                    ),
+                ),
+            ),
+        )
+
+        markdown: str = MarkdownDocumentRenderer().render(document=document)
+        latex: str = LatexDocumentRenderer().render(document=document)
+
+        assert "### Inner" in markdown
+        assert "See [^Key2024]" in markdown
+        assert "[^Key2024]: Title" in markdown
+        assert "**Proof.**" in markdown
+        assert "```projectkoios-display-math\n" in markdown
+        assert r"\subsection{Inner}" in latex
+        assert r"See \cite{Key2024}" in latex
+        assert r"\bibitem{Key2024} Title" in latex
+        assert r"\begin{proof}[Proof]" in latex
+        assert r"\begin{equation*}" in latex
+
+    def test__semantic_transcript_v2__renders_without_losing_identity(
+        self,
+    ) -> None:
+        """Verify the v2 transcript specialization uses the same renderer path.
+
+        Notes
+        -----
+        Renderability preserves diagnostic identity but does not accept a
+        transcript as a final composed document.
+        """
+
+        document: SemanticDocumentV2 = self._tagged_document(
+            environment=DisplayMathEnvironment.EQUATION,
+            rows=(
+                TaggedDisplayMathRow(
+                    expression="a=b",
+                    numbering=DisplayMathRowNumbering.TAGGED,
+                    visible_tag="1",
+                ),
+            ),
+        )
+        provenance: tuple[SourceReference, ...] = (
+            SourceReference(
+                source_identity="artifact:v2-source",
+                span_id="artifact:v2-source:span:1",
+            ),
+        )
+        transcript: SemanticTranscriptV2 = SemanticTranscriptV2(
+            id=document.id,
+            title=document.title,
+            sections=document.sections,
+            source_identity="artifact:v2-source",
+            transcript_identity="artifact:v2-transcript",
+            provenance=provenance,
+            source_span_ids=("artifact:v2-source:span:1",),
+            complete=True,
+        )
+
+        rendered: str = MarkdownDocumentRenderer().render(document=transcript)
+
+        assert rendered.startswith("# Tagged display\n")
+        assert type(transcript) is SemanticTranscriptV2
+        assert transcript.transcript_identity == "artifact:v2-transcript"
 
     def test__transcript_rendering__retains_diagnostic_identity(self) -> None:
         """Verify transcript rendering preserves diagnostic identity.

@@ -5,8 +5,11 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from projectkoios.docs.semantic.document import SemanticDocument
+from projectkoios.docs.semantic.document_v2 import SemanticDocumentV2
 
 from .target import DocumentRenderingTarget
+
+type RenderableSemanticDocument = SemanticDocument | SemanticDocumentV2
 
 
 class DocumentRenderer[RenderedT](ABC):
@@ -14,8 +17,9 @@ class DocumentRenderer[RenderedT](ABC):
 
     Notes
     -----
-    Implementations consume authoritative :class:`SemanticDocument` values.
-    They do not mutate semantic state or acquire extraction, workflow,
+    Implementations consume authoritative :class:`SemanticDocument` or
+    :class:`SemanticDocumentV2` values. They do not mutate semantic state or
+    acquire extraction, workflow,
     persistence, acceptance, publication, or external-effect authority.
     """
 
@@ -33,7 +37,7 @@ class DocumentRenderer[RenderedT](ABC):
         """
 
     @abstractmethod
-    def render(self, *, document: SemanticDocument) -> RenderedT:
+    def render(self, *, document: RenderableSemanticDocument) -> RenderedT:
         """Derive one presentation from an authoritative semantic document.
 
         Parameters
