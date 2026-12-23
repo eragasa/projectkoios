@@ -1,0 +1,90 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "architecture_id": "projectkoios.architecture.docs.semantic.blocks.display-math.display-math",
+  "architecture_version": "0.1.0",
+  "status": "Draft",
+  "title": "Class DisplayMath",
+  "sections": [
+    {
+      "title": "Current contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "DisplayMath is the immutable semantic record used by the SemanticDocument v1 profile for one opaque display expression. Its stable discriminator is display_math. expression is nonempty opaque text, notation is an exact MathNotation, math_profile_id identifies owner-defined expression conventions, label is an optional semantic cross-reference identity, and source_references retains bounded evidence spans."
+        },
+        {
+          "type": "paragraph",
+          "text": "Python field names use snake_case and TypeScript constructor inputs use camelCase while preserving the same represented state, closed notation vocabulary, exact item types, and cardinality bounds. Public SemanticDocument mapping and JSON reconstruction preserve the v1 DisplayMath shape exactly."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Environment and tag boundary",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The current record does not select equation, align, gather, or any other rendering environment and does not carry a visible equation tag. label cannot substitute for a visible tag because cross-reference identity and displayed numbering are independent semantic values. Owners must not derive either missing value from the expression, source references, source order, labels, or collection position."
+        },
+        {
+          "type": "paragraph",
+          "text": "A tagged-display evolution must first define a closed environment vocabulary, a required nonempty visible tag, the relation to label, and an explicit compatibility and migration boundary. Unchanged v1 mappings must retain canonical bytes; implementation architecture and evidence must be updated in the same later vertical slice as any new semantic profile."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Rendering separation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "DisplayMath stores reviewed semantic state but does not render it. Markdown, LaTeX, HTML, Notes, and other presentation consumers may preserve only state present in the selected semantic contract and may not invent numbering, choose an environment, qualify tags with citekeys, or interpret mathematical correctness."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Evidence",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`python/test/projectkoios/docs/semantic/test__semantic_document_algebra.py`",
+            "`typescript/tests/projectkoios/docs/semantic/semantic_data_objects.test.ts`",
+            "`python/test/projectkoios/docs/renderers/test__document_renderers.py`",
+            "`specs/json/docs/semantic-document/schema/v1/schema.json`"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[Module](../index.md)",
+            "[Document blocks](../../index.md)",
+            "[Semantic package](../../../index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`python/src/projectkoios/docs/semantic/blocks/display_math.py`",
+            "`typescript/src/projectkoios/docs/semantic/data_objects.ts`"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}
