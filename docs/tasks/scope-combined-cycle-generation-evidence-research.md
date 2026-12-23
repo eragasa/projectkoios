@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.scope-combined-cycle-generation-evidence-research`
 - Document version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `a7a351fd6a67b680cf2b09db1ac358ff42454edfe68c5f867f4c89075d46ea04`
+- Source SHA-256: `23341fbf265e80b43bc5f504f54ec77bfbc823e31591fe112ca1a39045ae1e48`
 
 ## Purpose
 
@@ -26,7 +26,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | Source ID | Repository path | SHA-256 | Bytes |
 | --- | --- | --- | --- |
 | `instrumented-assurance-use-case` | docs/use-cases/uc-04.evidence-grounded-instrumented-assurance.md | `c8435342b78b42c55e4df324c7b55f1ea6c16cbe4b93df191c1950f811ac195b` | 16489 |
-| `synthetic-combined-cycle-research-pilot` | docs/pilots/pilot-uc-04.synthetic-combined-cycle-generation-evidence-research.md | `bf1e26509d0914ba4e282c01b1822fec46fcb16f013e9cb322726bf8559343f1` | 22813 |
+| `synthetic-combined-cycle-research-pilot` | docs/pilots/pilot-uc-04.synthetic-combined-cycle-generation-evidence-research.md | `6859c8d54381de21ab0c5cf57ebb2f0828bb823aa643adfc638a36743c4c4e97` | 23322 |
 
 ## Tasks
 
@@ -42,9 +42,9 @@ Produce a reviewed documentary boundary for a retrospective synthetic gas-turbin
 
 - UC-04 evidence-grounded instrumented-assurance outcome.
 - PILOT-UC-04-03 documentary research boundary.
-- projectkoios-power curriculum and historical-source baseline at commit d7793c38e9938238694ab955b45a86b5003df437.
-- projectkoios-applications research plan at commit 2b664fdd976ca2a722f3f906fa175d6cfdf5c167.
-- References private acquisition manifest acquisition-manifest:sha256:790156889846ff35c5e50ec2db1b37bcc31a5da16876802b3ce69c47098888f4 and its bounded extraction evidence.
+- projectkoios-power Draft combined-cycle contracts, curriculum, source-role map, and historical-source baseline at commit f1ff916093ef11e2111def15087bf92e79df0098.
+- projectkoios-applications research plan at commit 7cdf9b01d9b395dc32ad07784007c257a8832ec9.
+- References private acquisition manifest acquisition-manifest:sha256:790156889846ff35c5e50ec2db1b37bcc31a5da16876802b3ce69c47098888f4, private review index private-review-index:sha256:a930df3e8d291aa7c7f4cbcff4d651ccd86e163adb0e752fdaba1f3228b0dc43, and Boyce private OCR corpus private-ocr-corpus:sha256:dbb7fbea92b38230aed3a670bde91328c1fb7f0965b992f4e775d0c9a9229167.
 
 #### Outputs
 
@@ -126,9 +126,9 @@ Review and freeze the public academic and technical source roles plus the privat
 
 #### Inputs
 
-- projectkoios-power research manuscript and historical-source register at commit d7793c38e9938238694ab955b45a86b5003df437.
-- projectkoios-applications curriculum plan at commit 2b664fdd976ca2a722f3f906fa175d6cfdf5c167.
-- References private acquisition manifest acquisition-manifest:sha256:790156889846ff35c5e50ec2db1b37bcc31a5da16876802b3ce69c47098888f4 and bounded extraction identities.
+- projectkoios-power research manuscript, source-role map, and historical-source register at commit f1ff916093ef11e2111def15087bf92e79df0098.
+- projectkoios-applications curriculum plan at commit 7cdf9b01d9b395dc32ad07784007c257a8832ec9.
+- References private acquisition manifest acquisition-manifest:sha256:790156889846ff35c5e50ec2db1b37bcc31a5da16876802b3ce69c47098888f4, private review index private-review-index:sha256:a930df3e8d291aa7c7f4cbcff4d651ccd86e163adb0e752fdaba1f3228b0dc43, and Boyce private OCR corpus private-ocr-corpus:sha256:dbb7fbea92b38230aed3a670bde91328c1fb7f0965b992f4e775d0c9a9229167.
 - Official public NC State, publisher, ASME, NERC, DOE/NETL, EPA, and ISO source pages.
 
 #### Outputs
@@ -141,7 +141,7 @@ Review and freeze the public academic and technical source roles plus the privat
 
 - Review modules covering ownership, thermodynamics, gas turbines, HRSG and steam cycles, balance of plant, instrumentation, performance, reliability, maintenance, utility economics, environmental evidence, management review, and capstone composition.
 - Separate syllabus-listed readings, independent recommendations, private historical candidates, standards, guidance, and regulatory sources by evidence role.
-- Record source freshness, exact-version requirements, byte identities, extraction status, rights cautions, and current-edition migration blockers.
+- Record source freshness, exact-version requirements, byte identities, extraction and OCR status, rights cautions, transcription blockers, and current-edition migration blockers.
 
 #### Acceptance
 
@@ -149,7 +149,7 @@ Review and freeze the public academic and technical source roles plus the privat
 - The curriculum does not claim NC State affiliation, academic credit, professional qualification, or course equivalence.
 - No copyrighted textbook or standard content is copied into public artifacts beyond permitted citation and summary.
 - A standard, textbook, or government page does not silently become applicability, compliance, contractual, or operational authority.
-- Missing, inaccessible, rights-unverified, superseded, unreviewed, or noncanonical source evidence remains a visible gap.
+- Missing, inaccessible, rights-unverified, superseded, unreviewed, unreconciled, or noncanonical source and OCR evidence remains a visible gap.
 - ASME PTC 22-2014 and ASME PTC 46-1996 remain historical research baselines only; current-PTC conformance stays blocked pending lawful review of PTC 22-2023 and PTC 46-2015 (R2025).
 
 #### Non-goals

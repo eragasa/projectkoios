@@ -288,22 +288,29 @@ operator-provided, copyright-restricted candidates:
 
 - G. R. Nagpal, *Power Plant Engineering*, 15th ed., 4th reprint, 2006;
 - Meherwan P. Boyce, *Gas Turbine Engineering Handbook*, 2nd ed., 2002;
-- Rolf Kehlhofer, *Combined-Cycle Gas & Steam Turbine Power Plants*, 2nd ed.,
-  1997;
+- Rolf Kehlhofer, *Combined-Cycle Gas & Steam Turbine Power Plants*, PennWell,
+  1997; edition number not established;
 - ASME PTC 22-2014, *Gas Turbines*; and
 - ASME PTC 46-1996, *Performance Test Code on Overall Plant Performance*.
 
 The private acquisition identity is
 `acquisition-manifest:sha256:790156889846ff35c5e50ec2db1b37bcc31a5da16876802b3ce69c47098888f4`.
-A bounded extraction pass completed for all five source-byte identities, but
-raw extraction does not establish canonical identity, rights, text accuracy,
-scientific validity, or reference acceptance. The sources and extraction
-artifacts remain outside Git and may not be published or redistributed.
+A bounded extraction pass completed for all five source-byte identities. A
+private Boyce OCR corpus covering all 816 PDF pages is identified by
+`private-ocr-corpus:sha256:dbb7fbea92b38230aed3a670bde91328c1fb7f0965b992f4e775d0c9a9229167`.
+Raw extraction and OCR do not establish canonical identity, rights, text
+accuracy, scientific validity, faithful transcription, or reference acceptance.
+The Boyce native transcript remains corrupt, and OCR claim-level use remains
+blocked pending rendered-page comparison and independent proofreading. All
+sources and generated artifacts remain outside Git and may not be published or
+redistributed.
 
-The source-role and rights register is frozen by `projectkoios-power` commit
-`d7793c38e9938238694ab955b45a86b5003df437`; the application-composition use of
-that baseline is frozen by `projectkoios-applications` commit
-`2b664fdd976ca2a722f3f906fa175d6cfdf5c167`.
+The source-role, rights, and twelve-contract Draft boundary is frozen by
+`projectkoios-power` commit
+`f1ff916093ef11e2111def15087bf92e79df0098`; the application-composition use of
+that boundary is frozen by `projectkoios-applications` commit
+`7cdf9b01d9b395dc32ad07784007c257a8832ec9`. The contracts are not accepted,
+registered, implemented, or fixture-backed.
 
 The supplied PTC editions are historical. Current-edition migration to ASME
 PTC 22-2023 and ASME PTC 46-2015 (R2025) remains blocked until those editions
@@ -319,9 +326,9 @@ record:
    its exact contract boundary;
 2. exact dependency direction and prohibited imports;
 3. accepted PhysKit and generic evidence contract IDs and versions;
-4. accepted plant-domain identity, configuration, event, performance,
-   maintenance-link, environmental-link, output, evaluation, and limitation
-   contracts, or explicit blockers;
+4. accepted plant-domain identity, configuration, observation, event, outage,
+   performance, maintenance-link, environmental-link, defect, assessment,
+   review, package, and limitation contracts, or explicit blockers;
 5. Applications acceptance of the curriculum, scenario, recipe, review
    questions, and application outcomes;
 6. Simulations acceptance of any generic model or provider role;
