@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.version-management`
 - Document version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `5ff371fe97c0c9120ad8936b4f4a5b2e18e55ffee4d6ceb0dae40e392e06417f`
+- Source SHA-256: `ada25bbf4bb11d8c303f6be138080dbe1f6799b5c9eae6849a7dbde97a12ca14`
 
 ## Purpose
 
@@ -29,7 +29,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | `public-project-record` | public/project-catalog.json | `9f865563f3c95f5c878215c26a01ca127dac9b58678a46004f03f04983465338` | 4864 |
 | `contract-governance` | docs/policies/contracts.md | `4addd98ef5ede614129ef1f38807a80db24a6f49d07a8e2b216566ab8d05716f` | 10626 |
 | `prototype-persistence-policy` | specs/json/policy/python/code.json | `e30698a44dac1593cff843e2fcd56657f23f9a815a8453a27f15293d1f792e84` | 99087 |
-| `schema-catalog` | schemas/catalog.json | `24529ce82c514426e114aeda7a125a3a2d68a2affa2ca51cd12090156c34eeae` | 3467 |
+| `schema-catalog` | schemas/catalog.json | `979f8c8839aaeacd0e5c03c252df753d25595703d8b3d0afbe8adcf192b10347` | 4339 |
 | `document-family-configuration` | specs/json/document-families/configuration.json | `799bf91d28e1cefdab87797e8543047829f43655127b1d64a0181313b3dc7497` | 863 |
 | `policy-family-root` | specs/json/policy/policy.json | `40ef3e7c27ed9f908b0479a4e40c8d078e024b592af9bbaa1eb9579b3096c386` | 2060 |
 | `continuity-and-authorization-policy` | specs/json/policy/tasks/continuity-and-handoff.json | `20dd5223b59ca2fdde8a86ae2c9a87bef023069a6d5b568d386fde5bb90fb8a8` | 17104 |

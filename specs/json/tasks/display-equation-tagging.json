@@ -11,15 +11,15 @@
       "source_id": "semantic-architecture",
       "role": "requirements_source",
       "repository_path": "specs/json/architecture/projectkoios/docs/semantic/index.json",
-      "sha256": "ae3214a685a4ffefcdbdcd078448d1a9066ef6d1e48062c2670c186de71b7752",
-      "byte_count": 3348
+      "sha256": "a9c2e2c1f22c1bff8c9c471e2bd29fd826d9ae5150f437f1c946e82b63c6fee3",
+      "byte_count": 3503
     },
     {
       "source_id": "display-math-architecture",
       "role": "requirements_source",
       "repository_path": "specs/json/architecture/projectkoios/docs/semantic/blocks/display_math/index.json",
-      "sha256": "e613e1929bdb4b1d38a357661d85747f4b6878e1a40213b091239aa4d41bd0bf",
-      "byte_count": 3392
+      "sha256": "a8d802d8ada55a1f8c0c2fdb74e2adc75d28997f33f7546cbcb687b35016a1ca",
+      "byte_count": 3790
     },
     {
       "source_id": "display-math-class-architecture",
@@ -39,8 +39,8 @@
       "source_id": "typescript-semantic-dataobjects",
       "role": "requirements_source",
       "repository_path": "typescript/src/projectkoios/docs/semantic/data_objects.ts",
-      "sha256": "53312adeee5c0d04ffbd4ac45c7111302cbc6626771864933f9898c4dd144b45",
-      "byte_count": 26914
+      "sha256": "9d7a62b37fbbc90f2add66089c2f034c685997df8e7207837f681fc5bad8f211",
+      "byte_count": 39928
     },
     {
       "source_id": "semantic-document-schema",

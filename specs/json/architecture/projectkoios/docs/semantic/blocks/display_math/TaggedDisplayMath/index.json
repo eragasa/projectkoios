@@ -1,0 +1,89 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "status": "Draft",
+  "architecture_id": "projectkoios.architecture.docs.semantic.blocks.display-math.tagged-display-math",
+  "architecture_version": "0.1.0",
+  "title": "Class TaggedDisplayMath",
+  "sections": [
+    {
+      "title": "Current contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "TaggedDisplayMath is the version-two immutable display-mathematics record. It retains a closed equation, align, or gather environment; one through 4,096 exact TaggedDisplayMathRow values; notation; math_profile_id; and source_references. An equation contains exactly one row."
+        },
+        {
+          "type": "paragraph",
+          "text": "Each TaggedDisplayMathRow retains one opaque expression and explicit tagged or suppressed numbering state. Tagged rows require a safe visible tag and may carry a separate safe label. Suppressed rows carry neither. Environment, row boundaries, tags, labels, profiles, and provenance are never inferred from expression text or position."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Version boundary",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "SemanticDocumentV2 and SemanticTranscriptV2 admit TaggedDisplayMath through version-matched section and proof unions. The SemanticDocument v1 DisplayMath mapping, schema, reconstruction, exports, and canonical serialization remain unchanged."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Excluded authority",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "No parsing or scientific validation of opaque expressions.",
+            "No renderer behavior, source-number inference, workflow, publication, or external mutation.",
+            "No bulk or inferred migration from v1."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Evidence",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`python/test/projectkoios/docs/semantic/test__semantic_document_v2_algebra.py`",
+            "`typescript/tests/projectkoios/docs/semantic/semantic_data_objects.test.ts`",
+            "`specs/json/docs/semantic-document/schema/v2/schema.json`"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[Display-math module](../index.md)",
+            "[Document blocks](../../index.md)",
+            "[Semantic package](../../../index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`python/src/projectkoios/docs/semantic/blocks/tagged_display_math.py`",
+            "`typescript/src/projectkoios/docs/semantic/data_objects.ts`"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}
