@@ -7,15 +7,17 @@
 > Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/projectkoios/docs/semantic/index.json --write`; do not edit it independently.
 
 - Architecture ID: `projectkoios.architecture.docs.semantic`
-- Architecture version: `0.2.0`
+- Architecture version: `0.3.0`
 - Status: **Draft**
-- Source SHA-256: `04f4befbc4b5418d2027f76f017a5ee649a4b4c86daf990776e2a843442687f7`
+- Source SHA-256: `ae3214a685a4ffefcdbdcd078448d1a9066ef6d1e48062c2670c186de71b7752`
 
 ## Current responsibility
 
 The subpackage owns the closed presentation-neutral semantic record algebra. Python remains authoritative for exact public mapping reconstruction through SemanticRecordCodec. The private TypeScript package exposes runtime-frozen DataObject counterparts through `@projectkoios/tasks/semantic` without adding a TypeScript codec, schema generator, or renderer.
 
 Text, citations, source references, bibliography entries, document blocks, and complete documents remain immutable values in both languages. TypeScript constructor inputs use camelCase while retaining the same discriminators, closed unions, cardinality bounds, and correlated invariants. Block records share the Python semantic.blocks namespace; document and transcript roots remain direct semantic modules. No record interprets LaTeX or performs rendering, extraction, layout, persistence, workflow, or publication effects.
+
+The current DisplayMath shape in the SemanticDocument v1 profile retains opaque expression text, notation, a math-profile identity, an optional semantic cross-reference label, and source references. It does not represent a display environment or visible presentation tag, so owners and renderers must not infer either from labels, source order, expression content, or list position. Adding required environment and visible-tag state is a compatibility-sensitive semantic evolution that requires an explicit successor profile or other reviewed version boundary; unchanged v1 mappings and canonical serialization remain exact.
 
 ## Composition
 
