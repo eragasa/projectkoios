@@ -67,8 +67,8 @@
       "source_id": "development-task-specialization-plan",
       "role": "requirements_source",
       "repository_path": "specs/json/tasks/development/task-specialization/index.json",
-      "sha256": "2c9f78d91ec3b19082b05858f21b3b26e7f1c93dacf456fa78596d358be84c2c",
-      "byte_count": 37827
+      "sha256": "5615d99684f82cb5f49c2f76b0e3bd29a93d4a87a7b02e97094f8d06af3d3941",
+      "byte_count": 37828
     }
   ],
   "tasks": [

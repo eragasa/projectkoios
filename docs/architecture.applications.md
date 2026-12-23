@@ -25,7 +25,30 @@ repositories by default. `pw_dft_scf` is
 `projectkoios.applications.pw_dft_scf`; it is not a standalone application or
 repository. Additional application capabilities share
 `projectkoios-applications` unless a materially independent ownership boundary
-is documented in current architecture.
+or a bounded incubation exception is documented in current architecture.
+
+PILOT-UC-04-03 is such a bounded exception. Until an explicit future migration
+decision, `projectkoios-power` temporarily holds authority only for the
+combined-cycle scenario policy, evidence recipe, review-question candidates,
+and composition candidate material needed by that pilot. Power commit
+`0ca4fbba2f7c9f21c873b6e39448512bf7672bf9` is the domain-contract,
+curriculum-research, and source baseline; it does not contain the authoritative
+incubation artifact. The next Power-owned output must create or adapt and commit
+that owner-local artifact from the declared historical non-authoritative input.
+This temporary incubation does not stand up or require modification of
+`projectkoios-applications`; assign generic Applications ownership to Power; or
+transfer workflow/runtime, services, simulation, interfaces, deployment,
+protected outcomes, or human authority. PhysKit, Simulations, generic evidence,
+Workflow, and human-authority boundaries remain unchanged.
+
+Migration becomes eligible only after the Power-owned authoritative incubation
+artifact is committed and a concrete destination-owner proposal identifies its
+exact revision, the complete transferred inventory, provenance and
+compatibility rules, dependency direction, and acceptance by materially
+affected owners. Passing that gate does not move authority. A separately
+accepted Project Koios architecture revision must name the destination,
+effective revision, transferred scope, and remaining Power responsibilities
+before authority leaves `projectkoios-power`.
 
 The incubated source path mirrors the intended package as
 `projectkoios.frankensteins.applications.pw_dft_scf`. A reviewed transfer to the

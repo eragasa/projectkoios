@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.display-equation-tagging`
 - Document version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `a823861447f7e70475d0659fc5e93927d87da28f6f663cb4531ed56cfcdb23be`
+- Source SHA-256: `cc019672da69e056d1766200bbff67d8f44dc2e6366eb52eb3d7afa5a8e136b2`
 
 ## Purpose
 
@@ -31,7 +31,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | `python-display-math` | python/src/projectkoios/docs/semantic/blocks/display_math.py | `523e459da9c2a7a62705f88dd5411da97ee7fe7e6c7931fabf873f4d6bca4a84` | 3012 |
 | `typescript-semantic-dataobjects` | typescript/src/projectkoios/docs/semantic/data_objects.ts | `53312adeee5c0d04ffbd4ac45c7111302cbc6626771864933f9898c4dd144b45` | 26914 |
 | `semantic-document-schema` | specs/json/docs/semantic-document/schema/v1/schema.json | `c9c172e460d51c6990b5cd2ced88ae401b86897afede86c1cca95458a08166ff` | 22396 |
-| `semantic-documents-task` | specs/json/tasks/semantic-documents.json | `a09af28e1478480fb56a07469cf912a665ab17e36663ace1039c7d8fa7f8e95c` | 14898 |
+| `semantic-documents-task` | specs/json/tasks/semantic-documents.json | `cf15a96cdad52f613342fcd3f80521fe35b8b662880d6d76965b42944e27a3b1` | 14898 |
 | `python-testing-policy` | specs/json/policy/python/testing.json | `99723e838be45de62cffd243c239699322fa3ecafd73c67cf3e1d13f4d2cc96b` | 28065 |
 
 ## Tasks
