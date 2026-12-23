@@ -2,11 +2,11 @@
   "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
   "schema_version": 1,
   "architecture_id": "projectkoios.architecture.docs.renderers.markdown.markdown-document-renderer",
-  "architecture_version": "0.1.0",
+  "architecture_version": "0.2.0",
   "status": "Draft",
   "title": "Class MarkdownDocumentRenderer",
   "sections": [
-    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "MarkdownDocumentRenderer returns deterministic portable Markdown from SemanticDocument. It supports recursive sections, prose, citations, opaque math, proofs, lists, tables, code, diagrams, canonical Task records, and stable bibliography footnotes. It does not mutate the document or own publication."}], "sections": []},
+    {"title": "Current contract", "blocks": [{"type": "paragraph", "text": "MarkdownDocumentRenderer returns deterministic portable Markdown from SemanticDocument v1 or SemanticDocumentV2. It supports version-matched recursive sections and proofs, prose, citations, v1 opaque math, lists, tables, code, diagrams, canonical Task records, and stable bibliography footnotes. V2 TaggedDisplayMath is emitted as one projectkoios-display-math fence whose payload is the complete unmodified TaggedDisplayMath.to_json() UTF-8 text, including its trailing newline. It does not mutate or reinterpret the document, introduce a second codec, claim generic Markdown visual rendering, or own publication."}], "sections": []},
     {"title": "Evidence", "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/renderers/test__document_renderers.py`"]}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[Module](../index.md)", "[Renderer package](../../index.md)"]}], "sections": []},
     {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/renderers/markdown.py`"]}], "sections": []}

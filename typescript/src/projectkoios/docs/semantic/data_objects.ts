@@ -648,11 +648,24 @@ export class TaggedDisplayMath {
       [TaggedDisplayMathRow],
       "rows must contain TaggedDisplayMathRow values",
     );
+    const taggedRowCount = this.rows.filter(
+      (row) => row.numbering === DisplayMathRowNumbering.TAGGED,
+    ).length;
     if (
       environment === DisplayMathEnvironment.EQUATION &&
-      this.rows.length !== 1
+      (this.rows.length !== 1 || taggedRowCount !== 1)
     ) {
-      throw new Error("equation displays must contain exactly one row");
+      throw new Error(
+        "equation displays must contain exactly one tagged row",
+      );
+    }
+    if (
+      environment !== DisplayMathEnvironment.EQUATION &&
+      taggedRowCount === 0
+    ) {
+      throw new Error(
+        "align and gather displays must contain at least one tagged row",
+      );
     }
     if (notation !== MathNotation.LATEX)
       throw new TypeError("notation must be a MathNotation");

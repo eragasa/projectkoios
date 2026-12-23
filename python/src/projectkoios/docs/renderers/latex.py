@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping
+from typing import cast
 
 from projectkoios.docs.semantic.bibliographies.aggregator import (
     BibliographyAggregator,
@@ -20,11 +21,22 @@ from projectkoios.docs.semantic.blocks.lists.bulleted import BulletedList
 from projectkoios.docs.semantic.blocks.lists.numbered import NumberedList
 from projectkoios.docs.semantic.blocks.paragraph import Paragraph
 from projectkoios.docs.semantic.blocks.proof import Proof
+from projectkoios.docs.semantic.blocks.proof_v2 import ProofV2
 from projectkoios.docs.semantic.blocks.sections.section import DocumentSection
+from projectkoios.docs.semantic.blocks.sections.section_v2 import (
+    DocumentSectionV2,
+)
 from projectkoios.docs.semantic.blocks.table import Table
+from projectkoios.docs.semantic.blocks.tagged_display_math import (
+    DisplayMathEnvironment,
+    DisplayMathRowNumbering,
+    TaggedDisplayMath,
+    TaggedDisplayMathRow,
+)
 from projectkoios.docs.semantic.citation import Citation
 from projectkoios.docs.semantic.citation_item import CitationItem
 from projectkoios.docs.semantic.document import SemanticDocument
+from projectkoios.docs.semantic.document_v2 import SemanticDocumentV2
 from projectkoios.docs.semantic.inline_math import InlineMath
 from projectkoios.docs.semantic.math_notation import MathNotation
 from projectkoios.docs.semantic.text import Text
@@ -35,7 +47,7 @@ from projectkoios.tasks.records import (
     TaskSourceMaterial,
 )
 
-from .base import DocumentRenderer
+from .base import DocumentRenderer, RenderableSemanticDocument
 from .target import DocumentRenderingTarget
 
 _LATEX_IDENTIFIER_PATTERN: re.Pattern[str] = re.compile(r"^[A-Za-z0-9_.:-]+$")
@@ -65,7 +77,7 @@ class LatexDocumentRenderer(DocumentRenderer[str]):
 
         return DocumentRenderingTarget.LATEX
 
-    def render(self, *, document: SemanticDocument) -> str:
+    def render(self, *, document: RenderableSemanticDocument) -> str:
         """Render one semantic document without acquiring source authority.
 
         Parameters
@@ -88,8 +100,10 @@ class LatexDocumentRenderer(DocumentRenderer[str]):
             safely in the supported LaTeX subset.
         """
 
-        if not isinstance(document, SemanticDocument):
-            raise TypeError("document must be a SemanticDocument")
+        if not isinstance(document, (SemanticDocument, SemanticDocumentV2)):
+            raise TypeError(
+                "document must be a SemanticDocument or SemanticDocumentV2"
+            )
         # Aggregate once so all citations resolve through a single stable
         # identity set and bibliography order.
         bibliography: Bibliography = BibliographyAggregator.aggregate(
@@ -120,7 +134,7 @@ class LatexDocumentRenderer(DocumentRenderer[str]):
     def _render_section(
         self,
         *,
-        section: DocumentSection,
+        section: DocumentSection | DocumentSectionV2,
         heading_level: int,
         bibliography: Bibliography,
     ) -> str:
@@ -146,10 +160,13 @@ class LatexDocumentRenderer(DocumentRenderer[str]):
             f"\\{command}{{{self._escape_text(value=section.title)}}}"
         ]
         for item in section.content:
-            if type(item) is DocumentSection:
+            if type(item) in (DocumentSection, DocumentSectionV2):
                 blocks.append(
                     self._render_section(
-                        section=item,
+                        section=cast(
+                            DocumentSection | DocumentSectionV2,
+                            item,
+                        ),
                         heading_level=heading_level + 1,
                         bibliography=bibliography,
                     )
@@ -197,8 +214,15 @@ class LatexDocumentRenderer(DocumentRenderer[str]):
             )
         if type(value) is DisplayMath:
             return self._render_display_math(value=value)
+        if type(value) is TaggedDisplayMath:
+            return self._render_tagged_display_math(value=value)
         if type(value) is Proof:
             return self._render_proof(
+                proof=value,
+                bibliography=bibliography,
+            )
+        if type(value) is ProofV2:
+            return self._render_proof_v2(
                 proof=value,
                 bibliography=bibliography,
             )
@@ -420,6 +444,51 @@ class LatexDocumentRenderer(DocumentRenderer[str]):
         blocks.append(r"\end{proof}")
         return "\n\n".join(blocks)
 
+    def _render_proof_v2(
+        self,
+        *,
+        proof: ProofV2,
+        bibliography: Bibliography,
+    ) -> str:
+        """Render one v2 proof and its tagged-display content.
+
+        Parameters
+        ----------
+        proof
+            Version-two proof record to render.
+        bibliography
+            Aggregated bibliography used by proof paragraphs.
+
+        Returns
+        -------
+        str
+            LaTeX ``proof`` environment containing v2 display state.
+
+        Raises
+        ------
+        TypeError
+            If proof content contains an unsupported value.
+        ValueError
+            If tagged display mathematics cannot be represented safely.
+        """
+
+        title: str = self._escape_text(value=proof.title or "Proof")
+        blocks: list[str] = [f"\\begin{{proof}}[{title}]"]
+        for item in proof.content:
+            if type(item) is Paragraph:
+                blocks.append(
+                    self._render_paragraph(
+                        paragraph=item,
+                        bibliography=bibliography,
+                    )
+                )
+            elif type(item) is TaggedDisplayMath:
+                blocks.append(self._render_tagged_display_math(value=item))
+            else:
+                raise TypeError("proof v2 contains an unsupported value")
+        blocks.append(r"\end{proof}")
+        return "\n\n".join(blocks)
+
     def _render_display_math(self, *, value: DisplayMath) -> str:
         """Render opaque display mathematics as an equation environment.
 
@@ -449,6 +518,97 @@ class LatexDocumentRenderer(DocumentRenderer[str]):
             lines.append(f"\\label{{{label}}}")
         lines.append(r"\end{equation}")
         return "\n".join(lines)
+
+    def _render_tagged_display_math(
+        self,
+        *,
+        value: TaggedDisplayMath,
+    ) -> str:
+        """Render explicit v2 rows in one starred equation-family environment.
+
+        Parameters
+        ----------
+        value
+            Tagged display whose environment and row state are authoritative.
+
+        Returns
+        -------
+        str
+            Starred LaTeX environment with only represented tags and labels.
+
+        Raises
+        ------
+        TypeError
+            If a row differs from the exact tagged-row runtime type.
+        ValueError
+            If notation, numbering state, or identifiers are unsupported.
+
+        Notes
+        -----
+        Expression text is retained verbatim and is never parsed, split, or
+        normalized. Structural row separators come only from represented rows.
+        """
+
+        self._require_latex_math(notation=value.notation)
+        environments: dict[DisplayMathEnvironment, str] = {
+            DisplayMathEnvironment.EQUATION: "equation*",
+            DisplayMathEnvironment.ALIGN: "align*",
+            DisplayMathEnvironment.GATHER: "gather*",
+        }
+        environment: str = environments[value.environment]
+        rendered_rows: tuple[str, ...] = tuple(
+            self._render_tagged_display_math_row(row=row) for row in value.rows
+        )
+        body: str = " \\\\\n".join(rendered_rows)
+        return f"\\begin{{{environment}}}\n{body}\n\\end{{{environment}}}"
+
+    def _render_tagged_display_math_row(
+        self,
+        *,
+        row: TaggedDisplayMathRow,
+    ) -> str:
+        """Render one opaque row with its explicit numbering state.
+
+        Parameters
+        ----------
+        row
+            Exact represented tagged or suppressed row.
+
+        Returns
+        -------
+        str
+            Unchanged expression plus represented tag and optional label.
+
+        Raises
+        ------
+        TypeError
+            If ``row`` is not an exact :class:`TaggedDisplayMathRow`.
+        ValueError
+            If represented numbering state or identifiers are contradictory.
+        """
+
+        if type(row) is not TaggedDisplayMathRow:
+            raise TypeError("tagged display rows must be TaggedDisplayMathRow")
+        if row.numbering is DisplayMathRowNumbering.SUPPRESSED:
+            if row.visible_tag is not None or row.label is not None:
+                raise ValueError(
+                    "suppressed tagged-display rows cannot emit tags or labels"
+                )
+            return row.expression
+        if row.visible_tag is None:
+            raise ValueError("tagged display rows must declare visible_tag")
+        visible_tag: str = self._latex_identifier(
+            value=row.visible_tag,
+            label="tagged-display visible tag",
+        )
+        suffix: str = f" \\tag{{{visible_tag}}}"
+        if row.label is not None:
+            label: str = self._latex_identifier(
+                value=row.label,
+                label="tagged-display label",
+            )
+            suffix += f"\\label{{{label}}}"
+        return row.expression + suffix
 
     def _render_list(
         self,

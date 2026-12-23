@@ -2,10 +2,19 @@
 
 from __future__ import annotations
 
+from typing import cast
+
 from projectkoios.docs.semantic.bibliographies.bibliography import Bibliography
 from projectkoios.docs.semantic.bibliographies.entry import BibliographyEntry
 from projectkoios.docs.semantic.blocks.sections.section import DocumentSection
+from projectkoios.docs.semantic.blocks.sections.section_v2 import (
+    DocumentSectionV2,
+)
 from projectkoios.docs.semantic.document import SemanticDocument
+from projectkoios.docs.semantic.document_v2 import SemanticDocumentV2
+
+type SemanticDocumentRoot = SemanticDocument | SemanticDocumentV2
+type SemanticSection = DocumentSection | DocumentSectionV2
 
 
 class BibliographyAggregator:
@@ -20,13 +29,13 @@ class BibliographyAggregator:
     __slots__ = ()
 
     @classmethod
-    def aggregate(cls, *, document: SemanticDocument) -> Bibliography:
+    def aggregate(cls, *, document: SemanticDocumentRoot) -> Bibliography:
         """Return the identity-consistent bibliography aggregated from sections.
 
         Parameters
         ----------
         document
-            Closed semantic document whose recursive sections are inspected.
+            Closed v1 or v2 semantic document whose sections are inspected.
 
         Returns
         -------
@@ -36,13 +45,15 @@ class BibliographyAggregator:
         Raises
         ------
         TypeError
-            If ``document`` is not a :class:`SemanticDocument`.
+            If ``document`` is not a supported semantic-document root.
         ValueError
             If one entry identity is associated with conflicting values.
         """
 
-        if not isinstance(document, SemanticDocument):
-            raise TypeError("document must be a SemanticDocument")
+        if not isinstance(document, (SemanticDocument, SemanticDocumentV2)):
+            raise TypeError(
+                "document must be a SemanticDocument or SemanticDocumentV2"
+            )
         result: Bibliography = Bibliography()
         entries_by_id: dict[str, BibliographyEntry] = {}
         for section in cls._walk_sections(document=document):
@@ -67,8 +78,8 @@ class BibliographyAggregator:
     def _walk_sections(
         cls,
         *,
-        document: SemanticDocument,
-    ) -> tuple[DocumentSection, ...]:
+        document: SemanticDocumentRoot,
+    ) -> tuple[SemanticSection, ...]:
         """Return recursive sections in stable document order.
 
         Parameters
@@ -78,21 +89,21 @@ class BibliographyAggregator:
 
         Returns
         -------
-        tuple[DocumentSection, ...]
-            Preorder traversal preserving sibling order.
+        tuple[SemanticSection, ...]
+            Version-matched preorder traversal preserving sibling order.
         """
 
-        ordered: list[DocumentSection] = []
+        ordered: list[SemanticSection] = []
         # Reversing before stack insertion preserves source order during the
         # iterative preorder traversal without recursion-depth dependence.
-        pending: list[DocumentSection] = list(reversed(document.sections))
+        pending: list[SemanticSection] = list(reversed(document.sections))
         while pending:
-            section: DocumentSection = pending.pop()
+            section: SemanticSection = pending.pop()
             ordered.append(section)
-            children: tuple[DocumentSection, ...] = tuple(
-                item
+            children: tuple[SemanticSection, ...] = tuple(
+                cast(SemanticSection, item)
                 for item in section.content
-                if type(item) is DocumentSection
+                if type(item) in (DocumentSection, DocumentSectionV2)
             )
             pending.extend(reversed(children))
         return tuple(ordered)

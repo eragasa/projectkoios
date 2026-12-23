@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from collections.abc import Mapping
 from types import MappingProxyType
+from typing import cast
 
 from projectkoios.docs.semantic.bibliographies.aggregator import (
     BibliographyAggregator,
@@ -21,11 +22,19 @@ from projectkoios.docs.semantic.blocks.lists.bulleted import BulletedList
 from projectkoios.docs.semantic.blocks.lists.numbered import NumberedList
 from projectkoios.docs.semantic.blocks.paragraph import Paragraph
 from projectkoios.docs.semantic.blocks.proof import Proof
+from projectkoios.docs.semantic.blocks.proof_v2 import ProofV2
 from projectkoios.docs.semantic.blocks.sections.section import DocumentSection
+from projectkoios.docs.semantic.blocks.sections.section_v2 import (
+    DocumentSectionV2,
+)
 from projectkoios.docs.semantic.blocks.table import Table
+from projectkoios.docs.semantic.blocks.tagged_display_math import (
+    TaggedDisplayMath,
+)
 from projectkoios.docs.semantic.citation import Citation
 from projectkoios.docs.semantic.citation_item import CitationItem
 from projectkoios.docs.semantic.document import SemanticDocument
+from projectkoios.docs.semantic.document_v2 import SemanticDocumentV2
 from projectkoios.docs.semantic.inline_math import InlineMath
 from projectkoios.docs.semantic.text import Text
 from projectkoios.tasks.records import (
@@ -35,7 +44,7 @@ from projectkoios.tasks.records import (
     TaskSourceMaterial,
 )
 
-from .base import DocumentRenderer
+from .base import DocumentRenderer, RenderableSemanticDocument
 from .target import DocumentRenderingTarget
 
 _FOOTNOTE_LABEL_PATTERN: re.Pattern[str] = re.compile(r"^[A-Za-z0-9_.:-]+$")
@@ -92,7 +101,7 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
 
         return DocumentRenderingTarget.MARKDOWN
 
-    def render(self, *, document: SemanticDocument) -> str:
+    def render(self, *, document: RenderableSemanticDocument) -> str:
         """Render one semantic document without mutating source state.
 
         Parameters
@@ -115,8 +124,10 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
             stable Markdown footnote.
         """
 
-        if not isinstance(document, SemanticDocument):
-            raise TypeError("document must be a SemanticDocument")
+        if not isinstance(document, (SemanticDocument, SemanticDocumentV2)):
+            raise TypeError(
+                "document must be a SemanticDocument or SemanticDocumentV2"
+            )
         # Aggregate once so recursive sections share one identity-consistent
         # bibliography and one deterministic footnote namespace.
         bibliography: Bibliography = BibliographyAggregator.aggregate(
@@ -150,7 +161,7 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
     def _render_section(
         self,
         *,
-        section: DocumentSection,
+        section: DocumentSection | DocumentSectionV2,
         heading_level: int,
         definitions: dict[str, str],
         bibliography: Bibliography,
@@ -179,10 +190,13 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
         marker: str = "#" * min(heading_level, 6)
         blocks: list[str] = [f"{marker} {section.title}"]
         for item in section.content:
-            if type(item) is DocumentSection:
+            if type(item) in (DocumentSection, DocumentSectionV2):
                 blocks.append(
                     self._render_section(
-                        section=item,
+                        section=cast(
+                            DocumentSection | DocumentSectionV2,
+                            item,
+                        ),
                         heading_level=heading_level + 1,
                         definitions=definitions,
                         bibliography=bibliography,
@@ -236,8 +250,16 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
             )
         if type(value) is DisplayMath:
             return self._render_display_math(value=value)
+        if type(value) is TaggedDisplayMath:
+            return self._render_tagged_display_math(value=value)
         if type(value) is Proof:
             return self._render_proof(
+                proof=value,
+                definitions=definitions,
+                bibliography=bibliography,
+            )
+        if type(value) is ProofV2:
+            return self._render_proof_v2(
                 proof=value,
                 definitions=definitions,
                 bibliography=bibliography,
@@ -466,6 +488,51 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
                 raise TypeError("proof contains an unsupported value")
         return "\n\n".join(blocks)
 
+    def _render_proof_v2(
+        self,
+        *,
+        proof: ProofV2,
+        definitions: dict[str, str],
+        bibliography: Bibliography,
+    ) -> str:
+        """Render one v2 proof and its tagged-display content.
+
+        Parameters
+        ----------
+        proof
+            Version-two proof record to render.
+        definitions
+            Mutable footnote-definition accumulator.
+        bibliography
+            Aggregated bibliography used by proof paragraphs.
+
+        Returns
+        -------
+        str
+            Markdown proof block containing v2 display state.
+
+        Raises
+        ------
+        TypeError
+            If proof content contains an unsupported value.
+        """
+
+        blocks: list[str] = [f"**{proof.title or 'Proof'}.**"]
+        for item in proof.content:
+            if type(item) is Paragraph:
+                blocks.append(
+                    self._render_paragraph(
+                        paragraph=item,
+                        definitions=definitions,
+                        bibliography=bibliography,
+                    )
+                )
+            elif type(item) is TaggedDisplayMath:
+                blocks.append(self._render_tagged_display_math(value=item))
+            else:
+                raise TypeError("proof v2 contains an unsupported value")
+        return "\n\n".join(blocks)
+
     @staticmethod
     def _render_display_math(*, value: DisplayMath) -> str:
         """Render opaque display mathematics as a fenced MathJax block.
@@ -483,6 +550,38 @@ class MarkdownDocumentRenderer(DocumentRenderer[str]):
 
         label: str = f" {{#{value.label}}}" if value.label is not None else ""
         return f"$$\n{value.expression}\n$${label}"
+
+    @staticmethod
+    def _render_tagged_display_math(*, value: TaggedDisplayMath) -> str:
+        """Render one v2 display as its complete canonical JSON fence.
+
+        Parameters
+        ----------
+        value
+            Tagged display whose canonical semantic bytes form the payload.
+
+        Returns
+        -------
+        str
+            Exact projectkoios-display-math fence ending with one newline.
+
+        Raises
+        ------
+        ValueError
+            If the canonical semantic codec omits its required trailing newline.
+
+        Notes
+        -----
+        The complete :meth:`TaggedDisplayMath.to_json` bytes are decoded as
+        UTF-8 and concatenated without stripping, compacting, or reformatting.
+        """
+
+        payload: str = value.to_json().decode("utf-8")
+        if not payload.endswith("\n"):
+            raise ValueError(
+                "tagged-display canonical JSON must end with one newline"
+            )
+        return "```projectkoios-display-math\n" + payload + "```\n"
 
     def _render_list(
         self,

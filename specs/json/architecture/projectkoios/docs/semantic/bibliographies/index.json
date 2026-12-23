@@ -2,14 +2,14 @@
   "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
   "schema_version": 1,
   "architecture_id": "projectkoios.architecture.docs.semantic.bibliographies",
-  "architecture_version": "0.1.0",
+  "architecture_version": "0.2.0",
   "status": "Draft",
   "title": "Subpackage projectkoios.docs.semantic.bibliographies",
   "sections": [
     {
       "title": "Current responsibility",
       "blocks": [
-        {"type": "paragraph", "text": "The subpackage owns bibliography records, fields, entry types, and pure recursive document aggregation. Bibliography identity and aggregation therefore share one semantic namespace."}
+        {"type": "paragraph", "text": "The subpackage owns bibliography records, fields, entry types, and pure recursive aggregation across the closed SemanticDocument v1 and SemanticDocumentV2 section families. Bibliography identity and aggregation therefore share one semantic namespace while version-matched section traversal remains explicit."}
       ],
       "sections": []
     },

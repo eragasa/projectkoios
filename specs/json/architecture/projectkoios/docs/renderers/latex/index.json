@@ -2,11 +2,11 @@
   "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
   "schema_version": 1,
   "architecture_id": "projectkoios.architecture.docs.renderers.latex",
-  "architecture_version": "0.1.0",
+  "architecture_version": "0.2.0",
   "status": "Draft",
   "title": "Module projectkoios.docs.renderers.latex",
   "sections": [
-    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module derives deterministic standalone LaTeX from SemanticDocument, escaping prose while retaining explicitly LaTeX-notated math as opaque expressions. It emits a plain thebibliography environment and does not implement BibLaTeX or PDF compilation."}], "sections": []},
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module derives deterministic standalone LaTeX from SemanticDocument v1 or SemanticDocumentV2, escaping prose while retaining explicitly LaTeX-notated math as opaque expressions. V1 DisplayMath output remains exact. V2 TaggedDisplayMath maps only to starred equation*, align*, or gather* environments and emits explicit tag and optional label commands solely from tagged rows, so suppressed rows never acquire automatic numbering. The module emits a plain thebibliography environment and does not implement BibLaTeX or PDF compilation."}], "sections": []},
     {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`LatexDocumentRenderer`](LatexDocumentRenderer/index.md)", "[Renderer package](../index.md)"]}], "sections": []},
     {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/renderers/latex.py`"]}], "sections": []}
   ]

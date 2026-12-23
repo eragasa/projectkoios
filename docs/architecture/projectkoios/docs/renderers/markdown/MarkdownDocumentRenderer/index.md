@@ -7,13 +7,13 @@
 > Render this file with `python3.14 -m tools.render_documents --family Architecture --source specs/json/architecture/projectkoios/docs/renderers/markdown/MarkdownDocumentRenderer/index.json --write`; do not edit it independently.
 
 - Architecture ID: `projectkoios.architecture.docs.renderers.markdown.markdown-document-renderer`
-- Architecture version: `0.1.0`
+- Architecture version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `af9e0fcf03fc51ce8972015178d631fc9e4cd3323ab689391c96609bea62a800`
+- Source SHA-256: `371e3671d270de8cbf5cfef689a4807647fe0160562111337c469b5568e81fee`
 
 ## Current contract
 
-MarkdownDocumentRenderer returns deterministic portable Markdown from SemanticDocument. It supports recursive sections, prose, citations, opaque math, proofs, lists, tables, code, diagrams, canonical Task records, and stable bibliography footnotes. It does not mutate the document or own publication.
+MarkdownDocumentRenderer returns deterministic portable Markdown from SemanticDocument v1 or SemanticDocumentV2. It supports version-matched recursive sections and proofs, prose, citations, v1 opaque math, lists, tables, code, diagrams, canonical Task records, and stable bibliography footnotes. V2 TaggedDisplayMath is emitted as one projectkoios-display-math fence whose payload is the complete unmodified TaggedDisplayMath.to_json() UTF-8 text, including its trailing newline. It does not mutate or reinterpret the document, introduce a second codec, claim generic Markdown visual rendering, or own publication.
 
 ## Evidence
 

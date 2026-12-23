@@ -252,10 +252,11 @@ class TestSemanticDocumentV2Algebra:
                 (
                     TaggedDisplayMathRow(
                         expression="a=b",
-                        numbering=DisplayMathRowNumbering.SUPPRESSED,
+                        numbering=DisplayMathRowNumbering.TAGGED,
+                        visible_tag="G.1",
                     ),
                 ),
-                ("suppressed",),
+                ("tagged",),
                 id="single-row-gather",
             ),
             pytest.param(
@@ -503,10 +504,74 @@ class TestSemanticDocumentV2Algebra:
         expression parsing or positional inference.
         """
 
-        with pytest.raises(ValueError, match="exactly one row"):
+        with pytest.raises(ValueError, match="exactly one tagged row"):
             TaggedDisplayMath(
                 environment=DisplayMathEnvironment.EQUATION,
                 rows=(self._tagged_row(), self._tagged_row(visible_tag="2")),
+                notation=MathNotation.LATEX,
+                math_profile_id="projectkoios-math-latex-v1",
+            )
+
+    @pytest.mark.parametrize(
+        "environment",
+        (
+            pytest.param(
+                DisplayMathEnvironment.ALIGN,
+                id="all-suppressed-align",
+            ),
+            pytest.param(
+                DisplayMathEnvironment.GATHER,
+                id="all-suppressed-gather",
+            ),
+        ),
+    )
+    def test__tagged_display_math__requires_represented_tagged_row(
+        self,
+        environment: DisplayMathEnvironment,
+    ) -> None:
+        """Verify every reviewed environment contains represented numbering.
+
+        Parameters
+        ----------
+        environment
+            Multi-row-capable environment selected for the rejection partition.
+
+        Notes
+        -----
+        Suppressed rows remain valid beside independently tagged rows, but an
+        all-suppressed display contradicts the reviewed v2 contract.
+        """
+
+        row: TaggedDisplayMathRow = TaggedDisplayMathRow(
+            expression="a=b",
+            numbering=DisplayMathRowNumbering.SUPPRESSED,
+        )
+        with pytest.raises(ValueError, match="at least one tagged row"):
+            TaggedDisplayMath(
+                environment=environment,
+                rows=(row,),
+                notation=MathNotation.LATEX,
+                math_profile_id="projectkoios-math-latex-v1",
+            )
+
+    def test__tagged_display_math__requires_tagged_equation_row(self) -> None:
+        """Verify an equation cannot represent one suppressed-only row.
+
+        Notes
+        -----
+        Exact row cardinality alone is insufficient because a starred renderer
+        must not invent the equation's required represented visible tag.
+        """
+
+        with pytest.raises(ValueError, match="exactly one tagged row"):
+            TaggedDisplayMath(
+                environment=DisplayMathEnvironment.EQUATION,
+                rows=(
+                    TaggedDisplayMathRow(
+                        expression="a=b",
+                        numbering=DisplayMathRowNumbering.SUPPRESSED,
+                    ),
+                ),
                 notation=MathNotation.LATEX,
                 math_profile_id="projectkoios-math-latex-v1",
             )
