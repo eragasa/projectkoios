@@ -7,13 +7,13 @@
 > Render this file with `python3.14 -m tools.render_documents --family Tasks --source specs/json/tasks/display-equation-tagging.json --write`; do not edit it independently.
 
 - Task document ID: `projectkoios.tasks.display-equation-tagging`
-- Document version: `0.1.0`
+- Document version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `618ae316e0dcf1701b9245f0eef90232196df87ec8afd393daf216ce0b3db77b`
+- Source SHA-256: `8fad9b4cb613aa4f6934b0aefb5ee76f6540144eb0ca5d864583c0e1a3364a5a`
 
 ## Purpose
 
-Define the Mothership-owned evolution from the current DisplayMath shape in the SemanticDocument v1 profile to reviewed display mathematics with an explicit equation, align, or gather environment and required visible-tag state, while retaining exact v1 mapping and canonical-serialization behavior through an explicit version boundary, preventing unrepresented automatic numbering, and keeping renderer, References, Notes, scientific-validation, and mutation authority separate.
+Record and sequence the Mothership-owned v2 evolution from the frozen SemanticDocument and SemanticTranscript v1 profiles to structured tagged display mathematics with explicit equation, align, or gather layout, row-level tag or suppression state, starred LaTeX rendering, and canonical Markdown preservation, while keeping v1 bytes exact and renderer, References, Notes, scientific-validation, and mutation authority separate.
 
 ## Identity and graph semantics
 
@@ -32,173 +32,193 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | `typescript-semantic-dataobjects` | typescript/src/projectkoios/docs/semantic/data_objects.ts | `53312adeee5c0d04ffbd4ac45c7111302cbc6626771864933f9898c4dd144b45` | 26914 |
 | `semantic-document-schema` | specs/json/docs/semantic-document/schema/v1/schema.json | `c9c172e460d51c6990b5cd2ced88ae401b86897afede86c1cca95458a08166ff` | 22396 |
 | `semantic-documents-task` | specs/json/tasks/semantic-documents.json | `cf15a96cdad52f613342fcd3f80521fe35b8b662880d6d76965b42944e27a3b1` | 14898 |
+| `semantic-codec` | python/src/projectkoios/docs/semantic/codec.py | `e0259e6829446f58760c25e68c4f9e021d489f9130e286cbb2b93a67dbf306af` | 13044 |
+| `semantic-document-root` | python/src/projectkoios/docs/semantic/document.py | `7d6a3f8e82ff008fc8ba3ba171363eabed70b0e646e1ac0964bb11a5d31e0b2f` | 5282 |
+| `semantic-transcript-root` | python/src/projectkoios/docs/semantic/transcript.py | `d5827bc90d99b3241d86d069e4578807aaa84fe51901afa44570c2f4c38638ac` | 6851 |
+| `semantic-section` | python/src/projectkoios/docs/semantic/blocks/sections/section.py | `a03123e8ebd4b50996151947afc4369d18a4e5a29d6f03524bc5b3e5b30ea65e` | 3745 |
+| `semantic-proof` | python/src/projectkoios/docs/semantic/blocks/proof.py | `441f2ccd9cab16bc1a3a286fbf1de9334c894d883da39da52eb9b52019635ed2` | 2938 |
+| `latex-renderer` | python/src/projectkoios/docs/renderers/latex.py | `c569bfd02cd08face625b21fe4019af6b06f8e7997abf4acd94c1a4dc655340d` | 22877 |
+| `markdown-renderer` | python/src/projectkoios/docs/renderers/markdown.py | `c2ee8565fec7195943ee3a724309072f243fd64aefb059e2e913e6e4a9f4e08d` | 23083 |
 | `python-testing-policy` | specs/json/policy/python/testing.json | `99723e838be45de62cffd243c239699322fa3ecafd73c67cf3e1d13f4d2cc96b` | 28065 |
 
 ## Tasks
 
 ### `establish-display-equation-tagging` — Establish the tagged display-equation contract
 
-Evolve Mothership-owned semantic display mathematics so every new reviewed tagged value carries an explicit equation, align, or gather environment and required nonempty visible-tag state independent from its optional semantic label, with every rendered equation number represented or explicitly suppressed.
+Add a separately versioned semantic-document and semantic-transcript v2 family whose structured tagged display rows preserve explicit equation, align, or gather layout and prevent every unreviewed automatic number while leaving all v1 APIs, mappings, schemas, and canonical bytes unchanged.
 
 - Value: `semantic-fidelity`
-- Estimated size: `medium`
-- Requirements bindings: `semantic-architecture` (Mothership semantic ownership and current v1 compatibility boundary), `display-math-architecture` (Current display-math module responsibility and excluded inference), `semantic-documents-task` (Existing semantic-document algebra and renderer separation)
+- Estimated size: `large`
+- Requirements bindings: `semantic-architecture` (Mothership semantic ownership and current v1 compatibility boundary), `display-math-architecture` (Current display-math module responsibility and excluded inference), `semantic-codec` (Current exact typed reconstruction and canonical serialization boundary), `semantic-document-root` (Frozen SemanticDocument v1 profile and schema identity), `semantic-transcript-root` (Frozen SemanticTranscript v1 specialization and schema identity), `semantic-documents-task` (Existing semantic-document algebra and renderer separation)
 
 #### Inputs
 
-- The current DisplayMath architecture, Python record, TypeScript DataObject, SemanticDocument v1 schema, canonical reconstruction, and deterministic Markdown and LaTeX renderers.
-- The reviewed requirement that new tagged display equations retain an explicit environment and visible tag without inferred numbering or downstream domain conventions.
+- The frozen v1 semantic-document and semantic-transcript roots, DisplayMath record, section and proof unions, Python codec, TypeScript DataObjects, generated schemas, and deterministic Markdown and LaTeX renderers.
+- The reviewed requirement that tagged display equations retain explicit environment, row, visible-tag, label, and suppression state without inferred numbering or downstream domain conventions.
 - The Python testing policy and existing semantic-document compatibility boundary.
 
 #### Outputs
 
-- A reviewed tagged display-equation semantic contract, explicit version boundary, deterministic renderer behavior, and validation evidence that preserve unchanged v1 mappings exactly.
+- A reviewed v2 tagged-display semantic family, explicit single-row migration boundary, deterministic starred LaTeX mapping, canonical Markdown fence, and validation evidence with unchanged v1 behavior.
 
 #### Changes
 
-- Define a closed display-environment vocabulary containing equation, align, and gather.
-- Define visible-tag cardinality and row association separately from the optional semantic cross-reference label.
-- Choose and document an explicit version and rendering boundary that preserves unchanged v1 mapping and canonical-serialization bytes, rejects missing environment or tag state for new tagged values, and prevents unrepresented automatic numbering.
-- Implement the reviewed Python and TypeScript semantic records, reconstruction, generated schemas, exports, and architecture in one later vertical slice.
-- Render the exact reviewed environment and tag deterministically in LaTeX and preserve equivalent reviewed state in deterministic Markdown.
-- Prove current v1 compatibility, new tagged-state validation, cross-language parity, reconstruction, schema behavior, and independent rendering oracles.
+- Keep SemanticDocument, SemanticTranscript, DisplayMath, their v1 profile and schema identities, public exports, reconstruction, and canonical serialization exact.
+- Add SemanticDocumentV2 and SemanticTranscriptV2 roots plus version-matched DocumentSectionV2 and ProofV2 records so the v1 closed unions do not acquire successor records.
+- Add TaggedDisplayMath, TaggedDisplayMathRow, DisplayMathEnvironment, and DisplayMathRowNumbering with explicit row-level tagged or suppressed state.
+- Map equation, align, and gather semantics to equation*, align*, and gather* LaTeX environments and emit tag and label commands only from validated tagged rows.
+- Preserve the exact TaggedDisplayMath canonical mapping in one projectkoios-display-math fenced Markdown JSON payload without interpreting expression text or creating a second codec.
+- Offer only an explicit single-row v1 migration requiring caller-supplied equation environment and visible tag; do not parse or silently upgrade v1 expressions.
+- Prove v1 compatibility, v2 validation, cross-language parity, reconstruction, schema behavior, migration failure boundaries, and independent rendering oracles.
 
 #### Acceptance
 
-- New reviewed tagged display values cannot be constructed or rendered without an explicit equation, align, or gather environment and complete nonempty visible-tag state for every numbered row.
-- Environment, visible-tag state, optional label, opaque expression or explicit row structure, math profile, and source references remain independent represented values.
-- No LaTeX rendering may emit an automatic equation number that is absent from reviewed semantic state; every other row is explicitly unnumbered.
-- Unchanged v1 mappings and canonical serialization remain exact; migration into the tagged contract occurs only through a reviewed explicit version boundary.
-- Python, TypeScript, JSON Schema, mapping reconstruction, canonical serialization, Markdown, and LaTeX agree on the reviewed tagged contract.
-- No source numbering, citekey qualification, scientific meaning, or missing semantic state is inferred.
+- SemanticDocument v2 uses profile projectkoios.docs.semantic-document:v2 and schema specs/json/docs/semantic-document/schema/v2/schema.json; SemanticTranscript v2 uses the corresponding semantic-transcript:v2 identity and v2 schema path.
+- TaggedDisplayMath rows represent every row as tagged or suppressed, and no rendered environment can generate an equation number absent from reviewed row state.
+- The v2 Python and TypeScript surfaces expose the same discriminators, field bounds, correlated invariants, and closed unions without changing v1 classes or exports.
+- LaTeX uses only starred equation-family environments plus explicit safe tags and labels; Markdown contains one canonical fenced mapping reconstructable through the existing semantic codec.
+- Unchanged v1 mappings, schemas, canonical serialization, renderers, and public behavior remain exact; migration requires an explicit caller request and complete new tagged state.
+- No source numbering, citekey qualification, scientific meaning, row structure, or missing semantic state is inferred.
 
 #### Non-goals
 
 - Define citekey.eq_id or any References-, Obsidian-, Notes-, course-, or domain-specific tag convention.
 - Interpret LaTeX expressions, validate mathematical correctness, or accept scientific claims.
 - Add HTML rendering, PDF extraction, workflow, persistence, publication, provider access, or external mutation authority.
+- Claim that generic Markdown engines visually render the projectkoios-display-math fence without a Project Koios-aware consumer.
 - Treat this task record as authorization to implement, open or merge a pull request, release, deploy, publish, or migrate consumer data.
 
-### `decide-tagged-display-math-version-boundary` — Decide the tagged DisplayMath version and rendering boundary
+### `decide-tagged-display-math-version-boundary` — Record the tagged DisplayMath v2 contract
 
-Define the exact successor wire, migration, row-numbering, LaTeX, and Markdown contract before changing semantic records or renderers.
+Make the exact successor profile, wire, migration, row-numbering, LaTeX, and Markdown decision durable before changing semantic records or renderers.
 
 - Value: `explicit-compatibility-boundary`
 - Estimated size: `small`
-- Requirements bindings: `display-math-class-architecture` (Current exact field contract, opaque expression, and environment/tag exclusion), `semantic-document-schema` (Current generated v1 wire shape), `python-display-math` (Authoritative Python v1 record), `typescript-semantic-dataobjects` (Current TypeScript v1 counterpart)
+- Requirements bindings: `display-math-class-architecture` (Current exact field contract, opaque expression, and environment/tag exclusion), `semantic-document-schema` (Frozen generated v1 wire shape), `semantic-codec` (Existing canonical mapping and JSON reconstruction boundary reused by the Markdown fence), `semantic-document-root` (Current v1 root profile and schema identity), `semantic-transcript-root` (Current v1 transcript specialization and schema identity), `semantic-section` (Current closed section union requiring a version-matched successor), `semantic-proof` (Current proof union requiring a version-matched successor), `typescript-semantic-dataobjects` (Current TypeScript v1 counterparts and exact-runtime-type unions), `latex-renderer` (Current equation renderer and safe identifier boundary), `markdown-renderer` (Current Markdown display-math rendering boundary)
 
 #### Inputs
 
-- The current DisplayMath mapping and discriminator within the SemanticDocument v1 profile, generated schema, Python and TypeScript public surfaces, canonical serialization behavior, and opaque-expression boundary.
-- The requirement for equation, align, and gather with explicit visible-tag state independent from label and without renderer-generated numbering.
-- The LaTeX rule that unstarred align and gather number multiple rows unless each row is explicitly tagged or suppressed.
+- The frozen DisplayMath, SemanticDocument, SemanticTranscript, DocumentSection, and Proof v1 mappings, schemas, Python and TypeScript public surfaces, canonical serialization behavior, and opaque-expression boundary.
+- The requirement for equation, align, and gather with explicit row-level visible-tag or suppression state independent from downstream numbering conventions.
+- The LaTeX rule that unstarred equation-family environments can generate numbers absent from semantic state.
 
 #### Outputs
 
-- A reviewed version-and-rendering-boundary decision specifying tagged record shape, profile identity, row and tag cardinality, LaTeX environment mapping, Markdown representation, migration behavior, v1 preservation, and invalid-state handling.
+- A reviewed v2 contract with SemanticDocumentV2 and SemanticTranscriptV2 profiles, structured tagged rows, starred LaTeX mappings, canonical Markdown fencing, explicit single-row migration, and unchanged v1 behavior.
 
 #### Changes
 
-- Compare a successor semantic-document profile, a successor record discriminator, and any compatibility-preserving representation against exact reconstruction and serialization constraints.
-- Select one explicit version mechanism without adding silent defaults or treating optional v1 state as a valid tagged value.
-- Specify closed environment wire values equation, align, and gather; visible-tag cardinality and row association; independent optional label behavior; field bounds; and decoder and encoder obligations.
-- Specify an exact LaTeX mapping in which every numbered row has reviewed semantic tag state and every other row is explicitly unnumbered, without parsing or rewriting an opaque expression. If row structure is required, represent it explicitly rather than inferring it from LaTeX text.
-- Specify the exact deterministic Markdown representation, escaping rules, and reconstruction obligations for environment, row, visible-tag, label, and expression state.
-- Specify how existing v1 values remain readable and byte-stable and how an explicitly requested migration fails when required tagged state is absent.
+- Reserve projectkoios.docs.semantic-document:v2 and projectkoios.docs.semantic-transcript:v2 with schema IDs ending in semantic-document/schema/v2/schema.json and semantic-transcript/schema/v2/schema.json; root type discriminators remain semantic_document and semantic_transcript.
+- Define SemanticDocumentV2, SemanticTranscriptV2, DocumentSectionV2, and ProofV2. Version-matched section and proof records retain document_section and proof discriminators but appear only in v2 profile-scoped annotations, leaving v1 unions unchanged.
+- Define DisplayMathEnvironment wire values equation, align, and gather and DisplayMathRowNumbering wire values tagged and suppressed.
+- Define TaggedDisplayMathRow with discriminator tagged_display_math_row and fields expression, numbering, visible_tag, and label. Expression is nonempty opaque text bounded at 262,144 characters. Visible tags and labels are at most 512 characters and must fully match the ASCII pattern [A-Za-z0-9][A-Za-z0-9_.:-]{0,511}.
+- Require a tagged row to carry a nonempty visible_tag and optional label; require a suppressed row to carry null visible_tag and null label. No row state is inferred from expression text or position.
+- Define TaggedDisplayMath with discriminator tagged_display_math and fields environment, rows, notation, math_profile_id, and source_references. Rows contain 1 through 4,096 exact TaggedDisplayMathRow values; math_profile_id remains bounded at 512 characters and source_references at 256 exact values.
+- Require equation to contain exactly one tagged row. Require align and gather to contain at least one row and at least one tagged row; every remaining row is explicitly suppressed or independently tagged.
+- Map equation, align, and gather to equation*, align*, and gather*. Emit each row expression unchanged, join align or gather rows structurally, and emit tag plus optional label only for tagged rows. Starred environments make suppressed rows unnumbered without parsing expressions.
+- Render Markdown as exactly a triple-backtick fence with info string projectkoios-display-math, followed by one line containing TaggedDisplayMath.to_json() decoded as UTF-8, followed by the closing fence. Reconstruction uses TaggedDisplayMath.from_json() on that payload; no Markdown-local codec is introduced.
+- Define an explicit single-row migration action that accepts one v1 DisplayMath plus caller-supplied equation environment and safe visible tag, retains the exact expression, notation, math_profile_id, optional label, and source_references, and returns one tagged v2 row. Reject align, gather, missing tags, inferred rows, and repository-wide automatic migration.
 
 #### Acceptance
 
-- The decision names the exact profile identity, discriminator behavior, schema identity, field names, bounds, reconstruction rules, and invalid-state behavior for tagged values.
-- The decision names the exact LaTeX command mapping and tag or suppression behavior for single-row and multi-row equation, align, and gather cases; compiling the defined bytes cannot create an unrepresented automatic number.
-- The decision names one exact deterministic Markdown grammar that preserves and reconstructs the same reviewed environment, row, visible-tag, label, and expression state.
-- The decision proves that unchanged v1 mappings are neither rewritten nor silently upgraded.
-- The decision rejects environment, row, or visible-tag inference from label, opaque expression text, source order, source references, or collection position.
-- The decision separates generic visible-tag semantics from downstream citekey or source-number policy.
+- The decision fixes the exact v2 profile and schema identities, public record names, discriminators, field names, bounds, reconstruction rules, and correlated invariants while freezing every v1 identity and shape.
+- The row contract represents tagged and suppressed numbering explicitly, associates labels only with tagged rows, and rejects unsafe tag or label tokens before rendering.
+- The starred LaTeX mapping emits no number absent from reviewed row state and does not parse, normalize, split, or rewrite opaque expressions.
+- The projectkoios-display-math fence contains the existing canonical JSON bytes as one payload line and reconstructs the exact TaggedDisplayMath value without claiming generic Markdown visual rendering.
+- Single-row migration preserves exact v1 state plus caller-supplied equation tag and fails closed for every multi-row or inferred migration request.
+- Generic visible-tag semantics remain independent from downstream citekey or source-number policy.
 
 #### Non-goals
 
-- Implement the selected record, schema, renderer, or migration.
+- Implement the selected records, schemas, renderers, or migration action in this decision slice.
 - Parse or rewrite opaque LaTeX expressions to discover rows or suppress numbering.
-- Remove the current v1 profile or require immediate downstream migration.
+- Remove or mutate the current v1 profiles, schemas, public exports, or renderer behavior.
+- Make the custom Markdown fence visually render in generic Markdown engines.
 - Choose downstream HTML or Notes presentation conventions.
 
-### `implement-tagged-display-math-records` — Implement tagged display-math records
+### `implement-tagged-display-math-records` — Implement the v2 tagged display-math family
 
-Implement the selected versioned tagged-display semantic contract across authoritative Python, TypeScript counterparts, reconstruction, schema artifacts, exports, and architecture.
+Implement the reviewed v2 semantic-document and semantic-transcript family, structured tagged rows, explicit migration boundary, schemas, exports, and architecture without modifying v1 behavior.
 
 - Value: `versioned-tagged-dataobjects`
-- Estimated size: `medium`
-- Requirements bindings: `python-display-math` (Authoritative Python semantic-record implementation surface), `typescript-semantic-dataobjects` (Runtime-frozen TypeScript counterpart surface), `semantic-document-schema` (Generated schema and exact v1 regression boundary)
+- Estimated size: `large`
+- Requirements bindings: `python-display-math` (Frozen Python v1 display-math implementation surface), `semantic-codec` (Existing canonical codec extended rather than duplicated), `semantic-document-root` (Frozen v1 document root and model-first schema boundary), `semantic-transcript-root` (Frozen v1 transcript root requiring a version-matched successor), `semantic-section` (Closed section union requiring a v2 counterpart), `semantic-proof` (Closed proof union requiring a v2 counterpart), `typescript-semantic-dataobjects` (Runtime-frozen TypeScript counterpart surface), `semantic-document-schema` (Exact v1 schema regression boundary)
 
 #### Inputs
 
-- A reviewed version-and-rendering-boundary decision specifying tagged record shape, profile identity, row and tag cardinality, LaTeX environment mapping, Markdown representation, migration behavior, v1 preservation, and invalid-state handling.
+- A reviewed v2 contract with SemanticDocumentV2 and SemanticTranscriptV2 profiles, structured tagged rows, starred LaTeX mappings, canonical Markdown fencing, explicit single-row migration, and unchanged v1 behavior.
 
 #### Outputs
 
-- Versioned Python and TypeScript tagged display-math values with deterministic reconstruction, canonical serialization, generated schemas, exports, and current architecture documentation.
+- Python and TypeScript v2 semantic roots and tagged-display records with deterministic reconstruction, canonical serialization, generated v2 schemas, exports, migration, and current architecture documentation.
 
 #### Changes
 
-- Add the closed environment vocabulary and complete nonempty visible-tag and row state according to the reviewed version-and-rendering decision.
-- Retain expression or explicit row content, notation, math profile, optional label, and source references as independent fields with explicit bounds and exact types; do not infer row structure from opaque LaTeX text.
-- Update SemanticDocument unions, public mapping reconstruction, canonical serialization, TypeScript runtime-frozen counterparts, exports, and model-first schema generation.
-- Update parent-first semantic, block, module, class, schema, and compatibility architecture in the same implementation vertical slice.
-- Add an explicit migration action only if the reviewed decision requires one; fail closed when required tagged state is unavailable.
+- Add DisplayMathEnvironment, DisplayMathRowNumbering, TaggedDisplayMathRow, and TaggedDisplayMath with the exact reviewed wire values, bounds, safe-token pattern, and correlated row invariants.
+- Add DocumentSectionV2 and ProofV2 closed unions reusing unchanged compatible v1 blocks while admitting only TaggedDisplayMath instead of v1 DisplayMath in the successor display-math positions.
+- Add SemanticDocumentV2 and SemanticTranscriptV2 roots with the exact v2 profile and schema identities while retaining root discriminators, document identity and section invariants, transcript provenance and completeness invariants, and all v1 classes unchanged.
+- Add runtime-frozen TypeScript counterparts, v2 closed unions, exact constructor validation, and public semantic exports without adding a TypeScript mapping codec.
+- Extend the existing Python semantic codec only as required by the new exact annotations; retain one canonical mapping and JSON boundary.
+- Generate and register semantic-document and semantic-transcript v2 schemas without changing v1 schema bytes or catalog identities.
+- Add the explicit single-row v1-to-v2 migration action and reject align, gather, missing tags, inferred rows, and bulk automatic migration.
+- Update parent-first semantic, block, versioned-root, section, proof, schema, migration, and compatibility architecture in the same implementation vertical slice.
 
 #### Acceptance
 
-- Python and TypeScript constructors reject unknown environments, empty or incomplete tag state, invalid row associations, wrong exact types, and correlated invalid state.
-- Tagged values round trip exactly through public mapping and JSON APIs while retaining environment, rows or opaque expression, visible-tag state, label, profile, and source references independently.
-- Generated schemas accept representative tagged values and reject missing, unknown, or malformed state.
-- Current v1 values and canonical bytes remain unchanged and covered by regression evidence.
+- Python and TypeScript constructors reject unknown environments, unsafe tags or labels, incomplete numbering state, invalid row associations, wrong exact types, and profile-incompatible blocks.
+- Tagged v2 values round trip exactly through public Python mapping and JSON APIs while TypeScript represents the same frozen state and invariants.
+- Generated v2 schemas accept representative document and transcript values and reject missing, unknown, malformed, or v1-mixed state; runtime validation retains the exact transcript source identity, ordered provenance, completeness, and limitations invariants.
+- The single-row migration preserves exact v1 expression, notation, math profile, label, and source references plus the caller-supplied safe tag and rejects every unsupported request.
+- Current v1 classes, exports, mappings, schemas, canonical bytes, and tests remain unchanged and covered by explicit regression evidence.
 
 #### Non-goals
 
 - Render Markdown, LaTeX, HTML, PDF, or Notes output in the record layer.
-- Infer missing environment or visible-tag state during migration.
+- Infer rows, environments, tags, labels, or suppression state during migration.
 - Create a second semantic package, schema generator, or TypeScript mapping codec.
+- Replace v1 public names with v2 aliases or force downstream migration.
 
-### `render-tagged-display-mathematics` — Render tagged display mathematics deterministically
+### `render-tagged-display-mathematics` — Render v2 tagged display mathematics deterministically
 
-Consume the reviewed tagged semantic state and pre-implementation rendering decision in Mothership Markdown and LaTeX renderers without inventing, omitting, or renumbering equation information.
+Consume the reviewed v2 tagged rows in Mothership Markdown and LaTeX renderers without inventing, omitting, parsing, or renumbering equation information.
 
 - Value: `deterministic-tag-preservation`
 - Estimated size: `medium`
-- Requirements bindings: `semantic-documents-task` (Renderer placement and presentation-consumer boundary), `display-math-class-architecture` (Distinct expression, environment, tag, label, and no-inference responsibilities)
+- Requirements bindings: `semantic-documents-task` (Renderer placement and presentation-consumer boundary), `display-math-class-architecture` (Distinct expression, environment, tag, label, and no-inference responsibilities), `semantic-codec` (Canonical JSON boundary reused in the Markdown fence), `latex-renderer` (Current deterministic equation rendering and safe identifier behavior), `markdown-renderer` (Current deterministic Markdown display-math behavior and v1 regression surface)
 
 #### Inputs
 
-- A reviewed version-and-rendering-boundary decision specifying tagged record shape, profile identity, row and tag cardinality, LaTeX environment mapping, Markdown representation, migration behavior, v1 preservation, and invalid-state handling.
-- Versioned Python and TypeScript tagged display-math values with deterministic reconstruction, canonical serialization, generated schemas, exports, and current architecture documentation.
+- A reviewed v2 contract with SemanticDocumentV2 and SemanticTranscriptV2 profiles, structured tagged rows, starred LaTeX mappings, canonical Markdown fencing, explicit single-row migration, and unchanged v1 behavior.
+- Python and TypeScript v2 semantic roots and tagged-display records with deterministic reconstruction, canonical serialization, generated v2 schemas, exports, migration, and current architecture documentation.
 
 #### Outputs
 
-- Deterministic Markdown and LaTeX rendering that preserves the selected environment, explicit row and visible-tag state, optional label, and expression content independently without automatic numbering.
+- Deterministic v2 Markdown and LaTeX rendering that preserves exact structured row state without automatic numbering or a second serialization codec.
 
 #### Changes
 
-- Emit the exact reviewed LaTeX command mapping for equation, align, and gather semantics.
-- Emit explicit reviewed tag or suppression state for every row so no LaTeX environment can generate an unrepresented equation number, and retain an optional safe label independently.
-- Implement the already reviewed deterministic Markdown grammar for environment, row, visible-tag, label, and expression state instead of choosing a representation during renderer implementation.
-- Escape or reject presentation-control values according to existing renderer safety boundaries without parsing or rewriting opaque expression text.
-- Keep legacy v1 rendering behavior unchanged.
+- Map equation, align, and gather to equation*, align*, and gather* respectively.
+- Emit each row expression unchanged. For align and gather, join reviewed rows structurally with LaTeX row separators rather than parsing expression text.
+- Append tag and optional label commands only to tagged rows; append neither to suppressed rows. Reuse the reviewed safe-token validation and fail closed on invalid state.
+- Render Markdown as the exact projectkoios-display-math fence containing one canonical TaggedDisplayMath JSON payload line produced by the existing to_json boundary.
+- Reconstruct the fenced payload through TaggedDisplayMath.from_json in focused contract evidence without adding a Markdown-local parser for semantic fields.
+- Keep all v1 Markdown and LaTeX bytes unchanged.
 
 #### Acceptance
 
-- Independent LaTeX oracles contain the exact reviewed command mapping, explicit tag or suppression state for every row, optional label behavior, and expression bytes.
-- Single-row and multi-row equation, align, and gather cases contain no automatic number absent from reviewed semantic state.
-- Independent Markdown oracles use the exact reviewed grammar and reconstruct the same environment, row, visible-tag, optional label, and expression state.
-- Malformed, incomplete, or contradictory row and tag state fails closed before rendering.
-- Renderers consume semantic state and acquire no extraction, scientific-validation, numbering-policy, persistence, publication, or external-mutation authority.
+- Independent LaTeX oracles contain exact starred environment commands, structural row separators, unchanged expression bytes, explicit tags and labels for tagged rows, and no numbering commands for suppressed rows.
+- Single-row equation and single- or multi-row align and gather cases contain no automatic number absent from reviewed semantic state.
+- Independent Markdown oracles contain exactly the reviewed fence lines and canonical JSON payload, and the payload reconstructs the identical TaggedDisplayMath value.
+- Malformed, incomplete, contradictory, or unsafe row state fails before rendering.
+- Existing v1 renderer bytes remain exact, and renderers acquire no extraction, scientific-validation, numbering-policy, persistence, publication, or external-mutation authority.
 
 #### Non-goals
 
 - Add References HTML rendering or Obsidian Notes projection.
-- Choose the semantic row model or presentation grammar during implementation.
+- Choose or alter the semantic row model or presentation grammar during implementation.
 - Parse or rewrite opaque LaTeX expressions to discover rows or suppress numbering.
-- Publish documents or mutate external files.
-- Interpret, normalize, or scientifically validate mathematical expressions.
+- Claim generic Markdown visual rendering for the custom fence.
+- Publish documents, mutate external files, or scientifically validate mathematical expressions.
 
 ### `verify-tagged-display-equation-contract` — Verify the tagged display-equation contract
 
@@ -206,12 +226,12 @@ Provide independent, proportionate evidence for version compatibility, semantic 
 
 - Value: `independent-contract-evidence`
 - Estimated size: `medium`
-- Requirements bindings: `python-testing-policy` (Independent-oracle, artifact, regression, and evidence-category requirements), `semantic-document-schema` (Current exact v1 schema regression artifact)
+- Requirements bindings: `python-testing-policy` (Independent-oracle, artifact, regression, and evidence-category requirements), `semantic-document-schema` (Current exact v1 schema regression artifact), `semantic-codec` (Canonical mapping and JSON reconstruction evidence boundary), `latex-renderer` (Current v1 LaTeX bytes and successor rendering surface), `markdown-renderer` (Current v1 Markdown bytes and successor fenced-payload surface)
 
 #### Inputs
 
-- Versioned Python and TypeScript tagged display-math values with deterministic reconstruction, canonical serialization, generated schemas, exports, and current architecture documentation.
-- Deterministic Markdown and LaTeX rendering that preserves the selected environment, explicit row and visible-tag state, optional label, and expression content independently without automatic numbering.
+- Python and TypeScript v2 semantic roots and tagged-display records with deterministic reconstruction, canonical serialization, generated v2 schemas, exports, migration, and current architecture documentation.
+- Deterministic v2 Markdown and LaTeX rendering that preserves exact structured row state without automatic numbering or a second serialization codec.
 
 #### Outputs
 
@@ -219,8 +239,10 @@ Provide independent, proportionate evidence for version compatibility, semantic 
 
 #### Changes
 
-- Add exact single-row and multi-row equation, align, and gather fixtures with explicit reviewed tags or suppression for every row and optional labels.
-- Add malformed environment, empty or incomplete tag state, invalid row association, missing tagged state, unknown field, unsafe label, automatic-number leakage, and unsupported migration evidence.
+- Add exact one-row equation and single- and multi-row align and gather fixtures covering independently tagged rows, explicitly suppressed rows, optional labels, opaque expressions, profiles, and source references.
+- Add malformed environment, wrong equation row count, all-suppressed displays, empty or unsafe tag and label tokens, contradictory numbering state, invalid row types, unknown fields, v1-v2 mixing, automatic-number leakage, and unsupported migration evidence.
+- Add exact projectkoios-display-math fence and canonical JSON payload fixtures plus reconstruction evidence through the existing codec.
+- Add explicit single-row migration success and missing-tag, non-equation, inferred-row, and bulk-migration rejection cases.
 - Assert Python and TypeScript represented-state parity without using one implementation as the other's oracle.
 - Assert exact v1 mapping and canonical-byte regression separately from tagged-profile evidence.
 - Run model-first schema checks, document rendering checks, architecture topology validation, maintained linters, type checks, and relevant full test suites.
@@ -228,7 +250,9 @@ Provide independent, proportionate evidence for version compatibility, semantic 
 #### Acceptance
 
 - Evidence distinguishes structural validation, deterministic rendering conformance, v1 compatibility, and scientific correctness; scientific correctness is explicitly not evaluated.
-- Independent expected values prove environment, row and visible-tag state, optional label, expression content, math profile, and source references round trip without conflation.
+- Independent expected values prove v2 profile identity, environment, row numbering, visible tags, labels, expression content, math profile, and source references round trip without conflation.
+- Independent renderer bytes prove starred LaTeX mapping and canonical Markdown fencing without using renderer output as the semantic-record oracle.
+- Exact v1 fixtures prove unchanged mappings, schemas, exports, canonical bytes, and renderer output separately from v2 evidence.
 - Changed architecture and task Markdown exactly match their authoritative JSON sources.
 - The complete relevant Python and TypeScript validation baseline passes without weakening existing checks.
 
@@ -251,8 +275,8 @@ Provide independent, proportionate evidence for version compatibility, semantic 
 
 | Prerequisite task | Required output | Dependent task | Consumed input | Rationale |
 | --- | --- | --- | --- | --- |
-| `decide-tagged-display-math-version-boundary` | A reviewed version-and-rendering-boundary decision specifying tagged record shape, profile identity, row and tag cardinality, LaTeX environment mapping, Markdown representation, migration behavior, v1 preservation, and invalid-state handling. | `implement-tagged-display-math-records` | A reviewed version-and-rendering-boundary decision specifying tagged record shape, profile identity, row and tag cardinality, LaTeX environment mapping, Markdown representation, migration behavior, v1 preservation, and invalid-state handling. | Semantic records and schemas cannot change until the exact compatibility, row, tag, migration, and reconstruction boundary is reviewed. |
-| `decide-tagged-display-math-version-boundary` | A reviewed version-and-rendering-boundary decision specifying tagged record shape, profile identity, row and tag cardinality, LaTeX environment mapping, Markdown representation, migration behavior, v1 preservation, and invalid-state handling. | `render-tagged-display-mathematics` | A reviewed version-and-rendering-boundary decision specifying tagged record shape, profile identity, row and tag cardinality, LaTeX environment mapping, Markdown representation, migration behavior, v1 preservation, and invalid-state handling. | Renderer implementation must consume an already reviewed LaTeX and Markdown contract rather than choosing row-numbering or presentation semantics in code. |
-| `implement-tagged-display-math-records` | Versioned Python and TypeScript tagged display-math values with deterministic reconstruction, canonical serialization, generated schemas, exports, and current architecture documentation. | `render-tagged-display-mathematics` | Versioned Python and TypeScript tagged display-math values with deterministic reconstruction, canonical serialization, generated schemas, exports, and current architecture documentation. | Renderers must consume reviewed semantic state rather than inventing environment, row, or visible-tag semantics. |
-| `implement-tagged-display-math-records` | Versioned Python and TypeScript tagged display-math values with deterministic reconstruction, canonical serialization, generated schemas, exports, and current architecture documentation. | `verify-tagged-display-equation-contract` | Versioned Python and TypeScript tagged display-math values with deterministic reconstruction, canonical serialization, generated schemas, exports, and current architecture documentation. | Semantic, schema, reconstruction, cross-language, and v1 regression evidence require the reviewed implementation. |
-| `render-tagged-display-mathematics` | Deterministic Markdown and LaTeX rendering that preserves the selected environment, explicit row and visible-tag state, optional label, and expression content independently without automatic numbering. | `verify-tagged-display-equation-contract` | Deterministic Markdown and LaTeX rendering that preserves the selected environment, explicit row and visible-tag state, optional label, and expression content independently without automatic numbering. | Independent rendering oracles require completed deterministic presentation behavior with no unrepresented automatic numbering. |
+| `decide-tagged-display-math-version-boundary` | A reviewed v2 contract with SemanticDocumentV2 and SemanticTranscriptV2 profiles, structured tagged rows, starred LaTeX mappings, canonical Markdown fencing, explicit single-row migration, and unchanged v1 behavior. | `implement-tagged-display-math-records` | A reviewed v2 contract with SemanticDocumentV2 and SemanticTranscriptV2 profiles, structured tagged rows, starred LaTeX mappings, canonical Markdown fencing, explicit single-row migration, and unchanged v1 behavior. | Semantic records, schemas, exports, and migration cannot change until the exact v2 compatibility and representation boundary is reviewed. |
+| `decide-tagged-display-math-version-boundary` | A reviewed v2 contract with SemanticDocumentV2 and SemanticTranscriptV2 profiles, structured tagged rows, starred LaTeX mappings, canonical Markdown fencing, explicit single-row migration, and unchanged v1 behavior. | `render-tagged-display-mathematics` | A reviewed v2 contract with SemanticDocumentV2 and SemanticTranscriptV2 profiles, structured tagged rows, starred LaTeX mappings, canonical Markdown fencing, explicit single-row migration, and unchanged v1 behavior. | Renderer implementation must consume already reviewed starred LaTeX and canonical Markdown contracts rather than choosing presentation semantics in code. |
+| `implement-tagged-display-math-records` | Python and TypeScript v2 semantic roots and tagged-display records with deterministic reconstruction, canonical serialization, generated v2 schemas, exports, migration, and current architecture documentation. | `render-tagged-display-mathematics` | Python and TypeScript v2 semantic roots and tagged-display records with deterministic reconstruction, canonical serialization, generated v2 schemas, exports, migration, and current architecture documentation. | Renderers must consume reviewed v2 semantic state rather than inventing environment, row, tag, label, or suppression semantics. |
+| `implement-tagged-display-math-records` | Python and TypeScript v2 semantic roots and tagged-display records with deterministic reconstruction, canonical serialization, generated v2 schemas, exports, migration, and current architecture documentation. | `verify-tagged-display-equation-contract` | Python and TypeScript v2 semantic roots and tagged-display records with deterministic reconstruction, canonical serialization, generated v2 schemas, exports, migration, and current architecture documentation. | Semantic, schema, reconstruction, cross-language, migration, and v1 regression evidence require the reviewed implementation. |
+| `render-tagged-display-mathematics` | Deterministic v2 Markdown and LaTeX rendering that preserves exact structured row state without automatic numbering or a second serialization codec. | `verify-tagged-display-equation-contract` | Deterministic v2 Markdown and LaTeX rendering that preserves exact structured row state without automatic numbering or a second serialization codec. | Independent rendering oracles require completed starred LaTeX and canonical Markdown behavior with unchanged v1 bytes. |
