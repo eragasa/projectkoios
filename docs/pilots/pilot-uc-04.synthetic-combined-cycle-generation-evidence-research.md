@@ -28,10 +28,10 @@ or operational control.
 ## Research baselines
 
 - `projectkoios-power` research manuscript at commit
-  `9024476262d08b7e5829da3ea47d0d706a22dbf6`, path
+  `afe62c7fce79da51d0a6ce1d4d70c447dac708e4`, path
   `docs/research/nc-state-power-coursework-basis.md`.
 - `projectkoios-applications` curriculum and composition plan at commit
-  `ca53b13829ef8424ad70ca94f0172b3c379c11bc`, path
+  `300fc4bd34796f7bab7c23162b156bc353f9c7a7`, path
   `docs/research/combined-cycle-generation-evidence-program.md`.
 
 These baselines are documentary research inputs. They do not amend product
@@ -130,7 +130,7 @@ this pilot definition.
 | `projectkoios-power` | Accepted reusable power-domain owner; individual contracts remain unimplemented | Synthetic plant, train, electrical and thermal-generation asset, configuration, measurement, event, performance, outage, maintenance-link, environmental-link, defect, output, evaluation, and limitation semantics |
 | `projectkoios-physkit` | Preserved reusable owner; exact work requires acceptance | Generic thermodynamics, electrical and physical relations, units, quantities, heat balances, efficiency, calibration, uncertainty, numerical integration, and visualization |
 | `projectkoios-simulations` | Preserved reusable owner; exact work requires acceptance | Generic simulation abstractions, simulator-neutral configuration and result identity, and separately governed provider integrations |
-| `projectkoios-applications` | Preserved composition owner; documentation plan exists at `ca53b13829ef8424ad70ca94f0172b3c379c11bc` | Curriculum, synthetic scenario policy, cross-capability recipe, review questions, future workflow composition, and application outcomes |
+| `projectkoios-applications` | Preserved composition owner; documentation plan exists at `300fc4bd34796f7bab7c23162b156bc353f9c7a7` | Curriculum, synthetic scenario policy, cross-capability recipe, review questions, future workflow composition, and application outcomes |
 | References, Ingestion, and Search owners | Preserved evidence-owner boundaries | Source and citation identity, canonical admitted evidence, immutable source and observation evidence, and retrieval over admitted evidence |
 | `projectkoios-workflow` | Preserved generic owner; no execution authorized | Plans, runtime state, history, replay, reconciliation, and effect semantics |
 | `projectkoios-api` and `projectkoios-web` | Preserved interface owners; unused by this revision | Bounded interfaces after exact owner acceptance |

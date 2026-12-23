@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.scope-combined-cycle-generation-evidence-research`
 - Document version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `c31f90fedac69caddf0df67e84b2b6ecf1f9d20ed2994b40d1cae5c482a31383`
+- Source SHA-256: `65855d2f7cf4a4808d096ce88e24eed3854f4e160019e24c004d989dd25232e2`
 
 ## Purpose
 
@@ -26,7 +26,7 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | Source ID | Repository path | SHA-256 | Bytes |
 | --- | --- | --- | --- |
 | `instrumented-assurance-use-case` | docs/use-cases/uc-04.evidence-grounded-instrumented-assurance.md | `c8435342b78b42c55e4df324c7b55f1ea6c16cbe4b93df191c1950f811ac195b` | 16489 |
-| `synthetic-combined-cycle-research-pilot` | docs/pilots/pilot-uc-04.synthetic-combined-cycle-generation-evidence-research.md | `17da8c3c4fb048d9be3b02b05835ac4675598e80c15bc1f7e32fee4aa138bbc7` | 20969 |
+| `synthetic-combined-cycle-research-pilot` | docs/pilots/pilot-uc-04.synthetic-combined-cycle-generation-evidence-research.md | `3467a6eedef0eb1638125847d3a27a0dc84b9843a13564398445e3c814f1ac14` | 20969 |
 
 ## Tasks
 
@@ -42,8 +42,8 @@ Produce a reviewed documentary boundary for a retrospective synthetic gas-turbin
 
 - UC-04 evidence-grounded instrumented-assurance outcome.
 - PILOT-UC-04-03 documentary research boundary.
-- projectkoios-power curriculum research manuscript at commit 9024476262d08b7e5829da3ea47d0d706a22dbf6.
-- projectkoios-applications research plan at commit ca53b13829ef8424ad70ca94f0172b3c379c11bc.
+- projectkoios-power curriculum research manuscript at commit afe62c7fce79da51d0a6ce1d4d70c447dac708e4.
+- projectkoios-applications research plan at commit 300fc4bd34796f7bab7c23162b156bc353f9c7a7.
 
 #### Outputs
 
@@ -125,8 +125,8 @@ Review and freeze the public academic, textbook, standard, government, and profe
 
 #### Inputs
 
-- projectkoios-power research manuscript at commit 9024476262d08b7e5829da3ea47d0d706a22dbf6.
-- projectkoios-applications curriculum plan at commit ca53b13829ef8424ad70ca94f0172b3c379c11bc.
+- projectkoios-power research manuscript at commit afe62c7fce79da51d0a6ce1d4d70c447dac708e4.
+- projectkoios-applications curriculum plan at commit 300fc4bd34796f7bab7c23162b156bc353f9c7a7.
 - Official public NC State, publisher, ASME, NERC, DOE/NETL, EPA, and ISO source pages.
 
 #### Outputs
@@ -212,7 +212,7 @@ Review the Applications-owned curriculum sequence, fictional scenario policy, ev
 
 #### Inputs
 
-- projectkoios-applications research plan at commit ca53b13829ef8424ad70ca94f0172b3c379c11bc.
+- projectkoios-applications research plan at commit 300fc4bd34796f7bab7c23162b156bc353f9c7a7.
 - Reviewed projectkoios-power owner-routing record and contract blockers.
 - Candidate synthetic generation evidence boundary.
 
