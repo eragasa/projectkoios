@@ -7,9 +7,9 @@
 > Render this file with `python3.14 -m tools.render_documents --family Tasks --source specs/json/tasks/display-equation-tagging.json --write`; do not edit it independently.
 
 - Task document ID: `projectkoios.tasks.display-equation-tagging`
-- Document version: `0.2.0`
+- Document version: `0.2.1`
 - Status: **Draft**
-- Source SHA-256: `4ae87b9d285eda4d73bc84291ee87717f3ad385eafd508a6626180f2ae36c7d4`
+- Source SHA-256: `367b72280cdd1edb99bd35c873172fc94427695bcce7c9a46a1d48a74d31d919`
 
 ## Purpose
 
@@ -116,7 +116,7 @@ Make the exact successor profile, wire, migration, row-numbering, LaTeX, and Mar
 - Define TaggedDisplayMath with discriminator tagged_display_math and fields environment, rows, notation, math_profile_id, and source_references. Rows contain 1 through 4,096 exact TaggedDisplayMathRow values; math_profile_id remains bounded at 512 characters and source_references at 256 exact values.
 - Require equation to contain exactly one tagged row. Require align and gather to contain at least one row and at least one tagged row; every remaining row is explicitly suppressed or independently tagged.
 - Map equation, align, and gather to equation*, align*, and gather*. Emit each row expression unchanged, join align or gather rows structurally, and emit tag plus optional label only for tagged rows. Starred environments make suppressed rows unnumbered without parsing expressions.
-- Render Markdown as exactly a triple-backtick fence with info string projectkoios-display-math, followed by one line containing TaggedDisplayMath.to_json() decoded as UTF-8, followed by the closing fence. Reconstruction uses TaggedDisplayMath.from_json() on that payload; no Markdown-local codec is introduced.
+- Render Markdown as the exact UTF-8 concatenation of an opening triple-backtick fence with info string projectkoios-display-math and newline, the complete TaggedDisplayMath.to_json() bytes decoded as UTF-8 without stripping, compacting, reindenting, or otherwise rewriting their multiline canonical form and trailing newline, and a closing triple-backtick fence with newline. Reconstruction encodes the complete bytes between the fence lines as UTF-8 and passes them unchanged to TaggedDisplayMath.from_json(); no Markdown-local codec is introduced.
 - Define an explicit single-row migration action that accepts one v1 DisplayMath plus caller-supplied equation environment and safe visible tag, retains the exact expression, notation, math_profile_id, optional label, and source_references, and returns one tagged v2 row. Reject align, gather, missing tags, inferred rows, and repository-wide automatic migration.
 
 #### Acceptance
@@ -124,7 +124,7 @@ Make the exact successor profile, wire, migration, row-numbering, LaTeX, and Mar
 - The decision fixes the exact v2 profile and schema identities, public record names, discriminators, field names, bounds, reconstruction rules, and correlated invariants while freezing every v1 identity and shape.
 - The row contract represents tagged and suppressed numbering explicitly, associates labels only with tagged rows, and rejects unsafe tag or label tokens before rendering.
 - The starred LaTeX mapping emits no number absent from reviewed row state and does not parse, normalize, split, or rewrite opaque expressions.
-- The projectkoios-display-math fence contains the existing canonical JSON bytes as one payload line and reconstructs the exact TaggedDisplayMath value without claiming generic Markdown visual rendering.
+- The projectkoios-display-math fence contains the complete existing multiline canonical JSON bytes, including their trailing newline, and reconstructs the exact TaggedDisplayMath value without claiming generic Markdown visual rendering.
 - Single-row migration preserves exact v1 state plus caller-supplied equation tag and fails closed for every multi-row or inferred migration request.
 - Generic visible-tag semantics remain independent from downstream citekey or source-number policy.
 
@@ -200,7 +200,7 @@ Consume the reviewed v2 tagged rows in Mothership Markdown and LaTeX renderers w
 - Map equation, align, and gather to equation*, align*, and gather* respectively.
 - Emit each row expression unchanged. For align and gather, join reviewed rows structurally with LaTeX row separators rather than parsing expression text.
 - Append tag and optional label commands only to tagged rows; append neither to suppressed rows. Reuse the reviewed safe-token validation and fail closed on invalid state.
-- Render Markdown as the exact projectkoios-display-math fence containing one canonical TaggedDisplayMath JSON payload line produced by the existing to_json boundary.
+- Render Markdown as the exact projectkoios-display-math fence containing the complete multiline canonical TaggedDisplayMath.to_json() bytes, including their trailing newline, without compaction or reformatting.
 - Reconstruct the fenced payload through TaggedDisplayMath.from_json in focused contract evidence without adding a Markdown-local parser for semantic fields.
 - Keep all v1 Markdown and LaTeX bytes unchanged.
 
