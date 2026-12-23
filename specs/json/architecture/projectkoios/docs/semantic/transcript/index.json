@@ -6,8 +6,8 @@
   "status": "Draft",
   "title": "Module projectkoios.docs.semantic.transcript",
   "sections": [
-    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module defines the bounded SemanticTranscript specialization with explicit source identity, transcript identity, ordered provenance, completeness, and limitations."}], "sections": []},
-    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`SemanticTranscript`](SemanticTranscript/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/semantic/transcript.py`"]}], "sections": []}
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The logical transcript component defines separately identified v1 and v2 specializations with the same explicit source identity, transcript identity, ordered provenance, completeness, and limitations invariants over their version-matched document roots."}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`SemanticTranscript`](SemanticTranscript/index.md)", "[`SemanticTranscriptV2`](SemanticTranscriptV2/index.md)", "[Parent package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/semantic/transcript.py`", "`python/src/projectkoios/docs/semantic/transcript_v2.py`"]}], "sections": []}
   ]
 }

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "status": "Draft",
+  "architecture_id": "projectkoios.architecture.docs.semantic.transcript.semantic-transcript-v2",
+  "architecture_version": "0.1.0",
+  "title": "Class SemanticTranscriptV2",
+  "sections": [
+    {
+      "title": "Current contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "SemanticTranscriptV2 specializes SemanticDocumentV2 and retains the exact v1 source identity, transcript identity, ordered provenance, source-span correlation, completeness, and limitations invariants under the projectkoios.docs.semantic-transcript:v2 profile."
+        },
+        {
+          "type": "paragraph",
+          "text": "Its model-first Draft 2020-12 artifact is specs/json/docs/semantic-transcript/schema/v2/schema.json. It admits only DocumentSectionV2 values and does not reinterpret or migrate v1 sections."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Evidence",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`python/test/projectkoios/docs/semantic/test__semantic_document_v2_algebra.py`",
+            "`typescript/tests/projectkoios/docs/semantic/semantic_data_objects_v2.test.ts`",
+            "`specs/json/docs/semantic-transcript/schema/v2/schema.json`"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[Transcript module](../index.md)",
+            "[Semantic package](../../index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`python/src/projectkoios/docs/semantic/transcript_v2.py`",
+            "`typescript/src/projectkoios/docs/semantic/data_objects.ts`"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

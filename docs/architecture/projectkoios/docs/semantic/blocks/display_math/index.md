@@ -9,11 +9,11 @@
 - Architecture ID: `projectkoios.architecture.docs.semantic.blocks.display-math`
 - Architecture version: `0.1.0`
 - Status: **Draft**
-- Source SHA-256: `e613e1929bdb4b1d38a357661d85747f4b6878e1a40213b091239aa4d41bd0bf`
+- Source SHA-256: `df0d6e173761cae4eca043d1ad12bacc6e5e6c1ae8d544bf41e9b832e3ee2a6c`
 
 ## Current responsibility
 
-The module defines the immutable presentation-neutral DisplayMath record for one opaque display expression. Python is authoritative for exact semantic reconstruction, and the runtime-frozen TypeScript DisplayMath DataObject mirrors the same fields and validation bounds used by the SemanticDocument v1 profile without adding a codec or renderer.
+The module owns two explicitly versioned immutable presentation-neutral display families. DisplayMath remains the exact v1 single-expression contract. TaggedDisplayMath and TaggedDisplayMathRow provide the v2 structured environment, row, numbering, visible-tag, and label state. Python is authoritative for exact reconstruction, and runtime-frozen TypeScript DataObjects mirror both families without adding renderer authority.
 
 ## Current compatibility boundary
 
@@ -30,16 +30,21 @@ A required equation, align, or gather environment and explicit visible tag would
 ## Navigation
 
 - [`DisplayMath`](DisplayMath/index.md)
+- [`TaggedDisplayMath`](TaggedDisplayMath/index.md)
 - [Document blocks](../index.md)
 - [Semantic package](../../index.md)
 
 ## Evidence
 
 - `python/test/projectkoios/docs/semantic/test__semantic_document_algebra.py`
+- `python/test/projectkoios/docs/semantic/test__semantic_document_v2_algebra.py`
 - `typescript/tests/projectkoios/docs/semantic/semantic_data_objects.test.ts`
+- `typescript/tests/projectkoios/docs/semantic/semantic_data_objects_v2.test.ts`
 - `specs/json/docs/semantic-document/schema/v1/schema.json`
+- `specs/json/docs/semantic-document/schema/v2/schema.json`
 
 ## Source mapping
 
 - `python/src/projectkoios/docs/semantic/blocks/display_math.py`
+- `python/src/projectkoios/docs/semantic/blocks/tagged_display_math.py`
 - `typescript/src/projectkoios/docs/semantic/data_objects.ts`

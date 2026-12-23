@@ -1,0 +1,77 @@
+{
+  "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
+  "schema_version": 1,
+  "status": "Draft",
+  "architecture_id": "projectkoios.architecture.docs.semantic.document.semantic-document-v2",
+  "architecture_version": "0.1.0",
+  "title": "Class SemanticDocumentV2",
+  "sections": [
+    {
+      "title": "Current contract",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "SemanticDocumentV2 is the separately identified renderer-neutral root for the v2 semantic family. It retains the v1 document identity, title, ordering, reconstruction, and canonical serialization invariants while requiring exact DocumentSectionV2 values and the projectkoios.docs.semantic-document:v2 profile."
+        },
+        {
+          "type": "paragraph",
+          "text": "DocumentSectionV2 and ProofV2 preserve the v1 non-display inventory but replace every display-mathematics position with TaggedDisplayMath. Matching discriminators are profile-scoped; v1 and v2 section or proof values are not mixed."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Schema and migration boundary",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The model-first Draft 2020-12 artifact is specs/json/docs/semantic-document/schema/v2/schema.json. Explicit migration accepts one exact v1 DisplayMath only when the caller supplies the equation environment and a safe visible tag; it preserves the represented expression, notation, profile, label, and provenance and rejects multi-row or bulk inference."
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Evidence",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`python/test/projectkoios/docs/semantic/test__semantic_document_v2_algebra.py`",
+            "`typescript/tests/projectkoios/docs/semantic/semantic_data_objects_v2.test.ts`",
+            "`specs/json/docs/semantic-document/schema/v2/schema.json`"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Navigation",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "[Document module](../index.md)",
+            "[Semantic package](../../index.md)"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "title": "Source mapping",
+      "blocks": [
+        {
+          "type": "bullet_list",
+          "items": [
+            "`python/src/projectkoios/docs/semantic/document_v2.py`",
+            "`python/src/projectkoios/docs/semantic/blocks/sections/section_v2.py`",
+            "`python/src/projectkoios/docs/semantic/blocks/proof_v2.py`",
+            "`python/src/projectkoios/docs/semantic/display_math_migration.py`",
+            "`typescript/src/projectkoios/docs/semantic/data_objects.ts`"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

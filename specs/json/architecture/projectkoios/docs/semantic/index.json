@@ -11,14 +11,14 @@
       "blocks": [
         {"type": "paragraph", "text": "The subpackage owns the closed presentation-neutral semantic record algebra. Python remains authoritative for exact public mapping reconstruction through SemanticRecordCodec. The private TypeScript package exposes runtime-frozen DataObject counterparts through `@projectkoios/tasks/semantic` without adding a TypeScript codec, schema generator, or renderer."},
         {"type": "paragraph", "text": "Text, citations, source references, bibliography entries, document blocks, and complete documents remain immutable values in both languages. TypeScript constructor inputs use camelCase while retaining the same discriminators, closed unions, cardinality bounds, and correlated invariants. Block records share the Python semantic.blocks namespace; document and transcript roots remain direct semantic modules. No record interprets LaTeX or performs rendering, extraction, layout, persistence, workflow, or publication effects."},
-        {"type": "paragraph", "text": "The current DisplayMath shape in the SemanticDocument v1 profile retains opaque expression text, notation, a math-profile identity, an optional semantic cross-reference label, and source references. It does not represent a display environment or visible presentation tag, so owners and renderers must not infer either from labels, source order, expression content, or list position. Adding required environment and visible-tag state is a compatibility-sensitive semantic evolution that requires an explicit successor profile or other reviewed version boundary; unchanged v1 mappings and canonical serialization remain exact."}
+        {"type": "paragraph", "text": "The SemanticDocument v1 and SemanticTranscript v1 profiles retain the exact DisplayMath single-expression mapping without environment or visible-tag state. The separately identified v2 profiles use version-matched section and proof unions whose display positions admit only TaggedDisplayMath values with explicit environment, row, numbering, visible-tag, and label state. No owner infers that state from labels, source order, expression content, or position, and every unchanged v1 mapping, schema, reconstruction path, export, and canonical serialization remains exact."}
       ],
       "sections": []
     },
     {
       "title": "Composition",
       "blocks": [
-        {"type": "diagram", "notation": "mermaid", "source": "flowchart TD\n    SD[SemanticDocument] --> S[DocumentSection]\n    S --> P[Paragraph]\n    S --> M[Opaque math]\n    S --> C[Citation and source reference]\n    S --> B[Blocks lists tables diagrams proofs]\n    S --> BI[Bibliography]\n    S --> T[Canonical tasks.records]\n    S --> S"}
+        {"type": "diagram", "notation": "mermaid", "source": "flowchart TD\n    V1[SemanticDocument v1] --> S1[DocumentSection]\n    S1 --> D1[DisplayMath]\n    V2[SemanticDocumentV2] --> S2[DocumentSectionV2]\n    S2 --> D2[TaggedDisplayMath]\n    D2 --> R[Explicit tagged or suppressed rows]\n    S1 --> SH[Shared prose lists tables diagrams bibliography and tasks]\n    S2 --> SH\n    S1 --> S1\n    S2 --> S2"}
       ],
       "sections": []
     },
@@ -29,7 +29,7 @@
     },
     {
       "title": "Evidence",
-      "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/semantic/test__semantic_document_algebra.py`", "`typescript/tests/projectkoios/docs/semantic/semantic_data_objects.test.ts`", "`specs/json/docs/semantic-document/schema/v1/schema.json`"]}],
+      "blocks": [{"type": "bullet_list", "items": ["`python/test/projectkoios/docs/semantic/test__semantic_document_algebra.py`", "`python/test/projectkoios/docs/semantic/test__semantic_document_v2_algebra.py`", "`typescript/tests/projectkoios/docs/semantic/semantic_data_objects.test.ts`", "`typescript/tests/projectkoios/docs/semantic/semantic_data_objects_v2.test.ts`", "`specs/json/docs/semantic-document/schema/v1/schema.json`", "`specs/json/docs/semantic-document/schema/v2/schema.json`"]}],
       "sections": []
     },
     {

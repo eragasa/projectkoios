@@ -11,7 +11,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The module defines the immutable presentation-neutral DisplayMath record for one opaque display expression. Python is authoritative for exact semantic reconstruction, and the runtime-frozen TypeScript DisplayMath DataObject mirrors the same fields and validation bounds used by the SemanticDocument v1 profile without adding a codec or renderer."
+          "text": "The module owns two explicitly versioned immutable presentation-neutral display families. DisplayMath remains the exact v1 single-expression contract. TaggedDisplayMath and TaggedDisplayMathRow provide the v2 structured environment, row, numbering, visible-tag, and label state. Python is authoritative for exact reconstruction, and runtime-frozen TypeScript DataObjects mirror both families without adding renderer authority."
         }
       ],
       "sections": []
@@ -51,6 +51,7 @@
           "type": "bullet_list",
           "items": [
             "[`DisplayMath`](DisplayMath/index.md)",
+            "[`TaggedDisplayMath`](TaggedDisplayMath/index.md)",
             "[Document blocks](../index.md)",
             "[Semantic package](../../index.md)"
           ]
@@ -65,8 +66,11 @@
           "type": "bullet_list",
           "items": [
             "`python/test/projectkoios/docs/semantic/test__semantic_document_algebra.py`",
+            "`python/test/projectkoios/docs/semantic/test__semantic_document_v2_algebra.py`",
             "`typescript/tests/projectkoios/docs/semantic/semantic_data_objects.test.ts`",
-            "`specs/json/docs/semantic-document/schema/v1/schema.json`"
+            "`typescript/tests/projectkoios/docs/semantic/semantic_data_objects_v2.test.ts`",
+            "`specs/json/docs/semantic-document/schema/v1/schema.json`",
+            "`specs/json/docs/semantic-document/schema/v2/schema.json`"
           ]
         }
       ],
@@ -79,6 +83,7 @@
           "type": "bullet_list",
           "items": [
             "`python/src/projectkoios/docs/semantic/blocks/display_math.py`",
+            "`python/src/projectkoios/docs/semantic/blocks/tagged_display_math.py`",
             "`typescript/src/projectkoios/docs/semantic/data_objects.ts`"
           ]
         }

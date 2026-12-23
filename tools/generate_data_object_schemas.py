@@ -8,7 +8,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from projectkoios.docs.semantic.document import SemanticDocument
+from projectkoios.docs.semantic.document_v2 import SemanticDocumentV2
 from projectkoios.docs.semantic.transcript import SemanticTranscript
+from projectkoios.docs.semantic.transcript_v2 import SemanticTranscriptV2
 from projectkoios.json_schema import (
     DataObjectSchemaGenerationRequest,
     DataObjectSchemaGenerationResult,
@@ -84,6 +86,30 @@ class DataObjectSchemaGenerationCommand:
                     schema_version=SemanticTranscript.SCHEMA_VERSION,
                     title=SemanticTranscript.SCHEMA_TITLE,
                     description=SemanticTranscript.SCHEMA_DESCRIPTION,
+                ),
+            ),
+            _SchemaArtifact(
+                path=Path(
+                    "specs/json/docs/semantic-document/schema/v2/schema.json"
+                ),
+                request=DataObjectSchemaGenerationRequest(
+                    model_type=SemanticDocumentV2,
+                    schema_id=SemanticDocumentV2.SCHEMA_ID,
+                    schema_version=SemanticDocumentV2.SCHEMA_VERSION,
+                    title=SemanticDocumentV2.SCHEMA_TITLE,
+                    description=SemanticDocumentV2.SCHEMA_DESCRIPTION,
+                ),
+            ),
+            _SchemaArtifact(
+                path=Path(
+                    "specs/json/docs/semantic-transcript/schema/v2/schema.json"
+                ),
+                request=DataObjectSchemaGenerationRequest(
+                    model_type=SemanticTranscriptV2,
+                    schema_id=SemanticTranscriptV2.SCHEMA_ID,
+                    schema_version=SemanticTranscriptV2.SCHEMA_VERSION,
+                    title=SemanticTranscriptV2.SCHEMA_TITLE,
+                    description=SemanticTranscriptV2.SCHEMA_DESCRIPTION,
                 ),
             ),
         )

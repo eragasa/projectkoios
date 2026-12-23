@@ -6,8 +6,8 @@
   "status": "Draft",
   "title": "Module projectkoios.docs.semantic.document",
   "sections": [
-    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The module defines SemanticDocument and connects its authoritative dataclass model to the shared projectkoios.json_schema generator."}], "sections": []},
-    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`SemanticDocument`](SemanticDocument/index.md)", "[Parent package](../index.md)"]}], "sections": []},
-    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/semantic/document.py`"]}], "sections": []}
+    {"title": "Current responsibility", "blocks": [{"type": "paragraph", "text": "The logical document component defines the separately identified SemanticDocument v1 and SemanticDocumentV2 roots and connects each authoritative dataclass model to the shared projectkoios.json_schema generator."}], "sections": []},
+    {"title": "Navigation", "blocks": [{"type": "bullet_list", "items": ["[`SemanticDocument`](SemanticDocument/index.md)", "[`SemanticDocumentV2`](SemanticDocumentV2/index.md)", "[Parent package](../index.md)"]}], "sections": []},
+    {"title": "Source mapping", "blocks": [{"type": "bullet_list", "items": ["`python/src/projectkoios/docs/semantic/document.py`", "`python/src/projectkoios/docs/semantic/document_v2.py`"]}], "sections": []}
   ]
 }
