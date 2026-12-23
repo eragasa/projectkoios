@@ -103,32 +103,31 @@ The pilot does not include:
   or protected operational data; or
 - publication or external filing of private evidence.
 
-## Owner-routing question
+## Owner-routing decision
 
-The current accepted `projectkoios-power` owner boundary is limited to
-synthetic 12--24 V DC measurement evidence. Utility-scale generation introduces
-materially different thermal, machinery, plant-asset, outage, maintenance,
-environmental, commercial, and protected-authority concerns. Product
-architecture must decide among these dispositions without assuming one:
+Product architecture assigns reusable power-domain identities and synthetic
+evidence semantics to `projectkoios-power` across bounded electrical-power
+systems, including low-voltage DC, grid-facing power evidence, utility-scale
+generation, and plant-level electrical and thermal-generation specializations.
+For this pilot, that responsibility includes fictional plant, train, generating
+asset, configuration, measurement, event, performance, outage,
+maintenance-link, environmental-link, defect, output, evaluation, and
+limitation semantics.
 
-1. accept a carefully bounded expansion of `projectkoios-power`;
-2. assign reusable generation-domain identities and evidence semantics to a
-   separate future owner such as a generation-domain package or repository;
-3. split reusable electrical and thermal plant semantics between accepted
-   owners with an explicit dependency boundary; or
-4. defer utility-scale generation-domain ownership and keep the pilot
-   documentation-only.
-
-No new repository, namespace, remote, package, or contract identity is
-accepted by this pilot definition.
+This is a domain-ownership decision, not blanket contract acceptance or
+implementation authorization. Generic thermodynamic, electrical, calibration,
+uncertainty, heat-balance, integration, and visualization mathematics remain
+with PhysKit. Generic models and simulator integrations remain with
+Simulations. Curriculum and case composition remain with Applications. No new
+repository, namespace, remote, package, or operational authority is created by
+this pilot definition.
 
 ## Candidate owner-routing record
 
 | Owner or role | Candidate disposition | Research responsibility |
 |---|---|---|
 | `projectkoios` | Accepted current product owner | Use case, pilot definition, cross-repository architecture, authoritative task, and owner decision |
-| `projectkoios-power` | Existing owner boundary preserved; expansion unresolved | Candidate reusable generation-domain electrical and evidence semantics only if product architecture separately accepts them |
-| Future generation-domain owner | Unresolved candidate; no repository or namespace authorized | Candidate plant, train, thermal-generation asset, event, performance, maintenance-link, and limitation semantics |
+| `projectkoios-power` | Accepted reusable power-domain owner; individual contracts remain unimplemented | Synthetic plant, train, electrical and thermal-generation asset, configuration, measurement, event, performance, outage, maintenance-link, environmental-link, defect, output, evaluation, and limitation semantics |
 | `projectkoios-physkit` | Preserved reusable owner; exact work requires acceptance | Generic thermodynamics, electrical and physical relations, units, quantities, heat balances, efficiency, calibration, uncertainty, numerical integration, and visualization |
 | `projectkoios-simulations` | Preserved reusable owner; exact work requires acceptance | Generic simulation abstractions, simulator-neutral configuration and result identity, and separately governed provider integrations |
 | `projectkoios-applications` | Preserved composition owner; documentation plan exists at `ca53b13829ef8424ad70ca94f0172b3c379c11bc` | Curriculum, synthetic scenario policy, cross-capability recipe, review questions, future workflow composition, and application outcomes |
@@ -285,7 +284,8 @@ permission to use copyrighted content beyond its terms.
 Before the pilot can move beyond documentary research, the owner task must
 record:
 
-1. accepted or explicitly deferred utility-scale generation-domain ownership;
+1. the accepted `projectkoios-power` utility-scale generation-domain routing and
+   its exact contract boundary;
 2. exact dependency direction and prohibited imports;
 3. accepted PhysKit and generic evidence contract IDs and versions;
 4. accepted plant-domain identity, configuration, event, performance,
@@ -310,18 +310,20 @@ If any item is incomplete, the pilot remains documentation-only.
 
 1. Record the pilot, task, research-manuscript, and application-plan revisions.
 2. Freeze exclusions, source roles, owner candidates, and stop conditions.
-3. Confirm that no owner expansion, implementation, execution, or operation is
-   implied.
+3. Confirm that the accepted Power owner route does not imply contract
+   acceptance, implementation, execution, or operation.
 
-### Phase 1 — Decide owner routing
+### Phase 1 — Record the Power owner boundary
 
 1. Inventory reusable plant, train, asset, configuration, performance, event,
-   maintenance-link, environmental-link, and limitation semantics.
-2. Compare bounded expansion of Power, a separate generation owner, split
-   ownership, and deferral.
-3. Preserve PhysKit, Simulations, Applications, evidence, Workflow, interface,
-   deployment, and human-authority boundaries.
-4. Record an explicit architecture decision or unresolved blocker.
+   maintenance-link, environmental-link, and limitation semantics owned by
+   `projectkoios-power`.
+2. Separate Power-domain specialization from generic PhysKit mathematics,
+   Simulations abstractions, Applications composition, and generic evidence.
+3. Preserve Workflow, interface, deployment, and protected human-authority
+   boundaries.
+4. Record exact contract identities as accepted or blocked without creating an
+   implementation by inference.
 
 ### Phase 2 — Freeze curriculum and reference roles
 
@@ -385,7 +387,8 @@ compliance, commercial value, or operational fitness.
 
 Stop planning or any later work immediately if:
 
-- utility-scale generation ownership is assumed rather than accepted;
+- utility-scale generation semantics are assigned outside the accepted
+  `projectkoios-power` boundary without a new architecture decision;
 - a real plant, customer, utility, market, fuel, environmental, maintenance, or
   facility identity or record enters a public artifact;
 - a live endpoint, historian, controller, protection system, emissions monitor,
@@ -409,8 +412,8 @@ evidence research.
 
 It would not establish:
 
-- an accepted expansion of `projectkoios-power`;
-- a new generation owner, repository, namespace, or contract;
+- acceptance or implementation of any specific generation-domain contract;
+- a new generation repository, namespace, package, or remote;
 - an implemented application, simulator, workflow, interface, or deployment;
 - a valid plant model, heat balance, performance test, reliability assessment,
   maintenance plan, asset plan, environmental record, or financial analysis;

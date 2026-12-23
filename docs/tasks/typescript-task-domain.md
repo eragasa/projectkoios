@@ -9,7 +9,7 @@
 - Task document ID: `projectkoios.tasks.typescript-task-domain`
 - Document version: `0.4.0`
 - Status: **Accepted**
-- Source SHA-256: `882bce1bc5336b6b38221b3154a68065f93e736165358ad21ded1c3f87b9b71a`
+- Source SHA-256: `5141ed746b3954afce481c798ffa564e0f04174bdf733320ea4217693ac14914`
 
 ## Purpose
 
@@ -30,9 +30,9 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | `task-validator` | python/src/projectkoios/tasks/docs/validator.py | `0d24af0aed453aa6d4d8e3783e3749dd1ba235b895a2e2491f1632f8def104d7` | 5142 |
 | `typescript-code-policy` | specs/json/policy/typescript/code.json | `df6745ae5fe74440640a82a375cb6a91f90d78347b0bca62ffa016e4a9611f37` | 24090 |
 | `typescript-testing-policy` | specs/json/policy/typescript/testing.json | `30e9a336f53888157e201ac3336b2eefb2689136d68fb41001e36cfa123b0070` | 18534 |
-| `product-architecture` | specs/json/architecture/_system/product/index.json | `178212d606ada5e27c2b4ad8adca4f62fb17c02537fd284d920f9e08dfc3001c` | 10328 |
+| `product-architecture` | specs/json/architecture/_system/product/index.json | `3a07aa6fa08238e474aca67b281fe4b833be1596aea5887c34f7778b94cbaafd` | 10954 |
 | `continuity-and-authorization-policy` | specs/json/policy/tasks/continuity-and-handoff.json | `20dd5223b59ca2fdde8a86ae2c9a87bef023069a6d5b568d386fde5bb90fb8a8` | 17104 |
-| `specialized-task-plan` | specs/json/tasks/development/task-specialization/index.json | `fef3f3016f9c3aa1bbb11d0b906dca58b68f408db2ca5a5743de1133c90a4dc1` | 37828 |
+| `specialized-task-plan` | specs/json/tasks/development/task-specialization/index.json | `70866d27f17f8541c3f590d328a58d1f1e40942832a4012f956a9a20e938b4ff` | 37828 |
 | `serialization-contracts` | python/src/projectkoios/serialization/contracts.py | `f2e287950a2fdd94c1a54af16363ee0b43bcfa96777e3203ddf1be49eec4885b` | 1894 |
 | `serialization-enums` | python/src/projectkoios/serialization/enums.py | `0a52b766ede904288017318e1231089181564716fdfc0479f2c04022ef6638bc` | 1485 |
 | `serialization-lists` | python/src/projectkoios/serialization/lists.py | `b4863069ef4a5bd1f60bf1e6026575374c9d264e8c931cdec8fa2429a2859b23` | 991 |

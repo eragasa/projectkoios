@@ -9,7 +9,7 @@
 - Architecture ID: `projectkoios.system.product`
 - Architecture version: `0.4.0`
 - Status: **Draft**
-- Source SHA-256: `178212d606ada5e27c2b4ad8adca4f62fb17c02537fd284d920f9e08dfc3001c`
+- Source SHA-256: `3a07aa6fa08238e474aca67b281fe4b833be1596aea5887c34f7778b94cbaafd`
 
 ## Current product architecture
 
@@ -44,19 +44,19 @@ Applications may depend on Nuclear and other reusable capability owners. Nuclear
 
 Nuclear does not own inference transport, hosted-provider selection, deployment, credentials or private storage, equipment control, regulated-source behavior, isotope, dose, safety, or compliance authority, or scientific acceptance. Inference-transport ownership and deployment ownership remain explicit blockers for inference and reference-deployment implementation.
 
-## Regular-power evidence laboratory routing
+## Power-domain evidence routing
 
-The accepted product-architecture route for PILOT-UC-04-02 assigns the local-only `projectkoios-power` domain repository and `projectkoios.power` namespace. Its documentation-only scaffold exists at revision `c7745774f4e0f2e16cd536201ea150b0a1c1d9f4` without a configured remote or implementation. This owner is justified because power-domain synthetic source, load, storage, topology, meter, and configuration identities; evidence specializations; declared defect fixtures; domain output and evaluation schemas; scientific limitations; and domain conformance are genuinely unowned. Remote repository creation, implementation, candidate-stack adoption, execution, inference, deployment, publication, and equipment operation remain separately authorized work.
+The accepted product-architecture route assigns the local-only `projectkoios-power` domain repository and `projectkoios.power` namespace responsibility for reusable power-domain identities and synthetic evidence semantics. The owner covers bounded electrical-power systems from low-voltage DC through utility-scale generation and plant-level power evidence, including generation assets, configurations, measurements, events, performance, outage, maintenance-link, environmental-link, and review-evidence specializations. Individual contracts and implementations still require separately reviewed tasks. Remote repository creation, implementation, candidate adoption, execution, inference, deployment, publication, plant access, and equipment operation remain separately authorized work.
 
-- `projectkoios-power` owns only power-domain synthetic identities, measurement-evidence specializations, declared defect fixtures, domain output and evaluation schemas, explicit scientific limitations, and domain conformance.
-- `projectkoios-physkit` retains reusable generic physics and mathematics, including units and quantities, electrical and physical relations, calibration and uncertainty mathematics, numerical integration, and generic visualization.
+- `projectkoios-power` owns reusable power-domain synthetic identities and evidence specializations for sources, loads, storage, conversion, generation plants and trains, electrical networks, plant assets, configurations, meters, observations, events, performance, outages, maintenance links, environmental links, declared defects, bounded outputs and evaluations, scientific limitations, and domain conformance.
+- `projectkoios-physkit` retains reusable generic physics and mathematics, including units and quantities, electrical and thermodynamic relations, heat balances, calibration and uncertainty mathematics, numerical integration, and generic visualization.
 - `projectkoios-simulations` retains generic simulation abstractions, simulator-neutral configuration and result identity, and provider integrations.
-- `projectkoios-applications` retains cross-capability pilot composition, policy, recipes, review questions, and application outcomes.
-- References, Ingestion, and Search retain source and citation identity, canonical admitted evidence, immutable observation and derivation evidence, and retrieval over admitted evidence; Workflow, API, Web, inference, and deployment owners remain separate.
+- `projectkoios-applications` retains cross-capability curriculum and pilot composition, policy, recipes, review questions, and application outcomes.
+- References, Ingestion, and Search retain source and citation identity, canonical admitted evidence, immutable generic observation and derivation evidence, and retrieval over admitted evidence; Workflow, API, Web, inference, and deployment owners remain separate.
 
 Applications may compose Power with generic PhysKit, Simulations, and evidence contracts. Power may depend narrowly on accepted generic PhysKit and evidence contracts and may reference accepted generic simulator identities. PhysKit, Simulations, and generic evidence owners must not import Power, and Power must not import Applications or absorb application composition.
 
-Power does not own simulator implementations, telemetry transports, SCADA or HMI products, PLC runtimes, workflow execution, API, Web, inference, deployment, credentials or private storage, equipment control, switching, dispatch, protection, grid tie, mains behavior, electrical-safety authority, compliance authority, operational authority, or scientific acceptance. The first pilot is a deterministic synthetic 12--24 V DC fixture and evidence exercise only.
+Power may define synthetic, read-only domain records about plant configuration, electrical and thermal-generation measurements, performance, events, outages, maintenance evidence, environmental evidence, scheduled or observed operating states, and declared limitations. It does not own simulator implementations, telemetry transports, SCADA or HMI products, PLC runtimes, workflow execution, API, Web, inference, deployment, credentials or private storage, equipment commands, operating procedures, switching or dispatch authority, protection action, electrical-safety authority, compliance disposition, operational authority, or scientific acceptance. PILOT-UC-04-02 remains a deterministic synthetic 12--24 V DC fixture exercise; PILOT-UC-04-03 is a separate documentation-only utility-generation research slice under the same Power owner.
 
 Candidate open-source simulation and presentation components may be documented for later exact-version, license, security, dependency, and read-only-role review, but the architecture slice adopts, installs, executes, pins, or integrates none of them. Project Koios observes and exports bounded evidence; it does not build a SCADA stack or create a command path.
 
