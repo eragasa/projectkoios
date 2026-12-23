@@ -7,13 +7,13 @@
 > Render this file with `python3.14 -m tools.render_documents --family Tasks --source specs/json/tasks/scope-combined-cycle-generation-evidence-research.json --write`; do not edit it independently.
 
 - Task document ID: `projectkoios.tasks.scope-combined-cycle-generation-evidence-research`
-- Document version: `0.1.0`
+- Document version: `0.2.0`
 - Status: **Draft**
-- Source SHA-256: `23341fbf265e80b43bc5f504f54ec77bfbc823e31591fe112ca1a39045ae1e48`
+- Source SHA-256: `b64f8d3e722baabb65553d4c9155fe22ba46e5642ac19c4f058f878e6c666fee`
 
 ## Purpose
 
-Record the accepted projectkoios-power routing, curriculum and source baselines, synthetic plant-evidence boundaries, application composition, and readiness blockers for PILOT-UC-04-03 without treating domain ownership as blanket contract acceptance or authorizing real plant data, simulation execution, plant-system access, operating procedures, maintenance action, environmental or compliance disposition, commercial action, deployment, or operational authority.
+Record the accepted projectkoios-power routing, curriculum and source baselines, synthetic plant-evidence boundaries, bounded Power-hosted application/scenario incubation, migration gate, and readiness blockers for PILOT-UC-04-03 without treating domain ownership as blanket contract acceptance or authorizing real plant data, simulation execution, plant-system access, operating procedures, maintenance action, environmental or compliance disposition, commercial action, deployment, or operational authority.
 
 ## Identity and graph semantics
 
@@ -26,13 +26,13 @@ Decomposition states contribution to a composite outcome. Dependencies are separ
 | Source ID | Repository path | SHA-256 | Bytes |
 | --- | --- | --- | --- |
 | `instrumented-assurance-use-case` | docs/use-cases/uc-04.evidence-grounded-instrumented-assurance.md | `c8435342b78b42c55e4df324c7b55f1ea6c16cbe4b93df191c1950f811ac195b` | 16489 |
-| `synthetic-combined-cycle-research-pilot` | docs/pilots/pilot-uc-04.synthetic-combined-cycle-generation-evidence-research.md | `6859c8d54381de21ab0c5cf57ebb2f0828bb823aa643adfc638a36743c4c4e97` | 23322 |
+| `synthetic-combined-cycle-research-pilot` | docs/pilots/pilot-uc-04.synthetic-combined-cycle-generation-evidence-research.md | `d90c5c6fe18583d9d5cd390f01e92bcb5abea2f6ce652eb61ae891f908cdf440` | 29711 |
 
 ## Tasks
 
 ### `scope-combined-cycle-generation-research` — Scope the combined-cycle generation evidence research program
 
-Produce a reviewed documentary boundary for a retrospective synthetic gas-turbine combined-cycle evidence and curriculum program while keeping owner decisions, reusable contracts, application composition, protected reviews, implementation, execution, and operation distinct.
+Produce a reviewed documentary boundary for a retrospective synthetic gas-turbine combined-cycle evidence and curriculum program while keeping owner decisions, reusable contracts, the bounded Power-hosted PILOT-UC-04-03 incubation, protected reviews, implementation, execution, and operation distinct.
 
 - Value: `evidence-grounded-instrumentation`
 - Estimated size: `large`
@@ -42,8 +42,8 @@ Produce a reviewed documentary boundary for a retrospective synthetic gas-turbin
 
 - UC-04 evidence-grounded instrumented-assurance outcome.
 - PILOT-UC-04-03 documentary research boundary.
-- projectkoios-power Draft combined-cycle contracts, curriculum, source-role map, and historical-source baseline at commit f1ff916093ef11e2111def15087bf92e79df0098.
-- projectkoios-applications research plan at commit 7cdf9b01d9b395dc32ad07784007c257a8832ec9.
+- projectkoios-power Draft combined-cycle domain contracts, curriculum-research manuscript, source-role map, and historical-source baseline at commit 0ca4fbba2f7c9f21c873b6e39448512bf7672bf9; that commit does not contain the authoritative incubation artifact.
+- Historical non-authoritative projectkoios-applications research input at commit 7cdf9b01d9b395dc32ad07784007c257a8832ec9; no Applications repository action is required by this task.
 - References private acquisition manifest acquisition-manifest:sha256:790156889846ff35c5e50ec2db1b37bcc31a5da16876802b3ce69c47098888f4, private review index private-review-index:sha256:a930df3e8d291aa7c7f4cbcff4d651ccd86e163adb0e752fdaba1f3228b0dc43, and Boyce private OCR corpus private-ocr-corpus:sha256:dbb7fbea92b38230aed3a670bde91328c1fb7f0965b992f4e775d0c9a9229167.
 
 #### Outputs
@@ -51,7 +51,9 @@ Produce a reviewed documentary boundary for a retrospective synthetic gas-turbin
 - Reviewed projectkoios-power utility-scale generation owner-routing record.
 - Frozen curriculum, source-role, and rights baseline.
 - Synthetic plant-evidence boundary and contract-routing record.
-- Reviewed application-composition plan.
+- Power-owned authoritative PILOT-UC-04-03 incubation artifact created or adapted from the declared historical non-authoritative input and committed under the bounded authority.
+- Reviewed Power-hosted PILOT-UC-04-03 scenario and composition-incubation record.
+- Explicit migration-eligibility gate and separately accepted architecture-transfer requirement.
 - Research readiness and blocker record.
 
 #### Changes
@@ -62,13 +64,17 @@ Produce a reviewed documentary boundary for a retrospective synthetic gas-turbin
 
 - Project architecture records projectkoios-power as the reusable owner for bounded power-domain identities and synthetic evidence semantics from low-voltage DC through utility-scale generation.
 - The accepted owner route does not imply acceptance or implementation of any specific generation-domain contract.
-- PhysKit retains generic thermodynamic and electrical mathematics; Simulations retains generic simulation abstractions and provider integrations; Applications retains curriculum and case composition; evidence, Workflow, interfaces, deployment, and human authorities remain separate.
+- For PILOT-UC-04-03 only, projectkoios-power temporarily holds authority for the scenario policy, evidence recipe, review-question candidates, and composition-candidate material needed by the pilot; the current 0ca4fbba2f7c9f21c873b6e39448512bf7672bf9 baseline does not contain the authoritative incubation artifact, and generic Applications ownership remains unchanged.
+- PhysKit retains generic thermodynamic and electrical mathematics; Simulations retains generic simulation abstractions and provider integrations; generic evidence, Workflow, interfaces, deployment, protected outcomes, and human authorities remain separate.
+- The next Power output creates or adapts and commits the owner-local authoritative incubation artifact from the historical non-authoritative Applications input.
+- Migration becomes eligible only after that artifact exists and an exact artifact revision and inventory, destination-owner proposal, provenance and compatibility plan, dependency review, and materially affected owner acceptance are recorded; authority transfers only through a separately accepted Project Koios architecture revision.
 - Only synthetic or explicitly admitted public evidence is contemplated, with no real facility identity, protected operating data, live endpoint, procedure, command, setpoint, or protected disposition.
 - Implementation and any later synthetic run require separate tasks and fresh authorization.
 
 #### Non-goals
 
 - Create or expand a repository, namespace, package, remote, or contract owner automatically.
+- Stand up or modify projectkoios-applications for this pilot revision.
 - Implement a plant model, simulator, digital twin, application package, workflow, service, interface, inference client, or deployment.
 - Install, execute, pin, integrate, or adopt external software or a plant model.
 - Connect to or describe procedures for a real plant, historian, DCS, turbine controller, protection system, emissions monitor, maintenance system, fuel system, or market interface.
@@ -76,7 +82,7 @@ Produce a reviewed documentary boundary for a retrospective synthetic gas-turbin
 
 ### `establish-generation-domain-owner-routing` — Establish utility-scale generation-domain owner routing
 
-Record projectkoios-power as the reusable owner for bounded combined-cycle generation identities and synthetic evidence semantics while preserving generic mathematics, simulation, application, evidence, workflow, interface, deployment, and protected-authority boundaries.
+Record projectkoios-power as the reusable owner for bounded combined-cycle generation identities and synthetic evidence semantics and as the temporary authority for the narrow PILOT-UC-04-03 scenario/composition incubation while preserving generic mathematics, simulation, Applications, evidence, workflow, interface, deployment, protected-outcome, and human-authority boundaries.
 
 - Value: `architecture-clarity`
 - Estimated size: `medium`
@@ -84,7 +90,7 @@ Record projectkoios-power as the reusable owner for bounded combined-cycle gener
 
 #### Inputs
 
-- Current Project Koios product and application architecture.
+- Current Project Koios product and application architecture, including the bounded PILOT-UC-04-03 incubation exception.
 - Accepted projectkoios-power responsibility for bounded power-domain identities and synthetic evidence semantics.
 - Inventory of candidate plant, train, asset, configuration, performance, event, maintenance-link, environmental-link, output, evaluation, and limitation semantics.
 
@@ -97,20 +103,27 @@ Record projectkoios-power as the reusable owner for bounded combined-cycle gener
 #### Changes
 
 - Assign reusable generation-domain specializations to projectkoios-power without creating a new repository or package.
-- Preserve generic PhysKit, Simulations, Applications, evidence, Workflow, interface, inference, deployment, and protected human-authority boundaries.
+- Assign only the PILOT-UC-04-03 scenario policy, evidence recipe, review-question candidates, and composition-candidate incubation material temporarily to projectkoios-power, with creation or adaptation of a Power-owned authoritative artifact required as the next owner output.
+- Preserve generic PhysKit, Simulations, Applications, evidence, Workflow, interface, inference, deployment, protected-outcome, and human-authority boundaries.
+- Define the exact migration-eligibility gate and require a separately accepted architecture revision for any authority transfer.
 - Identify materially affected owners required for later contract review.
 
 #### Acceptance
 
 - The decision lists every candidate reusable semantic area under projectkoios-power or records an explicit external dependency or blocker.
 - Utility-scale generation ownership is part of the Power domain rather than inferred solely from the low-voltage pilot.
-- Applications does not absorb reusable generation records, mathematics, simulator abstractions, evidence contracts, or workflow runtime.
-- No software owner receives plant, safety, maintenance, environmental, compliance, commercial, or operational authority.
+- Power's temporary incubation authority is explicitly limited to PILOT-UC-04-03 scenario policy, evidence recipe, review-question candidates, and composition-candidate material and does not become generic Applications ownership; the 0ca4fbba2f7c9f21c873b6e39448512bf7672bf9 baseline is not itself the authoritative incubation artifact.
+- Neither Applications nor Power absorbs reusable generation records owned elsewhere, generic mathematics, simulator abstractions, generic evidence contracts, or workflow runtime.
+- The next Power owner output creates or adapts and commits the owner-local authoritative incubation artifact from the historical non-authoritative input.
+- After that artifact exists, the migration gate records its exact revision and inventory, destination owner, provenance and compatibility rules, dependency review, and materially affected owner acceptance; passing it does not itself transfer authority.
+- Only a separately accepted Project Koios architecture revision can transfer the bounded incubation authority from Power.
+- No software owner receives plant, safety, maintenance, environmental, compliance, commercial, protected-outcome, or operational authority.
 - Contract acceptance, remote creation, implementation, and execution remain separately authorized.
 
 #### Non-goals
 
 - Create a separate projectkoios-generation repository or namespace.
+- Stand up or modify projectkoios-applications.
 - Modify owner implementations.
 - Register or accept contracts.
 - Select a simulator or plant model.
@@ -126,8 +139,8 @@ Review and freeze the public academic and technical source roles plus the privat
 
 #### Inputs
 
-- projectkoios-power research manuscript, source-role map, and historical-source register at commit f1ff916093ef11e2111def15087bf92e79df0098.
-- projectkoios-applications curriculum plan at commit 7cdf9b01d9b395dc32ad07784007c257a8832ec9.
+- projectkoios-power curriculum-research manuscript, source-role map, historical-source register, and Draft combined-cycle domain-contract suite at commit 0ca4fbba2f7c9f21c873b6e39448512bf7672bf9; no authoritative incubation artifact exists at that revision.
+- Historical non-authoritative projectkoios-applications curriculum input at commit 7cdf9b01d9b395dc32ad07784007c257a8832ec9; projectkoios-power remains the current incubation authority for this pilot.
 - References private acquisition manifest acquisition-manifest:sha256:790156889846ff35c5e50ec2db1b37bcc31a5da16876802b3ce69c47098888f4, private review index private-review-index:sha256:a930df3e8d291aa7c7f4cbcff4d651ccd86e163adb0e752fdaba1f3228b0dc43, and Boyce private OCR corpus private-ocr-corpus:sha256:dbb7fbea92b38230aed3a670bde91328c1fb7f0965b992f4e775d0c9a9229167.
 - Official public NC State, publisher, ASME, NERC, DOE/NETL, EPA, and ISO source pages.
 
@@ -206,42 +219,51 @@ Specify the candidate identity, observation, derivation-link, defect, assessment
 - Connect to a plant or enterprise system.
 - Create operating or maintenance procedures.
 
-### `review-generation-application-composition` — Review the combined-cycle application composition plan
+### `review-generation-application-composition` — Create and review the Power-hosted combined-cycle incubation material
 
-Review the Applications-owned curriculum sequence, fictional scenario policy, evidence recipe, review questions, capstone, and non-authoritative outcomes without creating an application package or workflow.
+Create or adapt and review a projectkoios-power-owned authoritative PILOT-UC-04-03 incubation artifact covering the curriculum sequence, fictional scenario policy, evidence recipe, review-question candidates, capstone, composition candidates, and non-authoritative outcomes without creating an application package or workflow.
 
-- Value: `application-composition-clarity`
+- Value: `bounded-power-incubation-clarity`
 - Estimated size: `medium`
-- Requirements bindings: `synthetic-combined-cycle-research-pilot` (Curriculum ownership, evidence flow, review roles, and stop conditions)
+- Requirements bindings: `synthetic-combined-cycle-research-pilot` (Power-hosted incubation scope, evidence flow, review roles, migration gate, and stop conditions)
 
 #### Inputs
 
-- projectkoios-applications research plan at commit 300fc4bd34796f7bab7c23162b156bc353f9c7a7.
+- projectkoios-power combined-cycle domain-contract, curriculum-research, and source baseline at commit 0ca4fbba2f7c9f21c873b6e39448512bf7672bf9; that revision contains no authoritative incubation artifact.
+- Historical non-authoritative projectkoios-applications research input at commit 300fc4bd34796f7bab7c23162b156bc353f9c7a7.
 - Reviewed projectkoios-power owner-routing record and contract blockers.
 - Candidate synthetic generation evidence boundary.
 
 #### Outputs
 
-- Reviewed Applications curriculum and scenario disposition.
+- Committed projectkoios-power-owned authoritative PILOT-UC-04-03 incubation artifact created or adapted from the historical non-authoritative input.
+- Reviewed Power-hosted PILOT-UC-04-03 curriculum, scenario, evidence-recipe, review-question, and composition-candidate disposition.
 - Cross-capability dependency and contract inventory.
+- Migration-eligibility gate and separately accepted architecture-transfer requirement.
 - Future application, workflow, fixture, and review implementation blockers.
 
 #### Changes
 
-- Review the thirteen-module sequence, learning outcomes, fictional reference case, evidence package, review gates, and stop conditions.
-- Confirm that application policy composes owner-defined contracts without absorbing reusable domain, mathematics, simulation, evidence, or workflow ownership.
+- Create or adapt an owner-local Power artifact from the historical non-authoritative Applications input, preserving provenance and making no claim that commit 0ca4fbba2f7c9f21c873b6e39448512bf7672bf9 already contains it.
+- Review the thirteen-module sequence, learning outcomes, fictional reference case, evidence package, review gates, and stop conditions under the bounded Power incubation authority.
+- Confirm that the pilot-specific material composes owner-defined contracts without absorbing reusable domain, mathematics, simulation, generic evidence, Workflow, service, interface, deployment, protected-outcome, or human-authority ownership.
+- After the Power artifact is committed, define a migration gate requiring its exact revision and inventory, a concrete destination owner, provenance-preserving transfer and compatibility rules, dependency review, and materially affected owner acceptance.
 - Keep technical, maintenance, financial, environmental, and final research reviews separate.
 
 #### Acceptance
 
-- The plan remains documentation-only and creates no Python package, workflow, runner, service, or executable fixture generator.
+- The artifact remains documentation-only and creates no Python package, workflow, runner, service, or executable fixture generator.
+- projectkoios-power is the current authority only for the PILOT-UC-04-03 scenario policy, evidence recipe, review-question candidates, and composition-candidate material; generic Applications ownership remains unchanged.
+- The authoritative incubation artifact is committed in projectkoios-power at a revision later than the 0ca4fbba2f7c9f21c873b6e39448512bf7672bf9 domain-contract, curriculum-research, and source baseline.
 - The fictional reference case contains no real plant identity or protected operating information.
-- Application outcomes remain research correspondence or insufficient-evidence states rather than protected decisions.
-- Dependencies point from Applications to accepted reusable owners; reusable owners do not import Applications.
+- Automated or application-shaped outcomes remain research correspondence or insufficient-evidence states rather than protected decisions.
+- Passing the migration gate does not transfer authority; only a separately accepted Project Koios architecture revision can name a destination and effective transfer.
+- Power does not acquire workflow/runtime, service, simulation, interface, deployment, protected-outcome, or human-authority responsibilities.
 - Any later workflow or execution requires exact contracts and separate authorization.
 
 #### Non-goals
 
+- Stand up or modify projectkoios-applications.
 - Implement an application capability.
 - Select a simulator, provider, workflow engine, UI, inference model, or deployment.
 - Create operator training, operating guidance, or maintenance instructions.
@@ -250,7 +272,7 @@ Review the Applications-owned curriculum sequence, fictional scenario policy, ev
 
 ### `freeze-combined-cycle-research-readiness` — Freeze combined-cycle research readiness and blockers
 
-Assemble the owner decision, curriculum and source baseline, evidence-boundary plan, Applications disposition, reviewer roles, privacy and security limits, and stop conditions into a documentary readiness record without authorizing implementation or execution.
+Assemble the owner decision, curriculum and source baseline, evidence-boundary plan, bounded Power-incubation disposition, migration gate, reviewer roles, privacy and security limits, and stop conditions into a documentary readiness record without authorizing implementation or execution.
 
 - Value: `controlled-research-readiness`
 - Estimated size: `small`
@@ -261,7 +283,7 @@ Assemble the owner decision, curriculum and source baseline, evidence-boundary p
 - Reviewed projectkoios-power owner-routing record.
 - Frozen curriculum and source-role baseline.
 - Synthetic generation evidence boundary.
-- Reviewed application-composition plan.
+- Committed and reviewed Power-owned PILOT-UC-04-03 authoritative incubation artifact and migration gate.
 
 #### Outputs
 
@@ -278,8 +300,9 @@ Assemble the owner decision, curriculum and source baseline, evidence-boundary p
 
 #### Acceptance
 
-- Readiness can be reproduced from exact pilot, task, source, research-manuscript, and application-plan revisions.
-- Owner expansion, contract acceptance, implementation, and execution remain separate decisions.
+- Readiness can be reproduced from exact pilot, task, source, projectkoios-power baseline, and later committed authoritative incubation-artifact revisions plus any declared historical non-authoritative input.
+- Owner expansion, migration, contract acceptance, implementation, and execution remain separate decisions.
+- Authority for the bounded incubation remains with Power until a separately accepted Project Koios architecture revision records a transfer after the migration gate is satisfied.
 - No live plant, private data, endpoint, software execution, procedure, command, setpoint, protected disposition, or operational recommendation is authorized.
 - Required qualified human reviews are explicit and cannot be replaced by automated checks.
 - The readiness record states what completion does and does not establish.
@@ -299,7 +322,7 @@ Assemble the owner decision, curriculum and source baseline, evidence-boundary p
 | `scope-combined-cycle-generation-research` | `establish-generation-domain-owner-routing` | Records the accepted Power owner and dependency boundary required before domain contract planning. |
 | `scope-combined-cycle-generation-research` | `freeze-generation-curriculum-and-sources` | Freezes the academic and technical source roles that organize the research program. |
 | `scope-combined-cycle-generation-research` | `define-synthetic-generation-evidence-boundary` | Defines the candidate fictional plant identities, observations, derivation links, defects, assessments, reviews, and limitations. |
-| `scope-combined-cycle-generation-research` | `review-generation-application-composition` | Reviews the Applications-owned curriculum, scenario, evidence recipe, review questions, and capstone boundary. |
+| `scope-combined-cycle-generation-research` | `review-generation-application-composition` | Creates or adapts and reviews the Power-hosted authoritative PILOT-UC-04-03 curriculum, scenario policy, evidence recipe, review-question and composition candidates, and migration gate. |
 | `scope-combined-cycle-generation-research` | `freeze-combined-cycle-research-readiness` | Produces the reviewed documentary readiness and blocker record. |
 
 ## Dependencies
@@ -308,8 +331,8 @@ Assemble the owner decision, curriculum and source baseline, evidence-boundary p
 | --- | --- | --- | --- | --- |
 | `establish-generation-domain-owner-routing` | Reviewed projectkoios-power owner-routing record. | `define-synthetic-generation-evidence-boundary` | Reviewed projectkoios-power owner-routing record and explicit contract blockers. | Plant-domain contract planning requires explicit reusable capability ownership or bounded deferral. |
 | `freeze-generation-curriculum-and-sources` | Reviewed module and learning-outcome baseline. | `define-synthetic-generation-evidence-boundary` | Frozen curriculum and source-role baseline. | The candidate evidence boundary must trace to reviewed subject and source roles without treating them as authority. |
-| `establish-generation-domain-owner-routing` | Dependency direction and prohibited-import record. | `review-generation-application-composition` | Reviewed projectkoios-power owner-routing record and contract blockers. | Application composition must consume rather than absorb reusable owner contracts. |
-| `define-synthetic-generation-evidence-boundary` | Candidate generation-domain contract inventory and owner routing. | `review-generation-application-composition` | Candidate synthetic generation evidence boundary. | The curriculum case and review questions need an explicit candidate evidence boundary. |
+| `establish-generation-domain-owner-routing` | Dependency direction and prohibited-import record. | `review-generation-application-composition` | Reviewed projectkoios-power owner-routing record and contract blockers. | The bounded Power-hosted pilot incubation must consume rather than absorb reusable owner contracts. |
+| `define-synthetic-generation-evidence-boundary` | Candidate generation-domain contract inventory and owner routing. | `review-generation-application-composition` | Candidate synthetic generation evidence boundary. | The Power-hosted curriculum case, evidence recipe, review questions, and composition candidates need an explicit candidate evidence boundary. |
 | `define-synthetic-generation-evidence-boundary` | Synthetic observation and declared-defect fixture plan. | `freeze-combined-cycle-research-readiness` | Synthetic generation evidence boundary. | Readiness requires a bounded synthetic evidence and defect plan. |
-| `review-generation-application-composition` | Reviewed Applications curriculum and scenario disposition. | `freeze-combined-cycle-research-readiness` | Reviewed application-composition plan. | Readiness requires Applications acceptance or explicit deferral of curriculum and case composition. |
+| `review-generation-application-composition` | Committed projectkoios-power-owned authoritative PILOT-UC-04-03 incubation artifact created or adapted from the historical non-authoritative input. | `freeze-combined-cycle-research-readiness` | Committed and reviewed Power-owned PILOT-UC-04-03 authoritative incubation artifact and migration gate. | Readiness requires an actual committed Power-owned authoritative incubation artifact, its review, and an explicit non-automatic migration gate. |
 | `freeze-generation-curriculum-and-sources` | Exact source register with evidence roles, editions or versions, public locators or private byte identities, acquisition evidence, supersession status, and rights limitations. | `freeze-combined-cycle-research-readiness` | Frozen curriculum and source-role baseline. | Readiness must retain exact source provenance and rights limitations. |

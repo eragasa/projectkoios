@@ -46,8 +46,8 @@
       "source_id": "product-architecture",
       "role": "requirements_source",
       "repository_path": "specs/json/architecture/_system/product/index.json",
-      "sha256": "3a07aa6fa08238e474aca67b281fe4b833be1596aea5887c34f7778b94cbaafd",
-      "byte_count": 10954
+      "sha256": "71f0d3417379b258a64352a5e3c0ba6561845c64f0600d6cf274f3ba4716c4bd",
+      "byte_count": 12925
     },
     {
       "source_id": "continuity-and-authorization-policy",
@@ -60,7 +60,7 @@
       "source_id": "specialized-task-plan",
       "role": "requirements_source",
       "repository_path": "specs/json/tasks/development/task-specialization/index.json",
-      "sha256": "70866d27f17f8541c3f590d328a58d1f1e40942832a4012f956a9a20e938b4ff",
+      "sha256": "5615d99684f82cb5f49c2f76b0e3bd29a93d4a87a7b02e97094f8d06af3d3941",
       "byte_count": 37828
     },
     {

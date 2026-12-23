@@ -9,7 +9,7 @@
   [UC-04](../use-cases/uc-04.evidence-grounded-instrumented-assurance.md)
 - **Evidence architecture:**
   [product architecture](../architecture/_system/product/index.md)
-- **Application architecture:**
+- **Generic application architecture and bounded incubation exception:**
   [applications](../architecture.applications.md)
 - **Workflow architecture:**
   [planned architecture](../architecture/_system/product/index.md#planned-architecture)
@@ -27,16 +27,27 @@ or operational control.
 
 ## Research baselines
 
-- `projectkoios-power` research manuscript at commit
-  `afe62c7fce79da51d0a6ce1d4d70c447dac708e4`, path
-  `docs/research/nc-state-power-coursework-basis.md`.
-- `projectkoios-applications` curriculum and composition plan at commit
+- `projectkoios-power` combined-cycle domain-contract, curriculum-research, and
+  source baseline at commit
+  `0ca4fbba2f7c9f21c873b6e39448512bf7672bf9`, including
+  `docs/research/nc-state-power-coursework-basis.md`,
+  `docs/research/combined-cycle-source-role-map.md`,
+  `docs/research/combined-cycle-historical-reference-baseline.md`, and
+  `docs/contracts/synthetic-combined-cycle-generation-evidence.md`. This commit
+  does not contain the authoritative incubation artifact assigned by this
+  architecture revision.
+- Historical non-authoritative `projectkoios-applications` curriculum and
+  composition input at commit
   `300fc4bd34796f7bab7c23162b156bc353f9c7a7`, path
   `docs/research/combined-cycle-generation-evidence-program.md`.
 
-These baselines are documentary research inputs. They do not amend product
-architecture, accept an owner, register a contract, authorize implementation,
-or grant operational authority.
+The architecture assigns bounded temporary incubation authority to Power, but
+the owner-local authoritative incubation artifact does not yet exist. The next
+Power output must create or adapt and commit that artifact from the historical
+Applications input while preserving provenance. The Applications artifact is
+retained only as non-authoritative research input; this revision neither stands
+up nor modifies `projectkoios-applications`. Neither baseline registers a
+contract, authorizes implementation, or grants operational authority.
 
 ## Objective
 
@@ -115,22 +126,56 @@ maintenance-link, environmental-link, defect, output, evaluation, and
 limitation semantics.
 
 This is a domain-ownership decision, not blanket contract acceptance or
-implementation authorization. Generic thermodynamic, electrical, calibration,
+implementation authorization. For PILOT-UC-04-03 only, `projectkoios-power`
+also temporarily holds authority for the bounded incubation of the scenario
+policy, evidence recipe, review-question candidates, and composition-candidate
+material needed by this pilot. Commit
+`0ca4fbba2f7c9f21c873b6e39448512bf7672bf9` does not contain that authoritative
+incubation artifact; the next Power output must create or adapt and commit it
+from the historical non-authoritative input. That bounded incubation does not
+assign generic Applications ownership, workflow or runtime behavior, services,
+simulation, interfaces, deployment, or
+protected outcomes to Power. Generic thermodynamic, electrical, calibration,
 uncertainty, heat-balance, integration, and visualization mathematics remain
 with PhysKit. Generic models and simulator integrations remain with
-Simulations. Curriculum and case composition remain with Applications. No new
-repository, namespace, remote, package, or operational authority is created by
-this pilot definition.
+Simulations. Generic evidence, Workflow, interface, deployment, and qualified
+human-authority boundaries remain unchanged. No new repository, namespace,
+remote, package, or operational authority is created by this pilot definition.
+
+## Migration trigger and gate
+
+Migration becomes eligible only after the Power-owned authoritative incubation
+artifact has been committed and a concrete destination-owner proposal provides
+all of the following:
+
+1. the exact authoritative Power incubation-artifact revision;
+2. a complete inventory of the scenario policy, evidence recipe,
+   review-question candidates, and composition-candidate material proposed for
+   transfer;
+3. provenance-preserving transfer, compatibility, and consumer-transition
+   rules;
+4. dependency review proving that reusable Power, PhysKit, Simulations, generic
+   evidence, and Workflow boundaries remain one-way and unchanged;
+5. confirmation that workflow/runtime, services, simulation, interfaces,
+   deployment, protected outcomes, and human authority are outside the
+   transfer; and
+6. acceptance by the materially affected owners.
+
+Passing this gate does not transfer authority. Authority remains with
+`projectkoios-power` until a separately accepted Project Koios architecture
+revision names the destination owner, effective revision, exact transferred
+scope, and remaining Power responsibilities. No repository creation or
+modification is implied by the trigger or gate.
 
 ## Candidate owner-routing record
 
 | Owner or role | Candidate disposition | Research responsibility |
 |---|---|---|
 | `projectkoios` | Accepted current product owner | Use case, pilot definition, cross-repository architecture, authoritative task, and owner decision |
-| `projectkoios-power` | Accepted reusable power-domain owner; individual contracts remain unimplemented | Synthetic plant, train, electrical and thermal-generation asset, configuration, measurement, event, performance, outage, maintenance-link, environmental-link, defect, output, evaluation, and limitation semantics |
+| `projectkoios-power` | Accepted reusable power-domain owner and temporary PILOT-UC-04-03 incubation authority; the authoritative incubation artifact still must be created or adapted and committed; individual contracts remain unimplemented | Synthetic plant, train, electrical and thermal-generation asset, configuration, measurement, event, performance, outage, maintenance-link, environmental-link, defect, output, evaluation, and limitation semantics; plus creation and stewardship of only this pilot's scenario policy, evidence recipe, review-question candidates, and composition-candidate material |
 | `projectkoios-physkit` | Preserved reusable owner; exact work requires acceptance | Generic thermodynamics, electrical and physical relations, units, quantities, heat balances, efficiency, calibration, uncertainty, numerical integration, and visualization |
 | `projectkoios-simulations` | Preserved reusable owner; exact work requires acceptance | Generic simulation abstractions, simulator-neutral configuration and result identity, and separately governed provider integrations |
-| `projectkoios-applications` | Preserved composition owner; documentation plan exists at `300fc4bd34796f7bab7c23162b156bc353f9c7a7` | Curriculum, synthetic scenario policy, cross-capability recipe, review questions, future workflow composition, and application outcomes |
+| `projectkoios-applications` | Preserved generic application owner; not the current authority for this pilot's bounded incubation and not modified by this revision | Generic cross-capability applications outside the temporary PILOT-UC-04-03 Power incubation; historical input at `300fc4bd34796f7bab7c23162b156bc353f9c7a7` remains non-authoritative |
 | References, Ingestion, and Search owners | Preserved evidence-owner boundaries | Source and citation identity, canonical admitted evidence, immutable source and observation evidence, and retrieval over admitted evidence |
 | `projectkoios-workflow` | Preserved generic owner; no execution authorized | Plans, runtime state, history, replay, reconciliation, and effect semantics |
 | `projectkoios-api` and `projectkoios-web` | Preserved interface owners; unused by this revision | Bounded interfaces after exact owner acceptance |
@@ -159,10 +204,17 @@ The application plan defines twelve subject modules plus a capstone:
 12. integrated management review; and
 13. a synthetic retrospective capstone.
 
-Curriculum sequence, exercises, and review questions belong to Applications.
-Reusable domain identities and evidence meaning require the product-architecture
-owner decision. Mathematical relations remain with PhysKit. Generic simulation
-and provider integrations remain with Simulations.
+For this pilot revision, Power holds temporary authority to create or adapt and
+commit an owner-local authoritative artifact for the curriculum sequence,
+scenario policy, evidence recipe, exercises, review-question candidates, and
+composition candidates. Commit
+`0ca4fbba2f7c9f21c873b6e39448512bf7672bf9` supplies the domain-contract,
+curriculum-research, and source baseline but not that artifact. This is not
+generic Applications ownership and does not include workflow/runtime, services,
+simulation, interfaces, deployment, or protected outcomes. Reusable domain
+identities and evidence meaning remain within the accepted Power boundary.
+Mathematical relations remain with PhysKit. Generic simulation and provider
+integrations remain with Simulations.
 
 ## Evidence shape
 
@@ -305,12 +357,15 @@ blocked pending rendered-page comparison and independent proofreading. All
 sources and generated artifacts remain outside Git and may not be published or
 redistributed.
 
-The source-role, rights, and twelve-contract Draft boundary is frozen by
-`projectkoios-power` commit
-`f1ff916093ef11e2111def15087bf92e79df0098`; the application-composition use of
-that boundary is frozen by `projectkoios-applications` commit
-`7cdf9b01d9b395dc32ad07784007c257a8832ec9`. The contracts are not accepted,
-registered, implemented, or fixture-backed.
+The source-role, rights, and reviewed twelve-contract Draft domain boundary are
+frozen by `projectkoios-power` commit
+`0ca4fbba2f7c9f21c873b6e39448512bf7672bf9`. That commit does not contain the
+Power-owned authoritative PILOT-UC-04-03 incubation artifact required as the
+next owner output. The earlier `projectkoios-applications` commit
+`7cdf9b01d9b395dc32ad07784007c257a8832ec9` remains historical,
+non-authoritative research input only. No Applications repository action is
+required. The contracts are not accepted, registered, implemented, or
+fixture-backed.
 
 The supplied PTC editions are historical. Current-edition migration to ASME
 PTC 22-2023 and ASME PTC 46-2015 (R2025) remains blocked until those editions
@@ -329,17 +384,26 @@ record:
 4. accepted plant-domain identity, configuration, observation, event, outage,
    performance, maintenance-link, environmental-link, defect, assessment,
    review, package, and limitation contracts, or explicit blockers;
-5. Applications acceptance of the curriculum, scenario, recipe, review
-   questions, and application outcomes;
-6. Simulations acceptance of any generic model or provider role;
-7. exact public and private source, fixture, edition, hash, and rights
+5. creation or adaptation and commit of a Power-owned authoritative
+   PILOT-UC-04-03 incubation artifact from the declared historical
+   non-authoritative Applications input;
+6. Power-owner review of that artifact's scenario policy, evidence recipe,
+   review-question candidates, composition candidates, and non-authoritative
+   outcome boundary;
+7. the migration-eligibility gate, including exact artifact revision and
+   inventory, destination-owner proposal, provenance and compatibility rules,
+   dependency review, and materially affected owner acceptance, with explicit
+   confirmation that only a separately accepted architecture revision can
+   transfer authority;
+8. Simulations acceptance of any generic model or provider role;
+9. exact public and private source, fixture, edition, hash, and rights
    identities;
-8. a threat and privacy review proving that no live plant or protected data is
-   involved;
-9. exact technical, maintenance, financial, environmental, and final reviewer
-   roles;
-10. stop conditions and fail-closed behavior; and
-11. separate authorization for implementation and for any later run.
+10. a threat and privacy review proving that no live plant or protected data is
+    involved;
+11. exact technical, maintenance, financial, environmental, and final reviewer
+    roles;
+12. stop conditions and fail-closed behavior; and
+13. separate authorization for implementation and for any later run.
 
 If any item is incomplete, the pilot remains documentation-only.
 
@@ -347,32 +411,43 @@ If any item is incomplete, the pilot remains documentation-only.
 
 ### Phase 0 — Freeze the documentary revision
 
-1. Record the pilot, task, research-manuscript, and application-plan revisions.
-2. Freeze exclusions, source roles, owner candidates, and stop conditions.
-3. Confirm that the accepted Power owner route does not imply contract
-   acceptance, implementation, execution, or operation.
+1. Record the pilot, task, and exact Power boundary revision plus any declared
+   historical non-authoritative input.
+2. Freeze exclusions, source roles, owner candidates, migration gate, and stop
+   conditions.
+3. Confirm that the accepted Power owner route and bounded incubation do not
+   imply generic Applications ownership, contract acceptance, implementation,
+   execution, or operation.
 
 ### Phase 1 — Record the Power owner boundary
 
 1. Inventory reusable plant, train, asset, configuration, performance, event,
    maintenance-link, environmental-link, and limitation semantics owned by
    `projectkoios-power`.
-2. Separate Power-domain specialization from generic PhysKit mathematics,
-   Simulations abstractions, Applications composition, and generic evidence.
-3. Preserve Workflow, interface, deployment, and protected human-authority
-   boundaries.
-4. Record exact contract identities as accepted or blocked without creating an
+2. Separate reusable Power-domain specialization and the bounded PILOT-UC-04-03
+   incubation from generic PhysKit mathematics, Simulations abstractions,
+   generic Applications ownership, and generic evidence.
+3. Preserve Workflow, runtime, service, interface, deployment, protected-
+   outcome, and human-authority boundaries.
+4. Record the non-automatic migration gate and separately accepted
+   architecture-transfer requirement.
+5. Record exact contract identities as accepted or blocked without creating an
    implementation by inference.
 
 ### Phase 2 — Freeze curriculum and reference roles
 
-1. Review the Applications curriculum plan.
-2. Classify academic, textbook, standard, government, manufacturer, private
+1. Review the Power domain-contract, curriculum-research, and source baseline at
+   `0ca4fbba2f7c9f21c873b6e39448512bf7672bf9`, treating any earlier Applications
+   plan only as historical non-authoritative input.
+2. Create or adapt and commit the owner-local authoritative Power incubation
+   artifact for the scenario policy, evidence recipe, review-question
+   candidates, and composition candidates, preserving provenance.
+3. Classify academic, textbook, standard, government, manufacturer, private
    candidate, and public-data sources by evidence role and rights boundary.
-3. Select no simulator or operating manual.
-4. Preserve exact editions, byte identities, acquisition evidence, rights
+4. Select no simulator or operating manual.
+5. Preserve exact editions, byte identities, acquisition evidence, rights
    limits, supersession status, and version dates for future use.
-5. Keep current-PTC migration and canonical References acceptance as explicit
+6. Keep current-PTC migration and canonical References acceptance as explicit
    blockers.
 
 ### Phase 3 — Define the synthetic evidence boundary
@@ -399,8 +474,12 @@ No fixture generation is authorized by this documentary phase.
 1. Verify owner, contract, source, rights, privacy, security, scientific, and
    review evidence.
 2. Record unresolved findings as blockers.
-3. Route future implementation only to accepted owner repositories.
-4. Require separate implementation and run authorization.
+3. Require the committed Power-owned authoritative incubation artifact before
+   readiness can close.
+4. Keep the bounded incubation authority in Power unless and until a separately
+   accepted architecture revision records a gated migration.
+5. Route future implementation only to accepted owner repositories.
+6. Require separate implementation and run authorization.
 
 ## Metrics for a later synthetic revision
 
@@ -431,6 +510,16 @@ Stop planning or any later work immediately if:
 
 - utility-scale generation semantics are assigned outside the accepted
   `projectkoios-power` boundary without a new architecture decision;
+- commit `0ca4fbba2f7c9f21c873b6e39448512bf7672bf9` is represented as already
+  containing the authoritative incubation artifact rather than as the
+  domain-contract, curriculum-research, and source baseline;
+- the PILOT-UC-04-03 scenario policy, evidence recipe, review-question
+  candidates, or composition-candidate authority is treated as migrated merely
+  because the eligibility gate is satisfied, or without a separately accepted
+  architecture revision naming the destination and effective transfer;
+- the bounded Power incubation is expanded into generic Applications,
+  workflow/runtime, services, simulation, interfaces, deployment, protected
+  outcomes, or human authority;
 - a real plant, customer, utility, market, fuel, environmental, maintenance, or
   facility identity or record enters a public artifact;
 - a live endpoint, historian, controller, protection system, emissions monitor,
@@ -454,8 +543,16 @@ Completing this pilot definition and its owner-routing task would establish a
 reviewable documentary boundary for future synthetic combined-cycle generation
 evidence research.
 
+It would establish that Power temporarily holds authority to create, review,
+and steward the narrow PILOT-UC-04-03 scenario policy, evidence recipe,
+review-question candidates, and composition-candidate material until a
+separately accepted architecture revision records a gated migration. It would
+not claim that the authoritative incubation artifact already exists at commit
+`0ca4fbba2f7c9f21c873b6e39448512bf7672bf9`.
+
 It would not establish:
 
+- generic Applications ownership in Power or a transfer to another owner;
 - acceptance or implementation of any specific generation-domain contract;
 - a new generation repository, namespace, package, or remote;
 - an implemented application, simulator, workflow, interface, or deployment;

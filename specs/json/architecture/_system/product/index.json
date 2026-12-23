@@ -2,7 +2,7 @@
   "$schema": "https://projectkoios.com/specs/json/architecture/schema/v0/schema.json",
   "schema_version": 1,
   "architecture_id": "projectkoios.system.product",
-  "architecture_version": "0.4.0",
+  "architecture_version": "0.4.1",
   "status": "Draft",
   "title": "Project Koios product architecture",
   "sections": [
@@ -90,19 +90,24 @@
           "type": "bullet_list",
           "items": [
             "`projectkoios-power` owns reusable power-domain synthetic identities and evidence specializations for sources, loads, storage, conversion, generation plants and trains, electrical networks, plant assets, configurations, meters, observations, events, performance, outages, maintenance links, environmental links, declared defects, bounded outputs and evaluations, scientific limitations, and domain conformance.",
+            "For PILOT-UC-04-03 only, `projectkoios-power` temporarily holds authority for the bounded incubation of the combined-cycle scenario policy, evidence recipe, review-question candidates, and composition-candidate material needed by that pilot. Power commit `0ca4fbba2f7c9f21c873b6e39448512bf7672bf9` is the domain-contract, curriculum-research, and source baseline; it is not the authoritative incubation artifact. The next Power-owned output must create or adapt and commit an owner-local authoritative incubation artifact from the declared historical non-authoritative input. This bounded exception does not assign generic Applications ownership, workflow or runtime behavior, services, simulation, interfaces, deployment, or protected application outcomes to Power.",
             "`projectkoios-physkit` retains reusable generic physics and mathematics, including units and quantities, electrical and thermodynamic relations, heat balances, calibration and uncertainty mathematics, numerical integration, and generic visualization.",
             "`projectkoios-simulations` retains generic simulation abstractions, simulator-neutral configuration and result identity, and provider integrations.",
-            "`projectkoios-applications` retains cross-capability curriculum and pilot composition, policy, recipes, review questions, and application outcomes.",
+            "`projectkoios-applications` remains the generic owner for cross-capability applications, but it is not the current authority for the bounded PILOT-UC-04-03 incubation material and need not be created or modified for this pilot revision.",
             "References, Ingestion, and Search retain source and citation identity, canonical admitted evidence, immutable generic observation and derivation evidence, and retrieval over admitted evidence; Workflow, API, Web, inference, and deployment owners remain separate."
           ]
         },
         {
           "type": "paragraph",
-          "text": "Applications may compose Power with generic PhysKit, Simulations, and evidence contracts. Power may depend narrowly on accepted generic PhysKit and evidence contracts and may reference accepted generic simulator identities. PhysKit, Simulations, and generic evidence owners must not import Power, and Power must not import Applications or absorb application composition."
+          "text": "Generic Applications may compose Power with generic PhysKit, Simulations, and evidence contracts. During the bounded PILOT-UC-04-03 incubation, Power may document only the pilot-specific scenario policy, evidence recipe, review-question candidates, and composition candidates while depending narrowly on accepted generic PhysKit and evidence contracts and, only if separately accepted, referencing generic simulator identities. PhysKit, Simulations, and generic evidence owners must not import Power. Power must not import Applications, absorb generic Applications ownership, or acquire workflow/runtime, service, simulation, interface, deployment, protected-outcome, or human-authority responsibilities."
         },
         {
           "type": "paragraph",
           "text": "Power may define synthetic, read-only domain records about plant configuration, electrical and thermal-generation measurements, performance, events, outages, maintenance evidence, environmental evidence, scheduled or observed operating states, and declared limitations. It does not own simulator implementations, telemetry transports, SCADA or HMI products, PLC runtimes, workflow execution, API, Web, inference, deployment, credentials or private storage, equipment commands, operating procedures, switching or dispatch authority, protection action, electrical-safety authority, compliance disposition, operational authority, or scientific acceptance. PILOT-UC-04-02 remains a deterministic synthetic 12--24 V DC fixture exercise; PILOT-UC-04-03 is a separate documentation-only utility-generation research slice under the same Power owner."
+        },
+        {
+          "type": "paragraph",
+          "text": "The migration trigger for the PILOT-UC-04-03 incubation is a concrete proposal for an accepted destination owner after a Power-owned authoritative incubation artifact has been committed. The gate includes the exact artifact revision, a complete inventory of the pilot-specific material, provenance-preserving transfer and compatibility rules, dependency review, and acceptance by the materially affected owners. Satisfying that gate makes migration eligible but does not transfer authority. Authority moves from Power only through a separately accepted Project Koios architecture revision that names the destination, effective revision, transferred scope, and remaining Power responsibilities."
         },
         {
           "type": "paragraph",
